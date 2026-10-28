@@ -1,0 +1,13 @@
+Django>=6.1,<6.2
+numpy>=2.0
+opencv-python>=5.0      # чтение кадров/метаданных, phaseCorrelate (НЕ для замедления)
+matplotlib>=3.10        # скелет поверх видео и графики отчёта
+mediapipe>=1.2          # ИИ-модель №1: оценка позы
+imageio-ffmpeg>=0.6     # FFmpeg для распаковки/кодирования, если ffmpeg нет в PATH
+Pillow>=10              # ImageField
+maxminddb>=2.6          # страна по IP (офлайн-база DB-IP) → язык интерфейса
+polib>=1.2              # компиляция переводов без GNU gettext
+# RIFE (rife-ncnn-vulkan, GPU через Vulkan) — не pip-пакет:
+#   python manage.py download_models
+anthropic>=2.16
+onnxruntime>=1.20

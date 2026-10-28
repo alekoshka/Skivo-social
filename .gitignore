@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+db.sqlite3
+media/
+ml_models/*.task
+ml_models/*.onnx
+ml_models/rife/
+ml_models/geoip/
+ml_models/skatingverse/
+
+# секреты (ключи API) — только локально
+.env
