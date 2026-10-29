@@ -1,0 +1,14 @@
+{% extends 'analyzer/base.html' %}
+{% load i18n %}
+{% block title %}{% translate "Delete" %} — {{ video.title }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{% blocktranslate trimmed with title=video.title %}Delete “{{ title }}”?{% endblocktranslate %}</h1>
+  <p>{% translate "The original video, slow-motion versions, keypoints, charts and protocol will be deleted. This cannot be undone." %}</p>
+  <form method="post" class="row">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">{% translate "Delete permanently" %}</button>
+    <a class="btn" href="{% url 'analyzer:detail' video.pk %}">{% translate "Cancel" %}</a>
+  </form>
+</section>
+{% endblock %}

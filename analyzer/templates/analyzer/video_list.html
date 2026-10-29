@@ -1,0 +1,76 @@
+{% extends 'analyzer/base.html' %}
+{% load i18n l10n %}
+{% block title %}{% translate "Videos" %} — Figure Jump Analyzer{% endblock %}
+{% block content %}
+<div class="list-layout">
+  <section class="panel upload-panel">
+    <h2>{% translate "Upload a video" %}</h2>
+    <p class="muted">{% translate "One jump per video. The skater must be fully visible, including the skates." %}</p>
+    <form method="post" enctype="multipart/form-data" class="form" id="upload-form">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        <label class="field">
+          <span>{{ field.label }}</span>
+          {{ field }}
+          {% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}
+          {% for e in field.errors %}<small class="field-error">{{ e }}</small>{% endfor %}
+        </label>
+      {% endfor %}
+      <button class="btn btn-primary" type="submit">{% translate "Upload and analyse" %}</button>
+      <p class="muted small" id="upload-note" hidden>{% translate "Uploading the file… do not close the page." %}</p>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{% translate "My videos" %}</h2>
+      <form method="get" class="filters">
+        <input type="search" name="q" value="{{ q }}" placeholder="{% translate 'Title or skater' %}">
+        <select name="status">
+          <option value="">{% translate "All statuses" %}</option>
+          {% for value, label in statuses %}
+            <option value="{{ value }}" {% if value == status %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn" type="submit">{% translate "Search" %}</button>
+      </form>
+    </div>
+
+    {% if videos %}
+      <div class="video-grid">
+        {% for v in videos %}
+          <article class="video-card">
+            <a href="{% url 'analyzer:detail' v.pk %}" class="thumb">
+              {% if v.thumbnail %}<img src="{{ v.thumbnail.url }}" alt="">{% else %}<span class="thumb-empty">{% translate "no thumbnail" %}</span>{% endif %}
+              <span class="badge status-{{ v.status }}">{{ v.get_status_display }}{% if v.is_processing %} · {{ v.progress }}%{% endif %}</span>
+            </a>
+            <div class="card-body">
+              <h3><a href="{% url 'analyzer:detail' v.pk %}">{{ v.title }}</a></h3>
+              <p class="muted small">{{ v.athlete|default:"—" }} · {% firstof v.report.recognized_jump v.declared_jump "—" %} · ×{{ v.slowmo_factor|unlocalize }} · {{ v.created_at|date:"SHORT_DATETIME_FORMAT" }}</p>
+              {% if v.report %}
+                <p class="verdict verdict-{{ v.report.verdict }}">{{ v.report.get_verdict_display }}</p>
+                <p class="small">{% blocktranslate trimmed with total=v.report.total bv=v.report.base_value_declared n=v.n_errors %}<strong>{{ total }}</strong> of {{ bv }} · errors: {{ n }}{% endblocktranslate %}</p>
+              {% endif %}
+              <div class="card-actions">
+                <a class="btn btn-small" href="{% url 'analyzer:detail' v.pk %}">{% translate "Open" %}</a>
+                <a class="btn btn-small" href="{% url 'analyzer:edit' v.pk %}">{% translate "Edit" %}</a>
+                <a class="btn btn-small btn-danger" href="{% url 'analyzer:delete' v.pk %}">{% translate "Delete" %}</a>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">{% translate "No videos yet: upload the first one on the left." %}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.getElementById('upload-form').addEventListener('submit', () => {
+    document.getElementById('upload-note').hidden = false;
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'analyzer/base.html' %}
+{% load i18n %}
+{% block title %}{% translate "Edit" %} — {{ video.title }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{% translate "Edit description" %}</h1>
+  <p class="muted">{% translate "To change the jump or the slow-motion settings, use “Reprocess” on the analysis page." %}</p>
+  <form method="post" class="form">
+    {% csrf_token %}
+    {% for field in form %}
+      <label class="field"><span>{{ field.label }}</span>{{ field }}
+        {% for e in field.errors %}<small class="field-error">{{ e }}</small>{% endfor %}
+      </label>
+    {% endfor %}
+    <div class="row">
+      <button class="btn btn-primary" type="submit">{% translate "Save" %}</button>
+      <a class="btn" href="{% url 'analyzer:detail' video.pk %}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

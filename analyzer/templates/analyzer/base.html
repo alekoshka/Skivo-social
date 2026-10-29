@@ -1,0 +1,49 @@
+{% load static i18n %}<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}{% get_available_languages as LANGUAGES %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Figure Jump Analyzer{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'analyzer/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'analyzer:list' %}">
+      <span class="brand-mark" aria-hidden="true">⛸</span> Figure Jump Analyzer
+    </a>
+    <nav>
+      <a href="{% url 'analyzer:list' %}">{% translate "Videos" %}</a>
+      <a href="{% url 'analyzer:errors' %}">{% translate "Error reference" %}</a>
+      <a href="{% url 'admin:index' %}">{% translate "Admin" %}</a>
+      <form action="{% url 'set_language' %}" method="post" class="lang-form">
+        {% csrf_token %}
+        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+        <label class="visually-hidden" for="lang-select">{% translate "Language" %}</label>
+        <select name="language" id="lang-select" onchange="this.form.submit()">
+          {% for code, name in LANGUAGES %}
+            <option value="{{ code }}" lang="{{ code }}" {% if code == LANGUAGE_CODE %}selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>
+        <noscript><button type="submit">OK</button></noscript>
+      </form>
+    </nav>
+  </header>
+  <main class="page">
+    {% if messages %}
+      <ul class="messages">
+        {% for m in messages %}<li class="msg msg-{{ m.tags }}">{{ m }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer muted small">
+    {% if request.language_source == 'geo' and request.geo_country %}
+      {% blocktranslate trimmed with country=request.geo_country %}Language chosen automatically for your location ({{ country }}). You can change it at the top of the page.{% endblocktranslate %}
+    {% endif %}
+    <a href="https://db-ip.com">IP Geolocation by DB-IP</a>
+  </footer>
+  {% include "analyzer/_assistant.html" %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

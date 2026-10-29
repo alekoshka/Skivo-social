@@ -1,0 +1,315 @@
+from django.conf import settings
+from django.contrib import messages
+from django.db.models import Count, Q
+from django.http import FileResponse, Http404, HttpResponseForbidden, JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import get_language
+from django.utils.translation import gettext as _
+from django.views.decorators.http import require_GET, require_POST
+
+from . import attempts, presenters
+from .forms import ReprocessForm, VideoEditForm, VideoUploadForm
+from .models import CoachNote, JumpReport, Observation, Video
+from .permissions import can_edit
+from .services import pipeline, scoring
+from .services.assessment import observations as obs_mod
+from .services.assessment.knowledge import ERRORS
+
+
+def video_list(request):
+    """Менеджмент видео + форма загрузки."""
+    if request.method == 'POST':
+        form = VideoUploadForm(request.POST, request.FILES)
+        if form.is_valid():
+            video = form.save()
+            pipeline.start_processing(video.pk)
+            messages.success(request, _('“%(title)s” uploaded, processing started.') % {
+                'title': video.title})
+            return redirect('analyzer:detail', pk=video.pk)
+    else:
+        form = VideoUploadForm()
+
+    videos = Video.objects.select_related('report').annotate(n_errors=Count('report__errors'))
+    q = request.GET.get('q', '').strip()
+    if q:
+        videos = videos.filter(Q(title__icontains=q) | Q(athlete__name__icontains=q))
+    status = request.GET.get('status')
+    if status:
+        videos = videos.filter(status=status)
+    return render(request, 'analyzer/video_list.html', {
+        'form': form, 'videos': videos, 'q': q, 'status': status,
+        'statuses': Video.Status.choices,
+    })
+
+
+def _float(value):
+    try:
+        return round(float(str(value).replace(',', '.')), 3)
+    except (TypeError, ValueError):
+        return None
+
+
+def video_detail(request, pk):
+    video = get_object_or_404(Video.objects.select_related('athlete'), pk=pk)
+    pipeline.mark_if_interrupted(video)
+    report = JumpReport.objects.filter(video=video).prefetch_related('errors').first()
+    min_conf = settings.ANALYZER.get('MIN_ERROR_CONFIDENCE', 0.6)
+    errors = presenters.error_views(report, min_conf) if report else []
+    timeline, air_span = [], None
+    if report and video.duration:
+        for e in errors:
+            timeline.append({
+                'id': e.pk, 'title': e.title, 'severity': e.severity,
+                'left': 100 * e.start / video.duration,
+                'width': max(0.8, 100 * (e.end - e.start) / video.duration),
+            })
+        for i, el in enumerate(presenters.element_views(report)):
+            timeline.append({
+                'id': f'el{i}', 'title': el['title'], 'severity': 'element',
+                'left': 100 * el['start'] / video.duration,
+                'width': max(0.8, 100 * (el['end'] - el['start']) / video.duration),
+                'start': el['start'], 'end': el['end'],
+            })
+        if report.takeoff_time is not None and report.landing_time is not None:
+            air_span = {'left': 100 * report.takeoff_time / video.duration,
+                        'width': 100 * (report.landing_time - report.takeoff_time) / video.duration}
+    # Данные для HTML-оверлея поверх видео (время, фаза, ошибка) — на языке посетителя
+    overlay = {
+        'phases': report.phases if report else {},
+        'phaseLabels': presenters.phase_labels(),
+        'errors': [{'start': e.start, 'end': e.end, 'title': e.title} for e in errors],
+        'elements': presenters.element_views(report) if report else [],
+        'fps': video.fps,
+        'text': {
+            'realTime': _('s real time'), 'videoTime': _('s of video'),
+            'phase': _('phase'), 'frame': _('source frame'),
+            'slow': _('slow motion ×%(factor)s') % {'factor': f'{video.slowmo_factor:g}'},
+        },
+    }
+
+    # --- окошко «Разбор / История / Заметки» ---------------------------------------
+    code = attempts.jump_code(video, report)
+    kind, revs = attempts.split_code(code)
+    ref_id = _int(request.GET.get('ref'))
+    results, refs = attempts.observations_for(video, report, ref_id)
+    metrics = report.metrics if report else {}
+    recommendation = video.notes_list.filter(is_recommendation=True).order_by('-updated_at').first()
+    f_kind = request.GET.get('kind', kind)
+    f_revs = request.GET.get('revs', revs)
+    rows, rep = attempts.history(video, f_kind or None, f_revs or None)
+    repeat_items = presenters.repeats_view(rep)
+    show_repeat = request.GET.get('repeat')
+    if show_repeat:
+        chosen = next((r for r in repeat_items if r['key'] == show_repeat), None)
+        if chosen:
+            rows = [row for row in rows if row['video'].pk in chosen['attempts']]
+    for row in rows:
+        row['flagged_titles'] = [presenters.OBSERVATION_TEXTS[x.key][1] for x in row['flagged']]
+    successful_choices = [v for v, _a in attempts.successful_refs(video, code)]
+    all_codes = sorted({attempts.jump_code(v, attempts._safe_report(v))
+                        for v in attempts.athlete_attempts(video)} - {''})
+
+    return render(request, 'analyzer/video_detail.html', {
+        'video': video, 'report': report, 'errors': errors, 'factor': video.slowmo_factor,
+        'assistant_video': video if report else None,   # чат может приложить измерения
+        'timeline': timeline, 'air_span': air_span, 'overlay': overlay,
+        'reprocess_form': ReprocessForm(instance=video),
+        'metrics': presenters.metric_rows(report) if report else [],
+        'summary': presenters.summary(report) if report else '',
+        'strengths': presenters.notes(report.strengths) if report else [],
+        'warnings': presenters.notes(report.warnings) if report else [],
+        'recognition': presenters.recognition_view(report) if report else None,
+        'elements': presenters.element_views(report) if report else [],
+        # разбор
+        'tab': request.GET.get('tab', 'analysis'),
+        'tip': presenters.tip_view(results, metrics, refs, recommendation),
+        'phases_view': presenters.obs_by_phase(results, metrics, refs),
+        'refs': refs, 'ref_id': ref_id, 'successful_choices': successful_choices,
+        'state_choices': Observation.State.choices,
+        # история
+        'history_rows': rows, 'repeat_items': repeat_items, 'enough_data': rep['enough_data'],
+        'show_repeat': show_repeat, 'f_kind': f_kind, 'f_revs': f_revs,
+        'kinds': [(k, scoring.JUMP_NAMES[k]) for k in scoring.JUMP_NAMES],
+        'all_codes': all_codes, 'jump_code': code,
+        # заметки
+        'notes_list': video.notes_list.select_related('author'),
+        'can_edit': can_edit(request),
+        'takeoff_s': video.takeoff_s,
+    })
+
+
+def _int(value):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _back(video, tab, anchor=''):
+    from django.urls import reverse
+    return redirect(f"{reverse('analyzer:detail', args=[video.pk])}?tab={tab}{anchor}")
+
+
+@require_POST
+def observation_mark(request, pk, key):
+    """Ручная отметка параметра: состояние («Плохо видно» и т.п.), вывод, причина, момент."""
+    video = get_object_or_404(Video, pk=pk)
+    if not can_edit(request):
+        return HttpResponseForbidden()
+    if key not in obs_mod.BY_KEY:
+        raise Http404
+    if request.POST.get('action') == 'clear':
+        Observation.objects.filter(video=video, key=key).delete()
+        return _back(video, 'analysis', f'#obs-{key}')
+    state = request.POST.get('state', '')
+    if state not in dict(Observation.State.choices):
+        state = ''
+    flagged = {'yes': True, 'no': False}.get(request.POST.get('flagged'))
+    Observation.objects.update_or_create(video=video, key=key, defaults={
+        'state': state, 'flagged': flagged if state in ('', 'evaluated') else None,
+        'reason': request.POST.get('reason', '')[:200],
+        'time_s': _float(request.POST.get('time_s')),
+        'updated_by': request.user if request.user.is_authenticated else None,
+    })
+    return _back(video, 'analysis', f'#obs-{key}')
+
+
+@require_POST
+def note_create(request, pk):
+    video = get_object_or_404(Video, pk=pk)
+    if not can_edit(request):
+        return HttpResponseForbidden()
+    text = request.POST.get('text', '').strip()
+    if text:
+        CoachNote.objects.create(
+            video=video, text=text, time_s=_float(request.POST.get('time_s')),
+            is_recommendation=bool(request.POST.get('is_recommendation')),
+            author=request.user if request.user.is_authenticated else None,
+            author_name='' if request.user.is_authenticated else request.POST.get('author_name', '')[:150])
+    return _back(video, 'notes', '#notes')
+
+
+@require_POST
+def note_update(request, note_id):
+    note = get_object_or_404(CoachNote, pk=note_id)
+    if not can_edit(request, note):
+        return HttpResponseForbidden()
+    if request.POST.get('action') == 'delete':
+        note.delete()
+    else:
+        text = request.POST.get('text', '').strip()
+        if text:
+            note.text = text
+            if 'time_s' in request.POST:
+                note.time_s = _float(request.POST.get('time_s'))
+            note.is_recommendation = bool(request.POST.get('is_recommendation'))
+            note.save()
+    return _back(note.video, 'notes', '#notes')
+
+
+@require_POST
+def takeoff_mark(request, pk):
+    """Ручная отметка отрыва (первый кадр, где оба конька в воздухе), сек. исходного видео."""
+    video = get_object_or_404(Video, pk=pk)
+    if not can_edit(request):
+        return HttpResponseForbidden()
+    video.takeoff_manual_s = None if request.POST.get('action') == 'clear' else _float(request.POST.get('time_s'))
+    video.save(update_fields=['takeoff_manual_s'])
+    nxt = request.POST.get('next', '')
+    if nxt.startswith('/'):
+        return redirect(nxt)
+    return _back(video, 'analysis')
+
+
+def _player_meta(video):
+    if video is None:
+        return None
+    f, factor = video.video_for_player
+    return {'id': video.pk, 'title': str(video.title), 'url': f.url if f else '', 'factor': factor,
+            'fps': video.fps, 'duration': video.duration, 'takeoff': video.takeoff_s,
+            'takeoff_manual': video.takeoff_manual_s is not None}
+
+
+def compare_view(request, pk):
+    """Две попытки рядом, синхронизация по отрыву (время каждого исходного видео)."""
+    video = get_object_or_404(Video.objects.select_related('athlete'), pk=pk)
+    report = attempts._safe_report(video)
+    code = attempts.jump_code(video, report)
+    other = None
+    other_id = _int(request.GET.get('with'))
+    if other_id:
+        other = get_object_or_404(Video.objects.select_related('athlete'), pk=other_id)
+    same, other_jumps, others = attempts.compare_candidates(video, code)
+    rows = presenters.compare_rows(video, other) if other else []
+    return render(request, 'analyzer/compare.html', {
+        'video': video, 'other': other, 'code': code,
+        'same': same, 'other_jumps': other_jumps, 'others': others,
+        'players': {'a': _player_meta(video), 'b': _player_meta(other)},
+        'pair': [('a', video), ('b', other)], 'ui_text': {'s': _('s')},
+        'rows': rows, 'can_edit': can_edit(request),
+    })
+
+
+def report_chart(request, pk):
+    """PNG-графики на языке запроса (рендер по первому запросу, затем из кэша)."""
+    report = get_object_or_404(JumpReport.objects.prefetch_related('errors'), video_id=pk)
+    if not report.series:
+        raise Http404
+    path = pipeline.chart_path(report, get_language())
+    return FileResponse(open(path, 'rb'), content_type='image/png')
+
+
+@require_GET
+def video_status(request, pk):
+    video = get_object_or_404(Video, pk=pk)
+    pipeline.mark_if_interrupted(video)
+    return JsonResponse({
+        'status': video.status, 'status_label': str(video.get_status_display()),
+        'progress': video.progress, 'done': not video.is_processing,
+        'error': video.error_message.split('\n')[0] if video.error_message else '',
+    })
+
+
+def video_edit(request, pk):
+    video = get_object_or_404(Video, pk=pk)
+    form = VideoEditForm(request.POST or None, instance=video)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        messages.success(request, _('Saved.'))
+        return redirect('analyzer:detail', pk=pk)
+    return render(request, 'analyzer/video_edit.html', {'video': video, 'form': form})
+
+
+@require_POST
+def video_reprocess(request, pk):
+    video = get_object_or_404(Video, pk=pk)
+    if video.is_processing and video.status != Video.Status.UPLOADED:
+        messages.warning(request, _('The video is already being processed.'))
+        return redirect('analyzer:detail', pk=pk)
+    form = ReprocessForm(request.POST, instance=video)
+    if form.is_valid():
+        video = form.save(commit=False)
+        video.status, video.progress, video.error_message = Video.Status.UPLOADED, 0, ''
+        video.save()
+        pipeline.start_processing(video.pk)
+        messages.success(request, _('Reprocessing started.'))
+    else:
+        messages.error(request, _('Check the parameters: %(errors)s') % {
+            'errors': form.errors.as_text()})
+    return redirect('analyzer:detail', pk=pk)
+
+
+def video_delete(request, pk):
+    video = get_object_or_404(Video, pk=pk)
+    if request.method == 'POST':
+        title = video.title
+        video.delete()
+        messages.success(request, _('“%(title)s” deleted together with its results.') % {
+            'title': title})
+        return redirect('analyzer:list')
+    return render(request, 'analyzer/video_confirm_delete.html', {'video': video})
+
+
+def error_reference(request):
+    """Справочник ошибок: GOE, типичные причины и советы."""
+    return render(request, 'analyzer/errors_reference.html', {'errors': ERRORS.items()})
