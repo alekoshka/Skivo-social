@@ -1,0 +1,433 @@
+{% extends 'analyzer/base.html' %}
+{% load static i18n l10n analyzer_extras %}
+{% block title %}{{ video.title }} — {% translate "analysis" %}{% endblock %}
+{% block content %}
+<div class="detail-head">
+  <div>
+    <h1>{{ video.title }}</h1>
+    <p class="muted">
+      {{ video.athlete|default:_("Skater not specified") }} ·
+      {% if video.declared_jump %}{% translate "declared" %} <strong>{{ video.get_declared_jump_display }}</strong>{% else %}{% translate "jump recognised automatically" %}{% endif %}
+      · {{ video.get_rotation_direction_display|lower }}
+      {% if video.duration %} · {{ video.duration|floatformat:2 }} {% translate "s" %}, {{ video.fps|floatformat:0 }} fps, {{ video.width }}×{{ video.height }}{% endif %}
+    </p>
+  </div>
+  <div class="head-actions">
+    <a class="btn" href="{% url 'analyzer:edit' video.pk %}">{% translate "Edit" %}</a>
+    <a class="btn btn-danger" href="{% url 'analyzer:delete' video.pk %}">{% translate "Delete" %}</a>
+  </div>
+</div>
+
+{% if video.is_processing %}
+  <section class="panel processing" id="processing" data-status-url="{% url 'analyzer:status' video.pk %}">
+    <h2>{% translate "Processing…" %}</h2>
+    <p id="status-label">{{ video.get_status_display }}</p>
+    <div class="progress"><div class="progress-bar" id="progress-bar" style="width: {{ video.progress|unlocalize }}%"></div></div>
+    <p class="muted small">{% translate "RIFE on the GPU slows the video down → model 1 finds the pose → model 2 assesses the jump → Matplotlib draws the skeleton. The page will refresh by itself." %}</p>
+  </section>
+{% elif video.status == 'failed' %}
+  <section class="panel panel-error">
+    <h2>{% translate "Processing error" %}</h2>
+    {% if video.error_message == 'interrupted' %}
+      <p>{% translate "Processing was interrupted (the server was restarted). Use “Reprocess” below to start it again." %}</p>
+    {% else %}
+      <pre class="error-log">{{ video.error_message }}</pre>
+    {% endif %}
+  </section>
+{% endif %}
+
+{% with player=video.video_for_player %}
+<div class="analysis-grid">
+  <!-- 1. Видео -->
+  <section class="panel player-panel" aria-label="{% translate 'Video' %}">
+    <div class="panel-head">
+      <h2>{% if video.slowed %}{% translate "Slow-motion video" %}{% else %}{% translate "Video" %}{% endif %}</h2>
+      <a class="btn btn-primary btn-small" href="{% url 'analyzer:compare' video.pk %}">⇆ {% translate "Compare attempts" %}</a>
+    </div>
+    {% if video.slowed %}
+    <div class="seg" role="group" aria-label="{% translate 'Video source' %}">
+      {% if video.skeleton %}<button type="button" class="seg-btn active" data-mode="skeleton" data-src="{{ video.skeleton.url }}">{% translate "With skeleton" %}</button>{% endif %}
+      <button type="button" class="seg-btn {% if not video.skeleton %}active{% endif %}" data-mode="slowed" data-src="{{ video.slowed.url }}">{% translate "Slow motion" %} ×{{ factor|unlocalize }}</button>
+      {% if video.original_playable %}<button type="button" class="seg-btn" data-mode="original" data-src="{{ video.original.url }}">{% translate "Original" %}</button>{% endif %}
+    </div>
+    {% endif %}
+    <div class="video-wrap">
+      <video id="player" controls playsinline preload="auto" src="{{ player.0.url }}"
+             data-factor="{{ player.1|unlocalize }}" data-duration="{{ video.duration|default:0|unlocalize }}"
+             data-mode="{% if video.skeleton %}skeleton{% elif video.slowed %}slowed{% else %}original{% endif %}"></video>
+      <div class="hud" id="hud" aria-live="polite"></div>
+      <div class="hud-alert" id="hud-alert" hidden></div>
+    </div>
+    {{ overlay|json_script:"overlay-data" }}
+
+    <div class="timeline" id="timeline" title="{% translate 'Real-time scale: red marks are errors' %}">
+      {% if air_span %}
+        <div class="tl-air" style="left: {{ air_span.left|unlocalize }}%; width: {{ air_span.width|unlocalize }}%" title="{% translate 'flight' %}"></div>
+      {% endif %}
+      {% for m in timeline %}
+        <button type="button" class="tl-mark sev-{{ m.severity }}" data-error="{{ m.id|unlocalize }}"
+                style="left: {{ m.left|unlocalize }}%; width: {{ m.width|unlocalize }}%" title="{{ m.title }}"></button>
+      {% endfor %}
+      <div class="tl-head" id="tl-head"></div>
+    </div>
+    {% if report.phases %}
+    <div class="phase-nav" role="group" aria-label="{% translate 'Jump phases' %}">
+      {% for key, label in overlay.phaseLabels.items %}
+        <button type="button" class="btn btn-small phase-btn" data-phase="{{ key }}">{{ label|capfirst }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="player-controls">
+      <button type="button" class="btn btn-small" id="normal-speed" title="{% translate 'Watch the whole jump at the real speed first' %}">▶ {% translate "Normal speed" %}</button>
+      <button type="button" class="btn btn-small rate" data-rate="0.25">0.25×</button>
+      <button type="button" class="btn btn-small rate" data-rate="0.5">0.5×</button>
+      <button type="button" class="btn btn-small rate active" data-rate="1">1×</button>
+      <button type="button" class="btn btn-small" id="step-back" title="{% translate 'Previous frame' %}">◀︎ {% translate "frame" %}</button>
+      <button type="button" class="btn btn-small" id="step-fwd" title="{% translate 'Next frame' %}">{% translate "frame" %} ▶︎</button>
+      <span class="time small" id="time-readout"></span>
+    </div>
+    <div class="takeoff-line small">
+      {% if takeoff_s is not None %}
+        <button type="button" class="link-btn show-moment" data-t="{{ takeoff_s|unlocalize }}">{% translate "Take-off" %}: {{ takeoff_s|mmss }}</button>
+        <span class="muted">({% if video.takeoff_manual_s is not None %}{% translate "manual mark" %}{% else %}{% translate "from the analysis" %}{% endif %})</span>
+      {% else %}
+        <span class="muted">{% translate "Take-off is not marked." %}</span>
+      {% endif %}
+      {% if can_edit %}
+        <form method="post" action="{% url 'analyzer:takeoff' video.pk %}" class="inline-form js-current-time">
+          {% csrf_token %}<input type="hidden" name="time_s" value="">
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button class="btn btn-small" type="submit" title="{% translate 'Stop the video at the first frame where both skates are in the air' %}">{% translate "Mark take-off" %}</button>
+        </form>
+      {% endif %}
+    </div>
+    <div class="legend small">
+      <span><i class="sw sw-left"></i>{% translate "left side" %}</span>
+      <span><i class="sw sw-right"></i>{% translate "right side" %}</span>
+      <span><i class="sw sw-hip"></i>{% translate "hip trajectory" %}</span>
+      <span><i class="sw sw-alert"></i>{% translate "red frame: error" %}</span>
+    </div>
+    {% if video.slowmo_engine %}
+      <p class="muted small">{% blocktranslate trimmed with engine=video.slowmo_engine %}Slowed down with: {{ engine }}{% endblocktranslate %}</p>
+    {% endif %}
+
+    <details class="reprocess">
+      <summary>{% translate "Reprocess with other parameters" %}</summary>
+      <form method="post" action="{% url 'analyzer:reprocess' video.pk %}" class="form form-inline">
+        {% csrf_token %}
+        {% for field in reprocess_form %}
+          <label class="field"><span>{{ field.label }}</span>{{ field }}</label>
+        {% endfor %}
+        <button class="btn btn-primary" type="submit">{% translate "Start" %}</button>
+      </form>
+    </details>
+  </section>
+
+  <!-- 2. Окошко «Разбор прыжка» -->
+  <section class="panel side-panel" id="side-panel" aria-label="{% translate 'Jump analysis' %}">
+    <div class="tabs" role="tablist">
+      <a href="?tab=analysis" role="tab" class="tab {% if tab == 'analysis' %}active{% endif %}" data-tab="analysis" aria-selected="{% if tab == 'analysis' %}true{% else %}false{% endif %}">{% translate "Analysis" %}</a>
+      <a href="?tab=history" role="tab" class="tab {% if tab == 'history' %}active{% endif %}" data-tab="history" aria-selected="{% if tab == 'history' %}true{% else %}false{% endif %}">{% translate "History" %}</a>
+      <a href="?tab=notes" role="tab" class="tab {% if tab == 'notes' %}active{% endif %}" data-tab="notes" aria-selected="{% if tab == 'notes' %}true{% else %}false{% endif %}">{% translate "Notes" %} {% if notes_list %}<span class="count-neutral">{{ notes_list|length }}</span>{% endif %}</a>
+    </div>
+
+    <!-- Разбор -->
+    <div class="tab-panel" id="tab-analysis" role="tabpanel" {% if tab != 'analysis' %}hidden{% endif %}>
+      {% if not tip and report.verdict == 'perfect' %}
+        <p class="empty ok">{% translate "No errors: the jump was performed perfectly." %}</p>
+      {% endif %}
+      {% if tip %}
+        <div class="tip">
+          <div class="tip-label">{% translate "Main tip for the next attempt" %}</div>
+          <p>{{ tip.text }}</p>
+          <p class="muted small">{{ tip.source_label }}
+            {% if tip.time_s is not None %} · <button type="button" class="link-btn show-moment" data-t="{{ tip.time_s|unlocalize }}">{% translate "Show moment" %} {{ tip.time_s|mmss }}</button>{% endif %}</p>
+        </div>
+      {% endif %}
+      <form method="get" class="ref-form small">
+        <input type="hidden" name="tab" value="analysis">
+        <label>{% translate "Compare with" %}
+          <select name="ref" onchange="this.form.submit()">
+            <option value="">{% translate "all successful attempts of this skater" %}</option>
+            {% for v in successful_choices %}<option value="{{ v.pk }}" {% if v.pk == ref_id %}selected{% endif %}>{{ v.created_at|date:"SHORT_DATE_FORMAT" }} · {{ v.title }}</option>{% endfor %}
+          </select>
+        </label>
+        {% if not successful_choices %}<span class="muted">{% translate "No successful attempts of this skater on this jump yet." %}</span>{% endif %}
+      </form>
+
+      {% for ph in phases_view %}
+        <h3 class="phase-title">{{ ph.title }} {% if ph.n_flagged %}<span class="count">{{ ph.n_flagged }}</span>{% endif %}</h3>
+        {% for o in ph.items %}
+          {% if o.flagged or o.state == 'poor' %}
+          <article class="obs-card {% if o.flagged %}obs-flagged{% endif %} obs-{{ o.state }}" id="obs-{{ o.key }}">
+            <header>
+              <h4>{{ o.title }}</h4>
+              <span class="state state-{{ o.state }}">{{ o.state_label }}</span>
+            </header>
+            {% if o.explanation %}<p>{{ o.explanation }}</p>{% endif %}
+            {% if o.flagged %}<p class="small"><strong>{% translate "What to check" %}:</strong> {{ o.check }}</p>{% endif %}
+            <footer>
+              {% if o.source_label %}<span class="muted small">{{ o.source_label }}</span>{% endif %}
+              {% if o.time_s is not None %}<button type="button" class="btn btn-small show-moment" data-t="{{ o.time_s|unlocalize }}">{% translate "Show moment" %}</button>{% endif %}
+            </footer>
+            {% if can_edit %}{% include "analyzer/_obs_mark.html" %}{% endif %}
+          </article>
+          {% endif %}
+        {% endfor %}
+        {% with nev=ph.items|not_evaluated %}
+          {% if nev %}
+            <details class="obs-ok obs-nev small">
+              <summary>{% translate "Not evaluated" %}: {{ nev|length }}</summary>
+              {% for o in nev %}
+                <div class="obs-ok-row" id="obs-{{ o.key }}">
+                  <span>{{ o.name }} — <span class="muted">{{ o.explanation }}</span></span>
+                  {% if o.time_s is not None %}<button type="button" class="link-btn show-moment" data-t="{{ o.time_s|unlocalize }}">{% translate "Show moment" %}</button>{% endif %}
+                  {% if can_edit %}{% include "analyzer/_obs_mark.html" %}{% endif %}
+                </div>
+              {% endfor %}
+            </details>
+          {% endif %}
+        {% endwith %}
+        {% with ok=ph.items|evaluated_ok %}
+          {% if ok %}
+            <details class="obs-ok small">
+              <summary>{% blocktranslate trimmed with n=ok|length %}Without remarks: {{ n }}{% endblocktranslate %}</summary>
+              {% for o in ok %}
+                <div class="obs-ok-row" id="obs-{{ o.key }}">
+                  <span>✓ {{ o.name }}{% if o.explanation %} — {{ o.explanation }}{% endif %}</span>
+                  {% if o.time_s is not None %}<button type="button" class="link-btn show-moment" data-t="{{ o.time_s|unlocalize }}">{% translate "Show moment" %}</button>{% endif %}
+                  {% if can_edit %}{% include "analyzer/_obs_mark.html" %}{% endif %}
+                </div>
+              {% endfor %}
+            </details>
+          {% endif %}
+        {% endwith %}
+      {% endfor %}
+
+      {% if errors %}
+        <details class="isu-errors" open>
+          <summary><strong>{% translate "Errors and advice" %}</strong> <span class="count">{{ errors|length }}</span></summary>
+          {% for e in errors %}
+            <article class="error-card sev-{{ e.severity }}" id="error-{{ e.pk|unlocalize }}">
+              <header>
+                <div>
+                  <span class="sev-label">{{ e.severity_label }}</span>
+                  <h4>{{ e.title }}</h4>
+                  <p class="muted small">{{ e.start|mmss }}–{{ e.end|mmss }}{% if e.goe_reduction %} · GOE {{ e.goe_reduction }}{% endif %} · {% translate "model confidence" %} {% widthratio e.confidence 1 100 %}%</p>
+                </div>
+                <button type="button" class="btn btn-small btn-primary play-error" data-start="{{ e.start|unlocalize }}" data-end="{{ e.end|unlocalize }}">▶ {% translate "Show in slow motion" %}</button>
+              </header>
+              <p>{{ e.description }}</p>
+              {% if e.low_confidence %}<p class="muted small">{% translate "Low model confidence: GOE was not reduced, please check manually." %}</p>{% endif %}
+              <div class="two-col">
+                <div><h4>{% if e.causes_from_metrics %}{% translate "Why it happened" %}{% else %}{% translate "Typical causes" %}{% endif %}</h4>
+                  <ul>{% for c in e.causes %}<li>{{ c }}</li>{% endfor %}</ul></div>
+                <div><h4>{% translate "What to do to make it perfect" %}</h4>
+                  <ul>{% for a in e.advice %}<li>{{ a }}</li>{% endfor %}</ul></div>
+              </div>
+            </article>
+          {% endfor %}
+        </details>
+      {% endif %}
+    </div>
+
+    <!-- История -->
+    <div class="tab-panel" id="tab-history" role="tabpanel" {% if tab != 'history' %}hidden{% endif %}>
+      {% if not video.athlete %}<p class="muted small">{% translate "The skater is not specified, so only this attempt is shown. Set the skater in “Edit”." %}</p>{% endif %}
+      <form method="get" class="filters small">
+        <input type="hidden" name="tab" value="history">
+        <select name="kind" aria-label="{% translate 'Jump' %}">
+          <option value="">{% translate "All jumps" %}</option>
+          {% for k, name in kinds %}<option value="{{ k }}" {% if k == f_kind %}selected{% endif %}>{{ name }}</option>{% endfor %}
+        </select>
+        <select name="revs" aria-label="{% translate 'Revolutions' %}">
+          <option value="">{% translate "Any revolutions" %}</option>
+          {% for n in "1234" %}<option value="{{ n }}" {% if n == f_revs %}selected{% endif %}>{{ n }}</option>{% endfor %}
+        </select>
+        <button class="btn btn-small" type="submit">{% translate "Show" %}</button>
+      </form>
+
+      <h3 class="phase-title">{% translate "What repeats" %}</h3>
+      {% if repeat_items %}
+        <ul class="repeat-list">
+          {% for r in repeat_items %}
+            <li><a href="?tab=history&kind={{ f_kind }}&revs={{ f_revs }}&repeat={{ r.key }}" {% if r.key == show_repeat %}class="active"{% endif %}>{{ r.text }}</a></li>
+          {% endfor %}
+        </ul>
+        {% if show_repeat %}<p class="small"><a href="?tab=history&kind={{ f_kind }}&revs={{ f_revs }}">{% translate "Show all attempts" %}</a></p>{% endif %}
+      {% elif enough_data %}
+        <p class="muted small">{% translate "No observation repeats in several comparable attempts." %}</p>
+      {% else %}
+        <p class="muted small">{% translate "Too little data for a conclusion about repeating errors: the observations of each attempt are shown below." %}</p>
+      {% endif %}
+
+      <ul class="history-list">
+        {% for row in history_rows %}
+          <li class="history-row {% if row.video.pk == video.pk %}current{% endif %}">
+            <div>
+              <strong>{{ row.video.created_at|date:"SHORT_DATE_FORMAT" }}</strong> ·
+              {% if row.code %}{{ row.code|jump_label }}{% else %}{% translate "jump not determined" %}{% endif %}
+              {% if row.revs %} · {% blocktranslate trimmed with n=row.revs %}planned revolutions: {{ n }}{% endblocktranslate %}{% endif %}
+              {% if row.report %} · <span class="verdict verdict-{{ row.report.verdict }}">{{ row.report.get_verdict_display }}</span>{% endif %}
+              {% if row.video.pk == video.pk %} · <em>{% translate "this attempt" %}</em>{% endif %}
+              <div class="muted small">
+                {% blocktranslate trimmed with e=row.n_evaluated p=row.n_poor %}Evaluated: {{ e }}, poorly visible: {{ p }}{% endblocktranslate %}
+                {% if row.flagged_titles %} · {{ row.flagged_titles|join:", " }}{% endif %}
+              </div>
+            </div>
+            <div class="row-actions">
+              <a class="btn btn-small" href="{% url 'analyzer:detail' row.video.pk %}">{% translate "Open analysis" %}</a>
+              {% if row.video.pk != video.pk %}<a class="btn btn-small" href="{% url 'analyzer:compare' video.pk %}?with={{ row.video.pk }}">{% translate "Compare with current" %}</a>{% endif %}
+            </div>
+          </li>
+        {% empty %}
+          <li class="muted">{% translate "No attempts match the filter." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <!-- Заметки -->
+    <div class="tab-panel" id="tab-notes" role="tabpanel" {% if tab != 'notes' %}hidden{% endif %}>
+      <a id="notes"></a>
+      {% if can_edit %}
+        <details class="note-new" {% if not notes_list %}open{% endif %}>
+          <summary class="btn btn-small btn-primary">＋ {% translate "Add note" %}</summary>
+          <form method="post" action="{% url 'analyzer:note_create' video.pk %}" class="form note-form js-note-form">
+            {% csrf_token %}
+            <label class="field"><span>{% translate "Text" %}</span><textarea name="text" rows="3" required></textarea></label>
+            <input type="hidden" name="time_s" value="">
+            <label class="check"><input type="checkbox" class="js-bind-time"> {% translate "Bind to the current video moment" %} <span class="js-time-preview muted"></span></label>
+            <label class="check"><input type="checkbox" name="is_recommendation" value="1"> {% translate "Main tip for the next attempt" %}</label>
+            {% if not user.is_authenticated %}<label class="field"><span>{% translate "Author" %}</span><input name="author_name" maxlength="150"></label>{% endif %}
+            <button class="btn btn-primary btn-small" type="submit">{% translate "Save" %}</button>
+          </form>
+        </details>
+      {% endif %}
+      <ul class="note-list">
+        {% for n in notes_list %}
+          <li class="note-item" id="note-{{ n.pk|unlocalize }}">
+            <div class="note-meta small">
+              <strong>{% if n.by_coach %}{% translate "Coach note" %}{% else %}{% translate "Note" %}{% endif %}</strong>
+              {% if n.author_display %} · {{ n.author_display }}{% endif %}
+              · {{ n.created_at|date:"SHORT_DATETIME_FORMAT" }}
+              {% if n.is_recommendation %} · <span class="badge-tip">{% translate "main tip" %}</span>{% endif %}
+            </div>
+            <p>{% if n.time_s is not None %}<button type="button" class="link-btn show-moment" data-t="{{ n.time_s|unlocalize }}">{{ n.time_s|mmss }}</button> — {% endif %}{{ n.text|linebreaksbr }}</p>
+            {% if can_edit %}
+              <details class="note-edit small">
+                <summary>{% translate "Edit" %}</summary>
+                <form method="post" action="{% url 'analyzer:note_update' n.pk %}" class="form js-note-form">
+                  {% csrf_token %}
+                  <textarea name="text" rows="3" required>{{ n.text }}</textarea>
+                  <input type="hidden" name="time_s" value="{{ n.time_s|default_if_none:''|unlocalize }}">
+                  <label class="check"><input type="checkbox" class="js-bind-time" {% if n.time_s is not None %}checked{% endif %}> {% translate "Bind to the current video moment" %} <span class="js-time-preview muted"></span></label>
+                  <label class="check"><input type="checkbox" name="is_recommendation" value="1" {% if n.is_recommendation %}checked{% endif %}> {% translate "Main tip for the next attempt" %}</label>
+                  <div class="row">
+                    <button class="btn btn-small btn-primary" type="submit">{% translate "Save" %}</button>
+                    <button class="btn btn-small btn-danger" type="submit" name="action" value="delete" onclick="return confirm('{% translate "Delete the note?" %}')">{% translate "Delete" %}</button>
+                  </div>
+                </form>
+              </details>
+            {% endif %}
+          </li>
+        {% empty %}
+          <li class="muted small">{% translate "No notes yet." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+</div>
+{% endwith %}
+
+{% if report %}
+<div class="report-grid">
+  <section class="panel report-panel">
+    <h2>{% translate "Protocol" %}</h2>
+    {% if report.verdict == 'no_jump' %}
+      <p class="empty">{% translate "There is no jump in the video, so there is nothing to score." %}</p>
+    {% else %}
+      <div class="table-wrap">
+      <table class="protocol">
+        <thead>
+          <tr><th>#</th><th>{% translate "Element" %}</th><th>{% translate "Info" %}</th><th class="num">{% translate "Base value" %}</th><th class="num">GOE</th><th class="num">{% translate "Deductions" %}</th><th class="num">{% translate "Score" %}</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>{{ report.executed_jump|default:report.recognized_jump|default:report.declared_jump }}</strong>
+              {% if report.recognized_jump and report.executed_jump and report.executed_jump != report.recognized_jump %}<br><span class="muted small">{% translate "attempted" %} {{ report.recognized_jump }}</span>{% endif %}
+              {% if report.declared_jump and report.declared_jump != report.recognized_jump %}<br><span class="muted small">{% translate "declared" %} {{ report.declared_jump }}</span>{% endif %}</td>
+            <td class="marks">{{ report.info_marks|default:"" }}</td>
+            <td class="num">{{ report.base_value }}</td>
+            <td class="num">{{ report.goe }}<br><span class="muted small">{{ report.goe_value }}</span></td>
+            <td class="num">{{ report.deductions }}</td>
+            <td class="num total">{{ report.total }}</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="muted small">{% blocktranslate trimmed with jump=report.recognized_jump|default:report.declared_jump bv=report.base_value_declared %}Base value of the recognised {{ jump }}: {{ bv }}. GOE: 1 step = 10% of the base value.{% endblocktranslate %}</p>
+    {% endif %}
+    {% if recognition %}
+      <div class="recognition">
+        <h3>{% translate "Jump recognition" %}</h3>
+        <p><strong>{{ recognition.label }}</strong> · {{ recognition.kind }} · {% translate "confidence" %} {{ recognition.confidence }}%</p>
+        {% if recognition.mismatch %}<p class="note-warn small">{% blocktranslate trimmed with declared=recognition.declared %}Declared: {{ declared }}{% endblocktranslate %}</p>{% endif %}
+        <ul class="small">{% for line in recognition.evidence %}<li>{{ line }}</li>{% endfor %}</ul>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>{% translate "Report" %}</h2>
+    <div class="verdict-box verdict-{{ report.verdict }}">
+      <div class="verdict-title">{{ report.get_verdict_display }}</div>
+      <p>{{ summary }}</p>
+    </div>
+    {% if strengths %}
+      <div class="note note-good"><strong>{% translate "Strengths / difficult features" %}</strong>
+        <ul>{% for line in strengths %}<li>{{ line }}</li>{% endfor %}</ul>
+      </div>
+    {% endif %}
+    {% if warnings %}
+      <div class="note note-warn"><strong>{% translate "Needs checking" %}</strong>
+        <ul>{% for w in warnings %}<li>{{ w }}</li>{% endfor %}</ul>
+      </div>
+    {% endif %}
+    <table class="metrics">
+      {% for label, value, unit in metrics %}
+        <tr><th>{{ label }}</th><td>{{ value }} {{ unit }}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="muted small">{% blocktranslate trimmed with pose=report.models_info.pose assessor=report.models_info.assessor %}Models: pose — {{ pose }}, assessment — {{ assessor }}.{% endblocktranslate %}</p>
+  </section>
+</div>
+{% endif %}
+
+{% if elements %}
+<section class="panel elements-panel">
+  <div class="panel-head">
+    <h2>{% translate "Other elements (not judged)" %}</h2>
+    <span class="muted small">{% translate "Spins, sequences and moves like the spread eagle or Ina Bauer are only marked by time, without assessment." %}</span>
+  </div>
+  <ul class="element-list">
+    {% for el in elements %}
+      <li class="error-card element-card" id="error-el{{ forloop.counter0 }}">
+        <span><strong>{{ el.title }}</strong> — {% blocktranslate trimmed with start=el.start|floatformat:2 end=el.end|floatformat:2 %}from {{ start }} to {{ end }} s{% endblocktranslate %}</span>
+        <button type="button" class="btn btn-small show-moment" data-t="{{ el.start|unlocalize }}">{% translate "Show moment" %}</button>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if report.series %}
+<section class="panel">
+  <h2>{% translate "Charts (Matplotlib)" %}</h2>
+  <img class="chart" src="{% url 'analyzer:chart' video.pk %}?lang={{ LANGUAGE_CODE }}" alt="{% translate 'Charts: height above the ice, axis tilt and rotation over time' %}">
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'analyzer/player.js' %}"></script>
+{% endblock %}
