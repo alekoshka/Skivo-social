@@ -1,0 +1,1842 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FigureJumpAnalyzer\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, python-format
+msgid "The file is larger than %(limit)s MB."
+msgstr "ファイルが %(limit)s MB を超えています。"
+
+msgid "Title"
+msgstr "タイトル"
+
+msgid "Skater"
+msgstr "選手"
+
+msgid "Rotation direction"
+msgstr "回転方向"
+
+msgid "Notes"
+msgstr "メモ"
+
+msgid "Original video"
+msgstr "元の動画"
+
+msgid "Slow-down factor"
+msgstr "スロー倍率"
+
+msgid "Slow-motion method"
+msgstr "スロー方式"
+
+msgid "Engine actually used"
+msgstr "実際に使用したエンジン"
+
+msgid "Slow-motion video"
+msgstr "スロー動画"
+
+msgid "Slow motion + skeleton"
+msgstr "スロー + 骨格"
+
+msgid "Thumbnail"
+msgstr "サムネイル"
+
+msgid "Keypoints (npz)"
+msgstr "キーポイント (npz)"
+
+msgid "Duration, s"
+msgstr "長さ（秒）"
+
+msgid "Status"
+msgstr "ステータス"
+
+msgid "Progress, %"
+msgstr "進捗（%）"
+
+msgid "Uploaded"
+msgstr "アップロード済み"
+
+msgid "Video"
+msgstr "動画"
+
+msgid "Videos"
+msgstr "動画"
+
+msgid "Declared"
+msgstr "申告"
+
+msgid "Performed"
+msgstr "実施"
+
+msgid "Marks (q, <, <<, F)"
+msgstr "記号 (q, <, <<, F)"
+
+msgid "Base value"
+msgstr "基礎点"
+
+msgid "Deductions"
+msgstr "減点"
+
+msgid "Score"
+msgstr "得点"
+
+msgid "Strengths (codes)"
+msgstr "長所（コード）"
+
+msgid "Warnings (codes)"
+msgstr "警告（コード）"
+
+msgid "Model versions"
+msgstr "モデルのバージョン"
+
+msgid "Jump report"
+msgstr "ジャンプレポート"
+
+msgid "Jump reports"
+msgstr "ジャンプレポート"
+
+msgid "Error"
+msgstr "エラー"
+
+msgid "Errors"
+msgstr "エラー"
+
+msgid "Slowing down (RIFE, GPU)"
+msgstr "スロー化中（RIFE、GPU）"
+
+msgid "Detecting pose (model 1)"
+msgstr "姿勢検出中（モデル1）"
+
+msgid "Analysing the jump (model 2)"
+msgstr "ジャンプ解析中（モデル2）"
+
+msgid "Drawing the skeleton"
+msgstr "骨格を描画中"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Processing error"
+msgstr "処理エラー"
+
+msgid "RIFE neural network on GPU (smoothest)"
+msgstr "GPU上のRIFEニューラルネット（最も滑らか）"
+
+msgid "CPU: motion interpolation (slow)"
+msgstr "CPU：動き補間（遅い）"
+
+msgid "CPU: frame blending"
+msgstr "CPU：フレームブレンド"
+
+msgid "CPU: frame duplication (fast)"
+msgstr "CPU：フレーム複製（速い）"
+
+msgid "Counter-clockwise (lands on the right foot)"
+msgstr "反時計回り（右足で着氷）"
+
+msgid "Clockwise (lands on the left foot)"
+msgstr "時計回り（左足で着氷）"
+
+msgid "Jump performed perfectly"
+msgstr "ジャンプは完璧に成功"
+
+msgid "Jump counted, with minor flaws"
+msgstr "ジャンプは認定、軽微な乱れあり"
+
+msgid "Jump with errors"
+msgstr "ミスのあるジャンプ"
+
+msgid "Fall"
+msgstr "転倒"
+
+msgid "Popped jump"
+msgstr "パンク"
+
+msgid "Jump not performed"
+msgstr "ジャンプ未実施"
+
+msgid "Could not be assessed"
+msgstr "評価できませんでした"
+
+msgid "Major error"
+msgstr "重大なミス"
+
+msgid "Significant error"
+msgstr "大きなミス"
+
+msgid "Minor flaw"
+msgstr "軽微な乱れ"
+
+msgid "Remark"
+msgstr "注記"
+
+msgid "entry"
+msgstr "助走"
+
+msgid "take-off"
+msgstr "踏み切り"
+
+msgid "flight"
+msgstr "空中"
+
+msgid "landing"
+msgstr "着氷"
+
+msgid "exit"
+msgstr "ランディング後の滑走"
+
+#, python-format
+msgid ""
+"Jump performed perfectly. %(jump)s is fully rotated, landed on one foot with"
+" a straight axis and the exit is held. Full base value awarded: %(bv)s."
+msgstr ""
+"ジャンプは完璧に成功しました。%(jump)s "
+"は回転が足り、軸がまっすぐなまま片足で着氷し、着氷後の滑走も保たれています。基礎点満点を付与：%(bv)s。"
+
+#, python-format
+msgid "Jump %(jump)s was not performed: no take-off was detected. Score: 0."
+msgstr "ジャンプ %(jump)s は実施されませんでした：踏み切りが検出されません。得点：0。"
+
+#, python-format
+msgid "Of the base value %(bv)s (%(jump)s), %(total)s is awarded."
+msgstr "基礎点 %(bv)s（%(jump)s）のうち %(total)s を付与。"
+
+msgid "Air time"
+msgstr "滞空時間"
+
+msgid "s"
+msgstr "秒"
+
+msgid "Jump height (hips)"
+msgstr "ジャンプの高さ（腰）"
+
+msgid "of body height"
+msgstr "身長比"
+
+msgid "Rotation in the air"
+msgstr "空中での回転"
+
+msgid "Rotation confidence"
+msgstr "回転測定の信頼度"
+
+msgid "Missing rotation"
+msgstr "回転不足"
+
+msgid "Rotation speed"
+msgstr "回転速度"
+
+msgid "rev/s"
+msgstr "回転/秒"
+
+msgid "Delay before rotation position"
+msgstr "回転姿勢までの遅れ"
+
+msgid "Max axis tilt in the air"
+msgstr "空中での最大の軸の傾き"
+
+msgid "Landing foot"
+msgstr "着氷足"
+
+msgid "Tilt on landing"
+msgstr "着氷時の傾き"
+
+msgid "Knee angle on landing"
+msgstr "着氷時の膝の角度"
+
+msgid "Exit on one foot"
+msgstr "片足での滑り出し"
+
+msgid "Free leg extension"
+msgstr "フリーレッグの伸び"
+
+#, python-format
+msgid "Popped jump: declared %(declared)s, performed %(executed)s."
+msgstr "パンク：申告 %(declared)s、実施 %(executed)s。"
+
+#, python-format
+msgid "Fall on %(jump)s."
+msgstr "%(jump)s で転倒。"
+
+#, python-format
+msgid "Errors: %(list)s."
+msgstr "ミス：%(list)s。"
+
+#, python-format
+msgid "Jump %(jump)s counted with no clear errors."
+msgstr "ジャンプ %(jump)s は明確なミスなく認定。"
+
+msgid "left"
+msgstr "左"
+
+msgid "right"
+msgstr "右"
+
+#, python-format
+msgid "%(deg)s (%(rev)s rev.)"
+msgstr "%(deg)s（%(rev)s 回転）"
+
+msgid ""
+"The skater was found in fewer than half of the frames, so the assessment is "
+"unreliable. Film so that the skater is fully visible."
+msgstr "選手が検出されたのはフレームの半分未満のため、評価は信頼できません。選手全体が映るように撮影してください。"
+
+msgid ""
+"No flight phase was found. If there is a jump in the video, check that the "
+"skater's feet are visible."
+msgstr "空中局面が見つかりません。動画にジャンプがある場合は、選手の足が映っているか確認してください。"
+
+#, python-brace-format
+msgid ""
+"Rotation could not be measured reliably (confidence {confidence}%), so no "
+"under-rotation penalty is applied. Check the rotation manually in slow "
+"motion."
+msgstr "回転を確実に測定できませんでした（信頼度 {confidence}%）。回転不足の減点は行いません。スローで回転を手動確認してください。"
+
+msgid ""
+"No errors were found, but the conditions for a perfect jump are not fully "
+"confirmed (see the measurements)."
+msgstr "ミスは見つかりませんでしたが、完璧なジャンプの条件は完全には確認できていません（計測値を参照）。"
+
+#, python-brace-format
+msgid ""
+"The GPU (RIFE) was unavailable, so the video was slowed down on the CPU: "
+"{reason}"
+msgstr "GPU（RIFE）が使えなかったため、CPUでスロー化しました：{reason}"
+
+msgid "Arms over the head in the air (Tano/Rippon): a GOE bonus feature."
+msgstr "空中で両腕を頭上に（タノ/リッポン）：GOE加点要素。"
+
+msgid "Arms over the head on the exit: a difficult exit."
+msgstr "着氷後に両腕を頭上に：難しいランディング。"
+
+#, python-brace-format
+msgid "Long confident exit: {seconds:.1f} s with the free leg extended."
+msgstr "長く安定したランディング：フリーレッグを伸ばして {seconds:.1f} 秒。"
+
+#, python-brace-format
+msgid "Declared {declared}, performed {executed}."
+msgstr "申告 {declared}、実施 {executed}。"
+
+#, python-brace-format
+msgid "{deg}° of rotation is missing."
+msgstr "回転が {deg}° 不足しています。"
+
+msgid "Left hand touched the ice."
+msgstr "左手が氷に触れました。"
+
+msgid "Right hand touched the ice."
+msgstr "右手が氷に触れました。"
+
+msgid "Landed on the left foot instead of the right."
+msgstr "右足ではなく左足で着氷しました。"
+
+msgid "Landed on the right foot instead of the left."
+msgstr "左足ではなく右足で着氷しました。"
+
+msgid "The free foot returned to the ice almost immediately."
+msgstr "フリーフットがほぼすぐに氷に戻りました。"
+
+msgid ""
+"The skater fell after landing: the hips dropped to the ice or the body "
+"collapsed."
+msgstr "着氷後に転倒しました：腰が氷に落ちたか、体勢が崩れました。"
+
+msgid "Both hands on the ice"
+msgstr "両手を氷につく"
+
+msgid "On landing the skater put both hands on the ice to avoid falling."
+msgstr "着氷時、転倒を避けるため両手を氷につきました。"
+
+msgid "Hand touch on the ice"
+msgstr "手をつく"
+
+msgid "A hand touched the ice on the exit: balance was lost."
+msgstr "着氷後に片手が氷に触れ、バランスを失いました。"
+
+msgid "Two-foot landing"
+msgstr "両足着氷"
+
+msgid "The skater landed on both feet at once instead of one."
+msgstr "片足ではなく両足で同時に着氷しました。"
+
+msgid "Step out of landing"
+msgstr "ステップアウト"
+
+msgid ""
+"After landing on one foot the skater put the free foot down: the exit was "
+"not held."
+msgstr "片足で着氷した後、フリーフットをついてしまい、滑走を保てませんでした。"
+
+msgid "Landing on the wrong foot"
+msgstr "逆足での着氷"
+
+msgid ""
+"The jump was landed on the foot opposite to the correct one for this "
+"rotation direction."
+msgstr "この回転方向で正しい足とは逆の足で着氷しました。"
+
+msgid "Unsteady landing"
+msgstr "不安定な着氷"
+
+msgid ""
+"The jump counts, but the exit is not clean: straight knee, leaning body or "
+"short exit."
+msgstr "ジャンプは認定されますが、ランディングがきれいではありません：膝が伸びている、上体が傾いている、または滑走が短い。"
+
+msgid "Quarter short (q)"
+msgstr "クォーター (q)"
+
+msgid ""
+"About 1/4 revolution is missing. The base value is kept, GOE is reduced."
+msgstr "約1/4回転不足。基礎点は維持され、GOEが下がります。"
+
+msgid "Under-rotated (<)"
+msgstr "回転不足 (<)"
+
+msgid ""
+"More than 1/4 but less than 1/2 revolution is missing. The base value is "
+"80%."
+msgstr "1/4回転を超え1/2回転未満が不足。基礎点は80%。"
+
+msgid "Downgraded (<<)"
+msgstr "ダウングレード (<<)"
+
+msgid ""
+"Half a revolution or more is missing. The jump is valued as the jump with "
+"one revolution less."
+msgstr "1/2回転以上不足。1回転少ないジャンプとして評価されます。"
+
+msgid ""
+"The skater opened up in the air and did fewer revolutions than declared. The"
+" jump with the actual number of revolutions is counted."
+msgstr "空中で体が開き、申告より少ない回転数になりました。実際の回転数のジャンプとして認定されます。"
+
+msgid ""
+"No take-off was detected: the jump was abandoned on the entry (or the skater"
+" is not visible)."
+msgstr "踏み切りが検出されません：助走でジャンプをやめた（または選手が映っていない）可能性があります。"
+
+#, python-brace-format
+msgid ""
+"The jump is {deficit_deg:.0f}° short: the landing happens before the "
+"rotation is complete."
+msgstr "ジャンプが {deficit_deg:.0f}° 不足：回転が終わる前に着氷しています。"
+
+msgid ""
+"Get into the rotation position right after take-off and hold it until the "
+"blade touches the ice."
+msgstr "踏み切り直後に回転姿勢に入り、ブレードが氷に触れるまで保ちましょう。"
+
+#, python-brace-format
+msgid ""
+"Too little air time: {air_time_s:.2f} s while this jump needs about "
+"{needed_air_s:.2f} s."
+msgstr "滞空時間が短すぎます：{air_time_s:.2f} 秒（このジャンプには約 {needed_air_s:.2f} 秒必要）。"
+
+msgid "Push off harder (jump up, not forward); off-ice plyometric exercises."
+msgstr "より強く踏み切る（前ではなく上へ）；陸上でのプライオメトリクス。"
+
+#, python-brace-format
+msgid "Low rotation speed: {rotation_speed_rps:.1f} rev/s."
+msgstr "回転速度が低い：{rotation_speed_rps:.1f} 回転/秒。"
+
+msgid ""
+"Tighter rotation position: arms pulled to the chest, legs crossed and "
+"straight."
+msgstr "よりタイトな回転姿勢：腕を胸に引き寄せ、脚を交差させて伸ばす。"
+
+#, python-brace-format
+msgid ""
+"Late rotation position: arms pulled in only {tuck_delay_s:.2f} s after take-"
+"off."
+msgstr "回転姿勢が遅い：踏み切りから {tuck_delay_s:.2f} 秒後にようやく腕を締めています。"
+
+msgid ""
+"Pull the arms to the chest at take-off: every lost tenth of a second means "
+"under-rotation."
+msgstr "踏み切りと同時に腕を胸に引き寄せる：0.1秒の遅れが回転不足につながります。"
+
+#, python-brace-format
+msgid ""
+"Loose rotation position: arms far from the rotation axis (at least "
+"{tuck_width:.2f} of body height)."
+msgstr "回転姿勢が緩い：腕が回転軸から離れています（身長の {tuck_width:.2f} 以上）。"
+
+msgid "Press the fists to the chest and the elbows to the body."
+msgstr "拳を胸に、肘を体に押し付ける。"
+
+#, python-brace-format
+msgid ""
+"Opening too early: arms opened {early_open_s:.2f} s before touching the ice."
+msgstr "開くのが早すぎる：着氷の {early_open_s:.2f} 秒前に腕が開いています。"
+
+msgid "Open up at the moment the blade touches the ice, not earlier."
+msgstr "ブレードが氷に触れた瞬間に開く。それより早く開かない。"
+
+#, python-brace-format
+msgid "Tilted axis in the air, up to {air_tilt_max_deg:.0f}°."
+msgstr "空中で軸が最大 {air_tilt_max_deg:.0f}° 傾いています。"
+
+msgid ""
+"Even take-off without throwing the shoulders; exercises for a vertical axis "
+"(rotational jumps on the floor)."
+msgstr "肩を振らずに均等に踏み切る；垂直軸の練習（床での回転ジャンプ）。"
+
+#, python-brace-format
+msgid "The axis is already tilted at take-off: {takeoff_tilt_deg:.0f}°."
+msgstr "踏み切りの時点で軸が傾いています：{takeoff_tilt_deg:.0f}°。"
+
+msgid ""
+"Practise the take-off: shoulders and hips over the take-off leg, eyes "
+"forward."
+msgstr "踏み切りの練習：肩と腰を踏み切り足の真上に、視線は前へ。"
+
+#, python-brace-format
+msgid ""
+"The body leans {landing_tilt_deg:.0f}° on landing: the centre of mass is not"
+" over the skating leg."
+msgstr "着氷時に体が {landing_tilt_deg:.0f}° 傾いています：重心が支持脚の上にありません。"
+
+msgid ""
+"On the exit keep the back straight and the shoulders over the skating blade."
+msgstr "着氷後は背筋を伸ばし、肩を支持ブレードの上に保つ。"
+
+#, python-brace-format
+msgid "Landing on an almost straight leg: knee angle {landing_knee_deg:.0f}°."
+msgstr "ほぼ伸びた脚で着氷：膝の角度 {landing_knee_deg:.0f}°。"
+
+msgid ""
+"Absorb the landing: bend the knee as the blade touches the ice (to about "
+"120–140°)."
+msgstr "衝撃を吸収する：ブレードが触れたら膝を曲げる（約120〜140°まで）。"
+
+#, python-brace-format
+msgid "The exit was held for only {exit_hold_s:.2f} s."
+msgstr "着氷後の滑走はわずか {exit_hold_s:.2f} 秒しか保てませんでした。"
+
+msgid "Hold the exit on one leg for at least 1–2 seconds."
+msgstr "片足での滑走を少なくとも1〜2秒保つ。"
+
+#, python-brace-format
+msgid ""
+"The free leg is not extended on the exit (extension {free_leg_deg:.0f}°)."
+msgstr "着氷後にフリーレッグが伸びていません（伸び {free_leg_deg:.0f}°）。"
+
+msgid ""
+"Extend the free leg back and to the side: it is the counterweight that "
+"stabilises the exit."
+msgstr "フリーレッグを後ろ斜めに伸ばす：ランディングを安定させるカウンターウェイトです。"
+
+msgid "Severe under-rotation: landing on the toe pick or across the edge."
+msgstr "大きな回転不足：トウピックや刃の向きに対して横向きに着氷。"
+
+msgid ""
+"Tilted axis in the air: on landing the centre of mass is not over the "
+"skating leg."
+msgstr "空中で軸が傾いている：着氷時に重心が支持脚の上にない。"
+
+msgid "Landing on a straight leg without absorbing the impact."
+msgstr "衝撃を吸収せず、伸びた脚で着氷。"
+
+msgid "Practise the jump in a harness until the landing becomes stable."
+msgstr "着氷が安定するまでハーネスでジャンプを練習する。"
+
+msgid ""
+"Go back to the jump with one revolution less and secure a landing held for 3"
+" seconds."
+msgstr "1回転少ないジャンプに戻り、3秒保つランディングを固める。"
+
+msgid ""
+"Off-ice: rotational jumps on the floor, freezing in the landing position."
+msgstr "陸上：床で回転ジャンプをして、ランディング姿勢で静止する。"
+
+msgid "The upper body leans forward or backward on landing."
+msgstr "着氷時に上体が前後に傾いている。"
+
+msgid "Lack of rotation: the landing is \"finished\" with the upper body."
+msgstr "回転不足：着氷を上体で「回し切って」いる。"
+
+msgid ""
+"Landing positions on one leg with arms to the side and a straight back (3–5 "
+"seconds each)."
+msgstr "両腕を横に広げ背筋を伸ばした片足ランディング姿勢（各3〜5秒）。"
+
+msgid ""
+"Strengthen the core and ankles: planks, balance work on an unstable surface."
+msgstr "体幹と足首の強化：プランク、不安定な台でのバランス練習。"
+
+msgid ""
+"The upper body leans on the exit; the shoulders are not over the skating "
+"leg."
+msgstr "着氷後に上体が傾き、肩が支持脚の上にない。"
+
+msgid "The free leg is not extended back, so there is no counterweight."
+msgstr "フリーレッグが後ろに伸びておらず、カウンターウェイトがない。"
+
+msgid ""
+"On the exit keep the shoulders over the skating blade and look forward."
+msgstr "着氷後は肩を支持ブレードの上に保ち、前を見る。"
+
+msgid ""
+"Right after touching the ice extend the free leg back and open the arms to "
+"the side."
+msgstr "氷に触れたらすぐにフリーレッグを後ろに伸ばし、両腕を横に開く。"
+
+msgid ""
+"The jump is not fully rotated in the air, so the second foot comes down to "
+"\"finish\" it on the ice."
+msgstr "空中で回り切れておらず、氷上で「回し切る」ためにもう片方の足が下りている。"
+
+msgid "Fear of the landing, lack of confidence in balance."
+msgstr "着氷への恐怖、バランスへの自信不足。"
+
+msgid ""
+"Finish the rotation in the air: tuck right after take-off and open only on "
+"the landing."
+msgstr "空中で回転を終える：踏み切り直後に締め、開くのは着氷時だけ。"
+
+msgid "Practise one-foot landings on the jump with one revolution less."
+msgstr "1回転少ないジャンプで片足着氷を練習する。"
+
+msgid ""
+"No balance on the exit: the axis is tilted and the weight is not on the "
+"skating leg."
+msgstr "着氷後にバランスがない：軸が傾き、体重が支持脚に乗っていない。"
+
+msgid "Rotation continues after landing and nothing stops it."
+msgstr "着氷後も回転が続き、止められていない。"
+
+msgid ""
+"Check the rotation: open the arms and the free leg the moment the blade "
+"touches the ice."
+msgstr "回転を止める：ブレードが氷に触れた瞬間に両腕とフリーレッグを開く。"
+
+msgid "Drill: jump, then exit into an arabesque or hold 3 seconds on one leg."
+msgstr "練習：ジャンプ後にアラベスクで滑る、または片足で3秒保つ。"
+
+msgid ""
+"Unstable axis in the air: the skater \"looks for\" the ice with the nearest "
+"foot."
+msgstr "空中の軸が不安定：近い方の足で氷を「探して」いる。"
+
+msgid "Under-rotation: the landing leg does not get underneath in time."
+msgstr "回転不足：着氷脚が間に合って下に来ない。"
+
+msgid ""
+"Keep the crossed-leg position in the air: landing leg straight below, free "
+"leg crossed over."
+msgstr "空中で脚を交差した姿勢を保つ：着氷脚は下でまっすぐ、フリーレッグはその上で交差。"
+
+msgid ""
+"Off-ice: rotational jumps landing strictly on the right foot (for counter-"
+"clockwise rotation)."
+msgstr "陸上：回転ジャンプを必ず右足で着地する（反時計回りの場合）。"
+
+msgid "Not enough knee bend and upper-body control on the exit."
+msgstr "着氷後の膝の曲げと上体のコントロールが不十分。"
+
+msgid ""
+"Bend the skating knee softly as the blade touches the ice and hold the exit "
+"for at least a second."
+msgstr "ブレードが触れたら支持脚の膝を柔らかく曲げ、少なくとも1秒滑走を保つ。"
+
+msgid "Free leg extended back and to the side, arms open, back straight."
+msgstr "フリーレッグは後ろ斜めに伸ばし、腕を開き、背筋を伸ばす。"
+
+msgid "Opening up too early before the landing."
+msgstr "着氷前に開くのが早すぎる。"
+
+msgid "Open up after the blade touches the ice, not before."
+msgstr "ブレードが氷に触れてから開く。その前に開かない。"
+
+msgid ""
+"Not enough height and rotation speed for the declared number of revolutions."
+msgstr "申告した回転数に対して高さと回転速度が足りない。"
+
+msgid "Push off harder and get into the rotation position faster."
+msgstr "踏み切りを強くし、回転姿勢に素早く入る。"
+
+msgid ""
+"Off-ice: rotational jumps fully rotated (a quarter more than required)."
+msgstr "陸上：完全に回り切る回転ジャンプ（必要より1/4多く）。"
+
+msgid ""
+"The jump is not technically ready: not enough height or rotation speed for "
+"the declared revolutions."
+msgstr "ジャンプが技術的にまだ準備できていない：申告回転数に対して高さか回転速度が不足。"
+
+msgid ""
+"Temporarily go back to the jump with one revolution less and make the "
+"rotation position automatic."
+msgstr "一時的に1回転少ないジャンプに戻り、回転姿勢を自動化する。"
+
+msgid "Work in a harness on the declared number of revolutions."
+msgstr "ハーネスで申告した回転数を練習する。"
+
+msgid ""
+"Inaccurate take-off (edge/toe pick, timing): the skater felt the jump was "
+"not working and abandoned the rotation to avoid falling."
+msgstr "不正確な踏み切り（エッジ/トウピック、タイミング）：ジャンプがうまくいかないと感じ、転倒を避けるため回転をやめた。"
+
+msgid "Not enough entry speed, or fear."
+msgstr "助走スピード不足、または恐怖心。"
+
+msgid ""
+"Practise the entry and take-off separately: entry, take-off, jump with one "
+"revolution less and correct timing."
+msgstr "助走と踏み切りを分けて練習：助走、踏み切り、正しいタイミングで1回転少ないジャンプ。"
+
+msgid ""
+"Stabilise the axis at take-off: shoulders level, do not throw the free leg "
+"or arm."
+msgstr "踏み切りで軸を安定させる：肩を水平に保ち、フリーレッグや腕を振り回さない。"
+
+msgid "Hesitant entry, edge failure at take-off."
+msgstr "ためらいのある助走、踏み切りでのエッジミス。"
+
+msgid ""
+"Check the video: the skater must be fully visible, especially the feet."
+msgstr "動画を確認してください：選手、特に足元が完全に映っている必要があります。"
+
+msgid "Practise the entry until the take-off is confident."
+msgstr "踏み切りに自信が持てるまで助走を練習する。"
+
+msgid "Toe loop"
+msgstr "トウループ"
+
+msgid "Salchow"
+msgstr "サルコウ"
+
+msgid "Loop"
+msgstr "ループ"
+
+msgid "Flip"
+msgstr "フリップ"
+
+msgid "Lutz"
+msgstr "ルッツ"
+
+msgid "Axel"
+msgstr "アクセル"
+
+msgid "Single"
+msgstr "シングル"
+
+msgid "Double"
+msgstr "ダブル"
+
+msgid "Triple"
+msgstr "トリプル"
+
+msgid "Quad"
+msgstr "4回転"
+
+#, python-format
+msgid "%(code)s — %(revolutions)s %(jump)s"
+msgstr "%(code)s — %(revolutions)s%(jump)s"
+
+msgid "Height above the ice (fraction of body height in frame)"
+msgstr "氷からの高さ（画面内の身長に対する比率）"
+
+msgid "height"
+msgstr "高さ"
+
+msgid "Body axis tilt from vertical, °"
+msgstr "体の軸の垂直からの傾き（°）"
+
+msgid "degrees"
+msgstr "度"
+
+msgid "Rotation since take-off, revolutions"
+msgstr "踏み切りからの回転（回転数）"
+
+msgid "revolutions"
+msgstr "回転数"
+
+msgid "time, s (real time)"
+msgstr "時間（秒、実時間）"
+
+msgid "hips"
+msgstr "腰"
+
+msgid "left foot"
+msgstr "左足"
+
+msgid "right foot"
+msgstr "右足"
+
+msgid "s real time"
+msgstr "秒（実時間）"
+
+msgid "s of video"
+msgstr "秒（動画）"
+
+msgid "phase"
+msgstr "局面"
+
+msgid "Saved."
+msgstr "保存しました。"
+
+msgid "The video is already being processed."
+msgstr "この動画はすでに処理中です。"
+
+msgid "Reprocessing started."
+msgstr "再処理を開始しました。"
+
+#, python-format
+msgid "slow motion ×%(factor)s"
+msgstr "スロー ×%(factor)s"
+
+#, python-format
+msgid "Check the parameters: %(errors)s"
+msgstr "パラメータを確認してください：%(errors)s"
+
+#, python-format
+msgid "“%(title)s” deleted together with its results."
+msgstr "「%(title)s」を結果とともに削除しました。"
+
+#, python-format
+msgid "“%(title)s” uploaded, processing started."
+msgstr "「%(title)s」をアップロードしました。処理を開始します。"
+
+msgid "Error reference"
+msgstr "エラー解説"
+
+msgid "Admin"
+msgstr "管理画面"
+
+msgid "Language"
+msgstr "言語"
+
+#, python-format
+msgid ""
+"Language chosen automatically for your location (%(country)s). You can "
+"change it at the top of the page."
+msgstr "お住まいの地域（%(country)s）に基づいて言語を自動選択しました。ページ上部で変更できます。"
+
+msgid ""
+"Which errors model 2 recognises and how they affect the score (GOE: 1 step ="
+" 10% of the base value). Check the values against the current ISU "
+"communications."
+msgstr ""
+"モデル2が認識するエラーと、それが得点に与える影響（GOE：1段階 = 基礎点の10%）。数値は最新のISUコミュニケーションで確認してください。"
+
+msgid "Typical causes"
+msgstr "よくある原因"
+
+msgid "Advice"
+msgstr "アドバイス"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid ""
+"The original video, slow-motion versions, keypoints, charts and protocol "
+"will be deleted. This cannot be undone."
+msgstr "元の動画、スロー版、キーポイント、グラフ、プロトコルが削除されます。元に戻せません。"
+
+msgid "Delete permanently"
+msgstr "完全に削除"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+#, python-format
+msgid "Delete “%(title)s”?"
+msgstr "「%(title)s」を削除しますか？"
+
+msgid "analysis"
+msgstr "解析"
+
+msgid "declared"
+msgstr "申告"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Processing…"
+msgstr "処理中…"
+
+msgid ""
+"RIFE on the GPU slows the video down → model 1 finds the pose → model 2 "
+"assesses the jump → Matplotlib draws the skeleton. The page will refresh by "
+"itself."
+msgstr ""
+"GPU上のRIFEが動画をスロー化 → モデル1が姿勢を検出 → モデル2がジャンプを評価 → "
+"Matplotlibが骨格を描画。ページは自動で更新されます。"
+
+msgid "Video source"
+msgstr "動画ソース"
+
+msgid "With skeleton"
+msgstr "骨格つき"
+
+msgid "Slow motion"
+msgstr "スロー"
+
+msgid "Original"
+msgstr "オリジナル"
+
+msgid "Real-time scale: red marks are errors"
+msgstr "実時間スケール：赤い印はエラー"
+
+msgid "Previous frame"
+msgstr "前のフレーム"
+
+msgid "frame"
+msgstr "フレーム"
+
+msgid "Next frame"
+msgstr "次のフレーム"
+
+msgid "left side"
+msgstr "左側"
+
+msgid "right side"
+msgstr "右側"
+
+msgid "hip trajectory"
+msgstr "腰の軌跡"
+
+msgid "red frame: error"
+msgstr "赤い枠：エラー"
+
+msgid "Reprocess with other parameters"
+msgstr "別のパラメータで再処理"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Protocol"
+msgstr "プロトコル"
+
+msgid "Element"
+msgstr "要素"
+
+msgid "Info"
+msgstr "情報"
+
+msgid "Report"
+msgstr "レポート"
+
+msgid "Strengths / difficult features"
+msgstr "長所 / 難しい要素"
+
+msgid "Needs checking"
+msgstr "要確認"
+
+msgid "Errors and advice"
+msgstr "エラーとアドバイス"
+
+msgid "model confidence"
+msgstr "モデルの信頼度"
+
+msgid "Show in slow motion"
+msgstr "スローで見る"
+
+msgid "Low model confidence: GOE was not reduced, please check manually."
+msgstr "モデルの信頼度が低いため、GOEは下げていません。手動で確認してください。"
+
+msgid "Why it happened"
+msgstr "なぜ起きたか"
+
+msgid "What to do to make it perfect"
+msgstr "完璧にするためにすべきこと"
+
+msgid "Charts (Matplotlib)"
+msgstr "グラフ（Matplotlib）"
+
+msgid "Charts: height above the ice, axis tilt and rotation over time"
+msgstr "グラフ：氷からの高さ、軸の傾き、回転の時間変化"
+
+msgid "Skater not specified"
+msgstr "選手未指定"
+
+#, python-format
+msgid "Slowed down with: %(engine)s"
+msgstr "スロー化エンジン：%(engine)s"
+
+#, python-format
+msgid "Models: pose — %(pose)s, assessment — %(assessor)s."
+msgstr "モデル：姿勢 — %(pose)s、評価 — %(assessor)s。"
+
+msgid "Edit description"
+msgstr "説明を編集"
+
+msgid ""
+"To change the jump or the slow-motion settings, use “Reprocess” on the "
+"analysis page."
+msgstr "ジャンプやスロー設定を変更するには、解析ページの「再処理」を使ってください。"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Upload a video"
+msgstr "動画をアップロード"
+
+msgid ""
+"One jump per video. The skater must be fully visible, including the skates."
+msgstr "1本の動画に1ジャンプ。スケート靴を含め、選手全体が映っている必要があります。"
+
+msgid "Upload and analyse"
+msgstr "アップロードして解析"
+
+msgid "Uploading the file… do not close the page."
+msgstr "ファイルをアップロード中… ページを閉じないでください。"
+
+msgid "My videos"
+msgstr "マイ動画"
+
+msgid "Title or skater"
+msgstr "タイトルまたは選手"
+
+msgid "All statuses"
+msgstr "すべてのステータス"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "no thumbnail"
+msgstr "サムネイルなし"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "No videos yet: upload the first one on the left."
+msgstr "まだ動画がありません：左側から最初の動画をアップロードしてください。"
+
+#, python-format
+msgid "<strong>%(total)s</strong> of %(bv)s · errors: %(n)s"
+msgstr "<strong>%(total)s</strong> / %(bv)s · エラー：%(n)s"
+
+msgid "Recognise automatically"
+msgstr "自動で認識"
+
+msgid "Declared jump (optional)"
+msgstr "申告ジャンプ（任意）"
+
+msgid "Recognised"
+msgstr "認識結果"
+
+msgid ""
+"Leave empty to let the model recognise the jump from the entry and take-off."
+" If filled in, the declared and recognised jumps are compared."
+msgstr "空欄にすると、助走と踏み切りからモデルがジャンプを認識します。入力すると、申告と認識結果を比較します。"
+
+msgid "No jump in the video"
+msgstr "動画にジャンプなし"
+
+msgid ""
+"No jump was found in the video. Other elements are listed below with their "
+"times, without assessment."
+msgstr "動画にジャンプは見つかりませんでした。その他の要素は時間とともに下に示します（評価なし）。"
+
+msgid "toe jump"
+msgstr "トウジャンプ"
+
+msgid "edge jump"
+msgstr "エッジジャンプ"
+
+msgid ""
+"Forward take-off (the skater travels face-first): only the Axel starts "
+"forward."
+msgstr "前向きの踏み切り（進行方向を向いて滑っている）：前向きに踏み切るのはアクセルだけです。"
+
+msgid "Toe-pick assisted take-off with the left foot: a toe jump."
+msgstr "左足のトウをついて踏み切り：トウジャンプ。"
+
+msgid "Toe-pick assisted take-off with the right foot: a toe jump."
+msgstr "右足のトウをついて踏み切り：トウジャンプ。"
+
+msgid ""
+"Take-off from the edge of the left foot without a toe pick: an edge jump."
+msgstr "トウをつかず左足のエッジで踏み切り：エッジジャンプ。"
+
+msgid ""
+"Take-off from the edge of the right foot without a toe pick: an edge jump."
+msgstr "トウをつかず右足のエッジで踏み切り：エッジジャンプ。"
+
+#, python-brace-format
+msgid ""
+"Entry with a turn just before the take-off ({deg}°): typical of the Flip."
+msgstr "踏み切り直前にターンして入る（{deg}°）：フリップの特徴。"
+
+msgid ""
+"Long backward glide into the take-off without a turn: typical of the Lutz."
+msgstr "ターンなしの長いバック滑走から踏み切り：ルッツの特徴。"
+
+msgid ""
+"Flip and Lutz differ by the take-off edge (inside or outside), which is hard"
+" to see in 2D video, so they are told apart by the entry. Check manually."
+msgstr ""
+"フリップとルッツは踏み切りのエッジ（インかアウトか）で区別されますが、2D動画では見えにくいため、助走の入り方で区別しています。手動で確認してください。"
+
+#, python-brace-format
+msgid "Rotation measured in the air: {rev:.2f} revolutions."
+msgstr "空中で計測した回転：{rev:.2f} 回転。"
+
+#, python-brace-format
+msgid ""
+"The jump type was recognised with low confidence ({confidence}%). Check it "
+"manually or declare the jump when uploading."
+msgstr "ジャンプの種類の認識信頼度が低いです（{confidence}%）。手動で確認するか、アップロード時にジャンプを申告してください。"
+
+#, python-brace-format
+msgid ""
+"The jump type could not be recognised reliably ({confidence}%), so the "
+"declared {declared} is used."
+msgstr "ジャンプの種類を確実に認識できなかったため（{confidence}%）、申告された {declared} を使用します。"
+
+#, python-brace-format
+msgid ""
+"Declared {declared}, but the entry and take-off look like {recognized}. The "
+"recognised jump is scored."
+msgstr "申告は {declared} ですが、助走と踏み切りは {recognized} に見えます。認識したジャンプで採点します。"
+
+msgid ""
+"The jump was not declared: a jump short by half a revolution or more cannot "
+"be told apart from a clean jump with one revolution less."
+msgstr "ジャンプが申告されていません：半回転以上不足したジャンプと、1回転少ないクリーンなジャンプは区別できません。"
+
+msgid ""
+"The number of revolutions was estimated from the air time because the "
+"rotation could not be measured."
+msgstr "回転を計測できなかったため、回転数は滞空時間から推定しました。"
+
+msgid "Spin"
+msgstr "スピン"
+
+msgid "Step / choreographic sequence"
+msgstr "ステップ / コレオグラフィックシークエンス"
+
+msgid "Spread eagle"
+msgstr "スプレッドイーグル"
+
+msgid "Ina Bauer"
+msgstr "イナバウアー"
+
+#, python-format
+msgid "%(jump)s: %(rev)s rev."
+msgstr "%(jump)s：%(rev)s 回転"
+
+msgid "jump recognised automatically"
+msgstr "ジャンプを自動認識"
+
+msgid "There is no jump in the video, so there is nothing to score."
+msgstr "動画にジャンプがないため、採点するものはありません。"
+
+msgid "attempted"
+msgstr "試技"
+
+msgid "Jump recognition"
+msgstr "ジャンプの認識"
+
+msgid "confidence"
+msgstr "信頼度"
+
+msgid "Other elements (not judged)"
+msgstr "その他の要素（評価なし）"
+
+msgid ""
+"Spins, sequences and moves like the spread eagle or Ina Bauer are only "
+"marked by time, without assessment."
+msgstr "スピン、シークエンス、スプレッドイーグルやイナバウアーなどの要素は時間だけを示し、評価しません。"
+
+msgid "Show"
+msgstr "見る"
+
+#, python-format
+msgid ""
+"Base value of the recognised %(jump)s: %(bv)s. GOE: 1 step = 10%% of the "
+"base value."
+msgstr "認識した %(jump)s の基礎点：%(bv)s。GOE：1段階 = 基礎点の10%%。"
+
+#, python-format
+msgid "Declared: %(declared)s"
+msgstr "申告：%(declared)s"
+
+#, python-format
+msgid "from %(start)s to %(end)s s"
+msgstr "%(start)s 秒から %(end)s 秒"
+
+msgid "Successful attempts of the same skater are used for comparison."
+msgstr "比較には同じ選手の成功した試技を使います。"
+
+#, python-format
+msgid ""
+"The video is %(duration)s s long; at most %(max)s s is allowed. Trim it to "
+"one jump (from the last entry steps to the end of the exit)."
+msgstr ""
+"動画の長さは %(duration)s 秒ですが、最大 %(max)s "
+"秒までです。ジャンプ1本分（助走の最後のステップから着氷後の滑走の終わりまで）に切り詰めてください。"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Skaters"
+msgstr "選手"
+
+msgid "Take-off (manual), s"
+msgstr "踏み切り（手動）、秒"
+
+msgid "Reason"
+msgstr "理由"
+
+msgid "Observation mark"
+msgstr "観察マーク"
+
+msgid "Observation marks"
+msgstr "観察マーク"
+
+msgid "Author"
+msgstr "作成者"
+
+msgid "Text"
+msgstr "テキスト"
+
+msgid "Moment, s"
+msgstr "時点、秒"
+
+msgid "Main tip for the next attempt"
+msgstr "次の試技への主なアドバイス"
+
+msgid "Note"
+msgstr "メモ"
+
+msgid "Detect automatically"
+msgstr "自動で判定"
+
+msgid "Evaluated"
+msgstr "評価済み"
+
+msgid "Poorly visible"
+msgstr "見えにくい"
+
+msgid "Not evaluated"
+msgstr "未評価"
+
+msgid "Entry"
+msgstr "助走"
+
+msgid "Take-off"
+msgstr "踏み切り"
+
+msgid "Rotation position"
+msgstr "回転姿勢"
+
+msgid "Landing"
+msgstr "着氷"
+
+msgid "Exit"
+msgstr "着氷後の滑走"
+
+msgid "No data"
+msgstr "データなし"
+
+#, python-format
+msgid "%(sec)s s"
+msgstr "%(sec)s 秒"
+
+#, python-format
+msgid "Poorly visible: %(reason)s."
+msgstr "見えにくい：%(reason)s。"
+
+msgid "Coach recommendation"
+msgstr "コーチの推奨"
+
+#, python-format
+msgid "%(problem)s. Next time check: %(check)s"
+msgstr "%(problem)s。次回の確認点：%(check)s"
+
+msgid "fall"
+msgstr "転倒"
+
+msgid "hand on the ice"
+msgstr "手が氷に"
+
+msgid "free foot on the ice"
+msgstr "フリーフットが氷に"
+
+msgid "clean exit"
+msgstr "きれいな着氷"
+
+msgid "Knee angle at the deepest point of the knee bend"
+msgstr "沈み込みの最深点での膝の角度"
+
+msgid "Time from take-off to the rotation position"
+msgstr "踏み切りから回転姿勢までの時間"
+
+msgid "Exit result"
+msgstr "着氷後の結果"
+
+#, python-format
+msgid "%(sec)s s (%(frames)s frames)"
+msgstr "%(sec)s 秒（%(frames)s フレーム）"
+
+#, python-format
+msgid "Not evaluated: %(reason)s."
+msgstr "未評価：%(reason)s。"
+
+#, python-format
+msgid "held on one foot for %(sec)s s"
+msgstr "片足で %(sec)s 秒滑走"
+
+msgid "no reason given"
+msgstr "理由の記載なし"
+
+#, python-format
+msgid "%(problem)s — in %(k)s of %(n)s evaluated attempts"
+msgstr "%(problem)s — 評価済み %(n)s 回中 %(k)s 回"
+
+msgid "no data for this attempt"
+msgstr "この試技のデータなし"
+
+#, python-format
+msgid ""
+"In this attempt: %(value)s; in the selected successful attempt: %(ref)s."
+msgstr "この試技：%(value)s、選んだ成功試技：%(ref)s。"
+
+#, python-format
+msgid "In this attempt: %(value)s; in successful attempts (%(n)s): %(ref)s."
+msgstr "この試技：%(value)s、成功試技（%(n)s 回）：%(ref)s。"
+
+msgid "Marked manually."
+msgstr "手動でマーク。"
+
+#, python-format
+msgid "Measured: %(value)s."
+msgstr "計測値：%(value)s。"
+
+msgid "Comparison with successful attempts of this skater"
+msgstr "この選手の成功試技との比較"
+
+msgid "Automatic, from the pose"
+msgstr "自動、姿勢から"
+
+msgid "Manual mark"
+msgstr "手動マーク"
+
+msgid "the leg or arm is hidden by the body or not found by the model"
+msgstr "脚または腕が体に隠れているか、モデルが検出できない"
+
+msgid "cannot be measured from the pose: the blade must be clearly visible"
+msgstr "姿勢からは測れない：ブレードがはっきり見える必要がある"
+
+msgid "no successful attempts of this skater on this jump to compare with"
+msgstr "比較できるこの選手のこのジャンプの成功試技がない"
+
+msgid ""
+"The air time is shorter than in successful attempts: review the entry and "
+"the take-off first."
+msgstr "滞空時間が成功試技より短い：まず助走と踏み切りを見直してください。"
+
+msgid ""
+"The air time is close to successful attempts, but the rotation position "
+"comes later: check the transition from the take-off to the rotation."
+msgstr "滞空時間は成功試技と近いが、回転姿勢が遅い：踏み切りから回転への移行を確認してください。"
+
+msgid "Knee bend before take-off"
+msgstr "踏み切り前の沈み込み"
+
+msgid "Shallower knee bend than usual"
+msgstr "いつもより沈み込みが浅い"
+
+msgid "The lowest point of the knee bend on the entry and how deep it is."
+msgstr "助走での沈み込みの最下点とその深さ。"
+
+msgid "Time at the bottom of the knee bend"
+msgstr "沈み込みの最下点での時間"
+
+msgid "Stayed longer at the bottom of the knee bend"
+msgstr "沈み込みの最下点で長く止まった"
+
+msgid "Whether the skater pauses at the lowest point before pushing off."
+msgstr "踏み出す前に最下点で止まっていないか。"
+
+msgid "Leg extension at take-off"
+msgstr "踏み切り時の脚の伸展"
+
+msgid "The leg was not extended by the take-off"
+msgstr "踏み切りまでに脚が伸びていない"
+
+msgid "Whether the skating leg is fully extended at the moment of take-off."
+msgstr "踏み切りの瞬間に支持脚が完全に伸びているか。"
+
+msgid "Axis at take-off"
+msgstr "踏み切り時の軸"
+
+msgid "The axis is tilted already at take-off"
+msgstr "踏み切りの時点で軸が傾いている"
+
+msgid ""
+"Shoulders and hips over the take-off leg in the last frames on the ice."
+msgstr "氷上の最後のフレームで肩と腰が踏み切り脚の上にあるか。"
+
+msgid "Take-off edge"
+msgstr "踏み切りのエッジ"
+
+msgid "Wrong take-off edge"
+msgstr "踏み切りのエッジが違う"
+
+msgid ""
+"The blade edge right before the take-off, when the blade is clearly visible."
+msgstr "ブレードがはっきり見える踏み切り直前のエッジ。"
+
+msgid "Shorter air time"
+msgstr "滞空時間が短い"
+
+msgid "The entry and the take-off: speed, knee bend and push-off."
+msgstr "助走と踏み切り：スピード、沈み込み、押し出し。"
+
+msgid "The rotation position started later"
+msgstr "回転姿勢の開始が遅れた"
+
+msgid ""
+"The moment when the arms and legs start to come together after the take-off."
+msgstr "踏み切り後に腕と脚が集まり始める瞬間。"
+
+msgid "Holding the rotation position"
+msgstr "回転姿勢の保持"
+
+msgid "The rotation position was not held"
+msgstr "回転姿勢を保てなかった"
+
+msgid "Whether the arms and legs stay together during the whole rotation."
+msgstr "回転中ずっと腕と脚がまとまっているか。"
+
+msgid "Opening before landing"
+msgstr "着氷前の開き"
+
+msgid "Opened up earlier before landing"
+msgstr "着氷前に早く開いた"
+
+msgid "When the arms and the free leg start to open before the landing."
+msgstr "着氷前に腕とフリーレッグが開き始めるタイミング。"
+
+msgid "Axis in the air"
+msgstr "空中での軸"
+
+msgid "The axis tilted in the air"
+msgstr "空中で軸が傾いた"
+
+msgid ""
+"Which movement of the arms, legs or upper body comes right before the tilt."
+msgstr "傾きの直前にどの腕・脚・上体の動きがあるか。"
+
+msgid "Rotation completed on landing"
+msgstr "着氷時の回転完了"
+
+msgid "The rotation was not completed on landing"
+msgstr "着氷時に回転が終わっていない"
+
+msgid "The blade direction at the first contact with the ice."
+msgstr "氷に最初に触れた瞬間のブレードの向き。"
+
+msgid "Turning on the ice after the contact"
+msgstr "接氷後の氷上での回転"
+
+msgid "The blade was still turning at the first contact"
+msgstr "最初の接氷時にまだブレードが回っていた"
+
+msgid "Whether the rotation is finished before the blade touches the ice."
+msgstr "ブレードが氷に触れる前に回転が終わっているか。"
+
+msgid "Knee bend on landing"
+msgstr "着氷時の膝の曲げ"
+
+msgid "Landing on an almost straight leg"
+msgstr "ほぼ伸びた脚での着氷"
+
+msgid "How the knee bends right after the blade touches the ice."
+msgstr "ブレードが氷に触れた直後の膝の曲がり方。"
+
+msgid "Which foot touches the ice first and holds the exit."
+msgstr "どちらの足が先に氷に触れ、滑走を保つか。"
+
+msgid "Landing edge"
+msgstr "着氷のエッジ"
+
+msgid "Wrong landing edge"
+msgstr "着氷のエッジが違う"
+
+msgid "The blade edge at the first contact with the ice."
+msgstr "氷に最初に触れた瞬間のブレードのエッジ。"
+
+msgid "Free foot on the exit"
+msgstr "着氷後のフリーフット"
+
+msgid "The free foot touched the ice on the exit"
+msgstr "着氷後にフリーフットが氷に触れた"
+
+msgid "Balance over the skating leg right after landing."
+msgstr "着氷直後の支持脚の上でのバランス。"
+
+msgid "Hands on the exit"
+msgstr "着氷後の手"
+
+msgid "A hand touched the ice on the exit"
+msgstr "着氷後に手が氷に触れた"
+
+msgid "Where the upper body is relative to the skating leg on the exit."
+msgstr "着氷後の上体と支持脚の位置関係。"
+
+msgid "Exit without a fall"
+msgstr "転倒なしの着氷"
+
+msgid "The first contact with the ice and the position of the upper body."
+msgstr "最初の接氷と上体の位置。"
+
+msgid "Holding the exit"
+msgstr "滑走の保持"
+
+msgid "The exit was not held"
+msgstr "着氷後の滑走を保てなかった"
+
+msgid "Whether the exit arc is held on one foot with the free leg extended."
+msgstr "フリーレッグを伸ばして片足で滑走の弧を保っているか。"
+
+msgid "source frame"
+msgstr "元動画のフレーム"
+
+msgid "Mark"
+msgstr "マーク"
+
+msgid "State"
+msgstr "状態"
+
+msgid "Is there a problem? (for “Evaluated”)"
+msgstr "問題はありますか？（「評価済み」の場合）"
+
+msgid "as determined automatically"
+msgstr "自動判定のとおり"
+
+msgid "yes"
+msgstr "はい"
+
+msgid "no"
+msgstr "いいえ"
+
+msgid "Reason (optional)"
+msgstr "理由（任意）"
+
+msgid "e.g. the blade is hidden by the other leg"
+msgstr "例：ブレードがもう一方の脚に隠れている"
+
+msgid "Bind to the current video moment"
+msgstr "動画の現在の時点に関連付ける"
+
+msgid "Reset manual mark"
+msgstr "手動マークをリセット"
+
+msgid "Compare attempts"
+msgstr "試技を比較"
+
+msgid "Second attempt"
+msgstr "2本目の試技"
+
+msgid "Choose from the history…"
+msgstr "履歴から選択…"
+
+msgid "Same skater, same jump and revolutions"
+msgstr "同じ選手、同じジャンプと回転数"
+
+msgid "Same skater, other jumps"
+msgstr "同じ選手、他のジャンプ"
+
+msgid "Other skaters"
+msgstr "他の選手"
+
+msgid "Current attempt"
+msgstr "現在の試技"
+
+msgid "Selected attempt"
+msgstr "選んだ試技"
+
+msgid "manual mark"
+msgstr "手動マーク"
+
+msgid "from the analysis"
+msgstr "解析から"
+
+msgid "Take-off is not marked."
+msgstr "踏み切りがマークされていません。"
+
+msgid "Stop the video at the first frame where both skates are in the air"
+msgstr "両方のスケートが空中にある最初のフレームで動画を止めてください"
+
+msgid "Mark take-off"
+msgstr "踏み切りをマーク"
+
+msgid "Choose the second attempt above."
+msgstr "上で2本目の試技を選んでください。"
+
+msgid "Sync by take-off"
+msgstr "踏み切りで同期"
+
+msgid ""
+"0.00 s is the first frame where both skates are in the air. At +0.10 s each "
+"video shows the moment 0.10 s after its own take-off (time of each original "
+"video, so different frame rates are fine)."
+msgstr ""
+"0.00 秒は両方のスケートが空中にある最初のフレームです。+0.10 秒では、各動画がそれぞれの踏み切りから 0.10 "
+"秒後を表示します（各元動画の時間を使うので、フレームレートが違っても問題ありません）。"
+
+msgid ""
+"Take-off is not marked in one of the videos: sync is off, both videos can be"
+" watched separately. Pause a video at the take-off and press “Mark take-"
+"off”."
+msgstr ""
+"どちらかの動画で踏み切りがマークされていません：同期はオフで、2本の動画は別々に見られます。踏み切りで動画を止めて「踏み切りをマーク」を押してください。"
+
+msgid "Play"
+msgstr "再生"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "To take-off"
+msgstr "踏み切りへ"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Time relative to take-off"
+msgstr "踏み切りからの時間"
+
+msgid "Measurements"
+msgstr "計測値"
+
+msgid ""
+"Delays are compared in seconds; frames are shown only when both videos have "
+"the same frame rate."
+msgstr "遅れは秒で比較します。フレーム数は両方の動画のフレームレートが同じ場合のみ表示します。"
+
+msgid ""
+"Processing was interrupted (the server was restarted). Use “Reprocess” below"
+" to start it again."
+msgstr "処理が中断されました（サーバーが再起動しました）。下の「再処理」で再開してください。"
+
+msgid "Jump phases"
+msgstr "ジャンプの局面"
+
+msgid "Watch the whole jump at the real speed first"
+msgstr "まずジャンプ全体を実際の速度で見てください"
+
+msgid "Normal speed"
+msgstr "通常速度"
+
+msgid "Jump analysis"
+msgstr "ジャンプの分析"
+
+msgid "Analysis"
+msgstr "分析"
+
+msgid "History"
+msgstr "履歴"
+
+msgid "Show moment"
+msgstr "この時点を表示"
+
+msgid "Compare with"
+msgstr "比較対象"
+
+msgid "all successful attempts of this skater"
+msgstr "この選手のすべての成功試技"
+
+msgid "No successful attempts of this skater on this jump yet."
+msgstr "このジャンプでのこの選手の成功試技はまだありません。"
+
+msgid "What to check"
+msgstr "確認すること"
+
+msgid ""
+"The skater is not specified, so only this attempt is shown. Set the skater "
+"in “Edit”."
+msgstr "選手が指定されていないため、この試技のみ表示しています。「編集」で選手を指定してください。"
+
+msgid "Jump"
+msgstr "ジャンプ"
+
+msgid "All jumps"
+msgstr "すべてのジャンプ"
+
+msgid "Revolutions"
+msgstr "回転数"
+
+msgid "Any revolutions"
+msgstr "すべての回転数"
+
+msgid "What repeats"
+msgstr "繰り返していること"
+
+msgid "Show all attempts"
+msgstr "すべての試技を表示"
+
+msgid "No observation repeats in several comparable attempts."
+msgstr "複数の比較可能な試技で繰り返している観察はありません。"
+
+msgid ""
+"Too little data for a conclusion about repeating errors: the observations of"
+" each attempt are shown below."
+msgstr "繰り返しのミスを判断するにはデータが少なすぎます：以下に各試技の観察を表示します。"
+
+msgid "jump not determined"
+msgstr "ジャンプ未判定"
+
+msgid "this attempt"
+msgstr "この試技"
+
+msgid "Open analysis"
+msgstr "分析を開く"
+
+msgid "Compare with current"
+msgstr "現在の試技と比較"
+
+msgid "No attempts match the filter."
+msgstr "フィルターに合う試技はありません。"
+
+msgid "Add note"
+msgstr "メモを追加"
+
+msgid "Coach note"
+msgstr "コーチのメモ"
+
+msgid "main tip"
+msgstr "主なアドバイス"
+
+msgid "Delete the note?"
+msgstr "メモを削除しますか？"
+
+msgid "No notes yet."
+msgstr "メモはまだありません。"
+
+#, python-format
+msgid "Without remarks: %(n)s"
+msgstr "指摘なし：%(n)s"
+
+#, python-format
+msgid "planned revolutions: %(n)s"
+msgstr "予定回転数：%(n)s"
+
+#, python-format
+msgid "Evaluated: %(e)s, poorly visible: %(p)s"
+msgstr "評価済み：%(e)s、見えにくい：%(p)s"
+
+msgid "No errors: the jump was performed perfectly."
+msgstr "エラーなし：ジャンプは完璧に成功しました。"
+
+msgid ""
+"Neural network trained on SkatingVerse competition videos: {jump} (type {p}%"
+" sure)."
+msgstr "SkatingVerse の競技映像で学習したニューラルネットワーク：{jump}（ジャンプの種類の確信度 {p}%）。"
+
+msgid "Number of revolutions by the neural network: {rev} ({p}% sure)."
+msgstr "ニューラルネットワークによる回転数：{rev}（確信度 {p}%）。"
+
+msgid ""
+"The entry and take-off rules point to {kind}: check the jump type manually."
+msgstr "入り方と踏み切りのルールでは {kind} と判断されます。ジャンプの種類を手動で確認してください。"
+
+msgid ""
+"The neural network does not see a jump here ({p}% sure): check the video "
+"manually."
+msgstr "ニューラルネットワークはここにジャンプを認めません（確信度 {p}%）。動画を手動で確認してください。"
+
+msgid "Analysis results attached"
+msgstr "分析結果を添付しました"
+
+msgid ""
+"No connection to the server. Your message is kept: try sending it again."
+msgstr "サーバーに接続できません。メッセージは保存されています。もう一度送信してください。"
+
+msgid "Start a new conversation? The current one will be cleared."
+msgstr "新しい会話を始めますか？現在の会話は消去されます。"
+
+msgid "Hi! What would you like to ask today?"
+msgstr "こんにちは！今日は何を聞きたい？"
+
+msgid "The assistant is not set up yet: the server has no AI API key."
+msgstr "アシスタントはまだ設定されていません：サーバーに AI の API キーがありません。"
+
+msgid "The reply did not arrive. Your message is kept: try sending it again."
+msgstr "返信を読み込めませんでした。メッセージは保存されています。もう一度送信してください。"
+
+msgid "The assistant cannot answer this message. Try rephrasing it."
+msgstr "アシスタントはこのメッセージに答えられません。言い方を変えてみてください。"
+
+msgid "The message is too long."
+msgstr "メッセージが長すぎます。"
+
+msgid "Write a message first."
+msgstr "まずメッセージを書いてください。"
+
+msgid "Too many messages at once. Wait a couple of seconds and send again."
+msgstr "連続送信が多すぎます。数秒待ってからもう一度送信してください。"
+
+msgid "Assistant"
+msgstr "アシスタント"
+
+msgid "Tony, your assistant"
+msgstr "トニー、あなたのアシスタント"
+
+msgid "AI can be wrong. Check technique advice with your coach."
+msgstr "AI は間違えることがあります。技術的なアドバイスはコーチと確認してください。"
+
+msgid "New conversation"
+msgstr "新しい会話"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "The assistant is typing…"
+msgstr "アシスタントが入力中…"
+
+msgid "Send again"
+msgstr "もう一度送信"
+
+msgid "Your message"
+msgstr "あなたのメッセージ"
+
+msgid "Write a question or tell me what is bothering you…"
+msgstr "質問を書くか、気になっていることを話してね…"
+
+msgid ""
+"Attach this jump's analysis results (numbers only, the video stays on the "
+"site)"
+msgstr "このジャンプの分析結果を添付する（数値のみ、動画はサイトに残ります）"
+
+msgid "Send"
+msgstr "送信"
+
+#~ msgid "Extra browser speed:"
+#~ msgstr "ブラウザでの追加速度："
+
+#~ msgid "The protocol will appear after the analysis."
+#~ msgstr "解析後にプロトコルが表示されます。"
+
+#~ msgid "“Show in slow motion” jumps to the error and loops that fragment"
+#~ msgstr "「スローで見る」はエラーの位置に移動し、その部分をループ再生します"
+
+#~ msgid "No errors found."
+#~ msgstr "エラーは見つかりませんでした。"
+
+#~ msgid "Declared jump"
+#~ msgstr "申告ジャンプ"
+
+#~ msgid ""
+#~ "For now the jump type is entered by the user; later model 2 will detect it."
+#~ msgstr "現在はジャンプの種類をユーザーが入力します。将来はモデル2が自動判定します。"
+
+#, python-format
+#~ msgid "declared: %(rev)s rev."
+#~ msgstr "申告：%(rev)s 回転"
+
+#, python-format
+#~ msgid ""
+#~ "Base value of the declared %(jump)s: %(bv)s. GOE: 1 step = 10%% of the base "
+#~ "value."
+#~ msgstr "申告した %(jump)s の基礎点：%(bv)s。GOE：1段階 = 基礎点の10%%。"

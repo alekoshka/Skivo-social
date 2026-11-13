@@ -1,0 +1,1832 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FigureJumpAnalyzer\n"
+"Language: zh-hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, python-format
+msgid "The file is larger than %(limit)s MB."
+msgstr "文件大于 %(limit)s MB。"
+
+msgid "Title"
+msgstr "标题"
+
+msgid "Skater"
+msgstr "运动员"
+
+msgid "Rotation direction"
+msgstr "旋转方向"
+
+msgid "Notes"
+msgstr "备注"
+
+msgid "Original video"
+msgstr "原始视频"
+
+msgid "Slow-down factor"
+msgstr "慢放倍数"
+
+msgid "Slow-motion method"
+msgstr "慢放方式"
+
+msgid "Engine actually used"
+msgstr "实际使用的引擎"
+
+msgid "Slow-motion video"
+msgstr "慢放视频"
+
+msgid "Slow motion + skeleton"
+msgstr "慢放 + 骨架"
+
+msgid "Thumbnail"
+msgstr "缩略图"
+
+msgid "Keypoints (npz)"
+msgstr "关键点 (npz)"
+
+msgid "Duration, s"
+msgstr "时长，秒"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Progress, %"
+msgstr "进度，%"
+
+msgid "Uploaded"
+msgstr "已上传"
+
+msgid "Video"
+msgstr "视频"
+
+msgid "Videos"
+msgstr "视频"
+
+msgid "Declared"
+msgstr "申报"
+
+msgid "Performed"
+msgstr "完成"
+
+msgid "Marks (q, <, <<, F)"
+msgstr "标记 (q, <, <<, F)"
+
+msgid "Base value"
+msgstr "基础分"
+
+msgid "Deductions"
+msgstr "扣分"
+
+msgid "Score"
+msgstr "得分"
+
+msgid "Strengths (codes)"
+msgstr "亮点（代码）"
+
+msgid "Warnings (codes)"
+msgstr "警告（代码）"
+
+msgid "Model versions"
+msgstr "模型版本"
+
+msgid "Jump report"
+msgstr "跳跃报告"
+
+msgid "Jump reports"
+msgstr "跳跃报告"
+
+msgid "Error"
+msgstr "错误"
+
+msgid "Errors"
+msgstr "错误"
+
+msgid "Slowing down (RIFE, GPU)"
+msgstr "慢放中（RIFE，GPU）"
+
+msgid "Detecting pose (model 1)"
+msgstr "姿态识别中（模型 1）"
+
+msgid "Analysing the jump (model 2)"
+msgstr "跳跃分析中（模型 2）"
+
+msgid "Drawing the skeleton"
+msgstr "绘制骨架中"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Processing error"
+msgstr "处理出错"
+
+msgid "RIFE neural network on GPU (smoothest)"
+msgstr "GPU 上的 RIFE 神经网络（最流畅）"
+
+msgid "CPU: motion interpolation (slow)"
+msgstr "CPU：运动插帧（慢）"
+
+msgid "CPU: frame blending"
+msgstr "CPU：帧混合"
+
+msgid "CPU: frame duplication (fast)"
+msgstr "CPU：重复帧（快）"
+
+msgid "Counter-clockwise (lands on the right foot)"
+msgstr "逆时针（右脚落冰）"
+
+msgid "Clockwise (lands on the left foot)"
+msgstr "顺时针（左脚落冰）"
+
+msgid "Jump performed perfectly"
+msgstr "跳跃完成得非常完美"
+
+msgid "Jump counted, with minor flaws"
+msgstr "跳跃有效，但有小瑕疵"
+
+msgid "Jump with errors"
+msgstr "跳跃有失误"
+
+msgid "Fall"
+msgstr "摔倒"
+
+msgid "Popped jump"
+msgstr "跳跃失败（空转）"
+
+msgid "Jump not performed"
+msgstr "未完成跳跃"
+
+msgid "Could not be assessed"
+msgstr "无法评估"
+
+msgid "Major error"
+msgstr "严重失误"
+
+msgid "Significant error"
+msgstr "明显失误"
+
+msgid "Minor flaw"
+msgstr "小瑕疵"
+
+msgid "Remark"
+msgstr "提示"
+
+msgid "entry"
+msgstr "滑行准备"
+
+msgid "take-off"
+msgstr "起跳"
+
+msgid "flight"
+msgstr "腾空"
+
+msgid "landing"
+msgstr "落冰"
+
+msgid "exit"
+msgstr "滑出"
+
+#, python-format
+msgid ""
+"Jump performed perfectly. %(jump)s is fully rotated, landed on one foot with"
+" a straight axis and the exit is held. Full base value awarded: %(bv)s."
+msgstr "跳跃完成得非常完美。%(jump)s 周数足够，单脚落冰，轴心笔直，滑出稳定。获得全部基础分：%(bv)s。"
+
+#, python-format
+msgid "Jump %(jump)s was not performed: no take-off was detected. Score: 0."
+msgstr "跳跃 %(jump)s 未完成：未检测到起跳。得分：0。"
+
+#, python-format
+msgid "Of the base value %(bv)s (%(jump)s), %(total)s is awarded."
+msgstr "基础分 %(bv)s（%(jump)s）中获得 %(total)s。"
+
+msgid "Air time"
+msgstr "腾空时间"
+
+msgid "s"
+msgstr "秒"
+
+msgid "Jump height (hips)"
+msgstr "跳跃高度（髋部）"
+
+msgid "of body height"
+msgstr "身高比例"
+
+msgid "Rotation in the air"
+msgstr "空中旋转"
+
+msgid "Rotation confidence"
+msgstr "旋转测量可信度"
+
+msgid "Missing rotation"
+msgstr "缺少的旋转"
+
+msgid "Rotation speed"
+msgstr "旋转速度"
+
+msgid "rev/s"
+msgstr "周/秒"
+
+msgid "Delay before rotation position"
+msgstr "收紧姿势延迟"
+
+msgid "Max axis tilt in the air"
+msgstr "空中最大轴心倾斜"
+
+msgid "Landing foot"
+msgstr "落冰脚"
+
+msgid "Tilt on landing"
+msgstr "落冰时倾斜"
+
+msgid "Knee angle on landing"
+msgstr "落冰时膝关节角度"
+
+msgid "Exit on one foot"
+msgstr "单脚滑出"
+
+msgid "Free leg extension"
+msgstr "自由腿伸展"
+
+#, python-format
+msgid "Popped jump: declared %(declared)s, performed %(executed)s."
+msgstr "跳跃失败：申报 %(declared)s，完成 %(executed)s。"
+
+#, python-format
+msgid "Fall on %(jump)s."
+msgstr "%(jump)s 摔倒。"
+
+#, python-format
+msgid "Errors: %(list)s."
+msgstr "失误：%(list)s。"
+
+#, python-format
+msgid "Jump %(jump)s counted with no clear errors."
+msgstr "跳跃 %(jump)s 有效，无明显失误。"
+
+msgid "left"
+msgstr "左"
+
+msgid "right"
+msgstr "右"
+
+#, python-format
+msgid "%(deg)s (%(rev)s rev.)"
+msgstr "%(deg)s（%(rev)s 周）"
+
+msgid ""
+"The skater was found in fewer than half of the frames, so the assessment is "
+"unreliable. Film so that the skater is fully visible."
+msgstr "运动员在不到一半的画面中被识别到，评估不可靠。请拍摄时让运动员完整入镜。"
+
+msgid ""
+"No flight phase was found. If there is a jump in the video, check that the "
+"skater's feet are visible."
+msgstr "未找到腾空阶段。如果视频中有跳跃，请检查运动员的脚是否可见。"
+
+#, python-brace-format
+msgid ""
+"Rotation could not be measured reliably (confidence {confidence}%), so no "
+"under-rotation penalty is applied. Check the rotation manually in slow "
+"motion."
+msgstr "旋转无法可靠测量（可信度 {confidence}%），因此不扣周数不足的分。请在慢放中人工检查旋转。"
+
+msgid ""
+"No errors were found, but the conditions for a perfect jump are not fully "
+"confirmed (see the measurements)."
+msgstr "未发现失误，但完美跳跃的条件未被完全确认（见测量数据）。"
+
+#, python-brace-format
+msgid ""
+"The GPU (RIFE) was unavailable, so the video was slowed down on the CPU: "
+"{reason}"
+msgstr "GPU（RIFE）不可用，视频改用 CPU 慢放：{reason}"
+
+msgid "Arms over the head in the air (Tano/Rippon): a GOE bonus feature."
+msgstr "空中双手举过头顶（Tano/Rippon）：GOE 加分特征。"
+
+msgid "Arms over the head on the exit: a difficult exit."
+msgstr "滑出时双手举过头顶：高难度滑出。"
+
+#, python-brace-format
+msgid "Long confident exit: {seconds:.1f} s with the free leg extended."
+msgstr "长而稳定的滑出：{seconds:.1f} 秒，自由腿充分伸展。"
+
+#, python-brace-format
+msgid "Declared {declared}, performed {executed}."
+msgstr "申报 {declared}，完成 {executed}。"
+
+#, python-brace-format
+msgid "{deg}° of rotation is missing."
+msgstr "旋转缺少 {deg}°。"
+
+msgid "Left hand touched the ice."
+msgstr "左手触冰。"
+
+msgid "Right hand touched the ice."
+msgstr "右手触冰。"
+
+msgid "Landed on the left foot instead of the right."
+msgstr "用左脚而不是右脚落冰。"
+
+msgid "Landed on the right foot instead of the left."
+msgstr "用右脚而不是左脚落冰。"
+
+msgid "The free foot returned to the ice almost immediately."
+msgstr "自由脚几乎立刻回到冰面。"
+
+msgid ""
+"The skater fell after landing: the hips dropped to the ice or the body "
+"collapsed."
+msgstr "运动员落冰后摔倒：髋部落到冰面或身体失控。"
+
+msgid "Both hands on the ice"
+msgstr "双手扶冰"
+
+msgid "On landing the skater put both hands on the ice to avoid falling."
+msgstr "落冰时运动员双手撑冰以免摔倒。"
+
+msgid "Hand touch on the ice"
+msgstr "手触冰"
+
+msgid "A hand touched the ice on the exit: balance was lost."
+msgstr "滑出时一只手触冰，失去平衡。"
+
+msgid "Two-foot landing"
+msgstr "双脚落冰"
+
+msgid "The skater landed on both feet at once instead of one."
+msgstr "运动员同时用双脚落冰，而不是单脚。"
+
+msgid "Step out of landing"
+msgstr "落冰后踩冰（放下另一只脚）"
+
+msgid ""
+"After landing on one foot the skater put the free foot down: the exit was "
+"not held."
+msgstr "单脚落冰后运动员放下了自由脚，滑出未能保持。"
+
+msgid "Landing on the wrong foot"
+msgstr "用错脚落冰"
+
+msgid ""
+"The jump was landed on the foot opposite to the correct one for this "
+"rotation direction."
+msgstr "该跳跃落在与此旋转方向正确脚相反的脚上。"
+
+msgid "Unsteady landing"
+msgstr "落冰不稳"
+
+msgid ""
+"The jump counts, but the exit is not clean: straight knee, leaning body or "
+"short exit."
+msgstr "跳跃有效，但滑出不干净：膝盖僵直、身体倾斜或滑出太短。"
+
+msgid "Quarter short (q)"
+msgstr "差四分之一周 (q)"
+
+msgid ""
+"About 1/4 revolution is missing. The base value is kept, GOE is reduced."
+msgstr "缺少约 1/4 周。基础分保留，GOE 降低。"
+
+msgid "Under-rotated (<)"
+msgstr "周数不足 (<)"
+
+msgid ""
+"More than 1/4 but less than 1/2 revolution is missing. The base value is "
+"80%."
+msgstr "缺少超过 1/4 但不足 1/2 周。基础分为 80%。"
+
+msgid "Downgraded (<<)"
+msgstr "降组 (<<)"
+
+msgid ""
+"Half a revolution or more is missing. The jump is valued as the jump with "
+"one revolution less."
+msgstr "缺少半周或更多。该跳跃按少一周的跳跃计分。"
+
+msgid ""
+"The skater opened up in the air and did fewer revolutions than declared. The"
+" jump with the actual number of revolutions is counted."
+msgstr "运动员在空中打开了身体，完成的周数少于申报。按实际周数的跳跃计分。"
+
+msgid ""
+"No take-off was detected: the jump was abandoned on the entry (or the skater"
+" is not visible)."
+msgstr "未检测到起跳：跳跃在准备阶段放弃（或运动员不可见）。"
+
+#, python-brace-format
+msgid ""
+"The jump is {deficit_deg:.0f}° short: the landing happens before the "
+"rotation is complete."
+msgstr "跳跃缺少 {deficit_deg:.0f}°：在旋转完成前就落冰了。"
+
+msgid ""
+"Get into the rotation position right after take-off and hold it until the "
+"blade touches the ice."
+msgstr "起跳后立即进入旋转姿势，并保持到冰刀触冰。"
+
+#, python-brace-format
+msgid ""
+"Too little air time: {air_time_s:.2f} s while this jump needs about "
+"{needed_air_s:.2f} s."
+msgstr "腾空时间太短：{air_time_s:.2f} 秒，而该跳跃约需 {needed_air_s:.2f} 秒。"
+
+msgid "Push off harder (jump up, not forward); off-ice plyometric exercises."
+msgstr "更有力地起跳（向上跳，而不是向前）；冰下进行增强式弹跳训练。"
+
+#, python-brace-format
+msgid "Low rotation speed: {rotation_speed_rps:.1f} rev/s."
+msgstr "旋转速度低：{rotation_speed_rps:.1f} 周/秒。"
+
+msgid ""
+"Tighter rotation position: arms pulled to the chest, legs crossed and "
+"straight."
+msgstr "更紧的旋转姿势：双臂贴胸，双腿交叉伸直。"
+
+#, python-brace-format
+msgid ""
+"Late rotation position: arms pulled in only {tuck_delay_s:.2f} s after take-"
+"off."
+msgstr "收紧姿势太晚：起跳后 {tuck_delay_s:.2f} 秒才收臂。"
+
+msgid ""
+"Pull the arms to the chest at take-off: every lost tenth of a second means "
+"under-rotation."
+msgstr "起跳时就把双臂收到胸前：每损失十分之一秒就会周数不足。"
+
+#, python-brace-format
+msgid ""
+"Loose rotation position: arms far from the rotation axis (at least "
+"{tuck_width:.2f} of body height)."
+msgstr "旋转姿势松散：双臂离旋转轴太远（至少为身高的 {tuck_width:.2f}）。"
+
+msgid "Press the fists to the chest and the elbows to the body."
+msgstr "拳头贴紧胸部，肘部贴紧身体。"
+
+#, python-brace-format
+msgid ""
+"Opening too early: arms opened {early_open_s:.2f} s before touching the ice."
+msgstr "打开过早：触冰前 {early_open_s:.2f} 秒就张开了双臂。"
+
+msgid "Open up at the moment the blade touches the ice, not earlier."
+msgstr "在冰刀触冰的瞬间打开，不要更早。"
+
+#, python-brace-format
+msgid "Tilted axis in the air, up to {air_tilt_max_deg:.0f}°."
+msgstr "空中轴心倾斜，最大 {air_tilt_max_deg:.0f}°。"
+
+msgid ""
+"Even take-off without throwing the shoulders; exercises for a vertical axis "
+"(rotational jumps on the floor)."
+msgstr "起跳平稳，不要甩肩；练习垂直轴（地面旋转跳）。"
+
+#, python-brace-format
+msgid "The axis is already tilted at take-off: {takeoff_tilt_deg:.0f}°."
+msgstr "起跳时轴心已经倾斜：{takeoff_tilt_deg:.0f}°。"
+
+msgid ""
+"Practise the take-off: shoulders and hips over the take-off leg, eyes "
+"forward."
+msgstr "练习起跳：肩和髋在起跳腿正上方，目视前方。"
+
+#, python-brace-format
+msgid ""
+"The body leans {landing_tilt_deg:.0f}° on landing: the centre of mass is not"
+" over the skating leg."
+msgstr "落冰时身体倾斜 {landing_tilt_deg:.0f}°：重心不在支撑腿上方。"
+
+msgid ""
+"On the exit keep the back straight and the shoulders over the skating blade."
+msgstr "滑出时保持背部挺直，肩膀在支撑冰刀上方。"
+
+#, python-brace-format
+msgid "Landing on an almost straight leg: knee angle {landing_knee_deg:.0f}°."
+msgstr "几乎直腿落冰：膝关节角度 {landing_knee_deg:.0f}°。"
+
+msgid ""
+"Absorb the landing: bend the knee as the blade touches the ice (to about "
+"120–140°)."
+msgstr "缓冲：冰刀触冰时屈膝（约 120–140°）。"
+
+#, python-brace-format
+msgid "The exit was held for only {exit_hold_s:.2f} s."
+msgstr "滑出仅保持了 {exit_hold_s:.2f} 秒。"
+
+msgid "Hold the exit on one leg for at least 1–2 seconds."
+msgstr "单脚滑出至少保持 1–2 秒。"
+
+#, python-brace-format
+msgid ""
+"The free leg is not extended on the exit (extension {free_leg_deg:.0f}°)."
+msgstr "滑出时自由腿没有伸展（伸展 {free_leg_deg:.0f}°）。"
+
+msgid ""
+"Extend the free leg back and to the side: it is the counterweight that "
+"stabilises the exit."
+msgstr "将自由腿向后侧方伸展：它是稳定滑出的配重。"
+
+msgid "Severe under-rotation: landing on the toe pick or across the edge."
+msgstr "严重周数不足：用刀齿落冰或横着刃落冰。"
+
+msgid ""
+"Tilted axis in the air: on landing the centre of mass is not over the "
+"skating leg."
+msgstr "空中轴心倾斜：落冰时重心不在支撑腿上方。"
+
+msgid "Landing on a straight leg without absorbing the impact."
+msgstr "直腿落冰，没有缓冲冲击。"
+
+msgid "Practise the jump in a harness until the landing becomes stable."
+msgstr "在吊竿（保护带）上练习，直到落冰稳定。"
+
+msgid ""
+"Go back to the jump with one revolution less and secure a landing held for 3"
+" seconds."
+msgstr "回到少一周的跳跃，巩固保持 3 秒的滑出。"
+
+msgid ""
+"Off-ice: rotational jumps on the floor, freezing in the landing position."
+msgstr "冰下：地面旋转跳，定格在滑出姿势。"
+
+msgid "The upper body leans forward or backward on landing."
+msgstr "落冰时上身前倾或后仰。"
+
+msgid "Lack of rotation: the landing is \"finished\" with the upper body."
+msgstr "旋转不足：落冰时用上身“补转”。"
+
+msgid ""
+"Landing positions on one leg with arms to the side and a straight back (3–5 "
+"seconds each)."
+msgstr "单腿滑出姿势练习，双臂侧平举、背部挺直（每次 3–5 秒）。"
+
+msgid ""
+"Strengthen the core and ankles: planks, balance work on an unstable surface."
+msgstr "加强核心与踝关节：平板支撑、不稳定平面平衡训练。"
+
+msgid ""
+"The upper body leans on the exit; the shoulders are not over the skating "
+"leg."
+msgstr "滑出时上身倾斜，肩膀不在支撑腿上方。"
+
+msgid "The free leg is not extended back, so there is no counterweight."
+msgstr "自由腿没有向后伸展，缺少配重。"
+
+msgid ""
+"On the exit keep the shoulders over the skating blade and look forward."
+msgstr "滑出时肩膀保持在支撑冰刀上方，目视前方。"
+
+msgid ""
+"Right after touching the ice extend the free leg back and open the arms to "
+"the side."
+msgstr "触冰后立即将自由腿向后伸展，双臂向两侧打开。"
+
+msgid ""
+"The jump is not fully rotated in the air, so the second foot comes down to "
+"\"finish\" it on the ice."
+msgstr "跳跃在空中没有转够，所以另一只脚落下在冰上“补完”。"
+
+msgid "Fear of the landing, lack of confidence in balance."
+msgstr "害怕落冰，对平衡缺乏信心。"
+
+msgid ""
+"Finish the rotation in the air: tuck right after take-off and open only on "
+"the landing."
+msgstr "在空中完成旋转：起跳后立即收紧，只在落冰时打开。"
+
+msgid "Practise one-foot landings on the jump with one revolution less."
+msgstr "用少一周的跳跃练习单脚落冰。"
+
+msgid ""
+"No balance on the exit: the axis is tilted and the weight is not on the "
+"skating leg."
+msgstr "滑出没有平衡：轴心倾斜，重心不在支撑腿上。"
+
+msgid "Rotation continues after landing and nothing stops it."
+msgstr "落冰后旋转仍在继续，没有止住。"
+
+msgid ""
+"Check the rotation: open the arms and the free leg the moment the blade "
+"touches the ice."
+msgstr "止住旋转：冰刀触冰的瞬间打开双臂和自由腿。"
+
+msgid "Drill: jump, then exit into an arabesque or hold 3 seconds on one leg."
+msgstr "练习：跳跃后接燕式滑出，或单腿保持 3 秒。"
+
+msgid ""
+"Unstable axis in the air: the skater \"looks for\" the ice with the nearest "
+"foot."
+msgstr "空中轴心不稳：运动员用最近的脚“找”冰面。"
+
+msgid "Under-rotation: the landing leg does not get underneath in time."
+msgstr "周数不足：落冰腿来不及到达下方。"
+
+msgid ""
+"Keep the crossed-leg position in the air: landing leg straight below, free "
+"leg crossed over."
+msgstr "空中保持交叉腿姿势：落冰腿在下方伸直，自由腿交叉其上。"
+
+msgid ""
+"Off-ice: rotational jumps landing strictly on the right foot (for counter-"
+"clockwise rotation)."
+msgstr "冰下：旋转跳严格用右脚落地（逆时针旋转）。"
+
+msgid "Not enough knee bend and upper-body control on the exit."
+msgstr "滑出时屈膝和上身控制不足。"
+
+msgid ""
+"Bend the skating knee softly as the blade touches the ice and hold the exit "
+"for at least a second."
+msgstr "冰刀触冰时柔和地弯曲支撑膝，并保持滑出至少一秒。"
+
+msgid "Free leg extended back and to the side, arms open, back straight."
+msgstr "自由腿向后侧方伸展，双臂打开，背部挺直。"
+
+msgid "Opening up too early before the landing."
+msgstr "落冰前打开过早。"
+
+msgid "Open up after the blade touches the ice, not before."
+msgstr "冰刀触冰后再打开，不要提前。"
+
+msgid ""
+"Not enough height and rotation speed for the declared number of revolutions."
+msgstr "高度和旋转速度不足以完成申报的周数。"
+
+msgid "Push off harder and get into the rotation position faster."
+msgstr "更有力地起跳，更快进入旋转姿势。"
+
+msgid ""
+"Off-ice: rotational jumps fully rotated (a quarter more than required)."
+msgstr "冰下：完全转够的旋转跳（比要求多转四分之一）。"
+
+msgid ""
+"The jump is not technically ready: not enough height or rotation speed for "
+"the declared revolutions."
+msgstr "跳跃技术上尚未准备好：高度或旋转速度不足以完成申报周数。"
+
+msgid ""
+"Temporarily go back to the jump with one revolution less and make the "
+"rotation position automatic."
+msgstr "暂时回到少一周的跳跃，使旋转姿势形成自动化。"
+
+msgid "Work in a harness on the declared number of revolutions."
+msgstr "在吊竿上练习申报的周数。"
+
+msgid ""
+"Inaccurate take-off (edge/toe pick, timing): the skater felt the jump was "
+"not working and abandoned the rotation to avoid falling."
+msgstr "起跳不准确（刃/刀齿、时机）：运动员感觉跳跃不行，为避免摔倒而放弃旋转。"
+
+msgid "Not enough entry speed, or fear."
+msgstr "准备滑行速度不足，或心理恐惧。"
+
+msgid ""
+"Practise the entry and take-off separately: entry, take-off, jump with one "
+"revolution less and correct timing."
+msgstr "分开练习滑行准备和起跳：准备、起跳、以正确时机完成少一周的跳跃。"
+
+msgid ""
+"Stabilise the axis at take-off: shoulders level, do not throw the free leg "
+"or arm."
+msgstr "起跳时稳定轴心：双肩水平，不要甩自由腿或手臂。"
+
+msgid "Hesitant entry, edge failure at take-off."
+msgstr "准备犹豫，起跳时用刃失误。"
+
+msgid ""
+"Check the video: the skater must be fully visible, especially the feet."
+msgstr "检查视频：运动员必须完整可见，尤其是双脚。"
+
+msgid "Practise the entry until the take-off is confident."
+msgstr "反复练习准备滑行，直到起跳有把握。"
+
+msgid "Toe loop"
+msgstr "后外点冰跳"
+
+msgid "Salchow"
+msgstr "后内结环跳"
+
+msgid "Loop"
+msgstr "后外结环跳"
+
+msgid "Flip"
+msgstr "后内点冰跳"
+
+msgid "Lutz"
+msgstr "勾手跳"
+
+msgid "Axel"
+msgstr "阿克塞尔跳"
+
+msgid "Single"
+msgstr "一周"
+
+msgid "Double"
+msgstr "两周"
+
+msgid "Triple"
+msgstr "三周"
+
+msgid "Quad"
+msgstr "四周"
+
+#, python-format
+msgid "%(code)s — %(revolutions)s %(jump)s"
+msgstr "%(code)s — %(revolutions)s%(jump)s"
+
+msgid "Height above the ice (fraction of body height in frame)"
+msgstr "离冰高度（画面中身高的比例）"
+
+msgid "height"
+msgstr "高度"
+
+msgid "Body axis tilt from vertical, °"
+msgstr "身体轴心与垂直方向的夹角，°"
+
+msgid "degrees"
+msgstr "度"
+
+msgid "Rotation since take-off, revolutions"
+msgstr "起跳后的旋转，周"
+
+msgid "revolutions"
+msgstr "周"
+
+msgid "time, s (real time)"
+msgstr "时间，秒（实际时间）"
+
+msgid "hips"
+msgstr "髋部"
+
+msgid "left foot"
+msgstr "左脚"
+
+msgid "right foot"
+msgstr "右脚"
+
+msgid "s real time"
+msgstr "秒（实际时间）"
+
+msgid "s of video"
+msgstr "秒（视频）"
+
+msgid "phase"
+msgstr "阶段"
+
+msgid "Saved."
+msgstr "已保存。"
+
+msgid "The video is already being processed."
+msgstr "视频正在处理中。"
+
+msgid "Reprocessing started."
+msgstr "已开始重新处理。"
+
+#, python-format
+msgid "slow motion ×%(factor)s"
+msgstr "慢放 ×%(factor)s"
+
+#, python-format
+msgid "Check the parameters: %(errors)s"
+msgstr "请检查参数：%(errors)s"
+
+#, python-format
+msgid "“%(title)s” deleted together with its results."
+msgstr "“%(title)s”及其结果已删除。"
+
+#, python-format
+msgid "“%(title)s” uploaded, processing started."
+msgstr "“%(title)s”已上传，开始处理。"
+
+msgid "Error reference"
+msgstr "错误手册"
+
+msgid "Admin"
+msgstr "管理后台"
+
+msgid "Language"
+msgstr "语言"
+
+#, python-format
+msgid ""
+"Language chosen automatically for your location (%(country)s). You can "
+"change it at the top of the page."
+msgstr "已根据您的位置（%(country)s）自动选择语言。您可以在页面顶部更改。"
+
+msgid ""
+"Which errors model 2 recognises and how they affect the score (GOE: 1 step ="
+" 10% of the base value). Check the values against the current ISU "
+"communications."
+msgstr "模型 2 能识别哪些错误，以及它们如何影响得分（GOE：1 级 = 基础分的 10%）。请对照现行 ISU 公告核对数值。"
+
+msgid "Typical causes"
+msgstr "常见原因"
+
+msgid "Advice"
+msgstr "建议"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid ""
+"The original video, slow-motion versions, keypoints, charts and protocol "
+"will be deleted. This cannot be undone."
+msgstr "将删除原始视频、慢放版本、关键点、图表和记录表。此操作无法撤销。"
+
+msgid "Delete permanently"
+msgstr "永久删除"
+
+msgid "Cancel"
+msgstr "取消"
+
+#, python-format
+msgid "Delete “%(title)s”?"
+msgstr "删除“%(title)s”？"
+
+msgid "analysis"
+msgstr "分析"
+
+msgid "declared"
+msgstr "申报"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Processing…"
+msgstr "处理中…"
+
+msgid ""
+"RIFE on the GPU slows the video down → model 1 finds the pose → model 2 "
+"assesses the jump → Matplotlib draws the skeleton. The page will refresh by "
+"itself."
+msgstr "GPU 上的 RIFE 慢放视频 → 模型 1 识别姿态 → 模型 2 评估跳跃 → Matplotlib 绘制骨架。页面会自动刷新。"
+
+msgid "Video source"
+msgstr "视频来源"
+
+msgid "With skeleton"
+msgstr "带骨架"
+
+msgid "Slow motion"
+msgstr "慢放"
+
+msgid "Original"
+msgstr "原始"
+
+msgid "Real-time scale: red marks are errors"
+msgstr "实际时间轴：红色标记为错误"
+
+msgid "Previous frame"
+msgstr "上一帧"
+
+msgid "frame"
+msgstr "帧"
+
+msgid "Next frame"
+msgstr "下一帧"
+
+msgid "left side"
+msgstr "左侧"
+
+msgid "right side"
+msgstr "右侧"
+
+msgid "hip trajectory"
+msgstr "髋部轨迹"
+
+msgid "red frame: error"
+msgstr "红框：错误"
+
+msgid "Reprocess with other parameters"
+msgstr "用其他参数重新处理"
+
+msgid "Start"
+msgstr "开始"
+
+msgid "Protocol"
+msgstr "记录表"
+
+msgid "Element"
+msgstr "动作"
+
+msgid "Info"
+msgstr "信息"
+
+msgid "Report"
+msgstr "报告"
+
+msgid "Strengths / difficult features"
+msgstr "亮点 / 难度特征"
+
+msgid "Needs checking"
+msgstr "需要检查"
+
+msgid "Errors and advice"
+msgstr "错误与建议"
+
+msgid "model confidence"
+msgstr "模型可信度"
+
+msgid "Show in slow motion"
+msgstr "慢放查看"
+
+msgid "Low model confidence: GOE was not reduced, please check manually."
+msgstr "模型可信度低：未降低 GOE，请人工检查。"
+
+msgid "Why it happened"
+msgstr "为什么会这样"
+
+msgid "What to do to make it perfect"
+msgstr "怎样做到完美"
+
+msgid "Charts (Matplotlib)"
+msgstr "图表（Matplotlib）"
+
+msgid "Charts: height above the ice, axis tilt and rotation over time"
+msgstr "图表：离冰高度、轴心倾斜和旋转随时间变化"
+
+msgid "Skater not specified"
+msgstr "未填写运动员"
+
+#, python-format
+msgid "Slowed down with: %(engine)s"
+msgstr "慢放引擎：%(engine)s"
+
+#, python-format
+msgid "Models: pose — %(pose)s, assessment — %(assessor)s."
+msgstr "模型：姿态 — %(pose)s，评估 — %(assessor)s。"
+
+msgid "Edit description"
+msgstr "编辑描述"
+
+msgid ""
+"To change the jump or the slow-motion settings, use “Reprocess” on the "
+"analysis page."
+msgstr "如需更改跳跃或慢放设置，请在分析页面使用“重新处理”。"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Upload a video"
+msgstr "上传视频"
+
+msgid ""
+"One jump per video. The skater must be fully visible, including the skates."
+msgstr "每个视频一个跳跃。运动员必须完整可见，包括冰鞋。"
+
+msgid "Upload and analyse"
+msgstr "上传并分析"
+
+msgid "Uploading the file… do not close the page."
+msgstr "正在上传文件……请勿关闭页面。"
+
+msgid "My videos"
+msgstr "我的视频"
+
+msgid "Title or skater"
+msgstr "标题或运动员"
+
+msgid "All statuses"
+msgstr "全部状态"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "no thumbnail"
+msgstr "无缩略图"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "No videos yet: upload the first one on the left."
+msgstr "还没有视频：请在左侧上传第一个。"
+
+#, python-format
+msgid "<strong>%(total)s</strong> of %(bv)s · errors: %(n)s"
+msgstr "<strong>%(total)s</strong> / %(bv)s · 错误：%(n)s"
+
+msgid "Recognise automatically"
+msgstr "自动识别"
+
+msgid "Declared jump (optional)"
+msgstr "申报跳跃（可选）"
+
+msgid "Recognised"
+msgstr "识别结果"
+
+msgid ""
+"Leave empty to let the model recognise the jump from the entry and take-off."
+" If filled in, the declared and recognised jumps are compared."
+msgstr "留空则由模型根据滑行准备和起跳识别跳跃。如果填写，将比较申报与识别出的跳跃。"
+
+msgid "No jump in the video"
+msgstr "视频中没有跳跃"
+
+msgid ""
+"No jump was found in the video. Other elements are listed below with their "
+"times, without assessment."
+msgstr "视频中未发现跳跃。其他动作列在下方，仅标注时间，不作评价。"
+
+msgid "toe jump"
+msgstr "点冰跳"
+
+msgid "edge jump"
+msgstr "刃跳"
+
+msgid ""
+"Forward take-off (the skater travels face-first): only the Axel starts "
+"forward."
+msgstr "向前起跳（运动员面朝滑行方向）：只有阿克塞尔跳是向前起跳。"
+
+msgid "Toe-pick assisted take-off with the left foot: a toe jump."
+msgstr "左脚点冰起跳：点冰跳。"
+
+msgid "Toe-pick assisted take-off with the right foot: a toe jump."
+msgstr "右脚点冰起跳：点冰跳。"
+
+msgid ""
+"Take-off from the edge of the left foot without a toe pick: an edge jump."
+msgstr "左脚冰刃起跳，无点冰：刃跳。"
+
+msgid ""
+"Take-off from the edge of the right foot without a toe pick: an edge jump."
+msgstr "右脚冰刃起跳，无点冰：刃跳。"
+
+#, python-brace-format
+msgid ""
+"Entry with a turn just before the take-off ({deg}°): typical of the Flip."
+msgstr "起跳前有转体进入（{deg}°）：后内点冰跳（Flip）的特征。"
+
+msgid ""
+"Long backward glide into the take-off without a turn: typical of the Lutz."
+msgstr "无转体的长距离后滑进入：勾手跳（Lutz）的特征。"
+
+msgid ""
+"Flip and Lutz differ by the take-off edge (inside or outside), which is hard"
+" to see in 2D video, so they are told apart by the entry. Check manually."
+msgstr "Flip 与 Lutz 的区别在于起跳用刃（内刃或外刃），在 2D 视频中很难看清，因此根据进入方式区分。请人工检查。"
+
+#, python-brace-format
+msgid "Rotation measured in the air: {rev:.2f} revolutions."
+msgstr "空中测得的旋转：{rev:.2f} 周。"
+
+#, python-brace-format
+msgid ""
+"The jump type was recognised with low confidence ({confidence}%). Check it "
+"manually or declare the jump when uploading."
+msgstr "跳跃类型识别可信度较低（{confidence}%）。请人工检查或在上传时填写申报跳跃。"
+
+#, python-brace-format
+msgid ""
+"The jump type could not be recognised reliably ({confidence}%), so the "
+"declared {declared} is used."
+msgstr "无法可靠识别跳跃类型（{confidence}%），因此使用申报的 {declared}。"
+
+#, python-brace-format
+msgid ""
+"Declared {declared}, but the entry and take-off look like {recognized}. The "
+"recognised jump is scored."
+msgstr "申报为 {declared}，但滑行准备和起跳看起来像 {recognized}。按识别出的跳跃计分。"
+
+msgid ""
+"The jump was not declared: a jump short by half a revolution or more cannot "
+"be told apart from a clean jump with one revolution less."
+msgstr "未申报跳跃：缺少半周或以上的跳跃无法与少一周的干净跳跃区分。"
+
+msgid ""
+"The number of revolutions was estimated from the air time because the "
+"rotation could not be measured."
+msgstr "由于无法测量旋转，周数根据腾空时间估算。"
+
+msgid "Spin"
+msgstr "旋转"
+
+msgid "Step / choreographic sequence"
+msgstr "步法 / 编排步法"
+
+msgid "Spread eagle"
+msgstr "大一字"
+
+msgid "Ina Bauer"
+msgstr "鲍步"
+
+#, python-format
+msgid "%(jump)s: %(rev)s rev."
+msgstr "%(jump)s：%(rev)s 周"
+
+msgid "jump recognised automatically"
+msgstr "自动识别跳跃"
+
+msgid "There is no jump in the video, so there is nothing to score."
+msgstr "视频中没有跳跃，无需评分。"
+
+msgid "attempted"
+msgstr "尝试"
+
+msgid "Jump recognition"
+msgstr "跳跃识别"
+
+msgid "confidence"
+msgstr "可信度"
+
+msgid "Other elements (not judged)"
+msgstr "其他动作（不评价）"
+
+msgid ""
+"Spins, sequences and moves like the spread eagle or Ina Bauer are only "
+"marked by time, without assessment."
+msgstr "旋转、步法以及大一字、鲍步等动作只标注时间，不作评价。"
+
+msgid "Show"
+msgstr "查看"
+
+#, python-format
+msgid ""
+"Base value of the recognised %(jump)s: %(bv)s. GOE: 1 step = 10%% of the "
+"base value."
+msgstr "识别出的 %(jump)s 基础分：%(bv)s。GOE：1 级 = 基础分的 10%%。"
+
+#, python-format
+msgid "Declared: %(declared)s"
+msgstr "申报：%(declared)s"
+
+#, python-format
+msgid "from %(start)s to %(end)s s"
+msgstr "%(start)s 至 %(end)s 秒"
+
+msgid "Successful attempts of the same skater are used for comparison."
+msgstr "比较时使用同一运动员的成功尝试。"
+
+#, python-format
+msgid ""
+"The video is %(duration)s s long; at most %(max)s s is allowed. Trim it to "
+"one jump (from the last entry steps to the end of the exit)."
+msgstr "视频时长 %(duration)s 秒，最长允许 %(max)s 秒。请剪成一个跳跃（从最后几步滑行准备到滑出结束）。"
+
+msgid "Name"
+msgstr "姓名"
+
+msgid "Skaters"
+msgstr "运动员"
+
+msgid "Take-off (manual), s"
+msgstr "起跳（手动），秒"
+
+msgid "Reason"
+msgstr "原因"
+
+msgid "Observation mark"
+msgstr "观察标记"
+
+msgid "Observation marks"
+msgstr "观察标记"
+
+msgid "Author"
+msgstr "作者"
+
+msgid "Text"
+msgstr "内容"
+
+msgid "Moment, s"
+msgstr "时刻，秒"
+
+msgid "Main tip for the next attempt"
+msgstr "下一次尝试的主要建议"
+
+msgid "Note"
+msgstr "笔记"
+
+msgid "Detect automatically"
+msgstr "自动识别"
+
+msgid "Evaluated"
+msgstr "已评估"
+
+msgid "Poorly visible"
+msgstr "看不清"
+
+msgid "Not evaluated"
+msgstr "未评估"
+
+msgid "Entry"
+msgstr "滑行准备"
+
+msgid "Take-off"
+msgstr "起跳"
+
+msgid "Rotation position"
+msgstr "收紧姿势"
+
+msgid "Landing"
+msgstr "落冰"
+
+msgid "Exit"
+msgstr "滑出"
+
+msgid "No data"
+msgstr "无数据"
+
+#, python-format
+msgid "%(sec)s s"
+msgstr "%(sec)s 秒"
+
+#, python-format
+msgid "Poorly visible: %(reason)s."
+msgstr "看不清：%(reason)s。"
+
+msgid "Coach recommendation"
+msgstr "教练建议"
+
+#, python-format
+msgid "%(problem)s. Next time check: %(check)s"
+msgstr "%(problem)s。下次请检查：%(check)s"
+
+msgid "fall"
+msgstr "摔倒"
+
+msgid "hand on the ice"
+msgstr "手扶冰"
+
+msgid "free foot on the ice"
+msgstr "自由脚触冰"
+
+msgid "clean exit"
+msgstr "干净的滑出"
+
+msgid "Knee angle at the deepest point of the knee bend"
+msgstr "屈膝最低点的膝关节角度"
+
+msgid "Time from take-off to the rotation position"
+msgstr "从起跳到收紧姿势的时间"
+
+msgid "Exit result"
+msgstr "滑出结果"
+
+#, python-format
+msgid "%(sec)s s (%(frames)s frames)"
+msgstr "%(sec)s 秒（%(frames)s 帧）"
+
+#, python-format
+msgid "Not evaluated: %(reason)s."
+msgstr "未评估：%(reason)s。"
+
+#, python-format
+msgid "held on one foot for %(sec)s s"
+msgstr "单脚滑出 %(sec)s 秒"
+
+msgid "no reason given"
+msgstr "未注明原因"
+
+#, python-format
+msgid "%(problem)s — in %(k)s of %(n)s evaluated attempts"
+msgstr "%(problem)s — 在 %(n)s 次已评估尝试中出现 %(k)s 次"
+
+msgid "no data for this attempt"
+msgstr "本次尝试没有数据"
+
+#, python-format
+msgid ""
+"In this attempt: %(value)s; in the selected successful attempt: %(ref)s."
+msgstr "本次尝试：%(value)s；所选成功尝试：%(ref)s。"
+
+#, python-format
+msgid "In this attempt: %(value)s; in successful attempts (%(n)s): %(ref)s."
+msgstr "本次尝试：%(value)s；成功尝试（%(n)s 次）：%(ref)s。"
+
+msgid "Marked manually."
+msgstr "手动标记。"
+
+#, python-format
+msgid "Measured: %(value)s."
+msgstr "测量值：%(value)s。"
+
+msgid "Comparison with successful attempts of this skater"
+msgstr "与该运动员成功尝试的比较"
+
+msgid "Automatic, from the pose"
+msgstr "自动，根据姿态"
+
+msgid "Manual mark"
+msgstr "手动标记"
+
+msgid "the leg or arm is hidden by the body or not found by the model"
+msgstr "腿或手臂被身体遮挡或模型未找到"
+
+msgid "cannot be measured from the pose: the blade must be clearly visible"
+msgstr "无法根据姿态测量：必须清楚看到冰刀"
+
+msgid "no successful attempts of this skater on this jump to compare with"
+msgstr "该运动员在这个跳跃上没有可比较的成功尝试"
+
+msgid ""
+"The air time is shorter than in successful attempts: review the entry and "
+"the take-off first."
+msgstr "腾空时间比成功尝试短：请先检查滑行准备和起跳。"
+
+msgid ""
+"The air time is close to successful attempts, but the rotation position "
+"comes later: check the transition from the take-off to the rotation."
+msgstr "腾空时间与成功尝试接近，但收紧姿势出现得更晚：请检查从起跳到旋转的过渡。"
+
+msgid "Knee bend before take-off"
+msgstr "起跳前的屈膝"
+
+msgid "Shallower knee bend than usual"
+msgstr "屈膝比平时浅"
+
+msgid "The lowest point of the knee bend on the entry and how deep it is."
+msgstr "滑行准备时屈膝的最低点及其深度。"
+
+msgid "Time at the bottom of the knee bend"
+msgstr "屈膝最低点的停留时间"
+
+msgid "Stayed longer at the bottom of the knee bend"
+msgstr "在屈膝最低点停留更久"
+
+msgid "Whether the skater pauses at the lowest point before pushing off."
+msgstr "运动员在蹬冰前是否在最低点停顿。"
+
+msgid "Leg extension at take-off"
+msgstr "起跳时腿的伸展"
+
+msgid "The leg was not extended by the take-off"
+msgstr "起跳时腿没有伸直"
+
+msgid "Whether the skating leg is fully extended at the moment of take-off."
+msgstr "起跳瞬间支撑腿是否完全伸直。"
+
+msgid "Axis at take-off"
+msgstr "起跳时的轴心"
+
+msgid "The axis is tilted already at take-off"
+msgstr "起跳时轴心已经倾斜"
+
+msgid ""
+"Shoulders and hips over the take-off leg in the last frames on the ice."
+msgstr "冰上最后几帧中肩和髋是否在起跳腿上方。"
+
+msgid "Take-off edge"
+msgstr "起跳用刃"
+
+msgid "Wrong take-off edge"
+msgstr "起跳用刃错误"
+
+msgid ""
+"The blade edge right before the take-off, when the blade is clearly visible."
+msgstr "起跳前一刻冰刀清晰可见时的用刃。"
+
+msgid "Shorter air time"
+msgstr "腾空时间更短"
+
+msgid "The entry and the take-off: speed, knee bend and push-off."
+msgstr "滑行准备和起跳：速度、屈膝和蹬冰。"
+
+msgid "The rotation position started later"
+msgstr "收紧姿势开始得更晚"
+
+msgid ""
+"The moment when the arms and legs start to come together after the take-off."
+msgstr "起跳后手臂和腿开始收拢的时刻。"
+
+msgid "Holding the rotation position"
+msgstr "保持收紧姿势"
+
+msgid "The rotation position was not held"
+msgstr "没有保持收紧姿势"
+
+msgid "Whether the arms and legs stay together during the whole rotation."
+msgstr "整个旋转过程中手臂和腿是否保持收拢。"
+
+msgid "Opening before landing"
+msgstr "落冰前打开"
+
+msgid "Opened up earlier before landing"
+msgstr "落冰前打开得更早"
+
+msgid "When the arms and the free leg start to open before the landing."
+msgstr "落冰前手臂和自由腿何时开始打开。"
+
+msgid "Axis in the air"
+msgstr "空中的轴心"
+
+msgid "The axis tilted in the air"
+msgstr "空中轴心倾斜"
+
+msgid ""
+"Which movement of the arms, legs or upper body comes right before the tilt."
+msgstr "倾斜之前手臂、腿或上身的哪个动作在先。"
+
+msgid "Rotation completed on landing"
+msgstr "落冰时完成旋转"
+
+msgid "The rotation was not completed on landing"
+msgstr "落冰时旋转未完成"
+
+msgid "The blade direction at the first contact with the ice."
+msgstr "冰刀第一次接触冰面时的方向。"
+
+msgid "Turning on the ice after the contact"
+msgstr "触冰后在冰上补转"
+
+msgid "The blade was still turning at the first contact"
+msgstr "第一次触冰时冰刀仍在转动"
+
+msgid "Whether the rotation is finished before the blade touches the ice."
+msgstr "冰刀触冰前旋转是否已经完成。"
+
+msgid "Knee bend on landing"
+msgstr "落冰时的屈膝"
+
+msgid "Landing on an almost straight leg"
+msgstr "几乎直腿落冰"
+
+msgid "How the knee bends right after the blade touches the ice."
+msgstr "冰刀触冰后膝盖如何弯曲。"
+
+msgid "Which foot touches the ice first and holds the exit."
+msgstr "哪只脚先触冰并保持滑出。"
+
+msgid "Landing edge"
+msgstr "落冰用刃"
+
+msgid "Wrong landing edge"
+msgstr "落冰用刃错误"
+
+msgid "The blade edge at the first contact with the ice."
+msgstr "第一次触冰时冰刀的用刃。"
+
+msgid "Free foot on the exit"
+msgstr "滑出时的自由脚"
+
+msgid "The free foot touched the ice on the exit"
+msgstr "滑出时自由脚触冰"
+
+msgid "Balance over the skating leg right after landing."
+msgstr "落冰后支撑腿上方的平衡。"
+
+msgid "Hands on the exit"
+msgstr "滑出时的手"
+
+msgid "A hand touched the ice on the exit"
+msgstr "滑出时手触冰"
+
+msgid "Where the upper body is relative to the skating leg on the exit."
+msgstr "滑出时上身相对于支撑腿的位置。"
+
+msgid "Exit without a fall"
+msgstr "无摔倒的滑出"
+
+msgid "The first contact with the ice and the position of the upper body."
+msgstr "第一次触冰与上身的位置。"
+
+msgid "Holding the exit"
+msgstr "保持滑出"
+
+msgid "The exit was not held"
+msgstr "没有保持滑出"
+
+msgid "Whether the exit arc is held on one foot with the free leg extended."
+msgstr "是否以伸直的自由腿单脚保持滑出弧线。"
+
+msgid "source frame"
+msgstr "原视频帧"
+
+msgid "Mark"
+msgstr "标记"
+
+msgid "State"
+msgstr "状态"
+
+msgid "Is there a problem? (for “Evaluated”)"
+msgstr "是否有问题？（用于“已评估”）"
+
+msgid "as determined automatically"
+msgstr "按自动判断"
+
+msgid "yes"
+msgstr "是"
+
+msgid "no"
+msgstr "否"
+
+msgid "Reason (optional)"
+msgstr "原因（可选）"
+
+msgid "e.g. the blade is hidden by the other leg"
+msgstr "例如：冰刀被另一条腿挡住"
+
+msgid "Bind to the current video moment"
+msgstr "绑定到视频当前时刻"
+
+msgid "Reset manual mark"
+msgstr "清除手动标记"
+
+msgid "Compare attempts"
+msgstr "比较尝试"
+
+msgid "Second attempt"
+msgstr "第二次尝试"
+
+msgid "Choose from the history…"
+msgstr "从历史中选择…"
+
+msgid "Same skater, same jump and revolutions"
+msgstr "同一运动员，相同跳跃和周数"
+
+msgid "Same skater, other jumps"
+msgstr "同一运动员，其他跳跃"
+
+msgid "Other skaters"
+msgstr "其他运动员"
+
+msgid "Current attempt"
+msgstr "当前尝试"
+
+msgid "Selected attempt"
+msgstr "所选尝试"
+
+msgid "manual mark"
+msgstr "手动标记"
+
+msgid "from the analysis"
+msgstr "来自分析"
+
+msgid "Take-off is not marked."
+msgstr "未标记起跳。"
+
+msgid "Stop the video at the first frame where both skates are in the air"
+msgstr "将视频停在两只冰鞋都离冰的第一帧"
+
+msgid "Mark take-off"
+msgstr "标记起跳"
+
+msgid "Choose the second attempt above."
+msgstr "请在上方选择第二次尝试。"
+
+msgid "Sync by take-off"
+msgstr "按起跳同步"
+
+msgid ""
+"0.00 s is the first frame where both skates are in the air. At +0.10 s each "
+"video shows the moment 0.10 s after its own take-off (time of each original "
+"video, so different frame rates are fine)."
+msgstr ""
+"0.00 秒是两只冰鞋都离冰的第一帧。在 +0.10 秒时，每个视频显示其自身起跳后 0.10 秒的时刻（按各原视频的时间，因此帧率不同也没问题）。"
+
+msgid ""
+"Take-off is not marked in one of the videos: sync is off, both videos can be"
+" watched separately. Pause a video at the take-off and press “Mark take-"
+"off”."
+msgstr "其中一个视频未标记起跳：同步已关闭，两个视频可以分别观看。请将视频停在起跳处并点击“标记起跳”。"
+
+msgid "Play"
+msgstr "播放"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "To take-off"
+msgstr "到起跳"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Time relative to take-off"
+msgstr "相对起跳的时间"
+
+msgid "Measurements"
+msgstr "指标"
+
+msgid ""
+"Delays are compared in seconds; frames are shown only when both videos have "
+"the same frame rate."
+msgstr "延迟按秒比较；只有两个视频帧率相同时才显示帧数。"
+
+msgid ""
+"Processing was interrupted (the server was restarted). Use “Reprocess” below"
+" to start it again."
+msgstr "处理被中断（服务器已重启）。请使用下方的“重新处理”再次开始。"
+
+msgid "Jump phases"
+msgstr "跳跃阶段"
+
+msgid "Watch the whole jump at the real speed first"
+msgstr "先以真实速度完整观看跳跃"
+
+msgid "Normal speed"
+msgstr "正常速度"
+
+msgid "Jump analysis"
+msgstr "跳跃分析"
+
+msgid "Analysis"
+msgstr "分析"
+
+msgid "History"
+msgstr "历史"
+
+msgid "Show moment"
+msgstr "查看时刻"
+
+msgid "Compare with"
+msgstr "比较对象"
+
+msgid "all successful attempts of this skater"
+msgstr "该运动员的所有成功尝试"
+
+msgid "No successful attempts of this skater on this jump yet."
+msgstr "该运动员在这个跳跃上还没有成功尝试。"
+
+msgid "What to check"
+msgstr "需要检查"
+
+msgid ""
+"The skater is not specified, so only this attempt is shown. Set the skater "
+"in “Edit”."
+msgstr "未填写运动员，因此只显示本次尝试。请在“编辑”中填写运动员。"
+
+msgid "Jump"
+msgstr "跳跃"
+
+msgid "All jumps"
+msgstr "全部跳跃"
+
+msgid "Revolutions"
+msgstr "周数"
+
+msgid "Any revolutions"
+msgstr "任意周数"
+
+msgid "What repeats"
+msgstr "重复出现的问题"
+
+msgid "Show all attempts"
+msgstr "显示全部尝试"
+
+msgid "No observation repeats in several comparable attempts."
+msgstr "没有在多次可比尝试中重复出现的观察。"
+
+msgid ""
+"Too little data for a conclusion about repeating errors: the observations of"
+" each attempt are shown below."
+msgstr "数据太少，无法判断是否为重复错误：下面显示每次尝试的观察。"
+
+msgid "jump not determined"
+msgstr "跳跃未确定"
+
+msgid "this attempt"
+msgstr "本次尝试"
+
+msgid "Open analysis"
+msgstr "打开分析"
+
+msgid "Compare with current"
+msgstr "与当前比较"
+
+msgid "No attempts match the filter."
+msgstr "没有符合筛选条件的尝试。"
+
+msgid "Add note"
+msgstr "添加笔记"
+
+msgid "Coach note"
+msgstr "教练笔记"
+
+msgid "main tip"
+msgstr "主要建议"
+
+msgid "Delete the note?"
+msgstr "删除这条笔记？"
+
+msgid "No notes yet."
+msgstr "还没有笔记。"
+
+#, python-format
+msgid "Without remarks: %(n)s"
+msgstr "无问题：%(n)s"
+
+#, python-format
+msgid "planned revolutions: %(n)s"
+msgstr "计划周数：%(n)s"
+
+#, python-format
+msgid "Evaluated: %(e)s, poorly visible: %(p)s"
+msgstr "已评估：%(e)s，看不清：%(p)s"
+
+msgid "No errors: the jump was performed perfectly."
+msgstr "没有错误：跳跃完成得非常完美。"
+
+msgid ""
+"Neural network trained on SkatingVerse competition videos: {jump} (type {p}%"
+" sure)."
+msgstr "基于 SkatingVerse 比赛视频训练的神经网络：{jump}（跳跃类型置信度 {p}%）。"
+
+msgid "Number of revolutions by the neural network: {rev} ({p}% sure)."
+msgstr "神经网络判断的周数：{rev}（置信度 {p}%）。"
+
+msgid ""
+"The entry and take-off rules point to {kind}: check the jump type manually."
+msgstr "根据进入和起跳规则判断为 {kind}：请手动核对跳跃类型。"
+
+msgid ""
+"The neural network does not see a jump here ({p}% sure): check the video "
+"manually."
+msgstr "神经网络认为这里没有跳跃（置信度 {p}%）：请手动检查视频。"
+
+msgid "Analysis results attached"
+msgstr "已附上分析结果"
+
+msgid ""
+"No connection to the server. Your message is kept: try sending it again."
+msgstr "无法连接服务器。你的消息已保留，请再次发送。"
+
+msgid "Start a new conversation? The current one will be cleared."
+msgstr "开始新的对话吗？当前对话将被清除。"
+
+msgid "Hi! What would you like to ask today?"
+msgstr "你好！今天想问点什么？"
+
+msgid "The assistant is not set up yet: the server has no AI API key."
+msgstr "助手尚未配置：服务器上没有 AI 的 API 密钥。"
+
+msgid "The reply did not arrive. Your message is kept: try sending it again."
+msgstr "回复未能加载。你的消息已保留，请再次发送。"
+
+msgid "The assistant cannot answer this message. Try rephrasing it."
+msgstr "助手无法回答这条消息。请换个说法试试。"
+
+msgid "The message is too long."
+msgstr "消息太长了。"
+
+msgid "Write a message first."
+msgstr "请先写一条消息。"
+
+msgid "Too many messages at once. Wait a couple of seconds and send again."
+msgstr "消息发送太频繁。请等几秒再发送。"
+
+msgid "Assistant"
+msgstr "助手"
+
+msgid "Tony, your assistant"
+msgstr "托尼，你的助手"
+
+msgid "AI can be wrong. Check technique advice with your coach."
+msgstr "AI 可能会出错。技术建议请和教练确认。"
+
+msgid "New conversation"
+msgstr "新对话"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "The assistant is typing…"
+msgstr "助手正在输入…"
+
+msgid "Send again"
+msgstr "重新发送"
+
+msgid "Your message"
+msgstr "你的消息"
+
+msgid "Write a question or tell me what is bothering you…"
+msgstr "写下你的问题，或说说你在担心什么…"
+
+msgid ""
+"Attach this jump's analysis results (numbers only, the video stays on the "
+"site)"
+msgstr "附上这次跳跃的分析结果（仅数字，视频留在网站上）"
+
+msgid "Send"
+msgstr "发送"
+
+#~ msgid "Extra browser speed:"
+#~ msgstr "浏览器额外速度："
+
+#~ msgid "The protocol will appear after the analysis."
+#~ msgstr "分析完成后将显示记录表。"
+
+#~ msgid "“Show in slow motion” jumps to the error and loops that fragment"
+#~ msgstr "“慢放查看”会跳转到错误处并循环播放该片段"
+
+#~ msgid "No errors found."
+#~ msgstr "未发现错误。"
+
+#~ msgid "Declared jump"
+#~ msgstr "申报跳跃"
+
+#~ msgid ""
+#~ "For now the jump type is entered by the user; later model 2 will detect it."
+#~ msgstr "目前跳跃类型由用户填写，之后将由模型 2 自动识别。"
+
+#, python-format
+#~ msgid "declared: %(rev)s rev."
+#~ msgstr "申报：%(rev)s 周"
+
+#, python-format
+#~ msgid ""
+#~ "Base value of the declared %(jump)s: %(bv)s. GOE: 1 step = 10%% of the base "
+#~ "value."
+#~ msgstr "申报的 %(jump)s 基础分：%(bv)s。GOE：1 级 = 基础分的 10%%。"

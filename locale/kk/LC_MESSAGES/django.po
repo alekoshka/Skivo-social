@@ -1,0 +1,1960 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FigureJumpAnalyzer\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+#, python-format
+msgid "The file is larger than %(limit)s MB."
+msgstr "Файл %(limit)s МБ-тан үлкен."
+
+msgid "Title"
+msgstr "Атауы"
+
+msgid "Skater"
+msgstr "Спортшы"
+
+msgid "Rotation direction"
+msgstr "Айналу бағыты"
+
+msgid "Notes"
+msgstr "Жазбалар"
+
+msgid "Original video"
+msgstr "Бастапқы бейне"
+
+msgid "Slow-down factor"
+msgstr "Неше есе баяулату"
+
+msgid "Slow-motion method"
+msgstr "Баяулату тәсілі"
+
+msgid "Engine actually used"
+msgstr "Қолданылған қозғалтқыш"
+
+msgid "Slow-motion video"
+msgstr "Баяулатылған бейне"
+
+msgid "Slow motion + skeleton"
+msgstr "Баяулатылған + қаңқа"
+
+msgid "Thumbnail"
+msgstr "Алдын ала қарау"
+
+msgid "Keypoints (npz)"
+msgstr "Негізгі нүктелер (npz)"
+
+msgid "Duration, s"
+msgstr "Ұзақтығы, с"
+
+msgid "Status"
+msgstr "Күйі"
+
+msgid "Progress, %"
+msgstr "Барысы, %"
+
+msgid "Uploaded"
+msgstr "Жүктелді"
+
+msgid "Video"
+msgstr "Бейне"
+
+msgid "Videos"
+msgstr "Бейнелер"
+
+msgid "Declared"
+msgstr "Мәлімделді"
+
+msgid "Performed"
+msgstr "Орындалды"
+
+msgid "Marks (q, <, <<, F)"
+msgstr "Белгілер (q, <, <<, F)"
+
+msgid "Base value"
+msgstr "Базалық құн"
+
+msgid "Deductions"
+msgstr "Шегерімдер"
+
+msgid "Score"
+msgstr "Ұпай"
+
+msgid "Strengths (codes)"
+msgstr "Күшті жақтары (кодтар)"
+
+msgid "Warnings (codes)"
+msgstr "Ескертулер (кодтар)"
+
+msgid "Model versions"
+msgstr "Модель нұсқалары"
+
+msgid "Jump report"
+msgstr "Секіріс туралы есеп"
+
+msgid "Jump reports"
+msgstr "Секірістер туралы есептер"
+
+msgid "Error"
+msgstr "Қате"
+
+msgid "Errors"
+msgstr "Қателер"
+
+msgid "Slowing down (RIFE, GPU)"
+msgstr "Баяулату (RIFE, GPU)"
+
+msgid "Detecting pose (model 1)"
+msgstr "Позаны анықтау (№1 модель)"
+
+msgid "Analysing the jump (model 2)"
+msgstr "Секірісті талдау (№2 модель)"
+
+msgid "Drawing the skeleton"
+msgstr "Қаңқаны салу"
+
+msgid "Done"
+msgstr "Дайын"
+
+msgid "Processing error"
+msgstr "Өңдеу қатесі"
+
+msgid "RIFE neural network on GPU (smoothest)"
+msgstr "GPU-дағы RIFE нейрожелісі (ең бірқалыпты)"
+
+msgid "CPU: motion interpolation (slow)"
+msgstr "CPU: қозғалыс интерполяциясы (баяу)"
+
+msgid "CPU: frame blending"
+msgstr "CPU: кадрларды араластыру"
+
+msgid "CPU: frame duplication (fast)"
+msgstr "CPU: кадрларды қайталау (жылдам)"
+
+msgid "Counter-clockwise (lands on the right foot)"
+msgstr "Сағат тіліне қарсы (оң аяққа қону)"
+
+msgid "Clockwise (lands on the left foot)"
+msgstr "Сағат тілімен (сол аяққа қону)"
+
+msgid "Jump performed perfectly"
+msgstr "Секіріс мінсіз орындалды"
+
+msgid "Jump counted, with minor flaws"
+msgstr "Секіріс есептелді, кемшіліктері бар"
+
+msgid "Jump with errors"
+msgstr "Қателері бар секіріс"
+
+msgid "Fall"
+msgstr "Құлау"
+
+msgid "Popped jump"
+msgstr "Секірістің бұзылуы"
+
+msgid "Jump not performed"
+msgstr "Секіріс орындалмады"
+
+msgid "Could not be assessed"
+msgstr "Бағалау мүмкін болмады"
+
+msgid "Major error"
+msgstr "Өрескел қате"
+
+msgid "Significant error"
+msgstr "Елеулі қате"
+
+msgid "Minor flaw"
+msgstr "Кемшілік"
+
+msgid "Remark"
+msgstr "Ескертпе"
+
+msgid "entry"
+msgstr "кіру"
+
+msgid "take-off"
+msgstr "итерілу"
+
+msgid "flight"
+msgstr "ұшу"
+
+msgid "landing"
+msgstr "қону"
+
+msgid "exit"
+msgstr "шығу"
+
+#, python-format
+msgid ""
+"Jump performed perfectly. %(jump)s is fully rotated, landed on one foot with"
+" a straight axis and the exit is held. Full base value awarded: %(bv)s."
+msgstr ""
+"Секіріс мінсіз орындалды. %(jump)s толық айналдырылды, бір аяққа түзу осьпен"
+" қонды, шығу ұсталды. Толық базалық құн есептелді: %(bv)s."
+
+#, python-format
+msgid "Jump %(jump)s was not performed: no take-off was detected. Score: 0."
+msgstr "%(jump)s секірісі орындалмады: мұздан көтерілу анықталмады. Ұпай: 0."
+
+#, python-format
+msgid "Of the base value %(bv)s (%(jump)s), %(total)s is awarded."
+msgstr "%(bv)s (%(jump)s) базалық құнынан %(total)s есептелді."
+
+msgid "Air time"
+msgstr "Ұшу уақыты"
+
+msgid "s"
+msgstr "с"
+
+msgid "Jump height (hips)"
+msgstr "Секіріс биіктігі (жамбас)"
+
+msgid "of body height"
+msgstr "бой ұзындығынан"
+
+msgid "Rotation in the air"
+msgstr "Ауадағы айналу"
+
+msgid "Rotation confidence"
+msgstr "Айналуды өлшеу сенімділігі"
+
+msgid "Missing rotation"
+msgstr "Жетпеген айналу"
+
+msgid "Rotation speed"
+msgstr "Айналу жылдамдығы"
+
+msgid "rev/s"
+msgstr "айн/с"
+
+msgid "Delay before rotation position"
+msgstr "Топтасудың кешігуі"
+
+msgid "Max axis tilt in the air"
+msgstr "Ұшудағы осьтің ең үлкен еңкеюі"
+
+msgid "Landing foot"
+msgstr "Қонған аяқ"
+
+msgid "Tilt on landing"
+msgstr "Қонудағы еңкею"
+
+msgid "Knee angle on landing"
+msgstr "Қонудағы тізе бұрышы"
+
+msgid "Exit on one foot"
+msgstr "Бір аяқпен шығу"
+
+msgid "Free leg extension"
+msgstr "Бос аяқтың созылуы"
+
+#, python-format
+msgid "Popped jump: declared %(declared)s, performed %(executed)s."
+msgstr ""
+"Секірістің бұзылуы: мәлімделгені %(declared)s, орындалғаны %(executed)s."
+
+#, python-format
+msgid "Fall on %(jump)s."
+msgstr "%(jump)s секірісінде құлау."
+
+#, python-format
+msgid "Errors: %(list)s."
+msgstr "Қателер: %(list)s."
+
+#, python-format
+msgid "Jump %(jump)s counted with no clear errors."
+msgstr "%(jump)s секірісі анық қатесіз есептелді."
+
+msgid "left"
+msgstr "сол"
+
+msgid "right"
+msgstr "оң"
+
+#, python-format
+msgid "%(deg)s (%(rev)s rev.)"
+msgstr "%(deg)s (%(rev)s айн.)"
+
+msgid ""
+"The skater was found in fewer than half of the frames, so the assessment is "
+"unreliable. Film so that the skater is fully visible."
+msgstr ""
+"Спортшы кадрлардың жартысынан азында табылды — бағалау сенімсіз. Мәнерлеп "
+"сырғанаушы толық көрінетіндей түсіріңіз."
+
+msgid ""
+"No flight phase was found. If there is a jump in the video, check that the "
+"skater's feet are visible."
+msgstr ""
+"Ұшу кезеңі табылмады. Егер бейнеде секіріс болса, спортшының аяқтары көрініп"
+" тұрғанын тексеріңіз."
+
+#, python-brace-format
+msgid ""
+"Rotation could not be measured reliably (confidence {confidence}%), so no "
+"under-rotation penalty is applied. Check the rotation manually in slow "
+"motion."
+msgstr ""
+"Айналу сенімсіз өлшенді (сенімділік {confidence}%): толық айналмағаны үшін "
+"айып салынбайды — айналуды баяулатылған бейнеден қолмен тексеріңіз."
+
+msgid ""
+"No errors were found, but the conditions for a perfect jump are not fully "
+"confirmed (see the measurements)."
+msgstr ""
+"Қателер табылмады, бірақ «мінсіз» секіріс шарттары толық расталмады "
+"(өлшемдерді қараңыз)."
+
+#, python-brace-format
+msgid ""
+"The GPU (RIFE) was unavailable, so the video was slowed down on the CPU: "
+"{reason}"
+msgstr "GPU (RIFE) қолжетімсіз болды, бейне CPU-да баяулатылды: {reason}"
+
+msgid "Arms over the head in the air (Tano/Rippon): a GOE bonus feature."
+msgstr "Ұшуда қолдар бастан жоғары (Тано/Риппон) — GOE үшін күрделендіру."
+
+msgid "Arms over the head on the exit: a difficult exit."
+msgstr "Шығуда қолдар бастан жоғары — күрделендірілген шығу."
+
+#, python-brace-format
+msgid "Long confident exit: {seconds:.1f} s with the free leg extended."
+msgstr "Ұзақ сенімді шығу: бос аяқ созылған күйде {seconds:.1f} с."
+
+#, python-brace-format
+msgid "Declared {declared}, performed {executed}."
+msgstr "Мәлімделгені {declared}, орындалғаны {executed}."
+
+#, python-brace-format
+msgid "{deg}° of rotation is missing."
+msgstr "Айналудың {deg}° жетпейді."
+
+msgid "Left hand touched the ice."
+msgstr "Сол қол мұзға тиді."
+
+msgid "Right hand touched the ice."
+msgstr "Оң қол мұзға тиді."
+
+msgid "Landed on the left foot instead of the right."
+msgstr "Оң аяқтың орнына сол аяққа қонды."
+
+msgid "Landed on the right foot instead of the left."
+msgstr "Сол аяқтың орнына оң аяққа қонды."
+
+msgid "The free foot returned to the ice almost immediately."
+msgstr "Бос аяқ бірден дерлік мұзға қайта түсті."
+
+msgid ""
+"The skater fell after landing: the hips dropped to the ice or the body "
+"collapsed."
+msgstr ""
+"Спортшы қонғаннан кейін құлады: жамбас мұзға түсті немесе дене құлады."
+
+msgid "Both hands on the ice"
+msgstr "Мұзға екі қолмен тию"
+
+msgid "On landing the skater put both hands on the ice to avoid falling."
+msgstr "Қону кезінде спортшы құламау үшін екі қолымен мұзға сүйенді."
+
+msgid "Hand touch on the ice"
+msgstr "Мұзға қолмен тию"
+
+msgid "A hand touched the ice on the exit: balance was lost."
+msgstr "Шығу кезінде қол мұзға тиді — тепе-теңдік жоғалды."
+
+msgid "Two-foot landing"
+msgstr "Екі аяққа қону"
+
+msgid "The skater landed on both feet at once instead of one."
+msgstr "Спортшы бір аяқтың орнына бірден екі аяққа қонды."
+
+msgid "Step out of landing"
+msgstr "Қонудан шығып кету (екінші аяқты қойды)"
+
+msgid ""
+"After landing on one foot the skater put the free foot down: the exit was "
+"not held."
+msgstr "Бір аяққа қонғаннан кейін спортшы бос аяғын қойды — шығу ұсталмады."
+
+msgid "Landing on the wrong foot"
+msgstr "Басқа аяққа қону"
+
+msgid ""
+"The jump was landed on the foot opposite to the correct one for this "
+"rotation direction."
+msgstr "Секіріс осы айналу бағыты үшін дұрыс аяққа қарама-қарсы аяққа қонды."
+
+msgid "Unsteady landing"
+msgstr "Сенімсіз қону"
+
+msgid ""
+"The jump counts, but the exit is not clean: straight knee, leaning body or "
+"short exit."
+msgstr ""
+"Секіріс есептелді, бірақ шығу тегіс емес: тізе түзу, дене еңкейген немесе "
+"шығу қысқа."
+
+msgid "Quarter short (q)"
+msgstr "Ширек айналым жетпейді (q)"
+
+msgid ""
+"About 1/4 revolution is missing. The base value is kept, GOE is reduced."
+msgstr "Шамамен 1/4 айналым жетпейді. Базалық құн сақталады, GOE төмендейді."
+
+msgid "Under-rotated (<)"
+msgstr "Толық айналмаған (<)"
+
+msgid ""
+"More than 1/4 but less than 1/2 revolution is missing. The base value is "
+"80%."
+msgstr "1/4-тен көп, бірақ 1/2 айналымнан аз жетпейді. Базалық құн — 80%."
+
+msgid "Downgraded (<<)"
+msgstr "Даунгрейд (<<)"
+
+msgid ""
+"Half a revolution or more is missing. The jump is valued as the jump with "
+"one revolution less."
+msgstr ""
+"1/2 айналым немесе одан көп жетпейді. Секіріс бір айналымы кем секіріс "
+"ретінде бағаланады."
+
+msgid ""
+"The skater opened up in the air and did fewer revolutions than declared. The"
+" jump with the actual number of revolutions is counted."
+msgstr ""
+"Спортшы ауада ашылып, мәлімделгеннен аз айналым жасады. Нақты айналым саны "
+"бар секіріс есептеледі."
+
+msgid ""
+"No take-off was detected: the jump was abandoned on the entry (or the skater"
+" is not visible)."
+msgstr ""
+"Мұздан көтерілу анықталмады: секіріс кіру кезінде тасталды (немесе спортшы "
+"кадрда көрінбейді)."
+
+#, python-brace-format
+msgid ""
+"The jump is {deficit_deg:.0f}° short: the landing happens before the "
+"rotation is complete."
+msgstr ""
+"Секіріс {deficit_deg:.0f}° толық айналдырылмаған — айналу аяқталмай тұрып "
+"қону болады."
+
+msgid ""
+"Get into the rotation position right after take-off and hold it until the "
+"blade touches the ice."
+msgstr "Көтерілгеннен кейін бірден топтасып, мұзға тигенше топтасуды ұстау."
+
+#, python-brace-format
+msgid ""
+"Too little air time: {air_time_s:.2f} s while this jump needs about "
+"{needed_air_s:.2f} s."
+msgstr ""
+"Ауада уақыт аз: {air_time_s:.2f} с, ал бұл секіріске шамамен "
+"{needed_air_s:.2f} с қажет."
+
+msgid "Push off harder (jump up, not forward); off-ice plyometric exercises."
+msgstr ""
+"Күштірек итерілу (алға емес, жоғары секіру), мұздан тыс секіргіштік "
+"жаттығулары."
+
+#, python-brace-format
+msgid "Low rotation speed: {rotation_speed_rps:.1f} rev/s."
+msgstr "Айналу жылдамдығы төмен: {rotation_speed_rps:.1f} айн/с."
+
+msgid ""
+"Tighter rotation position: arms pulled to the chest, legs crossed and "
+"straight."
+msgstr ""
+"Тығызырақ топтасу: қолдар кеудеге қысылған, аяқтар айқасқан және созылған."
+
+#, python-brace-format
+msgid ""
+"Late rotation position: arms pulled in only {tuck_delay_s:.2f} s after take-"
+"off."
+msgstr ""
+"Кеш топтасу: қолдар көтерілгеннен кейін тек {tuck_delay_s:.2f} с өткенде "
+"қысылды."
+
+msgid ""
+"Pull the arms to the chest at take-off: every lost tenth of a second means "
+"under-rotation."
+msgstr ""
+"Көтерілу сәтінде қолдарды кеудеге жинау — жоғалған әр ондық секунд толық "
+"айналмауға әкеледі."
+
+#, python-brace-format
+msgid ""
+"Loose rotation position: arms far from the rotation axis (at least "
+"{tuck_width:.2f} of body height)."
+msgstr ""
+"Тығыз емес топтасу: қолдар айналу осінен алыс (кемінде {tuck_width:.2f} бой "
+"ұзындығы)."
+
+msgid "Press the fists to the chest and the elbows to the body."
+msgstr "Жұдырықтарды кеудеге, шынтақтарды денеге қысу."
+
+#, python-brace-format
+msgid ""
+"Opening too early: arms opened {early_open_s:.2f} s before touching the ice."
+msgstr ""
+"Ерте ашылу: қолдар мұзға тигенге дейін {early_open_s:.2f} с бұрын ашылды."
+
+msgid "Open up at the moment the blade touches the ice, not earlier."
+msgstr "Мұзға тиген сәтте ашылу, одан ерте емес."
+
+#, python-brace-format
+msgid "Tilted axis in the air, up to {air_tilt_max_deg:.0f}°."
+msgstr "Ауада ось {air_tilt_max_deg:.0f}°-қа дейін еңкейді."
+
+msgid ""
+"Even take-off without throwing the shoulders; exercises for a vertical axis "
+"(rotational jumps on the floor)."
+msgstr ""
+"Иықты «лақтырмай» тегіс итерілу; тік ось жаттығулары (еденде айналмалы "
+"секірістер)."
+
+#, python-brace-format
+msgid "The axis is already tilted at take-off: {takeoff_tilt_deg:.0f}°."
+msgstr "Ось итерілу кезінде-ақ еңкейген: {takeoff_tilt_deg:.0f}°."
+
+msgid ""
+"Practise the take-off: shoulders and hips over the take-off leg, eyes "
+"forward."
+msgstr ""
+"Итерілуді пысықтау: иық пен жамбас итерілетін аяқтың үстінде, көзқарас алға."
+
+#, python-brace-format
+msgid ""
+"The body leans {landing_tilt_deg:.0f}° on landing: the centre of mass is not"
+" over the skating leg."
+msgstr ""
+"Қону кезінде дене {landing_tilt_deg:.0f}° еңкейген — ауырлық центрі тірек "
+"аяқтың үстінде емес."
+
+msgid ""
+"On the exit keep the back straight and the shoulders over the skating blade."
+msgstr "Шығуда арқаны түзу, иықты тірек конькидің үстінде ұстау."
+
+#, python-brace-format
+msgid "Landing on an almost straight leg: knee angle {landing_knee_deg:.0f}°."
+msgstr "Түзу дерлік аяққа қону: тізе бұрышы {landing_knee_deg:.0f}°."
+
+msgid ""
+"Absorb the landing: bend the knee as the blade touches the ice (to about "
+"120–140°)."
+msgstr ""
+"Амортизациялау: мұзға тигенде тізені бүгу (шамамен 120–140°-қа дейін)."
+
+#, python-brace-format
+msgid "The exit was held for only {exit_hold_s:.2f} s."
+msgstr "Шығу тек {exit_hold_s:.2f} с ұсталды."
+
+msgid "Hold the exit on one leg for at least 1–2 seconds."
+msgstr "Бір аяқпен шығуды кемінде 1–2 секунд ұстау."
+
+#, python-brace-format
+msgid ""
+"The free leg is not extended on the exit (extension {free_leg_deg:.0f}°)."
+msgstr "Шығуда бос аяқ созылмаған (созылу {free_leg_deg:.0f}°)."
+
+msgid ""
+"Extend the free leg back and to the side: it is the counterweight that "
+"stabilises the exit."
+msgstr ""
+"Бос аяқты артқа-бүйірге созу — бұл шығудың қарсы салмағы және "
+"тұрақтандырғышы."
+
+msgid "Severe under-rotation: landing on the toe pick or across the edge."
+msgstr "Қатты толық айналмау: тісшеге немесе қыр «бойына көлденең» қону."
+
+msgid ""
+"Tilted axis in the air: on landing the centre of mass is not over the "
+"skating leg."
+msgstr "Ауада ось еңкейген — шығуда ауырлық центрі тірек аяқтың үстінде емес."
+
+msgid "Landing on a straight leg without absorbing the impact."
+msgstr "Амортизациясыз түзу аяққа қону."
+
+msgid "Practise the jump in a harness until the landing becomes stable."
+msgstr "Қону тұрақты болғанша секірісті қармақпен (харнеспен) пысықтау."
+
+msgid ""
+"Go back to the jump with one revolution less and secure a landing held for 3"
+" seconds."
+msgstr "Бір айналымы кем секіріске оралып, 3 секунд ұсталатын шығуды бекіту."
+
+msgid ""
+"Off-ice: rotational jumps on the floor, freezing in the landing position."
+msgstr "Мұздан тыс: шығу позасын бекітіп, еденде айналмалы секірістер."
+
+msgid "The upper body leans forward or backward on landing."
+msgstr "Қону кезінде дене алға немесе артқа еңкейген."
+
+msgid "Lack of rotation: the landing is \"finished\" with the upper body."
+msgstr "Айналу жетіспейді — шығу денемен «қуып жетеді»."
+
+msgid ""
+"Landing positions on one leg with arms to the side and a straight back (3–5 "
+"seconds each)."
+msgstr ""
+"Қолдарды бүйірге жайып, арқаны түзу ұстап бір аяқпен шығу (әрқайсысы 3–5 "
+"секунд)."
+
+msgid ""
+"Strengthen the core and ankles: planks, balance work on an unstable surface."
+msgstr ""
+"Кор мен тобық бұлшықеттерін нығайту: планка, тұрақсыз тіректе тепе-теңдік."
+
+msgid ""
+"The upper body leans on the exit; the shoulders are not over the skating "
+"leg."
+msgstr "Шығуда дене еңкейген, иық тірек аяқтың үстінде емес."
+
+msgid "The free leg is not extended back, so there is no counterweight."
+msgstr "Бос аяқ артқа созылмаған — қарсы салмақ жоқ."
+
+msgid ""
+"On the exit keep the shoulders over the skating blade and look forward."
+msgstr "Шығуда иықты тірек конькидің үстінде ұстап, алға қарау."
+
+msgid ""
+"Right after touching the ice extend the free leg back and open the arms to "
+"the side."
+msgstr "Мұзға тиген бойда бос аяқты артқа созып, қолдарды бүйірге ашу."
+
+msgid ""
+"The jump is not fully rotated in the air, so the second foot comes down to "
+"\"finish\" it on the ice."
+msgstr ""
+"Секіріс ауада толық айналдырылмаған — оны мұзда «бұрап жеткізу» үшін екінші "
+"аяқ қойылады."
+
+msgid "Fear of the landing, lack of confidence in balance."
+msgstr "Шығудан қорқу, тепе-теңдікке сенімсіздік."
+
+msgid ""
+"Finish the rotation in the air: tuck right after take-off and open only on "
+"the landing."
+msgstr ""
+"Секірісті ауада толық айналдыру: итерілгеннен кейін бірден топтасып, тек "
+"шығуда ашылу."
+
+msgid "Practise one-foot landings on the jump with one revolution less."
+msgstr "Бір айналымы кем секірістерден бір аяқпен шығуды пысықтау."
+
+msgid ""
+"No balance on the exit: the axis is tilted and the weight is not on the "
+"skating leg."
+msgstr "Шығуда тепе-теңдік жоқ: ось еңкейген, салмақ тірек аяқта емес."
+
+msgid "Rotation continues after landing and nothing stops it."
+msgstr "Айналу қонғаннан кейін де жалғасады, оны тоқтататын ештеңе жоқ."
+
+msgid ""
+"Check the rotation: open the arms and the free leg the moment the blade "
+"touches the ice."
+msgstr "Айналуды тоқтату: мұзға тиген сәтте қолдар мен бос аяқты ашу."
+
+msgid "Drill: jump, then exit into an arabesque or hold 3 seconds on one leg."
+msgstr ""
+"Жаттығу: секіріс → «қарлығаш» позасымен шығу немесе бір аяқта 3 с ұстау."
+
+msgid ""
+"Unstable axis in the air: the skater \"looks for\" the ice with the nearest "
+"foot."
+msgstr "Ауадағы ось тұрақсыз — спортшы мұзды жақын аяғымен «іздейді»."
+
+msgid "Under-rotation: the landing leg does not get underneath in time."
+msgstr "Толық айналмау: тірек аяқ уақытында төменге келіп үлгермейді."
+
+msgid ""
+"Keep the crossed-leg position in the air: landing leg straight below, free "
+"leg crossed over."
+msgstr ""
+"Ауада аяқтардың айқас позициясын ұстау: тірек аяқ төменде түзу, бос аяқ "
+"айқасқан."
+
+msgid ""
+"Off-ice: rotational jumps landing strictly on the right foot (for counter-"
+"clockwise rotation)."
+msgstr ""
+"Мұздан тыс: айналымды секірістерді қатаң оң аяққа қону (сағат тіліне қарсы "
+"айналу үшін)."
+
+msgid "Not enough knee bend and upper-body control on the exit."
+msgstr "Шығуда амортизация мен денені бақылау жеткіліксіз."
+
+msgid ""
+"Bend the skating knee softly as the blade touches the ice and hold the exit "
+"for at least a second."
+msgstr ""
+"Мұзға тигенде тірек тізені жұмсақ бүгіп, шығуды кемінде бір секунд ұстау."
+
+msgid "Free leg extended back and to the side, arms open, back straight."
+msgstr "Бос аяқ артқа-бүйірге созылған, қолдар ашық, арқа түзу."
+
+msgid "Opening up too early before the landing."
+msgstr "Қонар алдында ерте ашылу."
+
+msgid "Open up after the blade touches the ice, not before."
+msgstr "Мұзға тигеннен кейін ашылу, бұрын емес."
+
+msgid ""
+"Not enough height and rotation speed for the declared number of revolutions."
+msgstr "Мәлімделген айналым санына биіктік пен айналу жылдамдығы жетпейді."
+
+msgid "Push off harder and get into the rotation position faster."
+msgstr "Итерілуді күшейтіп, топтасуға тезірек кіру."
+
+msgid ""
+"Off-ice: rotational jumps fully rotated (a quarter more than required)."
+msgstr ""
+"Мұздан тыс: толық айналатын айналмалы секірістер (қажеттіден 1/4 артық)."
+
+msgid ""
+"The jump is not technically ready: not enough height or rotation speed for "
+"the declared revolutions."
+msgstr ""
+"Секіріс техникалық тұрғыдан дайын емес: мәлімделген айналымға биіктік немесе"
+" айналу жылдамдығы жетпейді."
+
+msgid ""
+"Temporarily go back to the jump with one revolution less and make the "
+"rotation position automatic."
+msgstr ""
+"Уақытша бір айналымы кем секіріске оралып, топтасуды автоматизмге жеткізу."
+
+msgid "Work in a harness on the declared number of revolutions."
+msgstr "Мәлімделген айналым санымен қармақта (харнесте) жұмыс істеу."
+
+msgid ""
+"Inaccurate take-off (edge/toe pick, timing): the skater felt the jump was "
+"not working and abandoned the rotation to avoid falling."
+msgstr ""
+"Дәл емес итерілу (қыр/тісше, тайминг): спортшы секірістің «шықпағанын» "
+"сезіп, құламау үшін айналуды тастады."
+
+msgid "Not enough entry speed, or fear."
+msgstr "Кіру жылдамдығы жеткіліксіз немесе қорқыныш."
+
+msgid ""
+"Practise the entry and take-off separately: entry, take-off, jump with one "
+"revolution less and correct timing."
+msgstr ""
+"Кіру мен итерілуді бөлек пысықтау: кіру → итерілу → дұрыс таймингпен бір "
+"айналымы кем секіріс."
+
+msgid ""
+"Stabilise the axis at take-off: shoulders level, do not throw the free leg "
+"or arm."
+msgstr ""
+"Итерілуде осьті тұрақтандыру: иықтар түзу, бос аяқ пен қолды «лақтырмау»."
+
+msgid "Hesitant entry, edge failure at take-off."
+msgstr "Сенімсіз кіру, итерілудегі қыр ақауы."
+
+msgid ""
+"Check the video: the skater must be fully visible, especially the feet."
+msgstr "Бейнені тексеріңіз: спортшы толық, әсіресе аяқтары көрінуі керек."
+
+msgid "Practise the entry until the take-off is confident."
+msgstr "Секіріске кіруді сенімді итерілуге дейін пысықтау."
+
+msgid "Toe loop"
+msgstr "тулуп"
+
+msgid "Salchow"
+msgstr "сальхов"
+
+msgid "Loop"
+msgstr "риттбергер"
+
+msgid "Flip"
+msgstr "флип"
+
+msgid "Lutz"
+msgstr "лутц"
+
+msgid "Axel"
+msgstr "аксель"
+
+msgid "Single"
+msgstr "бір айналымды"
+
+msgid "Double"
+msgstr "қос айналымды"
+
+msgid "Triple"
+msgstr "үш айналымды"
+
+msgid "Quad"
+msgstr "төрт айналымды"
+
+#, python-format
+msgid "%(code)s — %(revolutions)s %(jump)s"
+msgstr "%(code)s — %(revolutions)s %(jump)s"
+
+msgid "Height above the ice (fraction of body height in frame)"
+msgstr "Мұздан биіктік (кадрдағы бой ұзындығының үлесі)"
+
+msgid "height"
+msgstr "биіктік"
+
+msgid "Body axis tilt from vertical, °"
+msgstr "Дене осінің тік сызықтан еңкеюі, °"
+
+msgid "degrees"
+msgstr "градус"
+
+msgid "Rotation since take-off, revolutions"
+msgstr "Көтерілген сәттен бастап айналу, айналымдар"
+
+msgid "revolutions"
+msgstr "айналымдар"
+
+msgid "time, s (real time)"
+msgstr "уақыт, с (нақты)"
+
+msgid "hips"
+msgstr "жамбас"
+
+msgid "left foot"
+msgstr "сол табан"
+
+msgid "right foot"
+msgstr "оң табан"
+
+msgid "s real time"
+msgstr "с нақты уақыт"
+
+msgid "s of video"
+msgstr "с бейне"
+
+msgid "phase"
+msgstr "кезең"
+
+msgid "Saved."
+msgstr "Сақталды."
+
+msgid "The video is already being processed."
+msgstr "Бейне қазір өңделуде."
+
+msgid "Reprocessing started."
+msgstr "Қайта өңдеу басталды."
+
+#, python-format
+msgid "slow motion ×%(factor)s"
+msgstr "баяулату ×%(factor)s"
+
+#, python-format
+msgid "Check the parameters: %(errors)s"
+msgstr "Параметрлерді тексеріңіз: %(errors)s"
+
+#, python-format
+msgid "“%(title)s” deleted together with its results."
+msgstr "«%(title)s» нәтижелерімен бірге жойылды."
+
+#, python-format
+msgid "“%(title)s” uploaded, processing started."
+msgstr "«%(title)s» жүктелді — өңдеу басталды."
+
+msgid "Error reference"
+msgstr "Қателер анықтамалығы"
+
+msgid "Admin"
+msgstr "Әкімші"
+
+msgid "Language"
+msgstr "Тіл"
+
+#, python-format
+msgid ""
+"Language chosen automatically for your location (%(country)s). You can "
+"change it at the top of the page."
+msgstr ""
+"Тіл сіздің орналасқан жеріңіз бойынша автоматты түрде таңдалды "
+"(%(country)s). Оны беттің жоғарғы жағында өзгертуге болады."
+
+msgid ""
+"Which errors model 2 recognises and how they affect the score (GOE: 1 step ="
+" 10% of the base value). Check the values against the current ISU "
+"communications."
+msgstr ""
+"№2 модель қандай қателерді таниды және олар бағаға қалай әсер етеді (GOE: 1 "
+"қадам = базалық құнның 10%). Мәндерді ISU-дың өзекті коммюникелерімен "
+"салыстырыңыз."
+
+msgid "Typical causes"
+msgstr "Әдеттегі себептер"
+
+msgid "Advice"
+msgstr "Кеңестер"
+
+msgid "Delete"
+msgstr "Жою"
+
+msgid ""
+"The original video, slow-motion versions, keypoints, charts and protocol "
+"will be deleted. This cannot be undone."
+msgstr ""
+"Бастапқы бейне, баяулатылған нұсқалар, негізгі нүктелер, графиктер мен "
+"хаттама жойылады. Мұны болдырмау мүмкін емес."
+
+msgid "Delete permanently"
+msgstr "Біржола жою"
+
+msgid "Cancel"
+msgstr "Бас тарту"
+
+#, python-format
+msgid "Delete “%(title)s”?"
+msgstr "«%(title)s» жойылсын ба?"
+
+msgid "analysis"
+msgstr "талдау"
+
+msgid "declared"
+msgstr "мәлімделді"
+
+msgid "Edit"
+msgstr "Өзгерту"
+
+msgid "Processing…"
+msgstr "Өңделуде…"
+
+msgid ""
+"RIFE on the GPU slows the video down → model 1 finds the pose → model 2 "
+"assesses the jump → Matplotlib draws the skeleton. The page will refresh by "
+"itself."
+msgstr ""
+"GPU-дағы RIFE бейнені баяулатады → №1 модель позаны табады → №2 модель "
+"секірісті бағалайды → Matplotlib қаңқаны салады. Бет өздігінен жаңарады."
+
+msgid "Video source"
+msgstr "Бейне көзі"
+
+msgid "With skeleton"
+msgstr "Қаңқамен"
+
+msgid "Slow motion"
+msgstr "Баяулатылған"
+
+msgid "Original"
+msgstr "Түпнұсқа"
+
+msgid "Real-time scale: red marks are errors"
+msgstr "Нақты уақыт шкаласы: қызыл белгілер — қателер"
+
+msgid "Previous frame"
+msgstr "Алдыңғы кадр"
+
+msgid "frame"
+msgstr "кадр"
+
+msgid "Next frame"
+msgstr "Келесі кадр"
+
+msgid "left side"
+msgstr "сол жақ"
+
+msgid "right side"
+msgstr "оң жақ"
+
+msgid "hip trajectory"
+msgstr "жамбас траекториясы"
+
+msgid "red frame: error"
+msgstr "қызыл жиек — қате"
+
+msgid "Reprocess with other parameters"
+msgstr "Басқа параметрлермен қайта өңдеу"
+
+msgid "Start"
+msgstr "Іске қосу"
+
+msgid "Protocol"
+msgstr "Хаттама"
+
+msgid "Element"
+msgstr "Элемент"
+
+msgid "Info"
+msgstr "Ақпарат"
+
+msgid "Report"
+msgstr "Есеп"
+
+msgid "Strengths / difficult features"
+msgstr "Күшті жақтары / күрделендірулер"
+
+msgid "Needs checking"
+msgstr "Тексеруді қажет етеді"
+
+msgid "Errors and advice"
+msgstr "Қателер мен кеңестер"
+
+msgid "model confidence"
+msgstr "модель сенімділігі"
+
+msgid "Show in slow motion"
+msgstr "Баяу көрсету"
+
+msgid "Low model confidence: GOE was not reduced, please check manually."
+msgstr "Модель сенімділігі төмен — GOE төмендетілмеді, қолмен тексеріңіз."
+
+msgid "Why it happened"
+msgstr "Неге бұлай болды"
+
+msgid "What to do to make it perfect"
+msgstr "Мінсіз ету үшін не істеу керек"
+
+msgid "Charts (Matplotlib)"
+msgstr "Графиктер (Matplotlib)"
+
+msgid "Charts: height above the ice, axis tilt and rotation over time"
+msgstr "Графиктер: мұздан биіктік, осьтің еңкеюі және уақыт бойынша айналу"
+
+msgid "Skater not specified"
+msgstr "Спортшы көрсетілмеген"
+
+#, python-format
+msgid "Slowed down with: %(engine)s"
+msgstr "Баяулатқан қозғалтқыш: %(engine)s"
+
+#, python-format
+msgid "Models: pose — %(pose)s, assessment — %(assessor)s."
+msgstr "Модельдер: поза — %(pose)s, бағалау — %(assessor)s."
+
+msgid "Edit description"
+msgstr "Сипаттаманы өзгерту"
+
+msgid ""
+"To change the jump or the slow-motion settings, use “Reprocess” on the "
+"analysis page."
+msgstr ""
+"Секірісті немесе баяулату параметрлерін өзгерту үшін талдау бетіндегі «Қайта"
+" өңдеу» батырмасын пайдаланыңыз."
+
+msgid "Save"
+msgstr "Сақтау"
+
+msgid "Upload a video"
+msgstr "Бейне жүктеу"
+
+msgid ""
+"One jump per video. The skater must be fully visible, including the skates."
+msgstr ""
+"Бір бейнеде бір секіріс. Спортшы конькилерімен қоса толық көрінуі керек."
+
+msgid "Upload and analyse"
+msgstr "Жүктеу және талдау"
+
+msgid "Uploading the file… do not close the page."
+msgstr "Файл жүктелуде… бетті жаппаңыз."
+
+msgid "My videos"
+msgstr "Менің бейнелерім"
+
+msgid "Title or skater"
+msgstr "Атауы немесе спортшы"
+
+msgid "All statuses"
+msgstr "Барлық күйлер"
+
+msgid "Search"
+msgstr "Іздеу"
+
+msgid "no thumbnail"
+msgstr "алдын ала қарау жоқ"
+
+msgid "Open"
+msgstr "Ашу"
+
+msgid "No videos yet: upload the first one on the left."
+msgstr "Әзірге бейне жоқ — біріншісін сол жақтан жүктеңіз."
+
+#, python-format
+msgid "<strong>%(total)s</strong> of %(bv)s · errors: %(n)s"
+msgstr "<strong>%(total)s</strong> / %(bv)s · қателер: %(n)s"
+
+msgid "Recognise automatically"
+msgstr "Автоматты түрде тану"
+
+msgid "Declared jump (optional)"
+msgstr "Мәлімделген секіріс (міндетті емес)"
+
+msgid "Recognised"
+msgstr "Танылды"
+
+msgid ""
+"Leave empty to let the model recognise the jump from the entry and take-off."
+" If filled in, the declared and recognised jumps are compared."
+msgstr ""
+"Бос қалдырыңыз — модель секірісті кіру мен итерілу бойынша таниды. "
+"Толтырсаңыз, мәлімделген және танылған секірістер салыстырылады."
+
+msgid "No jump in the video"
+msgstr "Бейнеде секіріс жоқ"
+
+msgid ""
+"No jump was found in the video. Other elements are listed below with their "
+"times, without assessment."
+msgstr ""
+"Бейнеде секіріс табылмады. Басқа элементтер төменде уақытымен, бағаланбай "
+"көрсетілген."
+
+msgid "toe jump"
+msgstr "тісшелі секіріс"
+
+msgid "edge jump"
+msgstr "қырлы секіріс"
+
+msgid ""
+"Forward take-off (the skater travels face-first): only the Axel starts "
+"forward."
+msgstr ""
+"Алға қарап кіру (спортшы бетімен алға сырғанайды): алға қарап тек аксель "
+"басталады."
+
+msgid "Toe-pick assisted take-off with the left foot: a toe jump."
+msgstr "Сол аяқтың тісшесін қойып итерілу: тісшелі секіріс."
+
+msgid "Toe-pick assisted take-off with the right foot: a toe jump."
+msgstr "Оң аяқтың тісшесін қойып итерілу: тісшелі секіріс."
+
+msgid ""
+"Take-off from the edge of the left foot without a toe pick: an edge jump."
+msgstr "Сол аяқтың қырымен тісшесіз итерілу: қырлы секіріс."
+
+msgid ""
+"Take-off from the edge of the right foot without a toe pick: an edge jump."
+msgstr "Оң аяқтың қырымен тісшесіз итерілу: қырлы секіріс."
+
+#, python-brace-format
+msgid ""
+"Entry with a turn just before the take-off ({deg}°): typical of the Flip."
+msgstr "Итерілудің алдында бұрылыспен кіру ({deg}°): флипке тән."
+
+msgid ""
+"Long backward glide into the take-off without a turn: typical of the Lutz."
+msgstr "Бұрылыссыз артқа қарай ұзақ сырғанап кіру: лутцқа тән."
+
+msgid ""
+"Flip and Lutz differ by the take-off edge (inside or outside), which is hard"
+" to see in 2D video, so they are told apart by the entry. Check manually."
+msgstr ""
+"Флип пен лутц итерілу қырымен (ішкі немесе сыртқы) ерекшеленеді, ол 2D "
+"бейнеде нашар көрінеді, сондықтан олар кіру бойынша ажыратылды. Қолмен "
+"тексеріңіз."
+
+#, python-brace-format
+msgid "Rotation measured in the air: {rev:.2f} revolutions."
+msgstr "Ауада өлшенген айналу: {rev:.2f} айналым."
+
+#, python-brace-format
+msgid ""
+"The jump type was recognised with low confidence ({confidence}%). Check it "
+"manually or declare the jump when uploading."
+msgstr ""
+"Секіріс түрі төмен сенімділікпен танылды ({confidence}%). Қолмен тексеріңіз "
+"немесе жүктеу кезінде секірісті көрсетіңіз."
+
+#, python-brace-format
+msgid ""
+"The jump type could not be recognised reliably ({confidence}%), so the "
+"declared {declared} is used."
+msgstr ""
+"Секіріс түрін сенімді тану мүмкін болмады ({confidence}%), сондықтан "
+"мәлімделген {declared} қолданылады."
+
+#, python-brace-format
+msgid ""
+"Declared {declared}, but the entry and take-off look like {recognized}. The "
+"recognised jump is scored."
+msgstr ""
+"Мәлімделгені {declared}, бірақ кіру мен итерілу {recognized} секірісіне "
+"ұқсайды. Танылған секіріс бағаланады."
+
+msgid ""
+"The jump was not declared: a jump short by half a revolution or more cannot "
+"be told apart from a clean jump with one revolution less."
+msgstr ""
+"Секіріс мәлімделмеген: жарты айналым немесе одан көп жетпеуін бір айналымы "
+"кем таза секірістен ажырату мүмкін емес."
+
+msgid ""
+"The number of revolutions was estimated from the air time because the "
+"rotation could not be measured."
+msgstr "Айналу өлшенбегендіктен, айналым саны ұшу уақыты бойынша бағаланды."
+
+msgid "Spin"
+msgstr "Айналу"
+
+msgid "Step / choreographic sequence"
+msgstr "Қадамдар жолы / хореографиялық тізбек"
+
+msgid "Spread eagle"
+msgstr "Кеме"
+
+msgid "Ina Bauer"
+msgstr "Бауэр"
+
+#, python-format
+msgid "%(jump)s: %(rev)s rev."
+msgstr "%(jump)s: %(rev)s айн."
+
+msgid "jump recognised automatically"
+msgstr "секіріс автоматты түрде танылды"
+
+msgid "There is no jump in the video, so there is nothing to score."
+msgstr "Бейнеде секіріс жоқ — бағалайтын ештеңе жоқ."
+
+msgid "attempted"
+msgstr "талпыныс"
+
+msgid "Jump recognition"
+msgstr "Секірісті тану"
+
+msgid "confidence"
+msgstr "сенімділік"
+
+msgid "Other elements (not judged)"
+msgstr "Басқа элементтер (бағаланбайды)"
+
+msgid ""
+"Spins, sequences and moves like the spread eagle or Ina Bauer are only "
+"marked by time, without assessment."
+msgstr ""
+"Айналулар, қадамдар жолы және кеме, бауэр сияқты элементтер тек уақыты "
+"бойынша белгіленеді, бағаланбайды."
+
+msgid "Show"
+msgstr "Көрсету"
+
+#, python-format
+msgid ""
+"Base value of the recognised %(jump)s: %(bv)s. GOE: 1 step = 10%% of the "
+"base value."
+msgstr ""
+"Танылған %(jump)s базалық құны: %(bv)s. GOE: 1 қадам = базалық құнның 10%%."
+
+#, python-format
+msgid "Declared: %(declared)s"
+msgstr "Мәлімделгені: %(declared)s"
+
+#, python-format
+msgid "from %(start)s to %(end)s s"
+msgstr "%(start)s с бастап %(end)s с дейін"
+
+msgid "Successful attempts of the same skater are used for comparison."
+msgstr "Салыстыру үшін осы спортшының сәтті әрекеттері қолданылады."
+
+#, python-format
+msgid ""
+"The video is %(duration)s s long; at most %(max)s s is allowed. Trim it to "
+"one jump (from the last entry steps to the end of the exit)."
+msgstr ""
+"Бейне ұзақтығы %(duration)s с, ал ең көбі %(max)s с рұқсат етіледі. Оны бір "
+"секіріске дейін қысқартыңыз (кірудің соңғы қадамдарынан шығудың соңына "
+"дейін)."
+
+msgid "Name"
+msgstr "Аты"
+
+msgid "Skaters"
+msgstr "Спортшылар"
+
+msgid "Take-off (manual), s"
+msgstr "Көтерілу (қолмен), с"
+
+msgid "Reason"
+msgstr "Себеп"
+
+msgid "Observation mark"
+msgstr "Бақылау белгісі"
+
+msgid "Observation marks"
+msgstr "Бақылау белгілері"
+
+msgid "Author"
+msgstr "Автор"
+
+msgid "Text"
+msgstr "Мәтін"
+
+msgid "Moment, s"
+msgstr "Сәт, с"
+
+msgid "Main tip for the next attempt"
+msgstr "Келесі әрекетке негізгі кеңес"
+
+msgid "Note"
+msgstr "Жазба"
+
+msgid "Detect automatically"
+msgstr "Автоматты түрде анықтау"
+
+msgid "Evaluated"
+msgstr "Бағаланды"
+
+msgid "Poorly visible"
+msgstr "Нашар көрінеді"
+
+msgid "Not evaluated"
+msgstr "Бағаланбады"
+
+msgid "Entry"
+msgstr "Кіру"
+
+msgid "Take-off"
+msgstr "Итерілу"
+
+msgid "Rotation position"
+msgstr "Топтасу"
+
+msgid "Landing"
+msgstr "Қону"
+
+msgid "Exit"
+msgstr "Шығу"
+
+msgid "No data"
+msgstr "Деректер жоқ"
+
+#, python-format
+msgid "%(sec)s s"
+msgstr "%(sec)s с"
+
+#, python-format
+msgid "Poorly visible: %(reason)s."
+msgstr "Нашар көрінеді: %(reason)s."
+
+msgid "Coach recommendation"
+msgstr "Жаттықтырушы ұсынысы"
+
+#, python-format
+msgid "%(problem)s. Next time check: %(check)s"
+msgstr "%(problem)s. Келесі жолы тексеріңіз: %(check)s"
+
+msgid "fall"
+msgstr "құлау"
+
+msgid "hand on the ice"
+msgstr "қол мұзда"
+
+msgid "free foot on the ice"
+msgstr "бос аяқ мұзда"
+
+msgid "clean exit"
+msgstr "таза шығу"
+
+msgid "Knee angle at the deepest point of the knee bend"
+msgstr "Отырудың ең терең нүктесіндегі тізе бұрышы"
+
+msgid "Time from take-off to the rotation position"
+msgstr "Көтерілуден топтасуға дейінгі уақыт"
+
+msgid "Exit result"
+msgstr "Шығу нәтижесі"
+
+#, python-format
+msgid "%(sec)s s (%(frames)s frames)"
+msgstr "%(sec)s с (%(frames)s кадр)"
+
+#, python-format
+msgid "Not evaluated: %(reason)s."
+msgstr "Бағаланбады: %(reason)s."
+
+#, python-format
+msgid "held on one foot for %(sec)s s"
+msgstr "бір аяқпен шығу %(sec)s с"
+
+msgid "no reason given"
+msgstr "себеп көрсетілмеген"
+
+#, python-format
+msgid "%(problem)s — in %(k)s of %(n)s evaluated attempts"
+msgstr "%(problem)s — %(n)s бағаланған әрекеттің %(k)s-інде"
+
+msgid "no data for this attempt"
+msgstr "бұл әрекетте деректер жоқ"
+
+#, python-format
+msgid ""
+"In this attempt: %(value)s; in the selected successful attempt: %(ref)s."
+msgstr "Бұл әрекетте: %(value)s; таңдалған сәтті әрекетте: %(ref)s."
+
+#, python-format
+msgid "In this attempt: %(value)s; in successful attempts (%(n)s): %(ref)s."
+msgstr "Бұл әрекетте: %(value)s; сәтті әрекеттерде (%(n)s): %(ref)s."
+
+msgid "Marked manually."
+msgstr "Қолмен белгіленді."
+
+#, python-format
+msgid "Measured: %(value)s."
+msgstr "Өлшенді: %(value)s."
+
+msgid "Comparison with successful attempts of this skater"
+msgstr "Осы спортшының сәтті әрекеттерімен салыстыру"
+
+msgid "Automatic, from the pose"
+msgstr "Автоматты түрде, поза бойынша"
+
+msgid "Manual mark"
+msgstr "Қолмен белгі"
+
+msgid "the leg or arm is hidden by the body or not found by the model"
+msgstr "аяқ немесе қол денемен жабылған не модель таппады"
+
+msgid "cannot be measured from the pose: the blade must be clearly visible"
+msgstr "поза бойынша өлшеу мүмкін емес: жүз анық көрінуі керек"
+
+msgid "no successful attempts of this skater on this jump to compare with"
+msgstr ""
+"салыстыру үшін осы спортшының бұл секіріс бойынша сәтті әрекеттері жоқ"
+
+msgid ""
+"The air time is shorter than in successful attempts: review the entry and "
+"the take-off first."
+msgstr ""
+"Ұшу уақыты сәтті әрекеттерге қарағанда қысқа: алдымен кіру мен итерілуді "
+"қайта қараңыз."
+
+msgid ""
+"The air time is close to successful attempts, but the rotation position "
+"comes later: check the transition from the take-off to the rotation."
+msgstr ""
+"Ұшу уақыты сәтті әрекеттерге жақын, бірақ топтасу кешірек басталады: "
+"көтерілуден айналуға өтуді тексеріңіз."
+
+msgid "Knee bend before take-off"
+msgstr "Итерілу алдындағы отыру"
+
+msgid "Shallower knee bend than usual"
+msgstr "Отыру әдеттегіден таяз"
+
+msgid "The lowest point of the knee bend on the entry and how deep it is."
+msgstr "Кірудегі отырудың ең төменгі нүктесі және оның тереңдігі."
+
+msgid "Time at the bottom of the knee bend"
+msgstr "Отырудың төменгі нүктесіндегі уақыт"
+
+msgid "Stayed longer at the bottom of the knee bend"
+msgstr "Отырудың төменгі нүктесінде кідірді"
+
+msgid "Whether the skater pauses at the lowest point before pushing off."
+msgstr "Спортшы итерілер алдында төменгі нүктеде кідірмей ме."
+
+msgid "Leg extension at take-off"
+msgstr "Көтерілуге қарай аяқтың жазылуы"
+
+msgid "The leg was not extended by the take-off"
+msgstr "Аяқ көтерілуге дейін жазылмады"
+
+msgid "Whether the skating leg is fully extended at the moment of take-off."
+msgstr "Көтерілу сәтінде тірек аяқ толық жазылған ба."
+
+msgid "Axis at take-off"
+msgstr "Итерілудегі ось"
+
+msgid "The axis is tilted already at take-off"
+msgstr "Ось итерілу кезінде-ақ еңкейген"
+
+msgid ""
+"Shoulders and hips over the take-off leg in the last frames on the ice."
+msgstr "Мұздағы соңғы кадрларда иық пен жамбас итерілетін аяқтың үстінде."
+
+msgid "Take-off edge"
+msgstr "Итерілу қыры"
+
+msgid "Wrong take-off edge"
+msgstr "Итерілудегі қыр дұрыс емес"
+
+msgid ""
+"The blade edge right before the take-off, when the blade is clearly visible."
+msgstr "Көтерілудің алдындағы жүз қыры, жүз анық көрінген кезде."
+
+msgid "Shorter air time"
+msgstr "Ұшу уақыты қысқа"
+
+msgid "The entry and the take-off: speed, knee bend and push-off."
+msgstr "Кіру және итерілу: жылдамдық, отыру және итерілу күші."
+
+msgid "The rotation position started later"
+msgstr "Топтасу кешірек басталды"
+
+msgid ""
+"The moment when the arms and legs start to come together after the take-off."
+msgstr "Көтерілуден кейін қолдар мен аяқтар жинала бастаған сәт."
+
+msgid "Holding the rotation position"
+msgstr "Топтасуды ұстау"
+
+msgid "The rotation position was not held"
+msgstr "Топтасу ұсталмады"
+
+msgid "Whether the arms and legs stay together during the whole rotation."
+msgstr "Бүкіл айналу бойы қолдар мен аяқтар жиналған күйде ме."
+
+msgid "Opening before landing"
+msgstr "Қонар алдында ашылу"
+
+msgid "Opened up earlier before landing"
+msgstr "Қонар алдында ертерек ашылды"
+
+msgid "When the arms and the free leg start to open before the landing."
+msgstr "Қонар алдында қолдар мен бос аяқ қашан ашыла бастайды."
+
+msgid "Axis in the air"
+msgstr "Ұшудағы ось"
+
+msgid "The axis tilted in the air"
+msgstr "Ұшуда ось еңкейді"
+
+msgid ""
+"Which movement of the arms, legs or upper body comes right before the tilt."
+msgstr "Еңкею алдында қолдың, аяқтың немесе дененің қандай қозғалысы болады."
+
+msgid "Rotation completed on landing"
+msgstr "Қонуға қарай айналу аяқталды"
+
+msgid "The rotation was not completed on landing"
+msgstr "Қонуға қарай айналу аяқталмады"
+
+msgid "The blade direction at the first contact with the ice."
+msgstr "Мұзға алғаш тиген сәттегі жүздің бағыты."
+
+msgid "Turning on the ice after the contact"
+msgstr "Тигеннен кейін мұзда бұрылу"
+
+msgid "The blade was still turning at the first contact"
+msgstr "Алғаш тигенде конькі әлі бұрылып жатты"
+
+msgid "Whether the rotation is finished before the blade touches the ice."
+msgstr "Жүз мұзға тигенге дейін айналу аяқталды ма."
+
+msgid "Knee bend on landing"
+msgstr "Қонудағы тізенің бүгілуі"
+
+msgid "Landing on an almost straight leg"
+msgstr "Түзу дерлік аяққа қону"
+
+msgid "How the knee bends right after the blade touches the ice."
+msgstr "Жүз мұзға тиген бойда тізе қалай бүгіледі."
+
+msgid "Which foot touches the ice first and holds the exit."
+msgstr "Қай аяқ мұзға бірінші тиіп, шығуды ұстайды."
+
+msgid "Landing edge"
+msgstr "Қону қыры"
+
+msgid "Wrong landing edge"
+msgstr "Қонудағы қыр дұрыс емес"
+
+msgid "The blade edge at the first contact with the ice."
+msgstr "Мұзға алғаш тиген сәттегі жүз қыры."
+
+msgid "Free foot on the exit"
+msgstr "Шығудағы бос аяқ"
+
+msgid "The free foot touched the ice on the exit"
+msgstr "Шығуда бос аяқ мұзға тиді"
+
+msgid "Balance over the skating leg right after landing."
+msgstr "Қонғаннан кейін бірден тірек аяқтың үстіндегі тепе-теңдік."
+
+msgid "Hands on the exit"
+msgstr "Шығудағы қолдар"
+
+msgid "A hand touched the ice on the exit"
+msgstr "Шығуда қол мұзға тиді"
+
+msgid "Where the upper body is relative to the skating leg on the exit."
+msgstr "Шығуда дене тірек аяққа қатысты қай жерде."
+
+msgid "Exit without a fall"
+msgstr "Құлаусыз шығу"
+
+msgid "The first contact with the ice and the position of the upper body."
+msgstr "Мұзға алғашқы тию және дененің қалпы."
+
+msgid "Holding the exit"
+msgstr "Шығуды ұстау"
+
+msgid "The exit was not held"
+msgstr "Шығу ұсталмады"
+
+msgid "Whether the exit arc is held on one foot with the free leg extended."
+msgstr "Шығу доғасы бос аяқ созылған күйде бір аяқпен ұстала ма."
+
+msgid "source frame"
+msgstr "бастапқы кадр"
+
+msgid "Mark"
+msgstr "Белгілеу"
+
+msgid "State"
+msgstr "Күйі"
+
+msgid "Is there a problem? (for “Evaluated”)"
+msgstr "Мәселе бар ма? («Бағаланды» үшін)"
+
+msgid "as determined automatically"
+msgstr "автоматты түрде анықталғандай"
+
+msgid "yes"
+msgstr "иә"
+
+msgid "no"
+msgstr "жоқ"
+
+msgid "Reason (optional)"
+msgstr "Себеп (міндетті емес)"
+
+msgid "e.g. the blade is hidden by the other leg"
+msgstr "мысалы, жүзді екінші аяқ жауып тұр"
+
+msgid "Bind to the current video moment"
+msgstr "Бейненің ағымдағы сәтіне байлау"
+
+msgid "Reset manual mark"
+msgstr "Қолмен белгіні тастау"
+
+msgid "Compare attempts"
+msgstr "Әрекеттерді салыстыру"
+
+msgid "Second attempt"
+msgstr "Екінші әрекет"
+
+msgid "Choose from the history…"
+msgstr "Тарихтан таңдаңыз…"
+
+msgid "Same skater, same jump and revolutions"
+msgstr "Сол спортшы, сол секіріс пен айналым"
+
+msgid "Same skater, other jumps"
+msgstr "Сол спортшы, басқа секірістер"
+
+msgid "Other skaters"
+msgstr "Басқа спортшылар"
+
+msgid "Current attempt"
+msgstr "Ағымдағы әрекет"
+
+msgid "Selected attempt"
+msgstr "Таңдалған әрекет"
+
+msgid "manual mark"
+msgstr "қолмен белгі"
+
+msgid "from the analysis"
+msgstr "талдаудан"
+
+msgid "Take-off is not marked."
+msgstr "Көтерілу белгіленбеген."
+
+msgid "Stop the video at the first frame where both skates are in the air"
+msgstr "Бейнені екі конькі де ауада болатын бірінші кадрда тоқтатыңыз"
+
+msgid "Mark take-off"
+msgstr "Көтерілуді белгілеу"
+
+msgid "Choose the second attempt above."
+msgstr "Жоғарыдан екінші әрекетті таңдаңыз."
+
+msgid "Sync by take-off"
+msgstr "Көтерілу бойынша синхрондау"
+
+msgid ""
+"0.00 s is the first frame where both skates are in the air. At +0.10 s each "
+"video shows the moment 0.10 s after its own take-off (time of each original "
+"video, so different frame rates are fine)."
+msgstr ""
+"0,00 с — екі конькі де ауада болатын бірінші кадр. +0,10 с кезінде әр бейне "
+"өз көтерілуінен 0,10 с кейінгі сәтті көрсетеді (әр бастапқы бейненің уақыты "
+"бойынша, сондықтан FPS әртүрлі болса да болады)."
+
+msgid ""
+"Take-off is not marked in one of the videos: sync is off, both videos can be"
+" watched separately. Pause a video at the take-off and press “Mark take-"
+"off”."
+msgstr ""
+"Бейнелердің бірінде көтерілу белгіленбеген: синхрондау өшірулі, екі бейнені "
+"бөлек көруге болады. Бейнені көтерілуде тоқтатып, «Көтерілуді белгілеу» "
+"батырмасын басыңыз."
+
+msgid "Play"
+msgstr "Ойнату"
+
+msgid "Pause"
+msgstr "Кідірту"
+
+msgid "To take-off"
+msgstr "Көтерілуге"
+
+msgid "Speed"
+msgstr "Жылдамдық"
+
+msgid "Time relative to take-off"
+msgstr "Көтерілуге қатысты уақыт"
+
+msgid "Measurements"
+msgstr "Көрсеткіштер"
+
+msgid ""
+"Delays are compared in seconds; frames are shown only when both videos have "
+"the same frame rate."
+msgstr ""
+"Кідірістер секундпен салыстырылады; кадрлар екі бейненің FPS-і бірдей "
+"болғанда ғана көрсетіледі."
+
+msgid ""
+"Processing was interrupted (the server was restarted). Use “Reprocess” below"
+" to start it again."
+msgstr ""
+"Өңдеу үзілді (сервер қайта іске қосылды). Қайта бастау үшін төмендегі «Қайта"
+" өңдеу» батырмасын басыңыз."
+
+msgid "Jump phases"
+msgstr "Секіріс кезеңдері"
+
+msgid "Watch the whole jump at the real speed first"
+msgstr "Алдымен секірісті толық қалыпты жылдамдықпен көріңіз"
+
+msgid "Normal speed"
+msgstr "Қалыпты жылдамдық"
+
+msgid "Jump analysis"
+msgstr "Секірісті талдау"
+
+msgid "Analysis"
+msgstr "Талдау"
+
+msgid "History"
+msgstr "Тарих"
+
+msgid "Show moment"
+msgstr "Сәтті көрсету"
+
+msgid "Compare with"
+msgstr "Салыстыру"
+
+msgid "all successful attempts of this skater"
+msgstr "осы спортшының барлық сәтті әрекеттері"
+
+msgid "No successful attempts of this skater on this jump yet."
+msgstr "Бұл секіріс бойынша осы спортшының сәтті әрекеттері әзірге жоқ."
+
+msgid "What to check"
+msgstr "Нені тексеру керек"
+
+msgid ""
+"The skater is not specified, so only this attempt is shown. Set the skater "
+"in “Edit”."
+msgstr ""
+"Спортшы көрсетілмеген, сондықтан тек осы әрекет көрсетілген. Спортшыны "
+"«Өзгерту» арқылы көрсетіңіз."
+
+msgid "Jump"
+msgstr "Секіріс"
+
+msgid "All jumps"
+msgstr "Барлық секірістер"
+
+msgid "Revolutions"
+msgstr "Айналымдар"
+
+msgid "Any revolutions"
+msgstr "Кез келген айналым саны"
+
+msgid "What repeats"
+msgstr "Не қайталанады"
+
+msgid "Show all attempts"
+msgstr "Барлық әрекеттерді көрсету"
+
+msgid "No observation repeats in several comparable attempts."
+msgstr "Бірнеше салыстырмалы әрекетте қайталанатын бақылау жоқ."
+
+msgid ""
+"Too little data for a conclusion about repeating errors: the observations of"
+" each attempt are shown below."
+msgstr ""
+"Қайталанатын қателер туралы қорытынды үшін деректер аз: төменде әр әрекеттің"
+" бақылаулары берілген."
+
+msgid "jump not determined"
+msgstr "секіріс анықталмаған"
+
+msgid "this attempt"
+msgstr "осы әрекет"
+
+msgid "Open analysis"
+msgstr "Талдауды ашу"
+
+msgid "Compare with current"
+msgstr "Ағымдағымен салыстыру"
+
+msgid "No attempts match the filter."
+msgstr "Сүзгіге сай әрекеттер жоқ."
+
+msgid "Add note"
+msgstr "Жазба қосу"
+
+msgid "Coach note"
+msgstr "Жаттықтырушы жазбасы"
+
+msgid "main tip"
+msgstr "негізгі кеңес"
+
+msgid "Delete the note?"
+msgstr "Жазбаны жою керек пе?"
+
+msgid "No notes yet."
+msgstr "Әзірге жазбалар жоқ."
+
+#, python-format
+msgid "Without remarks: %(n)s"
+msgstr "Ескертусіз: %(n)s"
+
+#, python-format
+msgid "planned revolutions: %(n)s"
+msgstr "жоспарланған айналым: %(n)s"
+
+#, python-format
+msgid "Evaluated: %(e)s, poorly visible: %(p)s"
+msgstr "Бағаланды: %(e)s, нашар көрінеді: %(p)s"
+
+msgid "No errors: the jump was performed perfectly."
+msgstr "Қате жоқ — секіріс мінсіз орындалды."
+
+msgid ""
+"Neural network trained on SkatingVerse competition videos: {jump} (type {p}%"
+" sure)."
+msgstr ""
+"SkatingVerse жарыс бейнелерінде оқытылған нейрожелі: {jump} (секіру түріне "
+"сенімділік {p}%)."
+
+msgid "Number of revolutions by the neural network: {rev} ({p}% sure)."
+msgstr "Нейрожелі бойынша айналым саны: {rev} (сенімділік {p}%)."
+
+msgid ""
+"The entry and take-off rules point to {kind}: check the jump type manually."
+msgstr ""
+"Кіріс пен итерілу ережелері {kind} секіруін көрсетеді: секіру түрін қолмен "
+"тексеріңіз."
+
+msgid ""
+"The neural network does not see a jump here ({p}% sure): check the video "
+"manually."
+msgstr ""
+"Нейрожелі мұнда секіруді көрмейді (сенімділік {p}%): бейнені қолмен "
+"тексеріңіз."
+
+msgid "Analysis results attached"
+msgstr "Талдау нәтижелері тіркелді"
+
+msgid ""
+"No connection to the server. Your message is kept: try sending it again."
+msgstr "Сервермен байланыс жоқ. Хабарлама сақталды — қайта жіберіп көр."
+
+msgid "Start a new conversation? The current one will be cleared."
+msgstr "Жаңа сөйлесу бастау керек пе? Қазіргісі өшіріледі."
+
+msgid "Hi! What would you like to ask today?"
+msgstr "Сәлем! Бүгін не сұрағың келеді?"
+
+msgid "The assistant is not set up yet: the server has no AI API key."
+msgstr "Көмекші әлі бапталмаған: серверде ЖИ үшін API кілті жоқ."
+
+msgid "The reply did not arrive. Your message is kept: try sending it again."
+msgstr "Жауап жүктелмеді. Хабарлама сақталды — қайта жіберіп көр."
+
+msgid "The assistant cannot answer this message. Try rephrasing it."
+msgstr "Көмекші бұл хабарламаға жауап бере алмайды. Басқаша жазып көр."
+
+msgid "The message is too long."
+msgstr "Хабарлама тым ұзын."
+
+msgid "Write a message first."
+msgstr "Алдымен хабарлама жаз."
+
+msgid "Too many messages at once. Wait a couple of seconds and send again."
+msgstr "Хабарламалар тым жиі. Бірер секунд күтіп, қайта жібер."
+
+msgid "Assistant"
+msgstr "Көмекші"
+
+msgid "Tony, your assistant"
+msgstr "Тони, сенің көмекшің"
+
+msgid "AI can be wrong. Check technique advice with your coach."
+msgstr ""
+"ЖИ қателесуі мүмкін. Техника бойынша кеңестерді жаттықтырушымен тексер."
+
+msgid "New conversation"
+msgstr "Жаңа сөйлесу"
+
+msgid "Close"
+msgstr "Жабу"
+
+msgid "The assistant is typing…"
+msgstr "Көмекші жазып жатыр…"
+
+msgid "Send again"
+msgstr "Қайта жіберу"
+
+msgid "Your message"
+msgstr "Сенің хабарламаң"
+
+msgid "Write a question or tell me what is bothering you…"
+msgstr "Сұрағыңды жаз немесе не мазалайтынын айт…"
+
+msgid ""
+"Attach this jump's analysis results (numbers only, the video stays on the "
+"site)"
+msgstr ""
+"Осы секірудің талдау нәтижелерін тіркеу (тек сандар, бейне сайтта қалады)"
+
+msgid "Send"
+msgstr "Жіберу"
+
+#~ msgid "Extra browser speed:"
+#~ msgstr "Браузердегі қосымша жылдамдық:"
+
+#~ msgid "The protocol will appear after the analysis."
+#~ msgstr "Хаттама талдаудан кейін пайда болады."
+
+#~ msgid "“Show in slow motion” jumps to the error and loops that fragment"
+#~ msgstr "«Баяу көрсету» бейнені қатеге айналдырып, үзіндіні қайталап ойнатады"
+
+#~ msgid "No errors found."
+#~ msgstr "Қателер табылмады."
+
+#~ msgid "Declared jump"
+#~ msgstr "Мәлімделген секіріс"
+
+#~ msgid ""
+#~ "For now the jump type is entered by the user; later model 2 will detect it."
+#~ msgstr ""
+#~ "Әзірге секіріс түрін пайдаланушы көрсетеді; кейін оны №2 модель анықтайды."
+
+#, python-format
+#~ msgid "declared: %(rev)s rev."
+#~ msgstr "мәлімделді: %(rev)s айн."
+
+#, python-format
+#~ msgid ""
+#~ "Base value of the declared %(jump)s: %(bv)s. GOE: 1 step = 10%% of the base "
+#~ "value."
+#~ msgstr ""
+#~ "Мәлімделген %(jump)s базалық құны: %(bv)s. GOE: 1 қадам = базалық құнның "
+#~ "10%%."

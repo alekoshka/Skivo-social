@@ -1,0 +1,1980 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FigureJumpAnalyzer\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#, python-format
+msgid "The file is larger than %(limit)s MB."
+msgstr "Файл больше %(limit)s МБ."
+
+msgid "Title"
+msgstr "Название"
+
+msgid "Skater"
+msgstr "Спортсмен"
+
+msgid "Rotation direction"
+msgstr "Направление вращения"
+
+msgid "Notes"
+msgstr "Заметки"
+
+msgid "Original video"
+msgstr "Исходное видео"
+
+msgid "Slow-down factor"
+msgstr "Во сколько раз замедлить"
+
+msgid "Slow-motion method"
+msgstr "Способ замедления"
+
+msgid "Engine actually used"
+msgstr "Фактический движок"
+
+msgid "Slow-motion video"
+msgstr "Замедленное видео"
+
+msgid "Slow motion + skeleton"
+msgstr "Замедленное + скелет"
+
+msgid "Thumbnail"
+msgstr "Превью"
+
+msgid "Keypoints (npz)"
+msgstr "Ключевые точки (npz)"
+
+msgid "Duration, s"
+msgstr "Длительность, с"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Progress, %"
+msgstr "Прогресс, %"
+
+msgid "Uploaded"
+msgstr "Загружено"
+
+msgid "Video"
+msgstr "Видео"
+
+msgid "Videos"
+msgstr "Видео"
+
+msgid "Declared"
+msgstr "Заявлен"
+
+msgid "Performed"
+msgstr "Выполнен"
+
+msgid "Marks (q, <, <<, F)"
+msgstr "Отметки (q, <, <<, F)"
+
+msgid "Base value"
+msgstr "Базовая стоимость"
+
+msgid "Deductions"
+msgstr "Сбавки"
+
+msgid "Score"
+msgstr "Баллы"
+
+msgid "Strengths (codes)"
+msgstr "Сильные стороны (коды)"
+
+msgid "Warnings (codes)"
+msgstr "Предупреждения (коды)"
+
+msgid "Model versions"
+msgstr "Версии моделей"
+
+msgid "Jump report"
+msgstr "Отчёт по прыжку"
+
+msgid "Jump reports"
+msgstr "Отчёты по прыжкам"
+
+msgid "Error"
+msgstr "Ошибка"
+
+msgid "Errors"
+msgstr "Ошибки"
+
+msgid "Slowing down (RIFE, GPU)"
+msgstr "Замедление (RIFE, GPU)"
+
+msgid "Detecting pose (model 1)"
+msgstr "Поиск позы (модель №1)"
+
+msgid "Analysing the jump (model 2)"
+msgstr "Анализ прыжка (модель №2)"
+
+msgid "Drawing the skeleton"
+msgstr "Отрисовка скелета"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Processing error"
+msgstr "Ошибка обработки"
+
+msgid "RIFE neural network on GPU (smoothest)"
+msgstr "Нейросеть RIFE на GPU (самое плавное)"
+
+msgid "CPU: motion interpolation (slow)"
+msgstr "CPU: интерполяция движения (медленно)"
+
+msgid "CPU: frame blending"
+msgstr "CPU: смешивание кадров"
+
+msgid "CPU: frame duplication (fast)"
+msgstr "CPU: повтор кадров (быстро)"
+
+msgid "Counter-clockwise (lands on the right foot)"
+msgstr "Против часовой (приземление на правую)"
+
+msgid "Clockwise (lands on the left foot)"
+msgstr "По часовой (приземление на левую)"
+
+msgid "Jump performed perfectly"
+msgstr "Прыжок выполнен идеально"
+
+msgid "Jump counted, with minor flaws"
+msgstr "Прыжок засчитан, есть недочёты"
+
+msgid "Jump with errors"
+msgstr "Прыжок с ошибками"
+
+msgid "Fall"
+msgstr "Падение"
+
+msgid "Popped jump"
+msgstr "Срыв прыжка"
+
+msgid "Jump not performed"
+msgstr "Прыжок не выполнен"
+
+msgid "Could not be assessed"
+msgstr "Не удалось оценить"
+
+msgid "Major error"
+msgstr "Грубая ошибка"
+
+msgid "Significant error"
+msgstr "Существенная ошибка"
+
+msgid "Minor flaw"
+msgstr "Недочёт"
+
+msgid "Remark"
+msgstr "Замечание"
+
+msgid "entry"
+msgstr "заход"
+
+msgid "take-off"
+msgstr "толчок"
+
+msgid "flight"
+msgstr "полёт"
+
+msgid "landing"
+msgstr "приземление"
+
+msgid "exit"
+msgstr "выезд"
+
+#, python-format
+msgid ""
+"Jump performed perfectly. %(jump)s is fully rotated, landed on one foot with"
+" a straight axis and the exit is held. Full base value awarded: %(bv)s."
+msgstr ""
+"Прыжок выполнен идеально. %(jump)s докручен, приземление на одну ногу с "
+"ровной осью, выезд удержан. Засчитана полная базовая стоимость: %(bv)s."
+
+#, python-format
+msgid "Jump %(jump)s was not performed: no take-off was detected. Score: 0."
+msgstr "Прыжок %(jump)s не выполнен: отрыв ото льда не обнаружен. Баллы: 0."
+
+#, python-format
+msgid "Of the base value %(bv)s (%(jump)s), %(total)s is awarded."
+msgstr "Из базовой стоимости %(bv)s (%(jump)s) засчитано %(total)s."
+
+msgid "Air time"
+msgstr "Время полёта"
+
+msgid "s"
+msgstr "с"
+
+msgid "Jump height (hips)"
+msgstr "Высота прыжка (таз)"
+
+msgid "of body height"
+msgstr "роста"
+
+msgid "Rotation in the air"
+msgstr "Вращение в воздухе"
+
+msgid "Rotation confidence"
+msgstr "Уверенность в вращении"
+
+msgid "Missing rotation"
+msgstr "Недокрут"
+
+msgid "Rotation speed"
+msgstr "Скорость вращения"
+
+msgid "rev/s"
+msgstr "об/с"
+
+msgid "Delay before rotation position"
+msgstr "Задержка группировки"
+
+msgid "Max axis tilt in the air"
+msgstr "Макс. наклон оси в полёте"
+
+msgid "Landing foot"
+msgstr "Нога приземления"
+
+msgid "Tilt on landing"
+msgstr "Наклон на приземлении"
+
+msgid "Knee angle on landing"
+msgstr "Угол колена на приземлении"
+
+msgid "Exit on one foot"
+msgstr "Выезд на одной ноге"
+
+msgid "Free leg extension"
+msgstr "Отведение свободной ноги"
+
+#, python-format
+msgid "Popped jump: declared %(declared)s, performed %(executed)s."
+msgstr "Срыв прыжка: заявлен %(declared)s, выполнен %(executed)s."
+
+#, python-format
+msgid "Fall on %(jump)s."
+msgstr "Падение на %(jump)s."
+
+#, python-format
+msgid "Errors: %(list)s."
+msgstr "Ошибки: %(list)s."
+
+#, python-format
+msgid "Jump %(jump)s counted with no clear errors."
+msgstr "Прыжок %(jump)s засчитан без явных ошибок."
+
+msgid "left"
+msgstr "левая"
+
+msgid "right"
+msgstr "правая"
+
+#, python-format
+msgid "%(deg)s (%(rev)s rev.)"
+msgstr "%(deg)s (%(rev)s об.)"
+
+msgid ""
+"The skater was found in fewer than half of the frames, so the assessment is "
+"unreliable. Film so that the skater is fully visible."
+msgstr ""
+"Спортсмен найден меньше чем в половине кадров — оценка ненадёжна. Снимайте "
+"так, чтобы фигурист был виден целиком."
+
+msgid ""
+"No flight phase was found. If there is a jump in the video, check that the "
+"skater's feet are visible."
+msgstr ""
+"Фаза полёта не найдена. Если прыжок на видео есть — проверьте, видны ли ноги"
+" спортсмена."
+
+#, python-brace-format
+msgid ""
+"Rotation could not be measured reliably (confidence {confidence}%), so no "
+"under-rotation penalty is applied. Check the rotation manually in slow "
+"motion."
+msgstr ""
+"Вращение измерено ненадёжно (уверенность {confidence}%): за недокрут не "
+"штрафуем — проверьте докрут вручную по замедленному видео."
+
+msgid ""
+"No errors were found, but the conditions for a perfect jump are not fully "
+"confirmed (see the measurements)."
+msgstr ""
+"Ошибок не найдено, но условия «идеального» прыжка подтверждены не полностью "
+"(см. метрики)."
+
+#, python-brace-format
+msgid ""
+"The GPU (RIFE) was unavailable, so the video was slowed down on the CPU: "
+"{reason}"
+msgstr "GPU (RIFE) был недоступен, видео замедлено на CPU: {reason}"
+
+msgid "Arms over the head in the air (Tano/Rippon): a GOE bonus feature."
+msgstr "Руки над головой в полёте (Тано/Риппон) — усложнение для GOE."
+
+msgid "Arms over the head on the exit: a difficult exit."
+msgstr "Руки над головой на выезде — усложнённый выезд."
+
+#, python-brace-format
+msgid "Long confident exit: {seconds:.1f} s with the free leg extended."
+msgstr ""
+"Длинный уверенный выезд: {seconds:.1f} с со свободной ногой в растяжке."
+
+#, python-brace-format
+msgid "Declared {declared}, performed {executed}."
+msgstr "Заявлен {declared}, выполнен {executed}."
+
+#, python-brace-format
+msgid "{deg}° of rotation is missing."
+msgstr "Не хватает {deg}° вращения."
+
+msgid "Left hand touched the ice."
+msgstr "Левая рука коснулась льда."
+
+msgid "Right hand touched the ice."
+msgstr "Правая рука коснулась льда."
+
+msgid "Landed on the left foot instead of the right."
+msgstr "Приземление на левую ногу вместо правой."
+
+msgid "Landed on the right foot instead of the left."
+msgstr "Приземление на правую ногу вместо левой."
+
+msgid "The free foot returned to the ice almost immediately."
+msgstr "Свободная нога почти сразу вернулась на лёд."
+
+msgid ""
+"The skater fell after landing: the hips dropped to the ice or the body "
+"collapsed."
+msgstr ""
+"Спортсмен упал после приземления: таз опустился ко льду / корпус завалился."
+
+msgid "Both hands on the ice"
+msgstr "Касание льда двумя руками"
+
+msgid "On landing the skater put both hands on the ice to avoid falling."
+msgstr ""
+"На приземлении спортсмен опёрся на лёд обеими руками, чтобы не упасть."
+
+msgid "Hand touch on the ice"
+msgstr "Касание льда рукой"
+
+msgid "A hand touched the ice on the exit: balance was lost."
+msgstr "Рука коснулась льда при выезде — равновесие потеряно."
+
+msgid "Two-foot landing"
+msgstr "Приземление на две ноги"
+
+msgid "The skater landed on both feet at once instead of one."
+msgstr "Спортсмен приземлился сразу на обе ноги вместо одной."
+
+msgid "Step out of landing"
+msgstr "Выход с приземления (подставил вторую ногу)"
+
+msgid ""
+"After landing on one foot the skater put the free foot down: the exit was "
+"not held."
+msgstr ""
+"После приземления на одну ногу спортсмен подставил свободную ногу — выезд не"
+" удержан."
+
+msgid "Landing on the wrong foot"
+msgstr "Приземление не на ту ногу"
+
+msgid ""
+"The jump was landed on the foot opposite to the correct one for this "
+"rotation direction."
+msgstr ""
+"Прыжок приземлён на ногу, противоположную правильной для этого направления "
+"вращения."
+
+msgid "Unsteady landing"
+msgstr "Неуверенное приземление"
+
+msgid ""
+"The jump counts, but the exit is not clean: straight knee, leaning body or "
+"short exit."
+msgstr ""
+"Прыжок засчитан, но выезд неровный: прямое колено, наклон корпуса или "
+"короткий выезд."
+
+msgid "Quarter short (q)"
+msgstr "Прыжок на четверть (q)"
+
+msgid ""
+"About 1/4 revolution is missing. The base value is kept, GOE is reduced."
+msgstr ""
+"Не хватает около 1/4 оборота. Базовая стоимость сохраняется, GOE снижается."
+
+msgid "Under-rotated (<)"
+msgstr "Недокрут (<)"
+
+msgid ""
+"More than 1/4 but less than 1/2 revolution is missing. The base value is "
+"80%."
+msgstr ""
+"Не хватает больше 1/4, но меньше 1/2 оборота. Базовая стоимость — 80%."
+
+msgid "Downgraded (<<)"
+msgstr "Даунгрейд (<<)"
+
+msgid ""
+"Half a revolution or more is missing. The jump is valued as the jump with "
+"one revolution less."
+msgstr ""
+"Не хватает 1/2 оборота и больше. Прыжок оценивается как прыжок на оборот "
+"меньше."
+
+msgid ""
+"The skater opened up in the air and did fewer revolutions than declared. The"
+" jump with the actual number of revolutions is counted."
+msgstr ""
+"Спортсмен раскрылся в воздухе и сделал меньше оборотов, чем заявлено. "
+"Засчитывается прыжок с фактическим числом оборотов."
+
+msgid ""
+"No take-off was detected: the jump was abandoned on the entry (or the skater"
+" is not visible)."
+msgstr ""
+"Отрыв ото льда не обнаружен: прыжок брошен на заходе (или спортсмен не виден"
+" в кадре)."
+
+#, python-brace-format
+msgid ""
+"The jump is {deficit_deg:.0f}° short: the landing happens before the "
+"rotation is complete."
+msgstr ""
+"Прыжок не докручен на {deficit_deg:.0f}° — приземление происходит до "
+"завершения вращения."
+
+msgid ""
+"Get into the rotation position right after take-off and hold it until the "
+"blade touches the ice."
+msgstr ""
+"Группироваться сразу после отрыва и удерживать группировку до касания льда."
+
+#, python-brace-format
+msgid ""
+"Too little air time: {air_time_s:.2f} s while this jump needs about "
+"{needed_air_s:.2f} s."
+msgstr ""
+"Мало времени в воздухе: {air_time_s:.2f} с при необходимых "
+"~{needed_air_s:.2f} с для этого прыжка."
+
+msgid "Push off harder (jump up, not forward); off-ice plyometric exercises."
+msgstr ""
+"Сильнее толкаться (выпрыгивать вверх, а не вперёд), упражнения на прыгучесть"
+" вне льда."
+
+#, python-brace-format
+msgid "Low rotation speed: {rotation_speed_rps:.1f} rev/s."
+msgstr "Низкая скорость вращения: {rotation_speed_rps:.1f} об/с."
+
+msgid ""
+"Tighter rotation position: arms pulled to the chest, legs crossed and "
+"straight."
+msgstr "Плотнее группировка: руки прижаты к груди, ноги скрещены и вытянуты."
+
+#, python-brace-format
+msgid ""
+"Late rotation position: arms pulled in only {tuck_delay_s:.2f} s after take-"
+"off."
+msgstr ""
+"Поздняя группировка: руки прижаты только через {tuck_delay_s:.2f} с после "
+"отрыва."
+
+msgid ""
+"Pull the arms to the chest at take-off: every lost tenth of a second means "
+"under-rotation."
+msgstr ""
+"Собирать руки к груди в момент отрыва — каждая потерянная десятая секунды = "
+"недокрут."
+
+#, python-brace-format
+msgid ""
+"Loose rotation position: arms far from the rotation axis (at least "
+"{tuck_width:.2f} of body height)."
+msgstr ""
+"Неплотная группировка: руки далеко от оси вращения (минимум {tuck_width:.2f}"
+" роста)."
+
+msgid "Press the fists to the chest and the elbows to the body."
+msgstr "Прижимать кулаки к груди, локти к корпусу."
+
+#, python-brace-format
+msgid ""
+"Opening too early: arms opened {early_open_s:.2f} s before touching the ice."
+msgstr ""
+"Раннее раскрытие: руки разведены за {early_open_s:.2f} с до касания льда."
+
+msgid "Open up at the moment the blade touches the ice, not earlier."
+msgstr "Раскрываться в момент касания льда, не раньше."
+
+#, python-brace-format
+msgid "Tilted axis in the air, up to {air_tilt_max_deg:.0f}°."
+msgstr "Завал оси в воздухе до {air_tilt_max_deg:.0f}°."
+
+msgid ""
+"Even take-off without throwing the shoulders; exercises for a vertical axis "
+"(rotational jumps on the floor)."
+msgstr ""
+"Ровный толчок без «закидывания» плеч; упражнения на вертикальную ось (прыжки"
+" с поворотом на полу)."
+
+#, python-brace-format
+msgid "The axis is already tilted at take-off: {takeoff_tilt_deg:.0f}°."
+msgstr "Наклон оси уже на толчке: {takeoff_tilt_deg:.0f}°."
+
+msgid ""
+"Practise the take-off: shoulders and hips over the take-off leg, eyes "
+"forward."
+msgstr "Отработать толчок: плечи и таз над толчковой ногой, взгляд вперёд."
+
+#, python-brace-format
+msgid ""
+"The body leans {landing_tilt_deg:.0f}° on landing: the centre of mass is not"
+" over the skating leg."
+msgstr ""
+"Наклон корпуса на приземлении {landing_tilt_deg:.0f}° — центр тяжести не над"
+" опорной ногой."
+
+msgid ""
+"On the exit keep the back straight and the shoulders over the skating blade."
+msgstr "На выезде держать спину прямо, плечи над опорным коньком."
+
+#, python-brace-format
+msgid "Landing on an almost straight leg: knee angle {landing_knee_deg:.0f}°."
+msgstr ""
+"Приземление на почти прямую ногу: угол в колене {landing_knee_deg:.0f}°."
+
+msgid ""
+"Absorb the landing: bend the knee as the blade touches the ice (to about "
+"120–140°)."
+msgstr "Амортизировать: сгибать колено при касании льда (до ~120–140°)."
+
+#, python-brace-format
+msgid "The exit was held for only {exit_hold_s:.2f} s."
+msgstr "Выезд удержан всего {exit_hold_s:.2f} с."
+
+msgid "Hold the exit on one leg for at least 1–2 seconds."
+msgstr "Удерживать выезд на одной ноге минимум 1–2 секунды."
+
+#, python-brace-format
+msgid ""
+"The free leg is not extended on the exit (extension {free_leg_deg:.0f}°)."
+msgstr "Свободная нога не отведена на выезде (отведение {free_leg_deg:.0f}°)."
+
+msgid ""
+"Extend the free leg back and to the side: it is the counterweight that "
+"stabilises the exit."
+msgstr ""
+"Отводить свободную ногу назад-в сторону — это противовес и стабилизатор "
+"выезда."
+
+msgid "Severe under-rotation: landing on the toe pick or across the edge."
+msgstr "Сильный недокрут: приземление на зубец или «поперёк» ребра."
+
+msgid ""
+"Tilted axis in the air: on landing the centre of mass is not over the "
+"skating leg."
+msgstr "Завал оси в воздухе — на выезде центр тяжести не над опорной ногой."
+
+msgid "Landing on a straight leg without absorbing the impact."
+msgstr "Приземление на прямую ногу без амортизации."
+
+msgid "Practise the jump in a harness until the landing becomes stable."
+msgstr "Отработать прыжок на удочке, пока приземление не станет стабильным."
+
+msgid ""
+"Go back to the jump with one revolution less and secure a landing held for 3"
+" seconds."
+msgstr ""
+"Вернуться к прыжку на оборот меньше и закрепить выезд с удержанием 3 "
+"секунды."
+
+msgid ""
+"Off-ice: rotational jumps on the floor, freezing in the landing position."
+msgstr "Вне льда: прыжки с вращением на полу с фиксацией позы выезда."
+
+msgid "The upper body leans forward or backward on landing."
+msgstr "Корпус наклонён вперёд или назад на приземлении."
+
+msgid "Lack of rotation: the landing is \"finished\" with the upper body."
+msgstr "Недостаток вращения — выезд «догоняется» корпусом."
+
+msgid ""
+"Landing positions on one leg with arms to the side and a straight back (3–5 "
+"seconds each)."
+msgstr ""
+"Выезды на одной ноге с руками в стороны и прямой спиной (по 3–5 секунд)."
+
+msgid ""
+"Strengthen the core and ankles: planks, balance work on an unstable surface."
+msgstr ""
+"Укрепление мышц кора и голеностопа: планка, баланс на нестабильной опоре."
+
+msgid ""
+"The upper body leans on the exit; the shoulders are not over the skating "
+"leg."
+msgstr "Наклон корпуса на выезде, плечи не над опорной ногой."
+
+msgid "The free leg is not extended back, so there is no counterweight."
+msgstr "Свободная нога не отведена назад — нет противовеса."
+
+msgid ""
+"On the exit keep the shoulders over the skating blade and look forward."
+msgstr "На выезде плечи над опорным коньком, взгляд вперёд."
+
+msgid ""
+"Right after touching the ice extend the free leg back and open the arms to "
+"the side."
+msgstr ""
+"Сразу после касания льда отводить свободную ногу назад и раскрывать руки в "
+"стороны."
+
+msgid ""
+"The jump is not fully rotated in the air, so the second foot comes down to "
+"\"finish\" it on the ice."
+msgstr ""
+"Прыжок не докручен в воздухе — вторая нога подставляется, чтобы «довернуть» "
+"его на льду."
+
+msgid "Fear of the landing, lack of confidence in balance."
+msgstr "Страх выезда, неуверенность в равновесии."
+
+msgid ""
+"Finish the rotation in the air: tuck right after take-off and open only on "
+"the landing."
+msgstr ""
+"Докручивать прыжок в воздухе: группироваться сразу после толчка, "
+"раскрываться только на выезде."
+
+msgid "Practise one-foot landings on the jump with one revolution less."
+msgstr "Отрабатывать выезды на одной ноге с прыжков на оборот меньше."
+
+msgid ""
+"No balance on the exit: the axis is tilted and the weight is not on the "
+"skating leg."
+msgstr "Нет равновесия на выезде: ось наклонена, вес не на опорной ноге."
+
+msgid "Rotation continues after landing and nothing stops it."
+msgstr "Вращение продолжается после приземления — нечем его погасить."
+
+msgid ""
+"Check the rotation: open the arms and the free leg the moment the blade "
+"touches the ice."
+msgstr ""
+"Гасить вращение: раскрыть руки и свободную ногу в момент касания льда."
+
+msgid "Drill: jump, then exit into an arabesque or hold 3 seconds on one leg."
+msgstr ""
+"Упражнение: прыжок → выезд «ласточкой» или удержание 3 с на одной ноге."
+
+msgid ""
+"Unstable axis in the air: the skater \"looks for\" the ice with the nearest "
+"foot."
+msgstr "Неустойчивая ось в воздухе — спортсмен «ищет» лёд ближайшей ногой."
+
+msgid "Under-rotation: the landing leg does not get underneath in time."
+msgstr "Недокрут: опорная нога не успевает оказаться внизу."
+
+msgid ""
+"Keep the crossed-leg position in the air: landing leg straight below, free "
+"leg crossed over."
+msgstr ""
+"Держать в воздухе «скрестную» позицию ног: опорная нога прямая внизу, "
+"свободная скрещена."
+
+msgid ""
+"Off-ice: rotational jumps landing strictly on the right foot (for counter-"
+"clockwise rotation)."
+msgstr ""
+"Вне льда: прыжки с оборотом с приземлением строго на правую ногу (для "
+"вращения против часовой)."
+
+msgid "Not enough knee bend and upper-body control on the exit."
+msgstr "Недостаточная амортизация и контроль корпуса на выезде."
+
+msgid ""
+"Bend the skating knee softly as the blade touches the ice and hold the exit "
+"for at least a second."
+msgstr ""
+"Мягко сгибать опорное колено при касании льда и удерживать выезд не меньше "
+"секунды."
+
+msgid "Free leg extended back and to the side, arms open, back straight."
+msgstr "Свободная нога вытянута назад-в сторону, руки раскрыты, спина прямая."
+
+msgid "Opening up too early before the landing."
+msgstr "Раннее раскрытие перед приземлением."
+
+msgid "Open up after the blade touches the ice, not before."
+msgstr "Раскрываться после касания льда, а не до."
+
+msgid ""
+"Not enough height and rotation speed for the declared number of revolutions."
+msgstr ""
+"Недостаточно высоты и скорости вращения для заявленного числа оборотов."
+
+msgid "Push off harder and get into the rotation position faster."
+msgstr "Усилить толчок и быстрее входить в группировку."
+
+msgid ""
+"Off-ice: rotational jumps fully rotated (a quarter more than required)."
+msgstr ""
+"Вне льда: прыжки на вращение с полным докрутом (на 1/4 больше нужного)."
+
+msgid ""
+"The jump is not technically ready: not enough height or rotation speed for "
+"the declared revolutions."
+msgstr ""
+"Прыжок технически не готов: высоты или скорости вращения не хватает на "
+"заявленные обороты."
+
+msgid ""
+"Temporarily go back to the jump with one revolution less and make the "
+"rotation position automatic."
+msgstr ""
+"Временно вернуться к прыжку на оборот меньше и довести группировку до "
+"автоматизма."
+
+msgid "Work in a harness on the declared number of revolutions."
+msgstr "Работа на удочке над заявленным числом оборотов."
+
+msgid ""
+"Inaccurate take-off (edge/toe pick, timing): the skater felt the jump was "
+"not working and abandoned the rotation to avoid falling."
+msgstr ""
+"Неточный толчок (ребро/зубец, тайминг): спортсмен почувствовал, что прыжок "
+"«не получился», и бросил вращение, чтобы не упасть."
+
+msgid "Not enough entry speed, or fear."
+msgstr "Недостаточная скорость захода или страх."
+
+msgid ""
+"Practise the entry and take-off separately: entry, take-off, jump with one "
+"revolution less and correct timing."
+msgstr ""
+"Отработать заход и толчок отдельно: заход → толчок → прыжок на оборот меньше"
+" с правильным таймингом."
+
+msgid ""
+"Stabilise the axis at take-off: shoulders level, do not throw the free leg "
+"or arm."
+msgstr ""
+"Стабилизировать ось на толчке: плечи ровно, свободная нога и рука не "
+"«закидываются»."
+
+msgid "Hesitant entry, edge failure at take-off."
+msgstr "Неуверенный заход, сбой ребра на толчке."
+
+msgid ""
+"Check the video: the skater must be fully visible, especially the feet."
+msgstr "Проверьте видео: спортсмен должен быть виден целиком, особенно ноги."
+
+msgid "Practise the entry until the take-off is confident."
+msgstr "Отработать заход в прыжок до уверенного толчка."
+
+msgid "Toe loop"
+msgstr "тулуп"
+
+msgid "Salchow"
+msgstr "сальхов"
+
+msgid "Loop"
+msgstr "риттбергер"
+
+msgid "Flip"
+msgstr "флип"
+
+msgid "Lutz"
+msgstr "лутц"
+
+msgid "Axel"
+msgstr "аксель"
+
+msgid "Single"
+msgstr "одинарный"
+
+msgid "Double"
+msgstr "двойной"
+
+msgid "Triple"
+msgstr "тройной"
+
+msgid "Quad"
+msgstr "четверной"
+
+#, python-format
+msgid "%(code)s — %(revolutions)s %(jump)s"
+msgstr "%(code)s — %(revolutions)s %(jump)s"
+
+msgid "Height above the ice (fraction of body height in frame)"
+msgstr "Высота над льдом (доли роста в кадре)"
+
+msgid "height"
+msgstr "высота"
+
+msgid "Body axis tilt from vertical, °"
+msgstr "Наклон оси корпуса от вертикали, °"
+
+msgid "degrees"
+msgstr "градусы"
+
+msgid "Rotation since take-off, revolutions"
+msgstr "Вращение с момента отрыва, обороты"
+
+msgid "revolutions"
+msgstr "обороты"
+
+msgid "time, s (real time)"
+msgstr "время, с (реальное)"
+
+msgid "hips"
+msgstr "таз"
+
+msgid "left foot"
+msgstr "левая стопа"
+
+msgid "right foot"
+msgstr "правая стопа"
+
+msgid "s real time"
+msgstr "с реального времени"
+
+msgid "s of video"
+msgstr "с видео"
+
+msgid "phase"
+msgstr "фаза"
+
+msgid "Saved."
+msgstr "Сохранено."
+
+msgid "The video is already being processed."
+msgstr "Видео уже обрабатывается."
+
+msgid "Reprocessing started."
+msgstr "Повторная обработка запущена."
+
+#, python-format
+msgid "slow motion ×%(factor)s"
+msgstr "замедление ×%(factor)s"
+
+#, python-format
+msgid "Check the parameters: %(errors)s"
+msgstr "Проверьте параметры: %(errors)s"
+
+#, python-format
+msgid "“%(title)s” deleted together with its results."
+msgstr "«%(title)s» удалено вместе с результатами."
+
+#, python-format
+msgid "“%(title)s” uploaded, processing started."
+msgstr "«%(title)s» загружено — обработка запущена."
+
+msgid "Error reference"
+msgstr "Справочник ошибок"
+
+msgid "Admin"
+msgstr "Админка"
+
+msgid "Language"
+msgstr "Язык"
+
+#, python-format
+msgid ""
+"Language chosen automatically for your location (%(country)s). You can "
+"change it at the top of the page."
+msgstr ""
+"Язык выбран автоматически по вашему местоположению (%(country)s). Его можно "
+"сменить вверху страницы."
+
+msgid ""
+"Which errors model 2 recognises and how they affect the score (GOE: 1 step ="
+" 10% of the base value). Check the values against the current ISU "
+"communications."
+msgstr ""
+"Какие ошибки распознаёт модель №2 и как они влияют на оценку (GOE: 1 шаг = "
+"10% базовой стоимости). Значения сверяйте с актуальными коммюнике ISU."
+
+msgid "Typical causes"
+msgstr "Типичные причины"
+
+msgid "Advice"
+msgstr "Советы"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid ""
+"The original video, slow-motion versions, keypoints, charts and protocol "
+"will be deleted. This cannot be undone."
+msgstr ""
+"Будут удалены исходное видео, замедленные версии, ключевые точки, графики и "
+"протокол. Отменить нельзя."
+
+msgid "Delete permanently"
+msgstr "Удалить навсегда"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+#, python-format
+msgid "Delete “%(title)s”?"
+msgstr "Удалить «%(title)s»?"
+
+msgid "analysis"
+msgstr "анализ"
+
+msgid "declared"
+msgstr "заявлен"
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "Processing…"
+msgstr "Обработка…"
+
+msgid ""
+"RIFE on the GPU slows the video down → model 1 finds the pose → model 2 "
+"assesses the jump → Matplotlib draws the skeleton. The page will refresh by "
+"itself."
+msgstr ""
+"RIFE на GPU замедляет видео → модель №1 находит позу → модель №2 оценивает "
+"прыжок → Matplotlib рисует скелет. Страница обновится сама."
+
+msgid "Video source"
+msgstr "Источник видео"
+
+msgid "With skeleton"
+msgstr "Со скелетом"
+
+msgid "Slow motion"
+msgstr "Замедленное"
+
+msgid "Original"
+msgstr "Оригинал"
+
+msgid "Real-time scale: red marks are errors"
+msgstr "Шкала реального времени: красные метки — ошибки"
+
+msgid "Previous frame"
+msgstr "Кадр назад"
+
+msgid "frame"
+msgstr "кадр"
+
+msgid "Next frame"
+msgstr "Кадр вперёд"
+
+msgid "left side"
+msgstr "левая сторона"
+
+msgid "right side"
+msgstr "правая сторона"
+
+msgid "hip trajectory"
+msgstr "траектория таза"
+
+msgid "red frame: error"
+msgstr "красная рамка — ошибка"
+
+msgid "Reprocess with other parameters"
+msgstr "Переобработать с другими параметрами"
+
+msgid "Start"
+msgstr "Запустить"
+
+msgid "Protocol"
+msgstr "Протокол"
+
+msgid "Element"
+msgstr "Элемент"
+
+msgid "Info"
+msgstr "Инфо"
+
+msgid "Report"
+msgstr "Отчёт"
+
+msgid "Strengths / difficult features"
+msgstr "Сильные стороны / усложнения"
+
+msgid "Needs checking"
+msgstr "Требует проверки"
+
+msgid "Errors and advice"
+msgstr "Ошибки и советы"
+
+msgid "model confidence"
+msgstr "уверенность модели"
+
+msgid "Show in slow motion"
+msgstr "Показать в замедлении"
+
+msgid "Low model confidence: GOE was not reduced, please check manually."
+msgstr "Низкая уверенность модели — GOE не снижен, проверьте вручную."
+
+msgid "Why it happened"
+msgstr "Почему это произошло"
+
+msgid "What to do to make it perfect"
+msgstr "Что делать, чтобы довести до идеала"
+
+msgid "Charts (Matplotlib)"
+msgstr "Графики (Matplotlib)"
+
+msgid "Charts: height above the ice, axis tilt and rotation over time"
+msgstr "Графики: высота над льдом, наклон оси, вращение по времени"
+
+msgid "Skater not specified"
+msgstr "Спортсмен не указан"
+
+#, python-format
+msgid "Slowed down with: %(engine)s"
+msgstr "Замедлено движком: %(engine)s"
+
+#, python-format
+msgid "Models: pose — %(pose)s, assessment — %(assessor)s."
+msgstr "Модели: поза — %(pose)s, оценка — %(assessor)s."
+
+msgid "Edit description"
+msgstr "Изменить описание"
+
+msgid ""
+"To change the jump or the slow-motion settings, use “Reprocess” on the "
+"analysis page."
+msgstr ""
+"Чтобы поменять прыжок или параметры замедления, используйте «Переобработать»"
+" на странице анализа."
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Upload a video"
+msgstr "Загрузить видео"
+
+msgid ""
+"One jump per video. The skater must be fully visible, including the skates."
+msgstr ""
+"Один прыжок на видео. Спортсмен должен быть виден целиком, включая коньки."
+
+msgid "Upload and analyse"
+msgstr "Загрузить и проанализировать"
+
+msgid "Uploading the file… do not close the page."
+msgstr "Загрузка файла… не закрывайте страницу."
+
+msgid "My videos"
+msgstr "Мои видео"
+
+msgid "Title or skater"
+msgstr "Название или спортсмен"
+
+msgid "All statuses"
+msgstr "Все статусы"
+
+msgid "Search"
+msgstr "Найти"
+
+msgid "no thumbnail"
+msgstr "нет превью"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "No videos yet: upload the first one on the left."
+msgstr "Видео пока нет — загрузите первое слева."
+
+#, python-format
+msgid "<strong>%(total)s</strong> of %(bv)s · errors: %(n)s"
+msgstr "<strong>%(total)s</strong> из %(bv)s · ошибок: %(n)s"
+
+msgid "Recognise automatically"
+msgstr "Распознать автоматически"
+
+msgid "Declared jump (optional)"
+msgstr "Заявленный прыжок (необязательно)"
+
+msgid "Recognised"
+msgstr "Распознан"
+
+msgid ""
+"Leave empty to let the model recognise the jump from the entry and take-off."
+" If filled in, the declared and recognised jumps are compared."
+msgstr ""
+"Оставьте пустым — модель распознает прыжок по заходу и толчку. Если "
+"заполнить, заявленный и распознанный прыжки будут сравнены."
+
+msgid "No jump in the video"
+msgstr "В видео нет прыжка"
+
+msgid ""
+"No jump was found in the video. Other elements are listed below with their "
+"times, without assessment."
+msgstr ""
+"В видео не найдено прыжков. Другие элементы перечислены ниже с указанием "
+"времени, без оценки."
+
+msgid "toe jump"
+msgstr "зубцовый прыжок"
+
+msgid "edge jump"
+msgstr "рёберный прыжок"
+
+msgid ""
+"Forward take-off (the skater travels face-first): only the Axel starts "
+"forward."
+msgstr ""
+"Заход лицом вперёд (спортсмен едет лицом по ходу): лицом вперёд начинается "
+"только аксель."
+
+msgid "Toe-pick assisted take-off with the left foot: a toe jump."
+msgstr "Толчок с постановкой зубца левой ноги: зубцовый прыжок."
+
+msgid "Toe-pick assisted take-off with the right foot: a toe jump."
+msgstr "Толчок с постановкой зубца правой ноги: зубцовый прыжок."
+
+msgid ""
+"Take-off from the edge of the left foot without a toe pick: an edge jump."
+msgstr "Толчок ребром левой ноги без зубца: рёберный прыжок."
+
+msgid ""
+"Take-off from the edge of the right foot without a toe pick: an edge jump."
+msgstr "Толчок ребром правой ноги без зубца: рёберный прыжок."
+
+#, python-brace-format
+msgid ""
+"Entry with a turn just before the take-off ({deg}°): typical of the Flip."
+msgstr ""
+"Заход с разворотом прямо перед толчком ({deg}°): характерно для флипа."
+
+msgid ""
+"Long backward glide into the take-off without a turn: typical of the Lutz."
+msgstr "Длинный заход спиной вперёд без разворота: характерно для лутца."
+
+msgid ""
+"Flip and Lutz differ by the take-off edge (inside or outside), which is hard"
+" to see in 2D video, so they are told apart by the entry. Check manually."
+msgstr ""
+"Флип и лутц различаются ребром толчка (внутреннее или наружное), которое "
+"плохо видно на 2D-видео, поэтому они различены по заходу. Проверьте вручную."
+
+#, python-brace-format
+msgid "Rotation measured in the air: {rev:.2f} revolutions."
+msgstr "Вращение, измеренное в воздухе: {rev:.2f} оборота."
+
+#, python-brace-format
+msgid ""
+"The jump type was recognised with low confidence ({confidence}%). Check it "
+"manually or declare the jump when uploading."
+msgstr ""
+"Тип прыжка распознан с низкой уверенностью ({confidence}%). Проверьте "
+"вручную или укажите прыжок при загрузке."
+
+#, python-brace-format
+msgid ""
+"The jump type could not be recognised reliably ({confidence}%), so the "
+"declared {declared} is used."
+msgstr ""
+"Тип прыжка не удалось надёжно распознать ({confidence}%), поэтому "
+"используется заявленный {declared}."
+
+#, python-brace-format
+msgid ""
+"Declared {declared}, but the entry and take-off look like {recognized}. The "
+"recognised jump is scored."
+msgstr ""
+"Заявлен {declared}, но заход и толчок похожи на {recognized}. Оценивается "
+"распознанный прыжок."
+
+msgid ""
+"The jump was not declared: a jump short by half a revolution or more cannot "
+"be told apart from a clean jump with one revolution less."
+msgstr ""
+"Прыжок не заявлен: недокрут на пол-оборота и больше нельзя отличить от "
+"чистого прыжка на оборот меньше."
+
+msgid ""
+"The number of revolutions was estimated from the air time because the "
+"rotation could not be measured."
+msgstr ""
+"Число оборотов оценено по времени полёта, потому что вращение не удалось "
+"измерить."
+
+msgid "Spin"
+msgstr "Вращение"
+
+msgid "Step / choreographic sequence"
+msgstr "Дорожка шагов / хореографическая последовательность"
+
+msgid "Spread eagle"
+msgstr "Кораблик"
+
+msgid "Ina Bauer"
+msgstr "Бауэр"
+
+#, python-format
+msgid "%(jump)s: %(rev)s rev."
+msgstr "%(jump)s: %(rev)s об."
+
+msgid "jump recognised automatically"
+msgstr "прыжок распознан автоматически"
+
+msgid "There is no jump in the video, so there is nothing to score."
+msgstr "В видео нет прыжка — оценивать нечего."
+
+msgid "attempted"
+msgstr "попытка"
+
+msgid "Jump recognition"
+msgstr "Распознавание прыжка"
+
+msgid "confidence"
+msgstr "уверенность"
+
+msgid "Other elements (not judged)"
+msgstr "Другие элементы (без оценки)"
+
+msgid ""
+"Spins, sequences and moves like the spread eagle or Ina Bauer are only "
+"marked by time, without assessment."
+msgstr ""
+"Вращения, дорожки и такие элементы, как кораблик или бауэр, только "
+"отмечаются по времени, без оценки."
+
+msgid "Show"
+msgstr "Показать"
+
+#, python-format
+msgid ""
+"Base value of the recognised %(jump)s: %(bv)s. GOE: 1 step = 10%% of the "
+"base value."
+msgstr ""
+"Базовая стоимость распознанного %(jump)s: %(bv)s. GOE: 1 шаг = 10%% базовой "
+"стоимости."
+
+#, python-format
+msgid "Declared: %(declared)s"
+msgstr "Заявлен: %(declared)s"
+
+#, python-format
+msgid "from %(start)s to %(end)s s"
+msgstr "с %(start)s по %(end)s с"
+
+msgid "Successful attempts of the same skater are used for comparison."
+msgstr "Для сравнения используются удачные попытки этого же спортсмена."
+
+#, python-format
+msgid ""
+"The video is %(duration)s s long; at most %(max)s s is allowed. Trim it to "
+"one jump (from the last entry steps to the end of the exit)."
+msgstr ""
+"Видео длится %(duration)s с, а допускается не больше %(max)s с. Обрежьте его"
+" до одного прыжка (от последних шагов захода до конца выезда)."
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Skaters"
+msgstr "Спортсмены"
+
+msgid "Take-off (manual), s"
+msgstr "Отрыв (вручную), с"
+
+msgid "Reason"
+msgstr "Причина"
+
+msgid "Observation mark"
+msgstr "Отметка наблюдения"
+
+msgid "Observation marks"
+msgstr "Отметки наблюдений"
+
+msgid "Author"
+msgstr "Автор"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Moment, s"
+msgstr "Момент, с"
+
+msgid "Main tip for the next attempt"
+msgstr "Главный совет для следующей попытки"
+
+msgid "Note"
+msgstr "Заметка"
+
+msgid "Detect automatically"
+msgstr "Определить автоматически"
+
+msgid "Evaluated"
+msgstr "Оценено"
+
+msgid "Poorly visible"
+msgstr "Плохо видно"
+
+msgid "Not evaluated"
+msgstr "Не оценено"
+
+msgid "Entry"
+msgstr "Заход"
+
+msgid "Take-off"
+msgstr "Толчок"
+
+msgid "Rotation position"
+msgstr "Группировка"
+
+msgid "Landing"
+msgstr "Приземление"
+
+msgid "Exit"
+msgstr "Выезд"
+
+msgid "No data"
+msgstr "Нет данных"
+
+#, python-format
+msgid "%(sec)s s"
+msgstr "%(sec)s с"
+
+#, python-format
+msgid "Poorly visible: %(reason)s."
+msgstr "Плохо видно: %(reason)s."
+
+msgid "Coach recommendation"
+msgstr "Рекомендация тренера"
+
+#, python-format
+msgid "%(problem)s. Next time check: %(check)s"
+msgstr "%(problem)s. В следующий раз проверьте: %(check)s"
+
+msgid "fall"
+msgstr "падение"
+
+msgid "hand on the ice"
+msgstr "рука на льду"
+
+msgid "free foot on the ice"
+msgstr "свободная нога на льду"
+
+msgid "clean exit"
+msgstr "чистый выезд"
+
+msgid "Knee angle at the deepest point of the knee bend"
+msgstr "Угол колена в самой глубокой точке подседания"
+
+msgid "Time from take-off to the rotation position"
+msgstr "Время от отрыва до группировки"
+
+msgid "Exit result"
+msgstr "Результат выезда"
+
+#, python-format
+msgid "%(sec)s s (%(frames)s frames)"
+msgstr "%(sec)s с (%(frames)s кадров)"
+
+#, python-format
+msgid "Not evaluated: %(reason)s."
+msgstr "Не оценено: %(reason)s."
+
+#, python-format
+msgid "held on one foot for %(sec)s s"
+msgstr "выезд на одной ноге %(sec)s с"
+
+msgid "no reason given"
+msgstr "причина не указана"
+
+#, python-format
+msgid "%(problem)s — in %(k)s of %(n)s evaluated attempts"
+msgstr "%(problem)s — в %(k)s из %(n)s оценённых попыток"
+
+msgid "no data for this attempt"
+msgstr "нет данных в этой попытке"
+
+#, python-format
+msgid ""
+"In this attempt: %(value)s; in the selected successful attempt: %(ref)s."
+msgstr "В этой попытке: %(value)s; в выбранной удачной попытке: %(ref)s."
+
+#, python-format
+msgid "In this attempt: %(value)s; in successful attempts (%(n)s): %(ref)s."
+msgstr "В этой попытке: %(value)s; в удачных попытках (%(n)s): %(ref)s."
+
+msgid "Marked manually."
+msgstr "Отмечено вручную."
+
+#, python-format
+msgid "Measured: %(value)s."
+msgstr "Измерено: %(value)s."
+
+msgid "Comparison with successful attempts of this skater"
+msgstr "Сравнение с удачными попытками этого спортсмена"
+
+msgid "Automatic, from the pose"
+msgstr "Автоматически, по позе"
+
+msgid "Manual mark"
+msgstr "Ручная отметка"
+
+msgid "the leg or arm is hidden by the body or not found by the model"
+msgstr "нога или рука закрыта корпусом либо не найдена моделью"
+
+msgid "cannot be measured from the pose: the blade must be clearly visible"
+msgstr "по позе не измерить: лезвие должно быть хорошо видно"
+
+msgid "no successful attempts of this skater on this jump to compare with"
+msgstr "нет удачных попыток этого спортсмена на этом прыжке для сравнения"
+
+msgid ""
+"The air time is shorter than in successful attempts: review the entry and "
+"the take-off first."
+msgstr ""
+"Время полёта меньше, чем в удачных попытках: сначала пересмотрите заход и "
+"толчок."
+
+msgid ""
+"The air time is close to successful attempts, but the rotation position "
+"comes later: check the transition from the take-off to the rotation."
+msgstr ""
+"Время полёта близко к удачным попыткам, но группировка начинается позже: "
+"проверьте переход от отрыва к вращению."
+
+msgid "Knee bend before take-off"
+msgstr "Подседание перед толчком"
+
+msgid "Shallower knee bend than usual"
+msgstr "Подседание мельче обычного"
+
+msgid "The lowest point of the knee bend on the entry and how deep it is."
+msgstr "Самая нижняя точка подседания на заходе и его глубина."
+
+msgid "Time at the bottom of the knee bend"
+msgstr "Время в нижней точке подседания"
+
+msgid "Stayed longer at the bottom of the knee bend"
+msgstr "Задержка в нижней точке подседания"
+
+msgid "Whether the skater pauses at the lowest point before pushing off."
+msgstr "Не задерживается ли спортсмен в нижней точке перед толчком."
+
+msgid "Leg extension at take-off"
+msgstr "Разгибание ноги к отрыву"
+
+msgid "The leg was not extended by the take-off"
+msgstr "Нога не разогнулась к отрыву"
+
+msgid "Whether the skating leg is fully extended at the moment of take-off."
+msgstr "Полностью ли разогнута опорная нога в момент отрыва."
+
+msgid "Axis at take-off"
+msgstr "Ось на толчке"
+
+msgid "The axis is tilted already at take-off"
+msgstr "Ось наклонена уже на толчке"
+
+msgid ""
+"Shoulders and hips over the take-off leg in the last frames on the ice."
+msgstr "Плечи и таз над толчковой ногой в последних кадрах на льду."
+
+msgid "Take-off edge"
+msgstr "Ребро толчка"
+
+msgid "Wrong take-off edge"
+msgstr "Не то ребро на толчке"
+
+msgid ""
+"The blade edge right before the take-off, when the blade is clearly visible."
+msgstr "Ребро лезвия прямо перед отрывом, когда лезвие хорошо видно."
+
+msgid "Shorter air time"
+msgstr "Время полёта меньше"
+
+msgid "The entry and the take-off: speed, knee bend and push-off."
+msgstr "Заход и толчок: скорость, подседание и отталкивание."
+
+msgid "The rotation position started later"
+msgstr "Группировка началась позже"
+
+msgid ""
+"The moment when the arms and legs start to come together after the take-off."
+msgstr "Момент, когда руки и ноги начинают собираться после отрыва."
+
+msgid "Holding the rotation position"
+msgstr "Удержание группировки"
+
+msgid "The rotation position was not held"
+msgstr "Группировка не удержана"
+
+msgid "Whether the arms and legs stay together during the whole rotation."
+msgstr "Остаются ли руки и ноги собранными всё вращение."
+
+msgid "Opening before landing"
+msgstr "Раскрытие перед приземлением"
+
+msgid "Opened up earlier before landing"
+msgstr "Раскрытие раньше перед приземлением"
+
+msgid "When the arms and the free leg start to open before the landing."
+msgstr "Когда руки и свободная нога начинают раскрываться перед приземлением."
+
+msgid "Axis in the air"
+msgstr "Ось в полёте"
+
+msgid "The axis tilted in the air"
+msgstr "Ось наклонилась в полёте"
+
+msgid ""
+"Which movement of the arms, legs or upper body comes right before the tilt."
+msgstr "Какое движение рук, ног или корпуса предшествует наклону."
+
+msgid "Rotation completed on landing"
+msgstr "Вращение завершено к приземлению"
+
+msgid "The rotation was not completed on landing"
+msgstr "Вращение не завершено к приземлению"
+
+msgid "The blade direction at the first contact with the ice."
+msgstr "Направление лезвия в момент первого касания льда."
+
+msgid "Turning on the ice after the contact"
+msgstr "Доворот на льду после касания"
+
+msgid "The blade was still turning at the first contact"
+msgstr "При первом касании конёк ещё доворачивался"
+
+msgid "Whether the rotation is finished before the blade touches the ice."
+msgstr "Завершено ли вращение до касания лезвием льда."
+
+msgid "Knee bend on landing"
+msgstr "Сгибание колена на приземлении"
+
+msgid "Landing on an almost straight leg"
+msgstr "Приземление на почти прямую ногу"
+
+msgid "How the knee bends right after the blade touches the ice."
+msgstr "Как сгибается колено сразу после касания лезвием льда."
+
+msgid "Which foot touches the ice first and holds the exit."
+msgstr "Какая нога первой касается льда и держит выезд."
+
+msgid "Landing edge"
+msgstr "Ребро приземления"
+
+msgid "Wrong landing edge"
+msgstr "Не то ребро на приземлении"
+
+msgid "The blade edge at the first contact with the ice."
+msgstr "Ребро лезвия в момент первого касания льда."
+
+msgid "Free foot on the exit"
+msgstr "Свободная нога на выезде"
+
+msgid "The free foot touched the ice on the exit"
+msgstr "Свободная нога коснулась льда на выезде"
+
+msgid "Balance over the skating leg right after landing."
+msgstr "Равновесие над опорной ногой сразу после приземления."
+
+msgid "Hands on the exit"
+msgstr "Руки на выезде"
+
+msgid "A hand touched the ice on the exit"
+msgstr "Рука коснулась льда на выезде"
+
+msgid "Where the upper body is relative to the skating leg on the exit."
+msgstr "Где корпус относительно опорной ноги на выезде."
+
+msgid "Exit without a fall"
+msgstr "Выезд без падения"
+
+msgid "The first contact with the ice and the position of the upper body."
+msgstr "Первое касание льда и положение корпуса."
+
+msgid "Holding the exit"
+msgstr "Удержание выезда"
+
+msgid "The exit was not held"
+msgstr "Выезд не удержан"
+
+msgid "Whether the exit arc is held on one foot with the free leg extended."
+msgstr ""
+"Удерживается ли дуга выезда на одной ноге со свободной ногой в растяжке."
+
+msgid "source frame"
+msgstr "кадр исходника"
+
+msgid "Mark"
+msgstr "Отметить"
+
+msgid "State"
+msgstr "Состояние"
+
+msgid "Is there a problem? (for “Evaluated”)"
+msgstr "Есть ли проблема? (для «Оценено»)"
+
+msgid "as determined automatically"
+msgstr "как определено автоматически"
+
+msgid "yes"
+msgstr "да"
+
+msgid "no"
+msgstr "нет"
+
+msgid "Reason (optional)"
+msgstr "Причина (необязательно)"
+
+msgid "e.g. the blade is hidden by the other leg"
+msgstr "например, лезвие закрыто другой ногой"
+
+msgid "Bind to the current video moment"
+msgstr "Привязать к текущему моменту видео"
+
+msgid "Reset manual mark"
+msgstr "Сбросить ручную отметку"
+
+msgid "Compare attempts"
+msgstr "Сравнить попытки"
+
+msgid "Second attempt"
+msgstr "Вторая попытка"
+
+msgid "Choose from the history…"
+msgstr "Выберите из истории…"
+
+msgid "Same skater, same jump and revolutions"
+msgstr "Тот же спортсмен, тот же прыжок и обороты"
+
+msgid "Same skater, other jumps"
+msgstr "Тот же спортсмен, другие прыжки"
+
+msgid "Other skaters"
+msgstr "Другие спортсмены"
+
+msgid "Current attempt"
+msgstr "Текущая попытка"
+
+msgid "Selected attempt"
+msgstr "Выбранная попытка"
+
+msgid "manual mark"
+msgstr "ручная отметка"
+
+msgid "from the analysis"
+msgstr "из анализа"
+
+msgid "Take-off is not marked."
+msgstr "Отрыв не отмечен."
+
+msgid "Stop the video at the first frame where both skates are in the air"
+msgstr "Остановите видео на первом кадре, где оба конька в воздухе"
+
+msgid "Mark take-off"
+msgstr "Отметить отрыв"
+
+msgid "Choose the second attempt above."
+msgstr "Выберите вторую попытку выше."
+
+msgid "Sync by take-off"
+msgstr "Синхронизировать по отрыву"
+
+msgid ""
+"0.00 s is the first frame where both skates are in the air. At +0.10 s each "
+"video shows the moment 0.10 s after its own take-off (time of each original "
+"video, so different frame rates are fine)."
+msgstr ""
+"0,00 с — первый кадр, где оба конька в воздухе. На +0,10 с каждое видео "
+"показывает момент через 0,10 с после своего отрыва (по времени каждого "
+"исходного видео, поэтому разный FPS не мешает)."
+
+msgid ""
+"Take-off is not marked in one of the videos: sync is off, both videos can be"
+" watched separately. Pause a video at the take-off and press “Mark take-"
+"off”."
+msgstr ""
+"В одном из видео не отмечен отрыв: синхронизация выключена, оба видео можно "
+"смотреть по отдельности. Остановите видео на отрыве и нажмите «Отметить "
+"отрыв»."
+
+msgid "Play"
+msgstr "Воспроизвести"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "To take-off"
+msgstr "К отрыву"
+
+msgid "Speed"
+msgstr "Скорость"
+
+msgid "Time relative to take-off"
+msgstr "Время относительно отрыва"
+
+msgid "Measurements"
+msgstr "Показатели"
+
+msgid ""
+"Delays are compared in seconds; frames are shown only when both videos have "
+"the same frame rate."
+msgstr ""
+"Задержки сравниваются в секундах; кадры показываются, только если у обоих "
+"видео одинаковый FPS."
+
+msgid ""
+"Processing was interrupted (the server was restarted). Use “Reprocess” below"
+" to start it again."
+msgstr ""
+"Обработка прервана (сервер перезапускался). Нажмите «Переобработать» ниже, "
+"чтобы запустить её снова."
+
+msgid "Jump phases"
+msgstr "Фазы прыжка"
+
+msgid "Watch the whole jump at the real speed first"
+msgstr "Сначала посмотрите прыжок целиком в обычной скорости"
+
+msgid "Normal speed"
+msgstr "Обычная скорость"
+
+msgid "Jump analysis"
+msgstr "Разбор прыжка"
+
+msgid "Analysis"
+msgstr "Разбор"
+
+msgid "History"
+msgstr "История"
+
+msgid "Show moment"
+msgstr "Показать момент"
+
+msgid "Compare with"
+msgstr "Сравнивать с"
+
+msgid "all successful attempts of this skater"
+msgstr "все удачные попытки этого спортсмена"
+
+msgid "No successful attempts of this skater on this jump yet."
+msgstr "Удачных попыток этого спортсмена на этом прыжке пока нет."
+
+msgid "What to check"
+msgstr "Что проверить"
+
+msgid ""
+"The skater is not specified, so only this attempt is shown. Set the skater "
+"in “Edit”."
+msgstr ""
+"Спортсмен не указан, поэтому показана только эта попытка. Укажите спортсмена"
+" в «Изменить»."
+
+msgid "Jump"
+msgstr "Прыжок"
+
+msgid "All jumps"
+msgstr "Все прыжки"
+
+msgid "Revolutions"
+msgstr "Обороты"
+
+msgid "Any revolutions"
+msgstr "Любое число оборотов"
+
+msgid "What repeats"
+msgstr "Что повторяется"
+
+msgid "Show all attempts"
+msgstr "Показать все попытки"
+
+msgid "No observation repeats in several comparable attempts."
+msgstr "Ни одно наблюдение не повторяется в нескольких сопоставимых попытках."
+
+msgid ""
+"Too little data for a conclusion about repeating errors: the observations of"
+" each attempt are shown below."
+msgstr ""
+"Данных мало для вывода о повторяющихся ошибках: ниже — наблюдения по каждой "
+"попытке."
+
+msgid "jump not determined"
+msgstr "прыжок не определён"
+
+msgid "this attempt"
+msgstr "эта попытка"
+
+msgid "Open analysis"
+msgstr "Открыть разбор"
+
+msgid "Compare with current"
+msgstr "Сравнить с текущей"
+
+msgid "No attempts match the filter."
+msgstr "Нет попыток под этот фильтр."
+
+msgid "Add note"
+msgstr "Добавить заметку"
+
+msgid "Coach note"
+msgstr "Заметка тренера"
+
+msgid "main tip"
+msgstr "главный совет"
+
+msgid "Delete the note?"
+msgstr "Удалить заметку?"
+
+msgid "No notes yet."
+msgstr "Заметок пока нет."
+
+#, python-format
+msgid "Without remarks: %(n)s"
+msgstr "Без замечаний: %(n)s"
+
+#, python-format
+msgid "planned revolutions: %(n)s"
+msgstr "запланировано оборотов: %(n)s"
+
+#, python-format
+msgid "Evaluated: %(e)s, poorly visible: %(p)s"
+msgstr "Оценено: %(e)s, плохо видно: %(p)s"
+
+msgid "No errors: the jump was performed perfectly."
+msgstr "Ошибок нет — прыжок выполнен идеально."
+
+msgid ""
+"Neural network trained on SkatingVerse competition videos: {jump} (type {p}%"
+" sure)."
+msgstr ""
+"Нейросеть, обученная на видео соревнований SkatingVerse: {jump} (уверенность"
+" в виде прыжка {p}%)."
+
+msgid "Number of revolutions by the neural network: {rev} ({p}% sure)."
+msgstr "Число оборотов по нейросети: {rev} (уверенность {p}%)."
+
+msgid ""
+"The entry and take-off rules point to {kind}: check the jump type manually."
+msgstr ""
+"Правила по заходу и толчку указывают на {kind}: проверьте вид прыжка "
+"вручную."
+
+msgid ""
+"The neural network does not see a jump here ({p}% sure): check the video "
+"manually."
+msgstr ""
+"Нейросеть не видит здесь прыжка (уверенность {p}%): проверьте видео вручную."
+
+msgid "Analysis results attached"
+msgstr "Результаты анализа приложены"
+
+msgid ""
+"No connection to the server. Your message is kept: try sending it again."
+msgstr ""
+"Нет связи с сервером. Сообщение сохранено — попробуй отправить его ещё раз."
+
+msgid "Start a new conversation? The current one will be cleared."
+msgstr "Начать новую переписку? Текущая будет очищена."
+
+msgid "Hi! What would you like to ask today?"
+msgstr "Привет! Что хочешь сегодня спросить?"
+
+msgid "The assistant is not set up yet: the server has no AI API key."
+msgstr "Помощник ещё не настроен: на сервере нет ключа API для ИИ."
+
+msgid "The reply did not arrive. Your message is kept: try sending it again."
+msgstr ""
+"Ответ не загрузился. Сообщение сохранено — попробуй отправить его ещё раз."
+
+msgid "The assistant cannot answer this message. Try rephrasing it."
+msgstr ""
+"Помощник не может ответить на это сообщение. Попробуй сформулировать иначе."
+
+msgid "The message is too long."
+msgstr "Сообщение слишком длинное."
+
+msgid "Write a message first."
+msgstr "Сначала напиши сообщение."
+
+msgid "Too many messages at once. Wait a couple of seconds and send again."
+msgstr "Слишком много сообщений подряд. Подожди пару секунд и отправь снова."
+
+msgid "Assistant"
+msgstr "Помощник"
+
+msgid "Tony, your assistant"
+msgstr "Тони, твой помощник"
+
+msgid "AI can be wrong. Check technique advice with your coach."
+msgstr "ИИ может ошибаться. Советы по технике проверяй с тренером."
+
+msgid "New conversation"
+msgstr "Новая переписка"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "The assistant is typing…"
+msgstr "Помощник печатает…"
+
+msgid "Send again"
+msgstr "Отправить снова"
+
+msgid "Your message"
+msgstr "Твоё сообщение"
+
+msgid "Write a question or tell me what is bothering you…"
+msgstr "Напиши вопрос или расскажи, что тебя тревожит…"
+
+msgid ""
+"Attach this jump's analysis results (numbers only, the video stays on the "
+"site)"
+msgstr ""
+"Приложить результаты анализа этого прыжка (только цифры, видео остаётся на "
+"сайте)"
+
+msgid "Send"
+msgstr "Отправить"
+
+#~ msgid "Extra browser speed:"
+#~ msgstr "Доп. скорость в браузере:"
+
+#~ msgid "The protocol will appear after the analysis."
+#~ msgstr "Протокол появится после анализа."
+
+#~ msgid "“Show in slow motion” jumps to the error and loops that fragment"
+#~ msgstr ""
+#~ "«Показать в замедлении» перематывает видео к ошибке и повторяет фрагмент по "
+#~ "кругу"
+
+#~ msgid "No errors found."
+#~ msgstr "Ошибок не найдено."
+
+#~ msgid "Declared jump"
+#~ msgstr "Заявленный прыжок"
+
+#~ msgid ""
+#~ "For now the jump type is entered by the user; later model 2 will detect it."
+#~ msgstr ""
+#~ "Пока тип прыжка указывает пользователь; позже его будет определять модель "
+#~ "№2."
+
+#, python-format
+#~ msgid "declared: %(rev)s rev."
+#~ msgstr "заявлено: %(rev)s об."
+
+#, python-format
+#~ msgid ""
+#~ "Base value of the declared %(jump)s: %(bv)s. GOE: 1 step = 10%% of the base "
+#~ "value."
+#~ msgstr ""
+#~ "Базовая стоимость заявленного %(jump)s: %(bv)s. GOE: 1 шаг = 10%% базовой "
+#~ "стоимости."

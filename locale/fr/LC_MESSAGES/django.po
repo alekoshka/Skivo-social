@@ -1,0 +1,2059 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FigureJumpAnalyzer\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#, python-format
+msgid "The file is larger than %(limit)s MB."
+msgstr "Le fichier dépasse %(limit)s Mo."
+
+msgid "Title"
+msgstr "Titre"
+
+msgid "Skater"
+msgstr "Patineur"
+
+msgid "Rotation direction"
+msgstr "Sens de rotation"
+
+msgid "Notes"
+msgstr "Notes"
+
+msgid "Original video"
+msgstr "Vidéo d’origine"
+
+msgid "Slow-down factor"
+msgstr "Facteur de ralenti"
+
+msgid "Slow-motion method"
+msgstr "Méthode de ralenti"
+
+msgid "Engine actually used"
+msgstr "Moteur utilisé"
+
+msgid "Slow-motion video"
+msgstr "Vidéo au ralenti"
+
+msgid "Slow motion + skeleton"
+msgstr "Ralenti + squelette"
+
+msgid "Thumbnail"
+msgstr "Miniature"
+
+msgid "Keypoints (npz)"
+msgstr "Points clés (npz)"
+
+msgid "Duration, s"
+msgstr "Durée, s"
+
+msgid "Status"
+msgstr "Statut"
+
+msgid "Progress, %"
+msgstr "Progression, %"
+
+msgid "Uploaded"
+msgstr "Téléversée"
+
+msgid "Video"
+msgstr "Vidéo"
+
+msgid "Videos"
+msgstr "Vidéos"
+
+msgid "Declared"
+msgstr "Annoncé"
+
+msgid "Performed"
+msgstr "Exécuté"
+
+msgid "Marks (q, <, <<, F)"
+msgstr "Marques (q, <, <<, F)"
+
+msgid "Base value"
+msgstr "Valeur de base"
+
+msgid "Deductions"
+msgstr "Déductions"
+
+msgid "Score"
+msgstr "Note"
+
+msgid "Strengths (codes)"
+msgstr "Points forts (codes)"
+
+msgid "Warnings (codes)"
+msgstr "Avertissements (codes)"
+
+msgid "Model versions"
+msgstr "Versions des modèles"
+
+msgid "Jump report"
+msgstr "Rapport de saut"
+
+msgid "Jump reports"
+msgstr "Rapports de saut"
+
+msgid "Error"
+msgstr "Erreur"
+
+msgid "Errors"
+msgstr "Erreurs"
+
+msgid "Slowing down (RIFE, GPU)"
+msgstr "Ralenti (RIFE, GPU)"
+
+msgid "Detecting pose (model 1)"
+msgstr "Détection de la posture (modèle 1)"
+
+msgid "Analysing the jump (model 2)"
+msgstr "Analyse du saut (modèle 2)"
+
+msgid "Drawing the skeleton"
+msgstr "Dessin du squelette"
+
+msgid "Done"
+msgstr "Terminé"
+
+msgid "Processing error"
+msgstr "Erreur de traitement"
+
+msgid "RIFE neural network on GPU (smoothest)"
+msgstr "Réseau neuronal RIFE sur GPU (le plus fluide)"
+
+msgid "CPU: motion interpolation (slow)"
+msgstr "CPU : interpolation de mouvement (lent)"
+
+msgid "CPU: frame blending"
+msgstr "CPU : fondu d’images"
+
+msgid "CPU: frame duplication (fast)"
+msgstr "CPU : duplication d’images (rapide)"
+
+msgid "Counter-clockwise (lands on the right foot)"
+msgstr "Sens antihoraire (réception sur le pied droit)"
+
+msgid "Clockwise (lands on the left foot)"
+msgstr "Sens horaire (réception sur le pied gauche)"
+
+msgid "Jump performed perfectly"
+msgstr "Saut parfaitement exécuté"
+
+msgid "Jump counted, with minor flaws"
+msgstr "Saut validé, avec de petits défauts"
+
+msgid "Jump with errors"
+msgstr "Saut avec erreurs"
+
+msgid "Fall"
+msgstr "Chute"
+
+msgid "Popped jump"
+msgstr "Saut avorté"
+
+msgid "Jump not performed"
+msgstr "Saut non exécuté"
+
+msgid "Could not be assessed"
+msgstr "Impossible à évaluer"
+
+msgid "Major error"
+msgstr "Erreur majeure"
+
+msgid "Significant error"
+msgstr "Erreur importante"
+
+msgid "Minor flaw"
+msgstr "Petit défaut"
+
+msgid "Remark"
+msgstr "Remarque"
+
+msgid "entry"
+msgstr "élan"
+
+msgid "take-off"
+msgstr "appel"
+
+msgid "flight"
+msgstr "vol"
+
+msgid "landing"
+msgstr "réception"
+
+msgid "exit"
+msgstr "sortie"
+
+#, python-format
+msgid ""
+"Jump performed perfectly. %(jump)s is fully rotated, landed on one foot with"
+" a straight axis and the exit is held. Full base value awarded: %(bv)s."
+msgstr ""
+"Saut parfaitement exécuté. %(jump)s est entièrement tourné, réception sur un"
+" pied avec un axe droit et sortie tenue. Valeur de base complète attribuée :"
+" %(bv)s."
+
+#, python-format
+msgid "Jump %(jump)s was not performed: no take-off was detected. Score: 0."
+msgstr ""
+"Le saut %(jump)s n’a pas été exécuté : aucune impulsion détectée. Note : 0."
+
+#, python-format
+msgid "Of the base value %(bv)s (%(jump)s), %(total)s is awarded."
+msgstr "Sur la valeur de base de %(bv)s (%(jump)s), %(total)s est attribué."
+
+msgid "Air time"
+msgstr "Temps de vol"
+
+msgid "s"
+msgstr "s"
+
+msgid "Jump height (hips)"
+msgstr "Hauteur du saut (hanches)"
+
+msgid "of body height"
+msgstr "de la taille"
+
+msgid "Rotation in the air"
+msgstr "Rotation en l’air"
+
+msgid "Rotation confidence"
+msgstr "Fiabilité de la rotation"
+
+msgid "Missing rotation"
+msgstr "Rotation manquante"
+
+msgid "Rotation speed"
+msgstr "Vitesse de rotation"
+
+msgid "rev/s"
+msgstr "tr/s"
+
+msgid "Delay before rotation position"
+msgstr "Délai avant la position de rotation"
+
+msgid "Max axis tilt in the air"
+msgstr "Inclinaison max. de l’axe en vol"
+
+msgid "Landing foot"
+msgstr "Pied de réception"
+
+msgid "Tilt on landing"
+msgstr "Inclinaison à la réception"
+
+msgid "Knee angle on landing"
+msgstr "Angle du genou à la réception"
+
+msgid "Exit on one foot"
+msgstr "Sortie sur un pied"
+
+msgid "Free leg extension"
+msgstr "Extension de la jambe libre"
+
+#, python-format
+msgid "Popped jump: declared %(declared)s, performed %(executed)s."
+msgstr "Saut avorté : %(declared)s annoncé, %(executed)s exécuté."
+
+#, python-format
+msgid "Fall on %(jump)s."
+msgstr "Chute sur %(jump)s."
+
+#, python-format
+msgid "Errors: %(list)s."
+msgstr "Erreurs : %(list)s."
+
+#, python-format
+msgid "Jump %(jump)s counted with no clear errors."
+msgstr "Saut %(jump)s validé sans erreur nette."
+
+msgid "left"
+msgstr "gauche"
+
+msgid "right"
+msgstr "droit"
+
+#, python-format
+msgid "%(deg)s (%(rev)s rev.)"
+msgstr "%(deg)s (%(rev)s tr.)"
+
+msgid ""
+"The skater was found in fewer than half of the frames, so the assessment is "
+"unreliable. Film so that the skater is fully visible."
+msgstr ""
+"Le patineur a été détecté sur moins de la moitié des images : l’évaluation "
+"n’est pas fiable. Filmez de façon à voir le patineur en entier."
+
+msgid ""
+"No flight phase was found. If there is a jump in the video, check that the "
+"skater's feet are visible."
+msgstr ""
+"Aucune phase de vol trouvée. S’il y a un saut dans la vidéo, vérifiez que "
+"les pieds du patineur sont visibles."
+
+#, python-brace-format
+msgid ""
+"Rotation could not be measured reliably (confidence {confidence}%), so no "
+"under-rotation penalty is applied. Check the rotation manually in slow "
+"motion."
+msgstr ""
+"La rotation n’a pas pu être mesurée de façon fiable (confiance "
+"{confidence}%) : aucune pénalité de sous-rotation n’est appliquée. Vérifiez "
+"la rotation manuellement au ralenti."
+
+msgid ""
+"No errors were found, but the conditions for a perfect jump are not fully "
+"confirmed (see the measurements)."
+msgstr ""
+"Aucune erreur trouvée, mais les conditions d’un saut parfait ne sont pas "
+"entièrement confirmées (voir les mesures)."
+
+#, python-brace-format
+msgid ""
+"The GPU (RIFE) was unavailable, so the video was slowed down on the CPU: "
+"{reason}"
+msgstr ""
+"Le GPU (RIFE) n’était pas disponible, la vidéo a été ralentie sur le CPU : "
+"{reason}"
+
+msgid "Arms over the head in the air (Tano/Rippon): a GOE bonus feature."
+msgstr ""
+"Bras au-dessus de la tête en vol (Tano/Rippon) : un élément bonus de GOE."
+
+msgid "Arms over the head on the exit: a difficult exit."
+msgstr "Bras au-dessus de la tête à la sortie : une sortie difficile."
+
+#, python-brace-format
+msgid "Long confident exit: {seconds:.1f} s with the free leg extended."
+msgstr ""
+"Longue sortie assurée : {seconds:.1f} s avec la jambe libre en extension."
+
+#, python-brace-format
+msgid "Declared {declared}, performed {executed}."
+msgstr "{declared} annoncé, {executed} exécuté."
+
+#, python-brace-format
+msgid "{deg}° of rotation is missing."
+msgstr "Il manque {deg}° de rotation."
+
+msgid "Left hand touched the ice."
+msgstr "La main gauche a touché la glace."
+
+msgid "Right hand touched the ice."
+msgstr "La main droite a touché la glace."
+
+msgid "Landed on the left foot instead of the right."
+msgstr "Réception sur le pied gauche au lieu du droit."
+
+msgid "Landed on the right foot instead of the left."
+msgstr "Réception sur le pied droit au lieu du gauche."
+
+msgid "The free foot returned to the ice almost immediately."
+msgstr "Le pied libre est revenu sur la glace presque immédiatement."
+
+msgid ""
+"The skater fell after landing: the hips dropped to the ice or the body "
+"collapsed."
+msgstr ""
+"Le patineur est tombé après la réception : les hanches sont descendues sur "
+"la glace ou le corps s’est effondré."
+
+msgid "Both hands on the ice"
+msgstr "Deux mains sur la glace"
+
+msgid "On landing the skater put both hands on the ice to avoid falling."
+msgstr ""
+"À la réception, le patineur a posé les deux mains sur la glace pour ne pas "
+"tomber."
+
+msgid "Hand touch on the ice"
+msgstr "Main posée sur la glace"
+
+msgid "A hand touched the ice on the exit: balance was lost."
+msgstr "Une main a touché la glace à la sortie : l’équilibre a été perdu."
+
+msgid "Two-foot landing"
+msgstr "Réception sur deux pieds"
+
+msgid "The skater landed on both feet at once instead of one."
+msgstr "Le patineur a atterri sur les deux pieds à la fois au lieu d’un seul."
+
+msgid "Step out of landing"
+msgstr "Sortie de réception (pied posé)"
+
+msgid ""
+"After landing on one foot the skater put the free foot down: the exit was "
+"not held."
+msgstr ""
+"Après une réception sur un pied, le patineur a posé le pied libre : la "
+"sortie n’a pas été tenue."
+
+msgid "Landing on the wrong foot"
+msgstr "Réception sur le mauvais pied"
+
+msgid ""
+"The jump was landed on the foot opposite to the correct one for this "
+"rotation direction."
+msgstr ""
+"Le saut a été reçu sur le pied opposé au pied correct pour ce sens de "
+"rotation."
+
+msgid "Unsteady landing"
+msgstr "Réception hésitante"
+
+msgid ""
+"The jump counts, but the exit is not clean: straight knee, leaning body or "
+"short exit."
+msgstr ""
+"Le saut est validé, mais la sortie n’est pas propre : genou tendu, corps "
+"penché ou sortie courte."
+
+msgid "Quarter short (q)"
+msgstr "Quart manquant (q)"
+
+msgid ""
+"About 1/4 revolution is missing. The base value is kept, GOE is reduced."
+msgstr ""
+"Il manque environ 1/4 de tour. La valeur de base est conservée, le GOE est "
+"réduit."
+
+msgid "Under-rotated (<)"
+msgstr "Sous-rotation (<)"
+
+msgid ""
+"More than 1/4 but less than 1/2 revolution is missing. The base value is "
+"80%."
+msgstr ""
+"Il manque plus de 1/4 mais moins de 1/2 tour. La valeur de base est de 80%."
+
+msgid "Downgraded (<<)"
+msgstr "Déclassé (<<)"
+
+msgid ""
+"Half a revolution or more is missing. The jump is valued as the jump with "
+"one revolution less."
+msgstr ""
+"Il manque un demi-tour ou plus. Le saut est évalué comme le saut avec un "
+"tour de moins."
+
+msgid ""
+"The skater opened up in the air and did fewer revolutions than declared. The"
+" jump with the actual number of revolutions is counted."
+msgstr ""
+"Le patineur s’est ouvert en l’air et a fait moins de tours qu’annoncé. Le "
+"saut avec le nombre réel de tours est compté."
+
+msgid ""
+"No take-off was detected: the jump was abandoned on the entry (or the skater"
+" is not visible)."
+msgstr ""
+"Aucune impulsion détectée : le saut a été abandonné à l’élan (ou le patineur"
+" n’est pas visible)."
+
+#, python-brace-format
+msgid ""
+"The jump is {deficit_deg:.0f}° short: the landing happens before the "
+"rotation is complete."
+msgstr ""
+"Il manque {deficit_deg:.0f}° au saut : la réception a lieu avant la fin de "
+"la rotation."
+
+msgid ""
+"Get into the rotation position right after take-off and hold it until the "
+"blade touches the ice."
+msgstr ""
+"Prenez la position de rotation juste après l’appel et gardez-la jusqu’au "
+"contact de la lame avec la glace."
+
+#, python-brace-format
+msgid ""
+"Too little air time: {air_time_s:.2f} s while this jump needs about "
+"{needed_air_s:.2f} s."
+msgstr ""
+"Temps de vol trop court : {air_time_s:.2f} s alors que ce saut demande "
+"environ {needed_air_s:.2f} s."
+
+msgid "Push off harder (jump up, not forward); off-ice plyometric exercises."
+msgstr ""
+"Appel plus puissant (sauter vers le haut, pas vers l’avant) ; exercices de "
+"pliométrie hors glace."
+
+#, python-brace-format
+msgid "Low rotation speed: {rotation_speed_rps:.1f} rev/s."
+msgstr "Vitesse de rotation faible : {rotation_speed_rps:.1f} tr/s."
+
+msgid ""
+"Tighter rotation position: arms pulled to the chest, legs crossed and "
+"straight."
+msgstr ""
+"Position de rotation plus serrée : bras contre la poitrine, jambes croisées "
+"et tendues."
+
+#, python-brace-format
+msgid ""
+"Late rotation position: arms pulled in only {tuck_delay_s:.2f} s after take-"
+"off."
+msgstr ""
+"Position de rotation tardive : bras ramenés seulement {tuck_delay_s:.2f} s "
+"après l’appel."
+
+msgid ""
+"Pull the arms to the chest at take-off: every lost tenth of a second means "
+"under-rotation."
+msgstr ""
+"Ramenez les bras contre la poitrine à l’appel : chaque dixième de seconde "
+"perdu signifie une sous-rotation."
+
+#, python-brace-format
+msgid ""
+"Loose rotation position: arms far from the rotation axis (at least "
+"{tuck_width:.2f} of body height)."
+msgstr ""
+"Position de rotation lâche : bras loin de l’axe de rotation (au moins "
+"{tuck_width:.2f} de la taille)."
+
+msgid "Press the fists to the chest and the elbows to the body."
+msgstr "Serrez les poings contre la poitrine et les coudes contre le corps."
+
+#, python-brace-format
+msgid ""
+"Opening too early: arms opened {early_open_s:.2f} s before touching the ice."
+msgstr ""
+"Ouverture trop précoce : bras ouverts {early_open_s:.2f} s avant le contact "
+"avec la glace."
+
+msgid "Open up at the moment the blade touches the ice, not earlier."
+msgstr "Ouvrez-vous au moment où la lame touche la glace, pas avant."
+
+#, python-brace-format
+msgid "Tilted axis in the air, up to {air_tilt_max_deg:.0f}°."
+msgstr "Axe incliné en vol, jusqu’à {air_tilt_max_deg:.0f}°."
+
+msgid ""
+"Even take-off without throwing the shoulders; exercises for a vertical axis "
+"(rotational jumps on the floor)."
+msgstr ""
+"Appel régulier sans lancer les épaules ; exercices d’axe vertical (sauts en "
+"rotation au sol)."
+
+#, python-brace-format
+msgid "The axis is already tilted at take-off: {takeoff_tilt_deg:.0f}°."
+msgstr "L’axe est déjà incliné à l’appel : {takeoff_tilt_deg:.0f}°."
+
+msgid ""
+"Practise the take-off: shoulders and hips over the take-off leg, eyes "
+"forward."
+msgstr ""
+"Travaillez l’appel : épaules et hanches au-dessus de la jambe d’appel, "
+"regard vers l’avant."
+
+#, python-brace-format
+msgid ""
+"The body leans {landing_tilt_deg:.0f}° on landing: the centre of mass is not"
+" over the skating leg."
+msgstr ""
+"Le corps penche de {landing_tilt_deg:.0f}° à la réception : le centre de "
+"gravité n’est pas au-dessus de la jambe porteuse."
+
+msgid ""
+"On the exit keep the back straight and the shoulders over the skating blade."
+msgstr ""
+"À la sortie, gardez le dos droit et les épaules au-dessus de la lame "
+"porteuse."
+
+#, python-brace-format
+msgid "Landing on an almost straight leg: knee angle {landing_knee_deg:.0f}°."
+msgstr ""
+"Réception sur une jambe presque tendue : angle du genou "
+"{landing_knee_deg:.0f}°."
+
+msgid ""
+"Absorb the landing: bend the knee as the blade touches the ice (to about "
+"120–140°)."
+msgstr ""
+"Amortissez : pliez le genou quand la lame touche la glace (jusqu’à environ "
+"120–140°)."
+
+#, python-brace-format
+msgid "The exit was held for only {exit_hold_s:.2f} s."
+msgstr "La sortie n’a été tenue que {exit_hold_s:.2f} s."
+
+msgid "Hold the exit on one leg for at least 1–2 seconds."
+msgstr "Tenez la sortie sur un pied au moins 1 à 2 secondes."
+
+#, python-brace-format
+msgid ""
+"The free leg is not extended on the exit (extension {free_leg_deg:.0f}°)."
+msgstr ""
+"La jambe libre n’est pas en extension à la sortie (extension "
+"{free_leg_deg:.0f}°)."
+
+msgid ""
+"Extend the free leg back and to the side: it is the counterweight that "
+"stabilises the exit."
+msgstr ""
+"Étendez la jambe libre vers l’arrière et sur le côté : c’est le contrepoids "
+"qui stabilise la sortie."
+
+msgid "Severe under-rotation: landing on the toe pick or across the edge."
+msgstr ""
+"Forte sous-rotation : réception sur les dents de la lame ou en travers de la"
+" carre."
+
+msgid ""
+"Tilted axis in the air: on landing the centre of mass is not over the "
+"skating leg."
+msgstr ""
+"Axe incliné en vol : à la réception, le centre de gravité n’est pas au-"
+"dessus de la jambe porteuse."
+
+msgid "Landing on a straight leg without absorbing the impact."
+msgstr "Réception sur une jambe tendue sans amortir l’impact."
+
+msgid "Practise the jump in a harness until the landing becomes stable."
+msgstr ""
+"Travaillez le saut à la longe jusqu’à ce que la réception devienne stable."
+
+msgid ""
+"Go back to the jump with one revolution less and secure a landing held for 3"
+" seconds."
+msgstr ""
+"Revenez au saut avec un tour de moins et consolidez une sortie tenue 3 "
+"secondes."
+
+msgid ""
+"Off-ice: rotational jumps on the floor, freezing in the landing position."
+msgstr ""
+"Hors glace : sauts en rotation au sol en figeant la position de sortie."
+
+msgid "The upper body leans forward or backward on landing."
+msgstr "Le haut du corps penche vers l’avant ou l’arrière à la réception."
+
+msgid "Lack of rotation: the landing is \"finished\" with the upper body."
+msgstr ""
+"Manque de rotation : la réception est « terminée » avec le haut du corps."
+
+msgid ""
+"Landing positions on one leg with arms to the side and a straight back (3–5 "
+"seconds each)."
+msgstr ""
+"Positions de sortie sur un pied, bras sur les côtés et dos droit (3 à 5 "
+"secondes chacune)."
+
+msgid ""
+"Strengthen the core and ankles: planks, balance work on an unstable surface."
+msgstr ""
+"Renforcez la sangle abdominale et les chevilles : gainage, équilibre sur "
+"surface instable."
+
+msgid ""
+"The upper body leans on the exit; the shoulders are not over the skating "
+"leg."
+msgstr ""
+"Le haut du corps penche à la sortie ; les épaules ne sont pas au-dessus de "
+"la jambe porteuse."
+
+msgid "The free leg is not extended back, so there is no counterweight."
+msgstr ""
+"La jambe libre n’est pas tendue vers l’arrière : il n’y a pas de "
+"contrepoids."
+
+msgid ""
+"On the exit keep the shoulders over the skating blade and look forward."
+msgstr ""
+"À la sortie, gardez les épaules au-dessus de la lame porteuse et regardez "
+"devant vous."
+
+msgid ""
+"Right after touching the ice extend the free leg back and open the arms to "
+"the side."
+msgstr ""
+"Juste après le contact avec la glace, tendez la jambe libre vers l’arrière "
+"et ouvrez les bras sur les côtés."
+
+msgid ""
+"The jump is not fully rotated in the air, so the second foot comes down to "
+"\"finish\" it on the ice."
+msgstr ""
+"Le saut n’est pas entièrement tourné en l’air : le second pied descend pour "
+"le « finir » sur la glace."
+
+msgid "Fear of the landing, lack of confidence in balance."
+msgstr "Peur de la réception, manque de confiance dans l’équilibre."
+
+msgid ""
+"Finish the rotation in the air: tuck right after take-off and open only on "
+"the landing."
+msgstr ""
+"Terminez la rotation en l’air : serrez-vous juste après l’appel et ouvrez-"
+"vous seulement à la réception."
+
+msgid "Practise one-foot landings on the jump with one revolution less."
+msgstr ""
+"Travaillez les réceptions sur un pied sur le saut avec un tour de moins."
+
+msgid ""
+"No balance on the exit: the axis is tilted and the weight is not on the "
+"skating leg."
+msgstr ""
+"Pas d’équilibre à la sortie : l’axe est incliné et le poids n’est pas sur la"
+" jambe porteuse."
+
+msgid "Rotation continues after landing and nothing stops it."
+msgstr "La rotation continue après la réception et rien ne l’arrête."
+
+msgid ""
+"Check the rotation: open the arms and the free leg the moment the blade "
+"touches the ice."
+msgstr ""
+"Bloquez la rotation : ouvrez les bras et la jambe libre au moment où la lame"
+" touche la glace."
+
+msgid "Drill: jump, then exit into an arabesque or hold 3 seconds on one leg."
+msgstr ""
+"Exercice : saut puis sortie en arabesque, ou tenue de 3 secondes sur un "
+"pied."
+
+msgid ""
+"Unstable axis in the air: the skater \"looks for\" the ice with the nearest "
+"foot."
+msgstr ""
+"Axe instable en vol : le patineur « cherche » la glace avec le pied le plus "
+"proche."
+
+msgid "Under-rotation: the landing leg does not get underneath in time."
+msgstr "Sous-rotation : la jambe de réception n’arrive pas dessous à temps."
+
+msgid ""
+"Keep the crossed-leg position in the air: landing leg straight below, free "
+"leg crossed over."
+msgstr ""
+"Gardez les jambes croisées en vol : jambe de réception tendue en dessous, "
+"jambe libre croisée."
+
+msgid ""
+"Off-ice: rotational jumps landing strictly on the right foot (for counter-"
+"clockwise rotation)."
+msgstr ""
+"Hors glace : sauts en rotation avec réception strictement sur le pied droit "
+"(rotation antihoraire)."
+
+msgid "Not enough knee bend and upper-body control on the exit."
+msgstr ""
+"Pas assez de flexion du genou ni de contrôle du haut du corps à la sortie."
+
+msgid ""
+"Bend the skating knee softly as the blade touches the ice and hold the exit "
+"for at least a second."
+msgstr ""
+"Pliez doucement le genou porteur quand la lame touche la glace et tenez la "
+"sortie au moins une seconde."
+
+msgid "Free leg extended back and to the side, arms open, back straight."
+msgstr ""
+"Jambe libre tendue vers l’arrière et sur le côté, bras ouverts, dos droit."
+
+msgid "Opening up too early before the landing."
+msgstr "Ouverture trop précoce avant la réception."
+
+msgid "Open up after the blade touches the ice, not before."
+msgstr "Ouvrez-vous après le contact de la lame avec la glace, pas avant."
+
+msgid ""
+"Not enough height and rotation speed for the declared number of revolutions."
+msgstr ""
+"Pas assez de hauteur ni de vitesse de rotation pour le nombre de tours "
+"annoncé."
+
+msgid "Push off harder and get into the rotation position faster."
+msgstr "Appel plus puissant et entrée plus rapide en position de rotation."
+
+msgid ""
+"Off-ice: rotational jumps fully rotated (a quarter more than required)."
+msgstr ""
+"Hors glace : sauts en rotation entièrement tournés (un quart de plus que "
+"nécessaire)."
+
+msgid ""
+"The jump is not technically ready: not enough height or rotation speed for "
+"the declared revolutions."
+msgstr ""
+"Le saut n’est pas prêt techniquement : pas assez de hauteur ou de vitesse de"
+" rotation pour les tours annoncés."
+
+msgid ""
+"Temporarily go back to the jump with one revolution less and make the "
+"rotation position automatic."
+msgstr ""
+"Revenez temporairement au saut avec un tour de moins et automatisez la "
+"position de rotation."
+
+msgid "Work in a harness on the declared number of revolutions."
+msgstr "Travaillez à la longe le nombre de tours annoncé."
+
+msgid ""
+"Inaccurate take-off (edge/toe pick, timing): the skater felt the jump was "
+"not working and abandoned the rotation to avoid falling."
+msgstr ""
+"Appel imprécis (carre/dents, timing) : le patineur a senti que le saut ne "
+"fonctionnait pas et a abandonné la rotation pour ne pas tomber."
+
+msgid "Not enough entry speed, or fear."
+msgstr "Vitesse d’élan insuffisante, ou peur."
+
+msgid ""
+"Practise the entry and take-off separately: entry, take-off, jump with one "
+"revolution less and correct timing."
+msgstr ""
+"Travaillez l’élan et l’appel séparément : élan, appel, saut avec un tour de "
+"moins et bon timing."
+
+msgid ""
+"Stabilise the axis at take-off: shoulders level, do not throw the free leg "
+"or arm."
+msgstr ""
+"Stabilisez l’axe à l’appel : épaules à niveau, sans lancer la jambe ou le "
+"bras libre."
+
+msgid "Hesitant entry, edge failure at take-off."
+msgstr "Élan hésitant, carre ratée à l’appel."
+
+msgid ""
+"Check the video: the skater must be fully visible, especially the feet."
+msgstr ""
+"Vérifiez la vidéo : le patineur doit être entièrement visible, surtout les "
+"pieds."
+
+msgid "Practise the entry until the take-off is confident."
+msgstr "Travaillez l’élan jusqu’à un appel assuré."
+
+msgid "Toe loop"
+msgstr "boucle piquée"
+
+msgid "Salchow"
+msgstr "salchow"
+
+msgid "Loop"
+msgstr "boucle"
+
+msgid "Flip"
+msgstr "flip"
+
+msgid "Lutz"
+msgstr "lutz"
+
+msgid "Axel"
+msgstr "axel"
+
+msgid "Single"
+msgstr "simple"
+
+msgid "Double"
+msgstr "double"
+
+msgid "Triple"
+msgstr "triple"
+
+msgid "Quad"
+msgstr "quadruple"
+
+#, python-format
+msgid "%(code)s — %(revolutions)s %(jump)s"
+msgstr "%(code)s — %(jump)s %(revolutions)s"
+
+msgid "Height above the ice (fraction of body height in frame)"
+msgstr "Hauteur au-dessus de la glace (fraction de la taille à l’image)"
+
+msgid "height"
+msgstr "hauteur"
+
+msgid "Body axis tilt from vertical, °"
+msgstr "Inclinaison de l’axe du corps par rapport à la verticale, °"
+
+msgid "degrees"
+msgstr "degrés"
+
+msgid "Rotation since take-off, revolutions"
+msgstr "Rotation depuis l’appel, tours"
+
+msgid "revolutions"
+msgstr "tours"
+
+msgid "time, s (real time)"
+msgstr "temps, s (temps réel)"
+
+msgid "hips"
+msgstr "hanches"
+
+msgid "left foot"
+msgstr "pied gauche"
+
+msgid "right foot"
+msgstr "pied droit"
+
+msgid "s real time"
+msgstr "s en temps réel"
+
+msgid "s of video"
+msgstr "s de vidéo"
+
+msgid "phase"
+msgstr "phase"
+
+msgid "Saved."
+msgstr "Enregistré."
+
+msgid "The video is already being processed."
+msgstr "La vidéo est déjà en cours de traitement."
+
+msgid "Reprocessing started."
+msgstr "Nouveau traitement lancé."
+
+#, python-format
+msgid "slow motion ×%(factor)s"
+msgstr "ralenti ×%(factor)s"
+
+#, python-format
+msgid "Check the parameters: %(errors)s"
+msgstr "Vérifiez les paramètres : %(errors)s"
+
+#, python-format
+msgid "“%(title)s” deleted together with its results."
+msgstr "« %(title)s » supprimée avec ses résultats."
+
+#, python-format
+msgid "“%(title)s” uploaded, processing started."
+msgstr "« %(title)s » téléversée, traitement lancé."
+
+msgid "Error reference"
+msgstr "Référentiel des erreurs"
+
+msgid "Admin"
+msgstr "Administration"
+
+msgid "Language"
+msgstr "Langue"
+
+#, python-format
+msgid ""
+"Language chosen automatically for your location (%(country)s). You can "
+"change it at the top of the page."
+msgstr ""
+"Langue choisie automatiquement selon votre position (%(country)s). Vous "
+"pouvez la changer en haut de la page."
+
+msgid ""
+"Which errors model 2 recognises and how they affect the score (GOE: 1 step ="
+" 10% of the base value). Check the values against the current ISU "
+"communications."
+msgstr ""
+"Les erreurs que le modèle 2 reconnaît et leur effet sur la note (GOE : 1 "
+"niveau = 10% de la valeur de base). Vérifiez les valeurs avec les "
+"communications ISU en vigueur."
+
+msgid "Typical causes"
+msgstr "Causes typiques"
+
+msgid "Advice"
+msgstr "Conseils"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid ""
+"The original video, slow-motion versions, keypoints, charts and protocol "
+"will be deleted. This cannot be undone."
+msgstr ""
+"La vidéo d’origine, les versions au ralenti, les points clés, les graphiques"
+" et le protocole seront supprimés. Action irréversible."
+
+msgid "Delete permanently"
+msgstr "Supprimer définitivement"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+#, python-format
+msgid "Delete “%(title)s”?"
+msgstr "Supprimer « %(title)s » ?"
+
+msgid "analysis"
+msgstr "analyse"
+
+msgid "declared"
+msgstr "annoncé"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Processing…"
+msgstr "Traitement…"
+
+msgid ""
+"RIFE on the GPU slows the video down → model 1 finds the pose → model 2 "
+"assesses the jump → Matplotlib draws the skeleton. The page will refresh by "
+"itself."
+msgstr ""
+"RIFE sur le GPU ralentit la vidéo → le modèle 1 trouve la posture → le "
+"modèle 2 évalue le saut → Matplotlib dessine le squelette. La page se mettra"
+" à jour d’elle-même."
+
+msgid "Video source"
+msgstr "Source vidéo"
+
+msgid "With skeleton"
+msgstr "Avec squelette"
+
+msgid "Slow motion"
+msgstr "Ralenti"
+
+msgid "Original"
+msgstr "Original"
+
+msgid "Real-time scale: red marks are errors"
+msgstr "Échelle en temps réel : les marques rouges sont des erreurs"
+
+msgid "Previous frame"
+msgstr "Image précédente"
+
+msgid "frame"
+msgstr "image"
+
+msgid "Next frame"
+msgstr "Image suivante"
+
+msgid "left side"
+msgstr "côté gauche"
+
+msgid "right side"
+msgstr "côté droit"
+
+msgid "hip trajectory"
+msgstr "trajectoire des hanches"
+
+msgid "red frame: error"
+msgstr "cadre rouge : erreur"
+
+msgid "Reprocess with other parameters"
+msgstr "Retraiter avec d’autres paramètres"
+
+msgid "Start"
+msgstr "Lancer"
+
+msgid "Protocol"
+msgstr "Protocole"
+
+msgid "Element"
+msgstr "Élément"
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Report"
+msgstr "Rapport"
+
+msgid "Strengths / difficult features"
+msgstr "Points forts / éléments de difficulté"
+
+msgid "Needs checking"
+msgstr "À vérifier"
+
+msgid "Errors and advice"
+msgstr "Erreurs et conseils"
+
+msgid "model confidence"
+msgstr "confiance du modèle"
+
+msgid "Show in slow motion"
+msgstr "Voir au ralenti"
+
+msgid "Low model confidence: GOE was not reduced, please check manually."
+msgstr ""
+"Faible confiance du modèle : le GOE n’a pas été réduit, vérifiez "
+"manuellement."
+
+msgid "Why it happened"
+msgstr "Pourquoi c’est arrivé"
+
+msgid "What to do to make it perfect"
+msgstr "Que faire pour atteindre la perfection"
+
+msgid "Charts (Matplotlib)"
+msgstr "Graphiques (Matplotlib)"
+
+msgid "Charts: height above the ice, axis tilt and rotation over time"
+msgstr ""
+"Graphiques : hauteur au-dessus de la glace, inclinaison de l’axe et rotation"
+" dans le temps"
+
+msgid "Skater not specified"
+msgstr "Patineur non précisé"
+
+#, python-format
+msgid "Slowed down with: %(engine)s"
+msgstr "Ralenti avec : %(engine)s"
+
+#, python-format
+msgid "Models: pose — %(pose)s, assessment — %(assessor)s."
+msgstr "Modèles : posture — %(pose)s, évaluation — %(assessor)s."
+
+msgid "Edit description"
+msgstr "Modifier la description"
+
+msgid ""
+"To change the jump or the slow-motion settings, use “Reprocess” on the "
+"analysis page."
+msgstr ""
+"Pour changer le saut ou les réglages du ralenti, utilisez « Retraiter » sur "
+"la page d’analyse."
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Upload a video"
+msgstr "Téléverser une vidéo"
+
+msgid ""
+"One jump per video. The skater must be fully visible, including the skates."
+msgstr ""
+"Un saut par vidéo. Le patineur doit être entièrement visible, patins "
+"compris."
+
+msgid "Upload and analyse"
+msgstr "Téléverser et analyser"
+
+msgid "Uploading the file… do not close the page."
+msgstr "Téléversement du fichier… ne fermez pas la page."
+
+msgid "My videos"
+msgstr "Mes vidéos"
+
+msgid "Title or skater"
+msgstr "Titre ou patineur"
+
+msgid "All statuses"
+msgstr "Tous les statuts"
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "no thumbnail"
+msgstr "pas de miniature"
+
+msgid "Open"
+msgstr "Ouvrir"
+
+msgid "No videos yet: upload the first one on the left."
+msgstr "Aucune vidéo pour l’instant : téléversez la première à gauche."
+
+#, python-format
+msgid "<strong>%(total)s</strong> of %(bv)s · errors: %(n)s"
+msgstr "<strong>%(total)s</strong> sur %(bv)s · erreurs : %(n)s"
+
+msgid "Recognise automatically"
+msgstr "Reconnaître automatiquement"
+
+msgid "Declared jump (optional)"
+msgstr "Saut annoncé (facultatif)"
+
+msgid "Recognised"
+msgstr "Reconnu"
+
+msgid ""
+"Leave empty to let the model recognise the jump from the entry and take-off."
+" If filled in, the declared and recognised jumps are compared."
+msgstr ""
+"Laissez vide pour que le modèle reconnaisse le saut d’après l’élan et "
+"l’appel. Si vous le renseignez, les sauts annoncé et reconnu sont comparés."
+
+msgid "No jump in the video"
+msgstr "Aucun saut dans la vidéo"
+
+msgid ""
+"No jump was found in the video. Other elements are listed below with their "
+"times, without assessment."
+msgstr ""
+"Aucun saut n’a été trouvé dans la vidéo. Les autres éléments sont listés ci-"
+"dessous avec leurs horaires, sans évaluation."
+
+msgid "toe jump"
+msgstr "saut piqué"
+
+msgid "edge jump"
+msgstr "saut de carre"
+
+msgid ""
+"Forward take-off (the skater travels face-first): only the Axel starts "
+"forward."
+msgstr ""
+"Appel vers l’avant (le patineur avance de face) : seul l’axel part vers "
+"l’avant."
+
+msgid "Toe-pick assisted take-off with the left foot: a toe jump."
+msgstr "Appel avec piqué du pied gauche : saut piqué."
+
+msgid "Toe-pick assisted take-off with the right foot: a toe jump."
+msgstr "Appel avec piqué du pied droit : saut piqué."
+
+msgid ""
+"Take-off from the edge of the left foot without a toe pick: an edge jump."
+msgstr "Appel sur la carre du pied gauche sans piqué : saut de carre."
+
+msgid ""
+"Take-off from the edge of the right foot without a toe pick: an edge jump."
+msgstr "Appel sur la carre du pied droit sans piqué : saut de carre."
+
+#, python-brace-format
+msgid ""
+"Entry with a turn just before the take-off ({deg}°): typical of the Flip."
+msgstr ""
+"Élan avec un retournement juste avant l’appel ({deg}°) : typique du flip."
+
+msgid ""
+"Long backward glide into the take-off without a turn: typical of the Lutz."
+msgstr ""
+"Long élan en arrière sans retournement avant l’appel : typique du lutz."
+
+msgid ""
+"Flip and Lutz differ by the take-off edge (inside or outside), which is hard"
+" to see in 2D video, so they are told apart by the entry. Check manually."
+msgstr ""
+"Le flip et le lutz diffèrent par la carre d’appel (intérieure ou "
+"extérieure), difficile à voir en vidéo 2D ; ils sont donc distingués par "
+"l’élan. Vérifiez manuellement."
+
+#, python-brace-format
+msgid "Rotation measured in the air: {rev:.2f} revolutions."
+msgstr "Rotation mesurée en l’air : {rev:.2f} tours."
+
+#, python-brace-format
+msgid ""
+"The jump type was recognised with low confidence ({confidence}%). Check it "
+"manually or declare the jump when uploading."
+msgstr ""
+"Le type de saut a été reconnu avec une faible confiance ({confidence}%). "
+"Vérifiez manuellement ou annoncez le saut lors du téléversement."
+
+#, python-brace-format
+msgid ""
+"The jump type could not be recognised reliably ({confidence}%), so the "
+"declared {declared} is used."
+msgstr ""
+"Le type de saut n’a pas pu être reconnu de façon fiable ({confidence}%) ; le"
+" saut annoncé {declared} est utilisé."
+
+#, python-brace-format
+msgid ""
+"Declared {declared}, but the entry and take-off look like {recognized}. The "
+"recognised jump is scored."
+msgstr ""
+"{declared} annoncé, mais l’élan et l’appel ressemblent à un {recognized}. "
+"C’est le saut reconnu qui est noté."
+
+msgid ""
+"The jump was not declared: a jump short by half a revolution or more cannot "
+"be told apart from a clean jump with one revolution less."
+msgstr ""
+"Le saut n’a pas été annoncé : un saut auquel il manque un demi-tour ou plus "
+"ne peut pas être distingué d’un saut propre avec un tour de moins."
+
+msgid ""
+"The number of revolutions was estimated from the air time because the "
+"rotation could not be measured."
+msgstr ""
+"Le nombre de tours a été estimé d’après le temps de vol, car la rotation n’a"
+" pas pu être mesurée."
+
+msgid "Spin"
+msgstr "Pirouette"
+
+msgid "Step / choreographic sequence"
+msgstr "Séquence de pas / chorégraphique"
+
+msgid "Spread eagle"
+msgstr "Grand aigle"
+
+msgid "Ina Bauer"
+msgstr "Ina Bauer"
+
+#, python-format
+msgid "%(jump)s: %(rev)s rev."
+msgstr "%(jump)s : %(rev)s tr."
+
+msgid "jump recognised automatically"
+msgstr "saut reconnu automatiquement"
+
+msgid "There is no jump in the video, so there is nothing to score."
+msgstr "Il n’y a pas de saut dans la vidéo : rien à noter."
+
+msgid "attempted"
+msgstr "tenté"
+
+msgid "Jump recognition"
+msgstr "Reconnaissance du saut"
+
+msgid "confidence"
+msgstr "confiance"
+
+msgid "Other elements (not judged)"
+msgstr "Autres éléments (non évalués)"
+
+msgid ""
+"Spins, sequences and moves like the spread eagle or Ina Bauer are only "
+"marked by time, without assessment."
+msgstr ""
+"Les pirouettes, les séquences et les mouvements comme le grand aigle ou "
+"l’Ina Bauer sont seulement repérés dans le temps, sans évaluation."
+
+msgid "Show"
+msgstr "Voir"
+
+#, python-format
+msgid ""
+"Base value of the recognised %(jump)s: %(bv)s. GOE: 1 step = 10%% of the "
+"base value."
+msgstr ""
+"Valeur de base du %(jump)s reconnu : %(bv)s. GOE : 1 niveau = 10%% de la "
+"valeur de base."
+
+#, python-format
+msgid "Declared: %(declared)s"
+msgstr "Annoncé : %(declared)s"
+
+#, python-format
+msgid "from %(start)s to %(end)s s"
+msgstr "de %(start)s à %(end)s s"
+
+msgid "Successful attempts of the same skater are used for comparison."
+msgstr "Les tentatives réussies du même patineur servent à la comparaison."
+
+#, python-format
+msgid ""
+"The video is %(duration)s s long; at most %(max)s s is allowed. Trim it to "
+"one jump (from the last entry steps to the end of the exit)."
+msgstr ""
+"La vidéo dure %(duration)s s, le maximum autorisé est %(max)s s. Coupez-la à"
+" un seul saut (des derniers pas d’élan à la fin de la sortie)."
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Skaters"
+msgstr "Patineurs"
+
+msgid "Take-off (manual), s"
+msgstr "Appel (manuel), s"
+
+msgid "Reason"
+msgstr "Raison"
+
+msgid "Observation mark"
+msgstr "Marque d’observation"
+
+msgid "Observation marks"
+msgstr "Marques d’observation"
+
+msgid "Author"
+msgstr "Auteur"
+
+msgid "Text"
+msgstr "Texte"
+
+msgid "Moment, s"
+msgstr "Moment, s"
+
+msgid "Main tip for the next attempt"
+msgstr "Conseil principal pour la prochaine tentative"
+
+msgid "Note"
+msgstr "Note"
+
+msgid "Detect automatically"
+msgstr "Détecter automatiquement"
+
+msgid "Evaluated"
+msgstr "Évalué"
+
+msgid "Poorly visible"
+msgstr "Mal visible"
+
+msgid "Not evaluated"
+msgstr "Non évalué"
+
+msgid "Entry"
+msgstr "Élan"
+
+msgid "Take-off"
+msgstr "Appel"
+
+msgid "Rotation position"
+msgstr "Position de rotation"
+
+msgid "Landing"
+msgstr "Réception"
+
+msgid "Exit"
+msgstr "Sortie"
+
+msgid "No data"
+msgstr "Pas de données"
+
+#, python-format
+msgid "%(sec)s s"
+msgstr "%(sec)s s"
+
+#, python-format
+msgid "Poorly visible: %(reason)s."
+msgstr "Mal visible : %(reason)s."
+
+msgid "Coach recommendation"
+msgstr "Recommandation de l’entraîneur"
+
+#, python-format
+msgid "%(problem)s. Next time check: %(check)s"
+msgstr "%(problem)s. La prochaine fois, vérifiez : %(check)s"
+
+msgid "fall"
+msgstr "chute"
+
+msgid "hand on the ice"
+msgstr "main sur la glace"
+
+msgid "free foot on the ice"
+msgstr "pied libre sur la glace"
+
+msgid "clean exit"
+msgstr "sortie propre"
+
+msgid "Knee angle at the deepest point of the knee bend"
+msgstr "Angle du genou au point le plus bas de la flexion"
+
+msgid "Time from take-off to the rotation position"
+msgstr "Temps entre l’appel et la position de rotation"
+
+msgid "Exit result"
+msgstr "Résultat de la sortie"
+
+#, python-format
+msgid "%(sec)s s (%(frames)s frames)"
+msgstr "%(sec)s s (%(frames)s images)"
+
+#, python-format
+msgid "Not evaluated: %(reason)s."
+msgstr "Non évalué : %(reason)s."
+
+#, python-format
+msgid "held on one foot for %(sec)s s"
+msgstr "sortie tenue sur un pied %(sec)s s"
+
+msgid "no reason given"
+msgstr "aucune raison indiquée"
+
+#, python-format
+msgid "%(problem)s — in %(k)s of %(n)s evaluated attempts"
+msgstr "%(problem)s — dans %(k)s tentatives évaluées sur %(n)s"
+
+msgid "no data for this attempt"
+msgstr "pas de données pour cette tentative"
+
+#, python-format
+msgid ""
+"In this attempt: %(value)s; in the selected successful attempt: %(ref)s."
+msgstr ""
+"Dans cette tentative : %(value)s ; dans la tentative réussie choisie : "
+"%(ref)s."
+
+#, python-format
+msgid "In this attempt: %(value)s; in successful attempts (%(n)s): %(ref)s."
+msgstr ""
+"Dans cette tentative : %(value)s ; dans les tentatives réussies (%(n)s) : "
+"%(ref)s."
+
+msgid "Marked manually."
+msgstr "Marqué manuellement."
+
+#, python-format
+msgid "Measured: %(value)s."
+msgstr "Mesuré : %(value)s."
+
+msgid "Comparison with successful attempts of this skater"
+msgstr "Comparaison avec les tentatives réussies de ce patineur"
+
+msgid "Automatic, from the pose"
+msgstr "Automatique, d’après la posture"
+
+msgid "Manual mark"
+msgstr "Marque manuelle"
+
+msgid "the leg or arm is hidden by the body or not found by the model"
+msgstr ""
+"la jambe ou le bras est caché par le corps ou non trouvé par le modèle"
+
+msgid "cannot be measured from the pose: the blade must be clearly visible"
+msgstr "non mesurable d’après la posture : la lame doit être bien visible"
+
+msgid "no successful attempts of this skater on this jump to compare with"
+msgstr "pas de tentative réussie de ce patineur sur ce saut pour comparer"
+
+msgid ""
+"The air time is shorter than in successful attempts: review the entry and "
+"the take-off first."
+msgstr ""
+"Le temps de vol est plus court que dans les tentatives réussies : revoyez "
+"d’abord l’élan et l’appel."
+
+msgid ""
+"The air time is close to successful attempts, but the rotation position "
+"comes later: check the transition from the take-off to the rotation."
+msgstr ""
+"Le temps de vol est proche des tentatives réussies, mais la position de "
+"rotation arrive plus tard : vérifiez la transition de l’appel à la rotation."
+
+msgid "Knee bend before take-off"
+msgstr "Flexion du genou avant l’appel"
+
+msgid "Shallower knee bend than usual"
+msgstr "Flexion moins profonde que d’habitude"
+
+msgid "The lowest point of the knee bend on the entry and how deep it is."
+msgstr "Le point le plus bas de la flexion à l’élan et sa profondeur."
+
+msgid "Time at the bottom of the knee bend"
+msgstr "Temps au point bas de la flexion"
+
+msgid "Stayed longer at the bottom of the knee bend"
+msgstr "Arrêt prolongé au point bas de la flexion"
+
+msgid "Whether the skater pauses at the lowest point before pushing off."
+msgstr "Si le patineur marque un temps au point le plus bas avant de pousser."
+
+msgid "Leg extension at take-off"
+msgstr "Extension de la jambe à l’appel"
+
+msgid "The leg was not extended by the take-off"
+msgstr "La jambe n’était pas tendue à l’appel"
+
+msgid "Whether the skating leg is fully extended at the moment of take-off."
+msgstr "Si la jambe d’appui est complètement tendue au moment de l’appel."
+
+msgid "Axis at take-off"
+msgstr "Axe à l’appel"
+
+msgid "The axis is tilted already at take-off"
+msgstr "L’axe est déjà incliné à l’appel"
+
+msgid ""
+"Shoulders and hips over the take-off leg in the last frames on the ice."
+msgstr ""
+"Épaules et hanches au-dessus de la jambe d’appel dans les dernières images "
+"sur la glace."
+
+msgid "Take-off edge"
+msgstr "Carre d’appel"
+
+msgid "Wrong take-off edge"
+msgstr "Mauvaise carre d’appel"
+
+msgid ""
+"The blade edge right before the take-off, when the blade is clearly visible."
+msgstr ""
+"La carre de la lame juste avant l’appel, quand la lame est bien visible."
+
+msgid "Shorter air time"
+msgstr "Temps de vol plus court"
+
+msgid "The entry and the take-off: speed, knee bend and push-off."
+msgstr "L’élan et l’appel : vitesse, flexion du genou et poussée."
+
+msgid "The rotation position started later"
+msgstr "La position de rotation a commencé plus tard"
+
+msgid ""
+"The moment when the arms and legs start to come together after the take-off."
+msgstr ""
+"Le moment où les bras et les jambes commencent à se rassembler après "
+"l’appel."
+
+msgid "Holding the rotation position"
+msgstr "Maintien de la position de rotation"
+
+msgid "The rotation position was not held"
+msgstr "La position de rotation n’a pas été tenue"
+
+msgid "Whether the arms and legs stay together during the whole rotation."
+msgstr "Si les bras et les jambes restent groupés pendant toute la rotation."
+
+msgid "Opening before landing"
+msgstr "Ouverture avant la réception"
+
+msgid "Opened up earlier before landing"
+msgstr "Ouverture plus précoce avant la réception"
+
+msgid "When the arms and the free leg start to open before the landing."
+msgstr ""
+"Quand les bras et la jambe libre commencent à s’ouvrir avant la réception."
+
+msgid "Axis in the air"
+msgstr "Axe en vol"
+
+msgid "The axis tilted in the air"
+msgstr "L’axe s’est incliné en vol"
+
+msgid ""
+"Which movement of the arms, legs or upper body comes right before the tilt."
+msgstr ""
+"Quel mouvement des bras, des jambes ou du buste précède l’inclinaison."
+
+msgid "Rotation completed on landing"
+msgstr "Rotation terminée à la réception"
+
+msgid "The rotation was not completed on landing"
+msgstr "La rotation n’était pas terminée à la réception"
+
+msgid "The blade direction at the first contact with the ice."
+msgstr "La direction de la lame au premier contact avec la glace."
+
+msgid "Turning on the ice after the contact"
+msgstr "Rotation sur la glace après le contact"
+
+msgid "The blade was still turning at the first contact"
+msgstr "La lame tournait encore au premier contact"
+
+msgid "Whether the rotation is finished before the blade touches the ice."
+msgstr "Si la rotation est terminée avant que la lame touche la glace."
+
+msgid "Knee bend on landing"
+msgstr "Flexion du genou à la réception"
+
+msgid "Landing on an almost straight leg"
+msgstr "Réception sur une jambe presque tendue"
+
+msgid "How the knee bends right after the blade touches the ice."
+msgstr ""
+"Comment le genou plie juste après le contact de la lame avec la glace."
+
+msgid "Which foot touches the ice first and holds the exit."
+msgstr "Quel pied touche la glace en premier et tient la sortie."
+
+msgid "Landing edge"
+msgstr "Carre de réception"
+
+msgid "Wrong landing edge"
+msgstr "Mauvaise carre de réception"
+
+msgid "The blade edge at the first contact with the ice."
+msgstr "La carre de la lame au premier contact avec la glace."
+
+msgid "Free foot on the exit"
+msgstr "Pied libre à la sortie"
+
+msgid "The free foot touched the ice on the exit"
+msgstr "Le pied libre a touché la glace à la sortie"
+
+msgid "Balance over the skating leg right after landing."
+msgstr "L’équilibre sur la jambe d’appui juste après la réception."
+
+msgid "Hands on the exit"
+msgstr "Mains à la sortie"
+
+msgid "A hand touched the ice on the exit"
+msgstr "Une main a touché la glace à la sortie"
+
+msgid "Where the upper body is relative to the skating leg on the exit."
+msgstr "Où se trouve le buste par rapport à la jambe d’appui à la sortie."
+
+msgid "Exit without a fall"
+msgstr "Sortie sans chute"
+
+msgid "The first contact with the ice and the position of the upper body."
+msgstr "Le premier contact avec la glace et la position du buste."
+
+msgid "Holding the exit"
+msgstr "Tenue de la sortie"
+
+msgid "The exit was not held"
+msgstr "La sortie n’a pas été tenue"
+
+msgid "Whether the exit arc is held on one foot with the free leg extended."
+msgstr "Si l’arc de sortie est tenu sur un pied avec la jambe libre tendue."
+
+msgid "source frame"
+msgstr "image source"
+
+msgid "Mark"
+msgstr "Marquer"
+
+msgid "State"
+msgstr "État"
+
+msgid "Is there a problem? (for “Evaluated”)"
+msgstr "Y a-t-il un problème ? (pour « Évalué »)"
+
+msgid "as determined automatically"
+msgstr "selon la détection automatique"
+
+msgid "yes"
+msgstr "oui"
+
+msgid "no"
+msgstr "non"
+
+msgid "Reason (optional)"
+msgstr "Raison (facultatif)"
+
+msgid "e.g. the blade is hidden by the other leg"
+msgstr "p. ex. la lame est cachée par l’autre jambe"
+
+msgid "Bind to the current video moment"
+msgstr "Lier au moment actuel de la vidéo"
+
+msgid "Reset manual mark"
+msgstr "Réinitialiser la marque manuelle"
+
+msgid "Compare attempts"
+msgstr "Comparer les tentatives"
+
+msgid "Second attempt"
+msgstr "Deuxième tentative"
+
+msgid "Choose from the history…"
+msgstr "Choisir dans l’historique…"
+
+msgid "Same skater, same jump and revolutions"
+msgstr "Même patineur, même saut et même nombre de tours"
+
+msgid "Same skater, other jumps"
+msgstr "Même patineur, autres sauts"
+
+msgid "Other skaters"
+msgstr "Autres patineurs"
+
+msgid "Current attempt"
+msgstr "Tentative actuelle"
+
+msgid "Selected attempt"
+msgstr "Tentative choisie"
+
+msgid "manual mark"
+msgstr "marque manuelle"
+
+msgid "from the analysis"
+msgstr "d’après l’analyse"
+
+msgid "Take-off is not marked."
+msgstr "L’appel n’est pas marqué."
+
+msgid "Stop the video at the first frame where both skates are in the air"
+msgstr ""
+"Arrêtez la vidéo sur la première image où les deux patins sont en l’air"
+
+msgid "Mark take-off"
+msgstr "Marquer l’appel"
+
+msgid "Choose the second attempt above."
+msgstr "Choisissez la deuxième tentative ci-dessus."
+
+msgid "Sync by take-off"
+msgstr "Synchroniser sur l’appel"
+
+msgid ""
+"0.00 s is the first frame where both skates are in the air. At +0.10 s each "
+"video shows the moment 0.10 s after its own take-off (time of each original "
+"video, so different frame rates are fine)."
+msgstr ""
+"0,00 s est la première image où les deux patins sont en l’air. À +0,10 s, "
+"chaque vidéo montre le moment 0,10 s après son propre appel (selon le temps "
+"de chaque vidéo d’origine, donc des fréquences d’images différentes ne "
+"posent pas de problème)."
+
+msgid ""
+"Take-off is not marked in one of the videos: sync is off, both videos can be"
+" watched separately. Pause a video at the take-off and press “Mark take-"
+"off”."
+msgstr ""
+"L’appel n’est pas marqué dans l’une des vidéos : la synchronisation est "
+"désactivée, les deux vidéos peuvent être regardées séparément. Arrêtez une "
+"vidéo sur l’appel et appuyez sur « Marquer l’appel »."
+
+msgid "Play"
+msgstr "Lecture"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "To take-off"
+msgstr "À l’appel"
+
+msgid "Speed"
+msgstr "Vitesse"
+
+msgid "Time relative to take-off"
+msgstr "Temps par rapport à l’appel"
+
+msgid "Measurements"
+msgstr "Mesures"
+
+msgid ""
+"Delays are compared in seconds; frames are shown only when both videos have "
+"the same frame rate."
+msgstr ""
+"Les délais sont comparés en secondes ; les images ne sont indiquées que si "
+"les deux vidéos ont la même fréquence d’images."
+
+msgid ""
+"Processing was interrupted (the server was restarted). Use “Reprocess” below"
+" to start it again."
+msgstr ""
+"Le traitement a été interrompu (le serveur a redémarré). Utilisez « "
+"Retraiter » ci-dessous pour le relancer."
+
+msgid "Jump phases"
+msgstr "Phases du saut"
+
+msgid "Watch the whole jump at the real speed first"
+msgstr "Regardez d’abord le saut en entier à vitesse réelle"
+
+msgid "Normal speed"
+msgstr "Vitesse normale"
+
+msgid "Jump analysis"
+msgstr "Analyse du saut"
+
+msgid "Analysis"
+msgstr "Analyse"
+
+msgid "History"
+msgstr "Historique"
+
+msgid "Show moment"
+msgstr "Voir le moment"
+
+msgid "Compare with"
+msgstr "Comparer avec"
+
+msgid "all successful attempts of this skater"
+msgstr "toutes les tentatives réussies de ce patineur"
+
+msgid "No successful attempts of this skater on this jump yet."
+msgstr "Pas encore de tentative réussie de ce patineur sur ce saut."
+
+msgid "What to check"
+msgstr "À vérifier"
+
+msgid ""
+"The skater is not specified, so only this attempt is shown. Set the skater "
+"in “Edit”."
+msgstr ""
+"Le patineur n’est pas indiqué, seule cette tentative est affichée. Indiquez-"
+"le dans « Modifier »."
+
+msgid "Jump"
+msgstr "Saut"
+
+msgid "All jumps"
+msgstr "Tous les sauts"
+
+msgid "Revolutions"
+msgstr "Tours"
+
+msgid "Any revolutions"
+msgstr "Nombre de tours indifférent"
+
+msgid "What repeats"
+msgstr "Ce qui se répète"
+
+msgid "Show all attempts"
+msgstr "Afficher toutes les tentatives"
+
+msgid "No observation repeats in several comparable attempts."
+msgstr ""
+"Aucune observation ne se répète dans plusieurs tentatives comparables."
+
+msgid ""
+"Too little data for a conclusion about repeating errors: the observations of"
+" each attempt are shown below."
+msgstr ""
+"Trop peu de données pour conclure à des erreurs répétées : les observations "
+"de chaque tentative sont affichées ci-dessous."
+
+msgid "jump not determined"
+msgstr "saut non déterminé"
+
+msgid "this attempt"
+msgstr "cette tentative"
+
+msgid "Open analysis"
+msgstr "Ouvrir l’analyse"
+
+msgid "Compare with current"
+msgstr "Comparer avec l’actuelle"
+
+msgid "No attempts match the filter."
+msgstr "Aucune tentative ne correspond au filtre."
+
+msgid "Add note"
+msgstr "Ajouter une note"
+
+msgid "Coach note"
+msgstr "Note de l’entraîneur"
+
+msgid "main tip"
+msgstr "conseil principal"
+
+msgid "Delete the note?"
+msgstr "Supprimer la note ?"
+
+msgid "No notes yet."
+msgstr "Pas encore de notes."
+
+#, python-format
+msgid "Without remarks: %(n)s"
+msgstr "Sans remarque : %(n)s"
+
+#, python-format
+msgid "planned revolutions: %(n)s"
+msgstr "tours prévus : %(n)s"
+
+#, python-format
+msgid "Evaluated: %(e)s, poorly visible: %(p)s"
+msgstr "Évalués : %(e)s, mal visibles : %(p)s"
+
+msgid "No errors: the jump was performed perfectly."
+msgstr "Aucune erreur : le saut a été parfaitement exécuté."
+
+msgid ""
+"Neural network trained on SkatingVerse competition videos: {jump} (type {p}%"
+" sure)."
+msgstr ""
+"Réseau neuronal entraîné sur les vidéos de compétition SkatingVerse : {jump}"
+" (type sûr à {p} %)."
+
+msgid "Number of revolutions by the neural network: {rev} ({p}% sure)."
+msgstr "Nombre de rotations selon le réseau neuronal : {rev} (sûr à {p} %)."
+
+msgid ""
+"The entry and take-off rules point to {kind}: check the jump type manually."
+msgstr ""
+"Les règles d'élan et d'appel indiquent {kind} : vérifiez le type de saut "
+"manuellement."
+
+msgid ""
+"The neural network does not see a jump here ({p}% sure): check the video "
+"manually."
+msgstr ""
+"Le réseau neuronal ne voit pas de saut ici (sûr à {p} %) : vérifiez la vidéo"
+" manuellement."
+
+msgid "Analysis results attached"
+msgstr "Résultats d'analyse joints"
+
+msgid ""
+"No connection to the server. Your message is kept: try sending it again."
+msgstr ""
+"Pas de connexion au serveur. Ton message est conservé : réessaie de "
+"l'envoyer."
+
+msgid "Start a new conversation? The current one will be cleared."
+msgstr ""
+"Commencer une nouvelle conversation ? La conversation actuelle sera effacée."
+
+msgid "Hi! What would you like to ask today?"
+msgstr "Salut ! Qu'aimerais-tu demander aujourd'hui ?"
+
+msgid "The assistant is not set up yet: the server has no AI API key."
+msgstr ""
+"L'assistant n'est pas encore configuré : le serveur n'a pas de clé API d'IA."
+
+msgid "The reply did not arrive. Your message is kept: try sending it again."
+msgstr ""
+"La réponse n'est pas arrivée. Ton message est conservé : réessaie de "
+"l'envoyer."
+
+msgid "The assistant cannot answer this message. Try rephrasing it."
+msgstr ""
+"L'assistant ne peut pas répondre à ce message. Essaie de le reformuler."
+
+msgid "The message is too long."
+msgstr "Le message est trop long."
+
+msgid "Write a message first."
+msgstr "Écris d'abord un message."
+
+msgid "Too many messages at once. Wait a couple of seconds and send again."
+msgstr "Trop de messages à la suite. Attends quelques secondes et renvoie."
+
+msgid "Assistant"
+msgstr "Assistant"
+
+msgid "Tony, your assistant"
+msgstr "Tony, ton assistant"
+
+msgid "AI can be wrong. Check technique advice with your coach."
+msgstr ""
+"L'IA peut se tromper. Vérifie les conseils techniques avec ton entraîneur."
+
+msgid "New conversation"
+msgstr "Nouvelle conversation"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "The assistant is typing…"
+msgstr "L'assistant écrit…"
+
+msgid "Send again"
+msgstr "Renvoyer"
+
+msgid "Your message"
+msgstr "Ton message"
+
+msgid "Write a question or tell me what is bothering you…"
+msgstr "Écris une question ou raconte ce qui t'inquiète…"
+
+msgid ""
+"Attach this jump's analysis results (numbers only, the video stays on the "
+"site)"
+msgstr ""
+"Joindre les résultats d'analyse de ce saut (chiffres uniquement, la vidéo "
+"reste sur le site)"
+
+msgid "Send"
+msgstr "Envoyer"
+
+#~ msgid "Extra browser speed:"
+#~ msgstr "Vitesse supplémentaire du navigateur :"
+
+#~ msgid "The protocol will appear after the analysis."
+#~ msgstr "Le protocole apparaîtra après l’analyse."
+
+#~ msgid "“Show in slow motion” jumps to the error and loops that fragment"
+#~ msgstr ""
+#~ "« Voir au ralenti » amène la vidéo à l’erreur et rejoue ce passage en boucle"
+
+#~ msgid "No errors found."
+#~ msgstr "Aucune erreur trouvée."
+
+#~ msgid "Declared jump"
+#~ msgstr "Saut annoncé"
+
+#~ msgid ""
+#~ "For now the jump type is entered by the user; later model 2 will detect it."
+#~ msgstr ""
+#~ "Pour l’instant, le type de saut est saisi par l’utilisateur ; plus tard, le "
+#~ "modèle 2 le détectera."
+
+#, python-format
+#~ msgid "declared: %(rev)s rev."
+#~ msgstr "annoncé : %(rev)s tr."
+
+#, python-format
+#~ msgid ""
+#~ "Base value of the declared %(jump)s: %(bv)s. GOE: 1 step = 10%% of the base "
+#~ "value."
+#~ msgstr ""
+#~ "Valeur de base du %(jump)s annoncé : %(bv)s. GOE : 1 niveau = 10%% de la "
+#~ "valeur de base."

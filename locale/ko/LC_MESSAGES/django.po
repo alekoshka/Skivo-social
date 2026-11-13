@@ -1,0 +1,1846 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FigureJumpAnalyzer\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, python-format
+msgid "The file is larger than %(limit)s MB."
+msgstr "파일이 %(limit)s MB보다 큽니다."
+
+msgid "Title"
+msgstr "제목"
+
+msgid "Skater"
+msgstr "선수"
+
+msgid "Rotation direction"
+msgstr "회전 방향"
+
+msgid "Notes"
+msgstr "메모"
+
+msgid "Original video"
+msgstr "원본 영상"
+
+msgid "Slow-down factor"
+msgstr "슬로 배율"
+
+msgid "Slow-motion method"
+msgstr "슬로 방식"
+
+msgid "Engine actually used"
+msgstr "실제 사용된 엔진"
+
+msgid "Slow-motion video"
+msgstr "슬로 영상"
+
+msgid "Slow motion + skeleton"
+msgstr "슬로 + 골격"
+
+msgid "Thumbnail"
+msgstr "미리보기"
+
+msgid "Keypoints (npz)"
+msgstr "키포인트 (npz)"
+
+msgid "Duration, s"
+msgstr "길이(초)"
+
+msgid "Status"
+msgstr "상태"
+
+msgid "Progress, %"
+msgstr "진행률(%)"
+
+msgid "Uploaded"
+msgstr "업로드됨"
+
+msgid "Video"
+msgstr "영상"
+
+msgid "Videos"
+msgstr "영상"
+
+msgid "Declared"
+msgstr "신고"
+
+msgid "Performed"
+msgstr "수행"
+
+msgid "Marks (q, <, <<, F)"
+msgstr "표기 (q, <, <<, F)"
+
+msgid "Base value"
+msgstr "기초점"
+
+msgid "Deductions"
+msgstr "감점"
+
+msgid "Score"
+msgstr "점수"
+
+msgid "Strengths (codes)"
+msgstr "강점(코드)"
+
+msgid "Warnings (codes)"
+msgstr "경고(코드)"
+
+msgid "Model versions"
+msgstr "모델 버전"
+
+msgid "Jump report"
+msgstr "점프 리포트"
+
+msgid "Jump reports"
+msgstr "점프 리포트"
+
+msgid "Error"
+msgstr "오류"
+
+msgid "Errors"
+msgstr "오류"
+
+msgid "Slowing down (RIFE, GPU)"
+msgstr "슬로 처리 중(RIFE, GPU)"
+
+msgid "Detecting pose (model 1)"
+msgstr "자세 인식 중(모델 1)"
+
+msgid "Analysing the jump (model 2)"
+msgstr "점프 분석 중(모델 2)"
+
+msgid "Drawing the skeleton"
+msgstr "골격 그리는 중"
+
+msgid "Done"
+msgstr "완료"
+
+msgid "Processing error"
+msgstr "처리 오류"
+
+msgid "RIFE neural network on GPU (smoothest)"
+msgstr "GPU의 RIFE 신경망(가장 부드러움)"
+
+msgid "CPU: motion interpolation (slow)"
+msgstr "CPU: 움직임 보간(느림)"
+
+msgid "CPU: frame blending"
+msgstr "CPU: 프레임 블렌딩"
+
+msgid "CPU: frame duplication (fast)"
+msgstr "CPU: 프레임 반복(빠름)"
+
+msgid "Counter-clockwise (lands on the right foot)"
+msgstr "반시계 방향(오른발 착지)"
+
+msgid "Clockwise (lands on the left foot)"
+msgstr "시계 방향(왼발 착지)"
+
+msgid "Jump performed perfectly"
+msgstr "점프를 완벽하게 수행"
+
+msgid "Jump counted, with minor flaws"
+msgstr "점프 인정, 작은 결점 있음"
+
+msgid "Jump with errors"
+msgstr "오류가 있는 점프"
+
+msgid "Fall"
+msgstr "넘어짐"
+
+msgid "Popped jump"
+msgstr "팝(회전 포기)"
+
+msgid "Jump not performed"
+msgstr "점프 미수행"
+
+msgid "Could not be assessed"
+msgstr "평가할 수 없음"
+
+msgid "Major error"
+msgstr "중대한 오류"
+
+msgid "Significant error"
+msgstr "큰 오류"
+
+msgid "Minor flaw"
+msgstr "작은 결점"
+
+msgid "Remark"
+msgstr "참고"
+
+msgid "entry"
+msgstr "진입"
+
+msgid "take-off"
+msgstr "도약"
+
+msgid "flight"
+msgstr "비행"
+
+msgid "landing"
+msgstr "착지"
+
+msgid "exit"
+msgstr "착지 후 활주"
+
+#, python-format
+msgid ""
+"Jump performed perfectly. %(jump)s is fully rotated, landed on one foot with"
+" a straight axis and the exit is held. Full base value awarded: %(bv)s."
+msgstr ""
+"점프를 완벽하게 수행했습니다. %(jump)s 회전이 충분하고, 곧은 축으로 한 발 착지했으며 활주도 유지되었습니다. 기초점 전부 인정:"
+" %(bv)s."
+
+#, python-format
+msgid "Jump %(jump)s was not performed: no take-off was detected. Score: 0."
+msgstr "%(jump)s 점프를 수행하지 않았습니다: 도약이 감지되지 않았습니다. 점수: 0."
+
+#, python-format
+msgid "Of the base value %(bv)s (%(jump)s), %(total)s is awarded."
+msgstr "기초점 %(bv)s(%(jump)s) 중 %(total)s 인정."
+
+msgid "Air time"
+msgstr "체공 시간"
+
+msgid "s"
+msgstr "초"
+
+msgid "Jump height (hips)"
+msgstr "점프 높이(골반)"
+
+msgid "of body height"
+msgstr "키 대비"
+
+msgid "Rotation in the air"
+msgstr "공중 회전"
+
+msgid "Rotation confidence"
+msgstr "회전 측정 신뢰도"
+
+msgid "Missing rotation"
+msgstr "부족한 회전"
+
+msgid "Rotation speed"
+msgstr "회전 속도"
+
+msgid "rev/s"
+msgstr "회전/초"
+
+msgid "Delay before rotation position"
+msgstr "회전 자세까지의 지연"
+
+msgid "Max axis tilt in the air"
+msgstr "공중 최대 축 기울기"
+
+msgid "Landing foot"
+msgstr "착지 발"
+
+msgid "Tilt on landing"
+msgstr "착지 시 기울기"
+
+msgid "Knee angle on landing"
+msgstr "착지 시 무릎 각도"
+
+msgid "Exit on one foot"
+msgstr "한 발 활주"
+
+msgid "Free leg extension"
+msgstr "프리 레그 뻗음"
+
+#, python-format
+msgid "Popped jump: declared %(declared)s, performed %(executed)s."
+msgstr "팝: 신고 %(declared)s, 수행 %(executed)s."
+
+#, python-format
+msgid "Fall on %(jump)s."
+msgstr "%(jump)s에서 넘어짐."
+
+#, python-format
+msgid "Errors: %(list)s."
+msgstr "오류: %(list)s."
+
+#, python-format
+msgid "Jump %(jump)s counted with no clear errors."
+msgstr "%(jump)s 점프가 뚜렷한 오류 없이 인정됨."
+
+msgid "left"
+msgstr "왼쪽"
+
+msgid "right"
+msgstr "오른쪽"
+
+#, python-format
+msgid "%(deg)s (%(rev)s rev.)"
+msgstr "%(deg)s (%(rev)s회전)"
+
+msgid ""
+"The skater was found in fewer than half of the frames, so the assessment is "
+"unreliable. Film so that the skater is fully visible."
+msgstr "선수가 프레임의 절반 미만에서만 감지되어 평가를 신뢰할 수 없습니다. 선수 전체가 보이도록 촬영하세요."
+
+msgid ""
+"No flight phase was found. If there is a jump in the video, check that the "
+"skater's feet are visible."
+msgstr "비행 구간을 찾지 못했습니다. 영상에 점프가 있다면 선수의 발이 보이는지 확인하세요."
+
+#, python-brace-format
+msgid ""
+"Rotation could not be measured reliably (confidence {confidence}%), so no "
+"under-rotation penalty is applied. Check the rotation manually in slow "
+"motion."
+msgstr ""
+"회전을 신뢰성 있게 측정할 수 없어(신뢰도 {confidence}%) 회전 부족 감점을 적용하지 않습니다. 슬로 영상에서 회전을 직접 "
+"확인하세요."
+
+msgid ""
+"No errors were found, but the conditions for a perfect jump are not fully "
+"confirmed (see the measurements)."
+msgstr "오류는 없지만 완벽한 점프의 조건이 완전히 확인되지는 않았습니다(측정값 참고)."
+
+#, python-brace-format
+msgid ""
+"The GPU (RIFE) was unavailable, so the video was slowed down on the CPU: "
+"{reason}"
+msgstr "GPU(RIFE)를 사용할 수 없어 CPU로 슬로 처리했습니다: {reason}"
+
+msgid "Arms over the head in the air (Tano/Rippon): a GOE bonus feature."
+msgstr "공중에서 양팔을 머리 위로(타노/리폰): GOE 가산 요소."
+
+msgid "Arms over the head on the exit: a difficult exit."
+msgstr "착지 후 양팔을 머리 위로: 어려운 착지 동작."
+
+#, python-brace-format
+msgid "Long confident exit: {seconds:.1f} s with the free leg extended."
+msgstr "길고 안정적인 착지 활주: 프리 레그를 뻗은 채 {seconds:.1f}초."
+
+#, python-brace-format
+msgid "Declared {declared}, performed {executed}."
+msgstr "신고 {declared}, 수행 {executed}."
+
+#, python-brace-format
+msgid "{deg}° of rotation is missing."
+msgstr "회전이 {deg}° 부족합니다."
+
+msgid "Left hand touched the ice."
+msgstr "왼손이 빙판에 닿았습니다."
+
+msgid "Right hand touched the ice."
+msgstr "오른손이 빙판에 닿았습니다."
+
+msgid "Landed on the left foot instead of the right."
+msgstr "오른발 대신 왼발로 착지했습니다."
+
+msgid "Landed on the right foot instead of the left."
+msgstr "왼발 대신 오른발로 착지했습니다."
+
+msgid "The free foot returned to the ice almost immediately."
+msgstr "프리 풋이 거의 바로 빙판에 다시 닿았습니다."
+
+msgid ""
+"The skater fell after landing: the hips dropped to the ice or the body "
+"collapsed."
+msgstr "착지 후 넘어졌습니다: 골반이 빙판에 닿았거나 몸이 무너졌습니다."
+
+msgid "Both hands on the ice"
+msgstr "양손 짚음"
+
+msgid "On landing the skater put both hands on the ice to avoid falling."
+msgstr "착지할 때 넘어지지 않으려고 양손으로 빙판을 짚었습니다."
+
+msgid "Hand touch on the ice"
+msgstr "손 짚음"
+
+msgid "A hand touched the ice on the exit: balance was lost."
+msgstr "착지 후 한 손이 빙판에 닿아 균형을 잃었습니다."
+
+msgid "Two-foot landing"
+msgstr "두 발 착지"
+
+msgid "The skater landed on both feet at once instead of one."
+msgstr "한 발이 아닌 두 발로 동시에 착지했습니다."
+
+msgid "Step out of landing"
+msgstr "스텝 아웃"
+
+msgid ""
+"After landing on one foot the skater put the free foot down: the exit was "
+"not held."
+msgstr "한 발로 착지한 뒤 프리 풋을 내려놓아 활주를 유지하지 못했습니다."
+
+msgid "Landing on the wrong foot"
+msgstr "잘못된 발로 착지"
+
+msgid ""
+"The jump was landed on the foot opposite to the correct one for this "
+"rotation direction."
+msgstr "이 회전 방향의 올바른 발과 반대 발로 착지했습니다."
+
+msgid "Unsteady landing"
+msgstr "불안정한 착지"
+
+msgid ""
+"The jump counts, but the exit is not clean: straight knee, leaning body or "
+"short exit."
+msgstr "점프는 인정되지만 착지가 깔끔하지 않습니다: 무릎이 펴짐, 몸 기울어짐 또는 짧은 활주."
+
+msgid "Quarter short (q)"
+msgstr "쿼터 부족 (q)"
+
+msgid ""
+"About 1/4 revolution is missing. The base value is kept, GOE is reduced."
+msgstr "약 1/4회전이 부족합니다. 기초점은 유지되고 GOE가 낮아집니다."
+
+msgid "Under-rotated (<)"
+msgstr "회전 부족 (<)"
+
+msgid ""
+"More than 1/4 but less than 1/2 revolution is missing. The base value is "
+"80%."
+msgstr "1/4회전보다 많고 1/2회전보다 적게 부족합니다. 기초점은 80%입니다."
+
+msgid "Downgraded (<<)"
+msgstr "다운그레이드 (<<)"
+
+msgid ""
+"Half a revolution or more is missing. The jump is valued as the jump with "
+"one revolution less."
+msgstr "1/2회전 이상 부족합니다. 회전수가 하나 적은 점프로 평가됩니다."
+
+msgid ""
+"The skater opened up in the air and did fewer revolutions than declared. The"
+" jump with the actual number of revolutions is counted."
+msgstr "공중에서 몸이 열려 신고보다 적은 회전을 했습니다. 실제 회전수의 점프로 인정됩니다."
+
+msgid ""
+"No take-off was detected: the jump was abandoned on the entry (or the skater"
+" is not visible)."
+msgstr "도약이 감지되지 않았습니다: 진입 중 점프를 포기했거나 선수가 보이지 않습니다."
+
+#, python-brace-format
+msgid ""
+"The jump is {deficit_deg:.0f}° short: the landing happens before the "
+"rotation is complete."
+msgstr "점프가 {deficit_deg:.0f}° 부족합니다: 회전이 끝나기 전에 착지합니다."
+
+msgid ""
+"Get into the rotation position right after take-off and hold it until the "
+"blade touches the ice."
+msgstr "도약 직후 회전 자세에 들어가 블레이드가 빙판에 닿을 때까지 유지하세요."
+
+#, python-brace-format
+msgid ""
+"Too little air time: {air_time_s:.2f} s while this jump needs about "
+"{needed_air_s:.2f} s."
+msgstr ""
+"체공 시간이 너무 짧습니다: {air_time_s:.2f}초인데 이 점프에는 약 {needed_air_s:.2f}초가 필요합니다."
+
+msgid "Push off harder (jump up, not forward); off-ice plyometric exercises."
+msgstr "더 강하게 도약하세요(앞이 아니라 위로); 지상 플라이오메트릭 훈련."
+
+#, python-brace-format
+msgid "Low rotation speed: {rotation_speed_rps:.1f} rev/s."
+msgstr "회전 속도가 낮습니다: {rotation_speed_rps:.1f} 회전/초."
+
+msgid ""
+"Tighter rotation position: arms pulled to the chest, legs crossed and "
+"straight."
+msgstr "더 조인 회전 자세: 팔은 가슴에 붙이고, 다리는 교차해 곧게 뻗기."
+
+#, python-brace-format
+msgid ""
+"Late rotation position: arms pulled in only {tuck_delay_s:.2f} s after take-"
+"off."
+msgstr "회전 자세가 늦음: 도약 후 {tuck_delay_s:.2f}초가 지나서야 팔을 조였습니다."
+
+msgid ""
+"Pull the arms to the chest at take-off: every lost tenth of a second means "
+"under-rotation."
+msgstr "도약과 동시에 팔을 가슴으로 모으세요: 0.1초를 잃을 때마다 회전 부족으로 이어집니다."
+
+#, python-brace-format
+msgid ""
+"Loose rotation position: arms far from the rotation axis (at least "
+"{tuck_width:.2f} of body height)."
+msgstr "느슨한 회전 자세: 팔이 회전축에서 멀리 있습니다(키의 {tuck_width:.2f} 이상)."
+
+msgid "Press the fists to the chest and the elbows to the body."
+msgstr "주먹은 가슴에, 팔꿈치는 몸에 붙이세요."
+
+#, python-brace-format
+msgid ""
+"Opening too early: arms opened {early_open_s:.2f} s before touching the ice."
+msgstr "너무 일찍 풀림: 빙판에 닿기 {early_open_s:.2f}초 전에 팔이 열렸습니다."
+
+msgid "Open up at the moment the blade touches the ice, not earlier."
+msgstr "블레이드가 빙판에 닿는 순간에 여세요. 그보다 먼저 열지 마세요."
+
+#, python-brace-format
+msgid "Tilted axis in the air, up to {air_tilt_max_deg:.0f}°."
+msgstr "공중에서 축이 최대 {air_tilt_max_deg:.0f}° 기울었습니다."
+
+msgid ""
+"Even take-off without throwing the shoulders; exercises for a vertical axis "
+"(rotational jumps on the floor)."
+msgstr "어깨를 던지지 말고 고르게 도약하세요; 수직 축 훈련(바닥에서 회전 점프)."
+
+#, python-brace-format
+msgid "The axis is already tilted at take-off: {takeoff_tilt_deg:.0f}°."
+msgstr "도약 순간부터 축이 기울어 있습니다: {takeoff_tilt_deg:.0f}°."
+
+msgid ""
+"Practise the take-off: shoulders and hips over the take-off leg, eyes "
+"forward."
+msgstr "도약 연습: 어깨와 골반을 도약 다리 위에, 시선은 앞으로."
+
+#, python-brace-format
+msgid ""
+"The body leans {landing_tilt_deg:.0f}° on landing: the centre of mass is not"
+" over the skating leg."
+msgstr "착지 시 몸이 {landing_tilt_deg:.0f}° 기울었습니다: 무게중심이 지지 다리 위에 있지 않습니다."
+
+msgid ""
+"On the exit keep the back straight and the shoulders over the skating blade."
+msgstr "착지 후에는 등을 곧게 펴고 어깨를 지지 블레이드 위에 두세요."
+
+#, python-brace-format
+msgid "Landing on an almost straight leg: knee angle {landing_knee_deg:.0f}°."
+msgstr "거의 펴진 다리로 착지: 무릎 각도 {landing_knee_deg:.0f}°."
+
+msgid ""
+"Absorb the landing: bend the knee as the blade touches the ice (to about "
+"120–140°)."
+msgstr "충격을 흡수하세요: 블레이드가 닿을 때 무릎을 굽히세요(약 120–140°까지)."
+
+#, python-brace-format
+msgid "The exit was held for only {exit_hold_s:.2f} s."
+msgstr "착지 활주를 {exit_hold_s:.2f}초밖에 유지하지 못했습니다."
+
+msgid "Hold the exit on one leg for at least 1–2 seconds."
+msgstr "한 발 활주를 최소 1–2초 유지하세요."
+
+#, python-brace-format
+msgid ""
+"The free leg is not extended on the exit (extension {free_leg_deg:.0f}°)."
+msgstr "착지 후 프리 레그가 뻗어 있지 않습니다(뻗음 {free_leg_deg:.0f}°)."
+
+msgid ""
+"Extend the free leg back and to the side: it is the counterweight that "
+"stabilises the exit."
+msgstr "프리 레그를 뒤쪽 옆으로 뻗으세요: 착지를 안정시키는 균형추입니다."
+
+msgid "Severe under-rotation: landing on the toe pick or across the edge."
+msgstr "심한 회전 부족: 토 픽으로 착지하거나 엣지를 가로질러 착지."
+
+msgid ""
+"Tilted axis in the air: on landing the centre of mass is not over the "
+"skating leg."
+msgstr "공중에서 축이 기울어 착지 시 무게중심이 지지 다리 위에 있지 않음."
+
+msgid "Landing on a straight leg without absorbing the impact."
+msgstr "충격을 흡수하지 않고 펴진 다리로 착지."
+
+msgid "Practise the jump in a harness until the landing becomes stable."
+msgstr "착지가 안정될 때까지 하네스로 점프를 연습하세요."
+
+msgid ""
+"Go back to the jump with one revolution less and secure a landing held for 3"
+" seconds."
+msgstr "회전수가 하나 적은 점프로 돌아가 3초 유지하는 착지를 굳히세요."
+
+msgid ""
+"Off-ice: rotational jumps on the floor, freezing in the landing position."
+msgstr "지상: 바닥에서 회전 점프 후 착지 자세로 멈추기."
+
+msgid "The upper body leans forward or backward on landing."
+msgstr "착지 시 상체가 앞이나 뒤로 기울어짐."
+
+msgid "Lack of rotation: the landing is \"finished\" with the upper body."
+msgstr "회전 부족: 착지를 상체로 '마저 돌림'."
+
+msgid ""
+"Landing positions on one leg with arms to the side and a straight back (3–5 "
+"seconds each)."
+msgstr "양팔을 옆으로 벌리고 등을 편 채 한 발 착지 자세 연습(각 3–5초)."
+
+msgid ""
+"Strengthen the core and ankles: planks, balance work on an unstable surface."
+msgstr "코어와 발목 강화: 플랭크, 불안정한 면에서 균형 훈련."
+
+msgid ""
+"The upper body leans on the exit; the shoulders are not over the skating "
+"leg."
+msgstr "착지 후 상체가 기울고 어깨가 지지 다리 위에 있지 않음."
+
+msgid "The free leg is not extended back, so there is no counterweight."
+msgstr "프리 레그를 뒤로 뻗지 않아 균형추가 없음."
+
+msgid ""
+"On the exit keep the shoulders over the skating blade and look forward."
+msgstr "착지 후 어깨를 지지 블레이드 위에 두고 앞을 보세요."
+
+msgid ""
+"Right after touching the ice extend the free leg back and open the arms to "
+"the side."
+msgstr "빙판에 닿자마자 프리 레그를 뒤로 뻗고 양팔을 옆으로 여세요."
+
+msgid ""
+"The jump is not fully rotated in the air, so the second foot comes down to "
+"\"finish\" it on the ice."
+msgstr "공중에서 회전이 덜 되어 빙판 위에서 '마저 돌리려고' 다른 발이 내려옴."
+
+msgid "Fear of the landing, lack of confidence in balance."
+msgstr "착지에 대한 두려움, 균형에 대한 자신감 부족."
+
+msgid ""
+"Finish the rotation in the air: tuck right after take-off and open only on "
+"the landing."
+msgstr "공중에서 회전을 끝내세요: 도약 직후 조이고 착지할 때만 여세요."
+
+msgid "Practise one-foot landings on the jump with one revolution less."
+msgstr "회전수가 하나 적은 점프로 한 발 착지를 연습하세요."
+
+msgid ""
+"No balance on the exit: the axis is tilted and the weight is not on the "
+"skating leg."
+msgstr "착지 후 균형이 없음: 축이 기울고 체중이 지지 다리에 실리지 않음."
+
+msgid "Rotation continues after landing and nothing stops it."
+msgstr "착지 후에도 회전이 계속되고 멈추지 못함."
+
+msgid ""
+"Check the rotation: open the arms and the free leg the moment the blade "
+"touches the ice."
+msgstr "회전을 멈추세요: 블레이드가 빙판에 닿는 순간 양팔과 프리 레그를 여세요."
+
+msgid "Drill: jump, then exit into an arabesque or hold 3 seconds on one leg."
+msgstr "연습: 점프 후 아라베스크로 활주하거나 한 발로 3초 유지."
+
+msgid ""
+"Unstable axis in the air: the skater \"looks for\" the ice with the nearest "
+"foot."
+msgstr "공중 축이 불안정: 가까운 발로 빙판을 '찾음'."
+
+msgid "Under-rotation: the landing leg does not get underneath in time."
+msgstr "회전 부족: 착지 다리가 제때 아래로 오지 못함."
+
+msgid ""
+"Keep the crossed-leg position in the air: landing leg straight below, free "
+"leg crossed over."
+msgstr "공중에서 다리를 교차한 자세 유지: 착지 다리는 아래로 곧게, 프리 레그는 그 위로 교차."
+
+msgid ""
+"Off-ice: rotational jumps landing strictly on the right foot (for counter-"
+"clockwise rotation)."
+msgstr "지상: 회전 점프를 반드시 오른발로 착지(반시계 회전의 경우)."
+
+msgid "Not enough knee bend and upper-body control on the exit."
+msgstr "착지 후 무릎 굽힘과 상체 조절이 부족함."
+
+msgid ""
+"Bend the skating knee softly as the blade touches the ice and hold the exit "
+"for at least a second."
+msgstr "블레이드가 닿을 때 지지 무릎을 부드럽게 굽히고 최소 1초 활주를 유지하세요."
+
+msgid "Free leg extended back and to the side, arms open, back straight."
+msgstr "프리 레그는 뒤쪽 옆으로 뻗고, 팔은 열고, 등은 곧게."
+
+msgid "Opening up too early before the landing."
+msgstr "착지 전에 너무 일찍 풀림."
+
+msgid "Open up after the blade touches the ice, not before."
+msgstr "블레이드가 빙판에 닿은 뒤에 여세요. 그 전에는 열지 마세요."
+
+msgid ""
+"Not enough height and rotation speed for the declared number of revolutions."
+msgstr "신고한 회전수에 비해 높이와 회전 속도가 부족함."
+
+msgid "Push off harder and get into the rotation position faster."
+msgstr "더 강하게 도약하고 회전 자세에 더 빨리 들어가세요."
+
+msgid ""
+"Off-ice: rotational jumps fully rotated (a quarter more than required)."
+msgstr "지상: 완전히 도는 회전 점프(필요보다 1/4 더)."
+
+msgid ""
+"The jump is not technically ready: not enough height or rotation speed for "
+"the declared revolutions."
+msgstr "점프가 기술적으로 준비되지 않음: 신고 회전수에 비해 높이나 회전 속도가 부족."
+
+msgid ""
+"Temporarily go back to the jump with one revolution less and make the "
+"rotation position automatic."
+msgstr "일시적으로 회전수가 하나 적은 점프로 돌아가 회전 자세를 자동화하세요."
+
+msgid "Work in a harness on the declared number of revolutions."
+msgstr "하네스로 신고한 회전수를 연습하세요."
+
+msgid ""
+"Inaccurate take-off (edge/toe pick, timing): the skater felt the jump was "
+"not working and abandoned the rotation to avoid falling."
+msgstr "부정확한 도약(엣지/토 픽, 타이밍): 점프가 안 된다고 느껴 넘어지지 않으려고 회전을 포기함."
+
+msgid "Not enough entry speed, or fear."
+msgstr "진입 속도 부족 또는 두려움."
+
+msgid ""
+"Practise the entry and take-off separately: entry, take-off, jump with one "
+"revolution less and correct timing."
+msgstr "진입과 도약을 따로 연습: 진입, 도약, 올바른 타이밍으로 회전수가 하나 적은 점프."
+
+msgid ""
+"Stabilise the axis at take-off: shoulders level, do not throw the free leg "
+"or arm."
+msgstr "도약 시 축을 안정시키세요: 어깨는 수평, 프리 레그나 팔을 휘두르지 않기."
+
+msgid "Hesitant entry, edge failure at take-off."
+msgstr "망설이는 진입, 도약 시 엣지 실수."
+
+msgid ""
+"Check the video: the skater must be fully visible, especially the feet."
+msgstr "영상을 확인하세요: 선수, 특히 발이 완전히 보여야 합니다."
+
+msgid "Practise the entry until the take-off is confident."
+msgstr "도약에 자신이 생길 때까지 진입을 연습하세요."
+
+msgid "Toe loop"
+msgstr "토루프"
+
+msgid "Salchow"
+msgstr "살코"
+
+msgid "Loop"
+msgstr "루프"
+
+msgid "Flip"
+msgstr "플립"
+
+msgid "Lutz"
+msgstr "러츠"
+
+msgid "Axel"
+msgstr "악셀"
+
+msgid "Single"
+msgstr "싱글"
+
+msgid "Double"
+msgstr "더블"
+
+msgid "Triple"
+msgstr "트리플"
+
+msgid "Quad"
+msgstr "쿼드"
+
+#, python-format
+msgid "%(code)s — %(revolutions)s %(jump)s"
+msgstr "%(code)s — %(revolutions)s %(jump)s"
+
+msgid "Height above the ice (fraction of body height in frame)"
+msgstr "빙판 위 높이(화면 속 키 대비 비율)"
+
+msgid "height"
+msgstr "높이"
+
+msgid "Body axis tilt from vertical, °"
+msgstr "몸 축의 수직 대비 기울기(°)"
+
+msgid "degrees"
+msgstr "도"
+
+msgid "Rotation since take-off, revolutions"
+msgstr "도약 이후 회전(회전수)"
+
+msgid "revolutions"
+msgstr "회전수"
+
+msgid "time, s (real time)"
+msgstr "시간(초, 실제 시간)"
+
+msgid "hips"
+msgstr "골반"
+
+msgid "left foot"
+msgstr "왼발"
+
+msgid "right foot"
+msgstr "오른발"
+
+msgid "s real time"
+msgstr "초(실제 시간)"
+
+msgid "s of video"
+msgstr "초(영상)"
+
+msgid "phase"
+msgstr "구간"
+
+msgid "Saved."
+msgstr "저장했습니다."
+
+msgid "The video is already being processed."
+msgstr "이 영상은 이미 처리 중입니다."
+
+msgid "Reprocessing started."
+msgstr "재처리를 시작했습니다."
+
+#, python-format
+msgid "slow motion ×%(factor)s"
+msgstr "슬로 ×%(factor)s"
+
+#, python-format
+msgid "Check the parameters: %(errors)s"
+msgstr "매개변수를 확인하세요: %(errors)s"
+
+#, python-format
+msgid "“%(title)s” deleted together with its results."
+msgstr "“%(title)s”을(를) 결과와 함께 삭제했습니다."
+
+#, python-format
+msgid "“%(title)s” uploaded, processing started."
+msgstr "“%(title)s” 업로드 완료, 처리를 시작했습니다."
+
+msgid "Error reference"
+msgstr "오류 안내"
+
+msgid "Admin"
+msgstr "관리자"
+
+msgid "Language"
+msgstr "언어"
+
+#, python-format
+msgid ""
+"Language chosen automatically for your location (%(country)s). You can "
+"change it at the top of the page."
+msgstr "위치(%(country)s)에 따라 언어가 자동으로 선택되었습니다. 페이지 상단에서 바꿀 수 있습니다."
+
+msgid ""
+"Which errors model 2 recognises and how they affect the score (GOE: 1 step ="
+" 10% of the base value). Check the values against the current ISU "
+"communications."
+msgstr ""
+"모델 2가 인식하는 오류와 그것이 점수에 미치는 영향(GOE: 1단계 = 기초점의 10%). 수치는 현행 ISU 공지와 대조하세요."
+
+msgid "Typical causes"
+msgstr "흔한 원인"
+
+msgid "Advice"
+msgstr "조언"
+
+msgid "Delete"
+msgstr "삭제"
+
+msgid ""
+"The original video, slow-motion versions, keypoints, charts and protocol "
+"will be deleted. This cannot be undone."
+msgstr "원본 영상, 슬로 버전, 키포인트, 그래프, 프로토콜이 삭제됩니다. 되돌릴 수 없습니다."
+
+msgid "Delete permanently"
+msgstr "영구 삭제"
+
+msgid "Cancel"
+msgstr "취소"
+
+#, python-format
+msgid "Delete “%(title)s”?"
+msgstr "“%(title)s”을(를) 삭제할까요?"
+
+msgid "analysis"
+msgstr "분석"
+
+msgid "declared"
+msgstr "신고"
+
+msgid "Edit"
+msgstr "편집"
+
+msgid "Processing…"
+msgstr "처리 중…"
+
+msgid ""
+"RIFE on the GPU slows the video down → model 1 finds the pose → model 2 "
+"assesses the jump → Matplotlib draws the skeleton. The page will refresh by "
+"itself."
+msgstr ""
+"GPU의 RIFE가 영상을 슬로로 만들고 → 모델 1이 자세를 찾고 → 모델 2가 점프를 평가하고 → Matplotlib가 골격을 "
+"그립니다. 페이지는 자동으로 새로고침됩니다."
+
+msgid "Video source"
+msgstr "영상 소스"
+
+msgid "With skeleton"
+msgstr "골격 포함"
+
+msgid "Slow motion"
+msgstr "슬로"
+
+msgid "Original"
+msgstr "원본"
+
+msgid "Real-time scale: red marks are errors"
+msgstr "실제 시간 축: 빨간 표시는 오류"
+
+msgid "Previous frame"
+msgstr "이전 프레임"
+
+msgid "frame"
+msgstr "프레임"
+
+msgid "Next frame"
+msgstr "다음 프레임"
+
+msgid "left side"
+msgstr "왼쪽"
+
+msgid "right side"
+msgstr "오른쪽"
+
+msgid "hip trajectory"
+msgstr "골반 궤적"
+
+msgid "red frame: error"
+msgstr "빨간 테두리: 오류"
+
+msgid "Reprocess with other parameters"
+msgstr "다른 매개변수로 재처리"
+
+msgid "Start"
+msgstr "시작"
+
+msgid "Protocol"
+msgstr "프로토콜"
+
+msgid "Element"
+msgstr "요소"
+
+msgid "Info"
+msgstr "정보"
+
+msgid "Report"
+msgstr "리포트"
+
+msgid "Strengths / difficult features"
+msgstr "강점 / 난도 요소"
+
+msgid "Needs checking"
+msgstr "확인 필요"
+
+msgid "Errors and advice"
+msgstr "오류와 조언"
+
+msgid "model confidence"
+msgstr "모델 신뢰도"
+
+msgid "Show in slow motion"
+msgstr "슬로로 보기"
+
+msgid "Low model confidence: GOE was not reduced, please check manually."
+msgstr "모델 신뢰도가 낮아 GOE를 낮추지 않았습니다. 직접 확인하세요."
+
+msgid "Why it happened"
+msgstr "왜 이런 일이 생겼나"
+
+msgid "What to do to make it perfect"
+msgstr "완벽하게 만들려면"
+
+msgid "Charts (Matplotlib)"
+msgstr "그래프(Matplotlib)"
+
+msgid "Charts: height above the ice, axis tilt and rotation over time"
+msgstr "그래프: 빙판 위 높이, 축 기울기, 시간에 따른 회전"
+
+msgid "Skater not specified"
+msgstr "선수 미지정"
+
+#, python-format
+msgid "Slowed down with: %(engine)s"
+msgstr "슬로 엔진: %(engine)s"
+
+#, python-format
+msgid "Models: pose — %(pose)s, assessment — %(assessor)s."
+msgstr "모델: 자세 — %(pose)s, 평가 — %(assessor)s."
+
+msgid "Edit description"
+msgstr "설명 편집"
+
+msgid ""
+"To change the jump or the slow-motion settings, use “Reprocess” on the "
+"analysis page."
+msgstr "점프나 슬로 설정을 바꾸려면 분석 페이지의 ‘재처리’를 사용하세요."
+
+msgid "Save"
+msgstr "저장"
+
+msgid "Upload a video"
+msgstr "영상 업로드"
+
+msgid ""
+"One jump per video. The skater must be fully visible, including the skates."
+msgstr "영상 하나에 점프 하나. 스케이트를 포함해 선수 전체가 보여야 합니다."
+
+msgid "Upload and analyse"
+msgstr "업로드 후 분석"
+
+msgid "Uploading the file… do not close the page."
+msgstr "파일 업로드 중… 페이지를 닫지 마세요."
+
+msgid "My videos"
+msgstr "내 영상"
+
+msgid "Title or skater"
+msgstr "제목 또는 선수"
+
+msgid "All statuses"
+msgstr "모든 상태"
+
+msgid "Search"
+msgstr "검색"
+
+msgid "no thumbnail"
+msgstr "미리보기 없음"
+
+msgid "Open"
+msgstr "열기"
+
+msgid "No videos yet: upload the first one on the left."
+msgstr "아직 영상이 없습니다. 왼쪽에서 첫 영상을 업로드하세요."
+
+#, python-format
+msgid "<strong>%(total)s</strong> of %(bv)s · errors: %(n)s"
+msgstr "<strong>%(total)s</strong> / %(bv)s · 오류: %(n)s"
+
+msgid "Recognise automatically"
+msgstr "자동 인식"
+
+msgid "Declared jump (optional)"
+msgstr "신고한 점프(선택)"
+
+msgid "Recognised"
+msgstr "인식 결과"
+
+msgid ""
+"Leave empty to let the model recognise the jump from the entry and take-off."
+" If filled in, the declared and recognised jumps are compared."
+msgstr "비워 두면 모델이 진입과 도약으로 점프를 인식합니다. 입력하면 신고한 점프와 인식한 점프를 비교합니다."
+
+msgid "No jump in the video"
+msgstr "영상에 점프 없음"
+
+msgid ""
+"No jump was found in the video. Other elements are listed below with their "
+"times, without assessment."
+msgstr "영상에서 점프를 찾지 못했습니다. 다른 요소는 아래에 시간과 함께, 평가 없이 표시됩니다."
+
+msgid "toe jump"
+msgstr "토 점프"
+
+msgid "edge jump"
+msgstr "엣지 점프"
+
+msgid ""
+"Forward take-off (the skater travels face-first): only the Axel starts "
+"forward."
+msgstr "앞으로 도약(진행 방향을 보며 활주): 앞으로 도약하는 점프는 악셀뿐입니다."
+
+msgid "Toe-pick assisted take-off with the left foot: a toe jump."
+msgstr "왼발 토를 찍고 도약: 토 점프."
+
+msgid "Toe-pick assisted take-off with the right foot: a toe jump."
+msgstr "오른발 토를 찍고 도약: 토 점프."
+
+msgid ""
+"Take-off from the edge of the left foot without a toe pick: an edge jump."
+msgstr "토 없이 왼발 엣지로 도약: 엣지 점프."
+
+msgid ""
+"Take-off from the edge of the right foot without a toe pick: an edge jump."
+msgstr "토 없이 오른발 엣지로 도약: 엣지 점프."
+
+#, python-brace-format
+msgid ""
+"Entry with a turn just before the take-off ({deg}°): typical of the Flip."
+msgstr "도약 직전 턴으로 진입({deg}°): 플립의 특징."
+
+msgid ""
+"Long backward glide into the take-off without a turn: typical of the Lutz."
+msgstr "턴 없이 길게 뒤로 활주해 진입: 러츠의 특징."
+
+msgid ""
+"Flip and Lutz differ by the take-off edge (inside or outside), which is hard"
+" to see in 2D video, so they are told apart by the entry. Check manually."
+msgstr ""
+"플립과 러츠는 도약 엣지(인사이드/아웃사이드)로 구분되지만 2D 영상에서는 잘 보이지 않아 진입 방식으로 구분합니다. 직접 확인하세요."
+
+#, python-brace-format
+msgid "Rotation measured in the air: {rev:.2f} revolutions."
+msgstr "공중에서 측정한 회전: {rev:.2f}회전."
+
+#, python-brace-format
+msgid ""
+"The jump type was recognised with low confidence ({confidence}%). Check it "
+"manually or declare the jump when uploading."
+msgstr "점프 종류를 낮은 신뢰도로 인식했습니다({confidence}%). 직접 확인하거나 업로드할 때 점프를 신고하세요."
+
+#, python-brace-format
+msgid ""
+"The jump type could not be recognised reliably ({confidence}%), so the "
+"declared {declared} is used."
+msgstr "점프 종류를 신뢰성 있게 인식하지 못해({confidence}%) 신고한 {declared}을(를) 사용합니다."
+
+#, python-brace-format
+msgid ""
+"Declared {declared}, but the entry and take-off look like {recognized}. The "
+"recognised jump is scored."
+msgstr "{declared}(으)로 신고했지만 진입과 도약은 {recognized}처럼 보입니다. 인식한 점프로 채점합니다."
+
+msgid ""
+"The jump was not declared: a jump short by half a revolution or more cannot "
+"be told apart from a clean jump with one revolution less."
+msgstr "점프를 신고하지 않았습니다: 반 회전 이상 부족한 점프는 한 회전 적은 깨끗한 점프와 구분할 수 없습니다."
+
+msgid ""
+"The number of revolutions was estimated from the air time because the "
+"rotation could not be measured."
+msgstr "회전을 측정할 수 없어 체공 시간으로 회전수를 추정했습니다."
+
+msgid "Spin"
+msgstr "스핀"
+
+msgid "Step / choreographic sequence"
+msgstr "스텝 / 코레오그래픽 시퀀스"
+
+msgid "Spread eagle"
+msgstr "스프레드 이글"
+
+msgid "Ina Bauer"
+msgstr "이나 바우어"
+
+#, python-format
+msgid "%(jump)s: %(rev)s rev."
+msgstr "%(jump)s: %(rev)s회전"
+
+msgid "jump recognised automatically"
+msgstr "점프 자동 인식"
+
+msgid "There is no jump in the video, so there is nothing to score."
+msgstr "영상에 점프가 없어 채점할 것이 없습니다."
+
+msgid "attempted"
+msgstr "시도"
+
+msgid "Jump recognition"
+msgstr "점프 인식"
+
+msgid "confidence"
+msgstr "신뢰도"
+
+msgid "Other elements (not judged)"
+msgstr "기타 요소(평가 안 함)"
+
+msgid ""
+"Spins, sequences and moves like the spread eagle or Ina Bauer are only "
+"marked by time, without assessment."
+msgstr "스핀, 시퀀스, 스프레드 이글·이나 바우어 같은 요소는 시간만 표시하고 평가하지 않습니다."
+
+msgid "Show"
+msgstr "보기"
+
+#, python-format
+msgid ""
+"Base value of the recognised %(jump)s: %(bv)s. GOE: 1 step = 10%% of the "
+"base value."
+msgstr "인식한 %(jump)s의 기초점: %(bv)s. GOE: 1단계 = 기초점의 10%%."
+
+#, python-format
+msgid "Declared: %(declared)s"
+msgstr "신고: %(declared)s"
+
+#, python-format
+msgid "from %(start)s to %(end)s s"
+msgstr "%(start)s초부터 %(end)s초까지"
+
+msgid "Successful attempts of the same skater are used for comparison."
+msgstr "비교에는 같은 선수의 성공한 시도를 사용합니다."
+
+#, python-format
+msgid ""
+"The video is %(duration)s s long; at most %(max)s s is allowed. Trim it to "
+"one jump (from the last entry steps to the end of the exit)."
+msgstr ""
+"영상 길이가 %(duration)s초인데 최대 %(max)s초까지 허용됩니다. 점프 하나(진입 마지막 스텝부터 착지 후 활주 끝까지)로 "
+"잘라 주세요."
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Skaters"
+msgstr "선수"
+
+msgid "Take-off (manual), s"
+msgstr "도약(수동), 초"
+
+msgid "Reason"
+msgstr "이유"
+
+msgid "Observation mark"
+msgstr "관찰 표시"
+
+msgid "Observation marks"
+msgstr "관찰 표시"
+
+msgid "Author"
+msgstr "작성자"
+
+msgid "Text"
+msgstr "내용"
+
+msgid "Moment, s"
+msgstr "시점, 초"
+
+msgid "Main tip for the next attempt"
+msgstr "다음 시도를 위한 핵심 조언"
+
+msgid "Note"
+msgstr "메모"
+
+msgid "Detect automatically"
+msgstr "자동 감지"
+
+msgid "Evaluated"
+msgstr "평가됨"
+
+msgid "Poorly visible"
+msgstr "잘 안 보임"
+
+msgid "Not evaluated"
+msgstr "평가 안 됨"
+
+msgid "Entry"
+msgstr "진입"
+
+msgid "Take-off"
+msgstr "도약"
+
+msgid "Rotation position"
+msgstr "회전 자세"
+
+msgid "Landing"
+msgstr "착지"
+
+msgid "Exit"
+msgstr "착지 후 활주"
+
+msgid "No data"
+msgstr "데이터 없음"
+
+#, python-format
+msgid "%(sec)s s"
+msgstr "%(sec)s초"
+
+#, python-format
+msgid "Poorly visible: %(reason)s."
+msgstr "잘 안 보임: %(reason)s."
+
+msgid "Coach recommendation"
+msgstr "코치 권고"
+
+#, python-format
+msgid "%(problem)s. Next time check: %(check)s"
+msgstr "%(problem)s. 다음에 확인할 점: %(check)s"
+
+msgid "fall"
+msgstr "넘어짐"
+
+msgid "hand on the ice"
+msgstr "손이 빙판에"
+
+msgid "free foot on the ice"
+msgstr "프리 풋이 빙판에"
+
+msgid "clean exit"
+msgstr "깨끗한 착지"
+
+msgid "Knee angle at the deepest point of the knee bend"
+msgstr "무릎을 가장 깊이 굽힌 지점의 무릎 각도"
+
+msgid "Time from take-off to the rotation position"
+msgstr "도약부터 회전 자세까지의 시간"
+
+msgid "Exit result"
+msgstr "착지 후 결과"
+
+#, python-format
+msgid "%(sec)s s (%(frames)s frames)"
+msgstr "%(sec)s초(%(frames)s프레임)"
+
+#, python-format
+msgid "Not evaluated: %(reason)s."
+msgstr "평가 안 됨: %(reason)s."
+
+#, python-format
+msgid "held on one foot for %(sec)s s"
+msgstr "한 발로 %(sec)s초 활주"
+
+msgid "no reason given"
+msgstr "이유 미기재"
+
+#, python-format
+msgid "%(problem)s — in %(k)s of %(n)s evaluated attempts"
+msgstr "%(problem)s — 평가된 %(n)s번 중 %(k)s번"
+
+msgid "no data for this attempt"
+msgstr "이 시도의 데이터 없음"
+
+#, python-format
+msgid ""
+"In this attempt: %(value)s; in the selected successful attempt: %(ref)s."
+msgstr "이번 시도: %(value)s, 선택한 성공 시도: %(ref)s."
+
+#, python-format
+msgid "In this attempt: %(value)s; in successful attempts (%(n)s): %(ref)s."
+msgstr "이번 시도: %(value)s, 성공 시도(%(n)s번): %(ref)s."
+
+msgid "Marked manually."
+msgstr "수동으로 표시함."
+
+#, python-format
+msgid "Measured: %(value)s."
+msgstr "측정값: %(value)s."
+
+msgid "Comparison with successful attempts of this skater"
+msgstr "이 선수의 성공 시도와 비교"
+
+msgid "Automatic, from the pose"
+msgstr "자동, 자세 기반"
+
+msgid "Manual mark"
+msgstr "수동 표시"
+
+msgid "the leg or arm is hidden by the body or not found by the model"
+msgstr "다리나 팔이 몸에 가려졌거나 모델이 찾지 못함"
+
+msgid "cannot be measured from the pose: the blade must be clearly visible"
+msgstr "자세로는 측정 불가: 블레이드가 잘 보여야 함"
+
+msgid "no successful attempts of this skater on this jump to compare with"
+msgstr "비교할 이 선수의 이 점프 성공 시도가 없음"
+
+msgid ""
+"The air time is shorter than in successful attempts: review the entry and "
+"the take-off first."
+msgstr "체공 시간이 성공 시도보다 짧습니다: 먼저 진입과 도약을 다시 보세요."
+
+msgid ""
+"The air time is close to successful attempts, but the rotation position "
+"comes later: check the transition from the take-off to the rotation."
+msgstr "체공 시간은 성공 시도와 비슷하지만 회전 자세가 늦습니다: 도약에서 회전으로 넘어가는 과정을 확인하세요."
+
+msgid "Knee bend before take-off"
+msgstr "도약 전 무릎 굽힘"
+
+msgid "Shallower knee bend than usual"
+msgstr "평소보다 얕은 무릎 굽힘"
+
+msgid "The lowest point of the knee bend on the entry and how deep it is."
+msgstr "진입 시 무릎 굽힘의 가장 낮은 지점과 그 깊이."
+
+msgid "Time at the bottom of the knee bend"
+msgstr "무릎 굽힘 최저점에서의 시간"
+
+msgid "Stayed longer at the bottom of the knee bend"
+msgstr "무릎 굽힘 최저점에서 더 오래 머묾"
+
+msgid "Whether the skater pauses at the lowest point before pushing off."
+msgstr "밀어내기 전에 최저점에서 멈추지 않는지."
+
+msgid "Leg extension at take-off"
+msgstr "도약 시 다리 펴짐"
+
+msgid "The leg was not extended by the take-off"
+msgstr "도약할 때 다리가 펴지지 않음"
+
+msgid "Whether the skating leg is fully extended at the moment of take-off."
+msgstr "도약 순간 지지 다리가 완전히 펴졌는지."
+
+msgid "Axis at take-off"
+msgstr "도약 시 축"
+
+msgid "The axis is tilted already at take-off"
+msgstr "도약할 때 이미 축이 기울어짐"
+
+msgid ""
+"Shoulders and hips over the take-off leg in the last frames on the ice."
+msgstr "빙판 위 마지막 프레임에서 어깨와 골반이 도약 다리 위에 있는지."
+
+msgid "Take-off edge"
+msgstr "도약 엣지"
+
+msgid "Wrong take-off edge"
+msgstr "잘못된 도약 엣지"
+
+msgid ""
+"The blade edge right before the take-off, when the blade is clearly visible."
+msgstr "블레이드가 잘 보이는 도약 직전의 엣지."
+
+msgid "Shorter air time"
+msgstr "체공 시간이 짧음"
+
+msgid "The entry and the take-off: speed, knee bend and push-off."
+msgstr "진입과 도약: 속도, 무릎 굽힘, 밀어내기."
+
+msgid "The rotation position started later"
+msgstr "회전 자세가 늦게 시작됨"
+
+msgid ""
+"The moment when the arms and legs start to come together after the take-off."
+msgstr "도약 후 팔과 다리가 모이기 시작하는 순간."
+
+msgid "Holding the rotation position"
+msgstr "회전 자세 유지"
+
+msgid "The rotation position was not held"
+msgstr "회전 자세를 유지하지 못함"
+
+msgid "Whether the arms and legs stay together during the whole rotation."
+msgstr "회전하는 동안 팔과 다리가 계속 모여 있는지."
+
+msgid "Opening before landing"
+msgstr "착지 전 풀림"
+
+msgid "Opened up earlier before landing"
+msgstr "착지 전에 더 일찍 풀림"
+
+msgid "When the arms and the free leg start to open before the landing."
+msgstr "착지 전에 팔과 프리 레그가 언제 열리기 시작하는지."
+
+msgid "Axis in the air"
+msgstr "공중 축"
+
+msgid "The axis tilted in the air"
+msgstr "공중에서 축이 기울어짐"
+
+msgid ""
+"Which movement of the arms, legs or upper body comes right before the tilt."
+msgstr "기울기 직전에 팔, 다리, 상체 중 어떤 움직임이 있는지."
+
+msgid "Rotation completed on landing"
+msgstr "착지 시 회전 완료"
+
+msgid "The rotation was not completed on landing"
+msgstr "착지 시 회전이 완료되지 않음"
+
+msgid "The blade direction at the first contact with the ice."
+msgstr "빙판에 처음 닿는 순간의 블레이드 방향."
+
+msgid "Turning on the ice after the contact"
+msgstr "접촉 후 빙판 위 추가 회전"
+
+msgid "The blade was still turning at the first contact"
+msgstr "처음 닿을 때 블레이드가 아직 돌고 있었음"
+
+msgid "Whether the rotation is finished before the blade touches the ice."
+msgstr "블레이드가 빙판에 닿기 전에 회전이 끝났는지."
+
+msgid "Knee bend on landing"
+msgstr "착지 시 무릎 굽힘"
+
+msgid "Landing on an almost straight leg"
+msgstr "거의 펴진 다리로 착지"
+
+msgid "How the knee bends right after the blade touches the ice."
+msgstr "블레이드가 빙판에 닿은 직후 무릎이 어떻게 굽혀지는지."
+
+msgid "Which foot touches the ice first and holds the exit."
+msgstr "어느 발이 먼저 빙판에 닿아 활주를 유지하는지."
+
+msgid "Landing edge"
+msgstr "착지 엣지"
+
+msgid "Wrong landing edge"
+msgstr "잘못된 착지 엣지"
+
+msgid "The blade edge at the first contact with the ice."
+msgstr "빙판에 처음 닿는 순간의 블레이드 엣지."
+
+msgid "Free foot on the exit"
+msgstr "착지 후 프리 풋"
+
+msgid "The free foot touched the ice on the exit"
+msgstr "착지 후 프리 풋이 빙판에 닿음"
+
+msgid "Balance over the skating leg right after landing."
+msgstr "착지 직후 지지 다리 위의 균형."
+
+msgid "Hands on the exit"
+msgstr "착지 후 손"
+
+msgid "A hand touched the ice on the exit"
+msgstr "착지 후 손이 빙판에 닿음"
+
+msgid "Where the upper body is relative to the skating leg on the exit."
+msgstr "착지 후 상체가 지지 다리에 대해 어디에 있는지."
+
+msgid "Exit without a fall"
+msgstr "넘어짐 없는 착지"
+
+msgid "The first contact with the ice and the position of the upper body."
+msgstr "첫 빙판 접촉과 상체의 위치."
+
+msgid "Holding the exit"
+msgstr "착지 후 활주 유지"
+
+msgid "The exit was not held"
+msgstr "착지 후 활주를 유지하지 못함"
+
+msgid "Whether the exit arc is held on one foot with the free leg extended."
+msgstr "프리 레그를 뻗은 채 한 발로 활주 곡선을 유지하는지."
+
+msgid "source frame"
+msgstr "원본 프레임"
+
+msgid "Mark"
+msgstr "표시"
+
+msgid "State"
+msgstr "상태"
+
+msgid "Is there a problem? (for “Evaluated”)"
+msgstr "문제가 있나요? ('평가됨'인 경우)"
+
+msgid "as determined automatically"
+msgstr "자동 판단대로"
+
+msgid "yes"
+msgstr "예"
+
+msgid "no"
+msgstr "아니요"
+
+msgid "Reason (optional)"
+msgstr "이유(선택)"
+
+msgid "e.g. the blade is hidden by the other leg"
+msgstr "예: 블레이드가 다른 다리에 가려짐"
+
+msgid "Bind to the current video moment"
+msgstr "영상의 현재 시점에 연결"
+
+msgid "Reset manual mark"
+msgstr "수동 표시 초기화"
+
+msgid "Compare attempts"
+msgstr "시도 비교"
+
+msgid "Second attempt"
+msgstr "두 번째 시도"
+
+msgid "Choose from the history…"
+msgstr "기록에서 선택…"
+
+msgid "Same skater, same jump and revolutions"
+msgstr "같은 선수, 같은 점프와 회전수"
+
+msgid "Same skater, other jumps"
+msgstr "같은 선수, 다른 점프"
+
+msgid "Other skaters"
+msgstr "다른 선수"
+
+msgid "Current attempt"
+msgstr "현재 시도"
+
+msgid "Selected attempt"
+msgstr "선택한 시도"
+
+msgid "manual mark"
+msgstr "수동 표시"
+
+msgid "from the analysis"
+msgstr "분석 결과"
+
+msgid "Take-off is not marked."
+msgstr "도약이 표시되지 않았습니다."
+
+msgid "Stop the video at the first frame where both skates are in the air"
+msgstr "두 스케이트가 모두 공중에 있는 첫 프레임에서 영상을 멈추세요"
+
+msgid "Mark take-off"
+msgstr "도약 표시"
+
+msgid "Choose the second attempt above."
+msgstr "위에서 두 번째 시도를 선택하세요."
+
+msgid "Sync by take-off"
+msgstr "도약 기준 동기화"
+
+msgid ""
+"0.00 s is the first frame where both skates are in the air. At +0.10 s each "
+"video shows the moment 0.10 s after its own take-off (time of each original "
+"video, so different frame rates are fine)."
+msgstr ""
+"0.00초는 두 스케이트가 모두 공중에 있는 첫 프레임입니다. +0.10초에서는 각 영상이 자기 도약 후 0.10초 시점을 보여 "
+"줍니다(각 원본 영상의 시간을 사용하므로 프레임 수가 달라도 괜찮습니다)."
+
+msgid ""
+"Take-off is not marked in one of the videos: sync is off, both videos can be"
+" watched separately. Pause a video at the take-off and press “Mark take-"
+"off”."
+msgstr ""
+"영상 중 하나에 도약이 표시되지 않았습니다: 동기화가 꺼져 있으며 두 영상을 따로 볼 수 있습니다. 도약 지점에서 영상을 멈추고 '도약 "
+"표시'를 누르세요."
+
+msgid "Play"
+msgstr "재생"
+
+msgid "Pause"
+msgstr "일시정지"
+
+msgid "To take-off"
+msgstr "도약으로"
+
+msgid "Speed"
+msgstr "속도"
+
+msgid "Time relative to take-off"
+msgstr "도약 기준 시간"
+
+msgid "Measurements"
+msgstr "측정값"
+
+msgid ""
+"Delays are compared in seconds; frames are shown only when both videos have "
+"the same frame rate."
+msgstr "지연은 초 단위로 비교하며, 두 영상의 프레임 수가 같을 때만 프레임을 표시합니다."
+
+msgid ""
+"Processing was interrupted (the server was restarted). Use “Reprocess” below"
+" to start it again."
+msgstr "처리가 중단되었습니다(서버가 다시 시작됨). 아래 '재처리'로 다시 시작하세요."
+
+msgid "Jump phases"
+msgstr "점프 구간"
+
+msgid "Watch the whole jump at the real speed first"
+msgstr "먼저 점프 전체를 실제 속도로 보세요"
+
+msgid "Normal speed"
+msgstr "정상 속도"
+
+msgid "Jump analysis"
+msgstr "점프 분석"
+
+msgid "Analysis"
+msgstr "분석"
+
+msgid "History"
+msgstr "기록"
+
+msgid "Show moment"
+msgstr "시점 보기"
+
+msgid "Compare with"
+msgstr "비교 대상"
+
+msgid "all successful attempts of this skater"
+msgstr "이 선수의 모든 성공 시도"
+
+msgid "No successful attempts of this skater on this jump yet."
+msgstr "이 점프에서 이 선수의 성공 시도가 아직 없습니다."
+
+msgid "What to check"
+msgstr "확인할 점"
+
+msgid ""
+"The skater is not specified, so only this attempt is shown. Set the skater "
+"in “Edit”."
+msgstr "선수가 지정되지 않아 이 시도만 표시합니다. '편집'에서 선수를 지정하세요."
+
+msgid "Jump"
+msgstr "점프"
+
+msgid "All jumps"
+msgstr "모든 점프"
+
+msgid "Revolutions"
+msgstr "회전수"
+
+msgid "Any revolutions"
+msgstr "모든 회전수"
+
+msgid "What repeats"
+msgstr "반복되는 것"
+
+msgid "Show all attempts"
+msgstr "모든 시도 보기"
+
+msgid "No observation repeats in several comparable attempts."
+msgstr "비교 가능한 여러 시도에서 반복되는 관찰이 없습니다."
+
+msgid ""
+"Too little data for a conclusion about repeating errors: the observations of"
+" each attempt are shown below."
+msgstr "반복 오류를 판단하기에는 데이터가 부족합니다: 아래에 시도별 관찰을 표시합니다."
+
+msgid "jump not determined"
+msgstr "점프 미판정"
+
+msgid "this attempt"
+msgstr "이번 시도"
+
+msgid "Open analysis"
+msgstr "분석 열기"
+
+msgid "Compare with current"
+msgstr "현재 시도와 비교"
+
+msgid "No attempts match the filter."
+msgstr "필터에 맞는 시도가 없습니다."
+
+msgid "Add note"
+msgstr "메모 추가"
+
+msgid "Coach note"
+msgstr "코치 메모"
+
+msgid "main tip"
+msgstr "핵심 조언"
+
+msgid "Delete the note?"
+msgstr "메모를 삭제할까요?"
+
+msgid "No notes yet."
+msgstr "아직 메모가 없습니다."
+
+#, python-format
+msgid "Without remarks: %(n)s"
+msgstr "지적 없음: %(n)s"
+
+#, python-format
+msgid "planned revolutions: %(n)s"
+msgstr "계획 회전수: %(n)s"
+
+#, python-format
+msgid "Evaluated: %(e)s, poorly visible: %(p)s"
+msgstr "평가됨: %(e)s, 잘 안 보임: %(p)s"
+
+msgid "No errors: the jump was performed perfectly."
+msgstr "오류 없음: 점프를 완벽하게 수행했습니다."
+
+msgid ""
+"Neural network trained on SkatingVerse competition videos: {jump} (type {p}%"
+" sure)."
+msgstr "SkatingVerse 대회 영상으로 학습한 신경망: {jump} (점프 종류 확신도 {p}%)."
+
+msgid "Number of revolutions by the neural network: {rev} ({p}% sure)."
+msgstr "신경망이 판단한 회전 수: {rev} (확신도 {p}%)."
+
+msgid ""
+"The entry and take-off rules point to {kind}: check the jump type manually."
+msgstr "진입과 도약 규칙으로는 {kind}입니다. 점프 종류를 직접 확인하세요."
+
+msgid ""
+"The neural network does not see a jump here ({p}% sure): check the video "
+"manually."
+msgstr "신경망은 여기서 점프를 찾지 못했습니다 (확신도 {p}%). 영상을 직접 확인하세요."
+
+msgid "Analysis results attached"
+msgstr "분석 결과 첨부됨"
+
+msgid ""
+"No connection to the server. Your message is kept: try sending it again."
+msgstr "서버에 연결할 수 없어요. 메시지는 저장되어 있으니 다시 보내 보세요."
+
+msgid "Start a new conversation? The current one will be cleared."
+msgstr "새 대화를 시작할까요? 현재 대화는 지워집니다."
+
+msgid "Hi! What would you like to ask today?"
+msgstr "안녕! 오늘은 뭘 물어보고 싶어?"
+
+msgid "The assistant is not set up yet: the server has no AI API key."
+msgstr "도우미가 아직 설정되지 않았어요: 서버에 AI API 키가 없습니다."
+
+msgid "The reply did not arrive. Your message is kept: try sending it again."
+msgstr "답장을 불러오지 못했어요. 메시지는 저장되어 있으니 다시 보내 보세요."
+
+msgid "The assistant cannot answer this message. Try rephrasing it."
+msgstr "도우미가 이 메시지에는 답할 수 없어요. 다르게 표현해 보세요."
+
+msgid "The message is too long."
+msgstr "메시지가 너무 깁니다."
+
+msgid "Write a message first."
+msgstr "먼저 메시지를 써 주세요."
+
+msgid "Too many messages at once. Wait a couple of seconds and send again."
+msgstr "메시지를 너무 연달아 보냈어요. 몇 초 기다렸다가 다시 보내 주세요."
+
+msgid "Assistant"
+msgstr "도우미"
+
+msgid "Tony, your assistant"
+msgstr "토니, 너의 도우미"
+
+msgid "AI can be wrong. Check technique advice with your coach."
+msgstr "AI는 틀릴 수 있어요. 기술 조언은 코치와 확인하세요."
+
+msgid "New conversation"
+msgstr "새 대화"
+
+msgid "Close"
+msgstr "닫기"
+
+msgid "The assistant is typing…"
+msgstr "도우미가 입력 중…"
+
+msgid "Send again"
+msgstr "다시 보내기"
+
+msgid "Your message"
+msgstr "내 메시지"
+
+msgid "Write a question or tell me what is bothering you…"
+msgstr "질문을 쓰거나 걱정되는 걸 이야기해 줘…"
+
+msgid ""
+"Attach this jump's analysis results (numbers only, the video stays on the "
+"site)"
+msgstr "이 점프의 분석 결과 첨부 (숫자만, 영상은 사이트에 남아요)"
+
+msgid "Send"
+msgstr "보내기"
+
+#~ msgid "Extra browser speed:"
+#~ msgstr "브라우저 추가 속도:"
+
+#~ msgid "The protocol will appear after the analysis."
+#~ msgstr "분석 후 프로토콜이 표시됩니다."
+
+#~ msgid "“Show in slow motion” jumps to the error and loops that fragment"
+#~ msgstr "‘슬로로 보기’는 오류 지점으로 이동해 해당 구간을 반복 재생합니다"
+
+#~ msgid "No errors found."
+#~ msgstr "오류를 찾지 못했습니다."
+
+#~ msgid "Declared jump"
+#~ msgstr "신고한 점프"
+
+#~ msgid ""
+#~ "For now the jump type is entered by the user; later model 2 will detect it."
+#~ msgstr "현재는 점프 종류를 사용자가 입력하며, 이후 모델 2가 자동으로 판별합니다."
+
+#, python-format
+#~ msgid "declared: %(rev)s rev."
+#~ msgstr "신고: %(rev)s회전"
+
+#, python-format
+#~ msgid ""
+#~ "Base value of the declared %(jump)s: %(bv)s. GOE: 1 step = 10%% of the base "
+#~ "value."
+#~ msgstr "신고한 %(jump)s의 기초점: %(bv)s. GOE: 1단계 = 기초점의 10%%."
