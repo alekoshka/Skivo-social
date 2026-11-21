@@ -1,0 +1,28 @@
+{% load i18n l10n %}
+<details class="obs-mark small">
+  <summary>{% translate "Mark" %}</summary>
+  <form method="post" action="{% url 'analyzer:observation' video.pk o.key %}" class="form js-note-form">
+    {% csrf_token %}
+    <fieldset class="state-pick">
+      <legend class="visually-hidden">{% translate "State" %}</legend>
+      {% for value, label in state_choices %}
+        <label class="check"><input type="radio" name="state" value="{{ value }}" {% if o.state == value %}checked{% endif %}> {{ label }}</label>
+      {% endfor %}
+    </fieldset>
+    <label class="field"><span>{% translate "Is there a problem? (for “Evaluated”)" %}</span>
+      <select name="flagged">
+        <option value="">{% translate "as determined automatically" %}</option>
+        <option value="yes" {% if o.source == 'manual' and o.flagged %}selected{% endif %}>{% translate "yes" %}</option>
+        <option value="no" {% if o.source == 'manual' and o.flagged == False %}selected{% endif %}>{% translate "no" %}</option>
+      </select>
+    </label>
+    <label class="field"><span>{% translate "Reason (optional)" %}</span>
+      <input name="reason" maxlength="200" placeholder="{% translate 'e.g. the blade is hidden by the other leg' %}"></label>
+    <input type="hidden" name="time_s" value="">
+    <label class="check"><input type="checkbox" class="js-bind-time"> {% translate "Bind to the current video moment" %} <span class="js-time-preview muted"></span></label>
+    <div class="row">
+      <button class="btn btn-small btn-primary" type="submit">{% translate "Save" %}</button>
+      <button class="btn btn-small" type="submit" name="action" value="clear">{% translate "Reset manual mark" %}</button>
+    </div>
+  </form>
+</details>
