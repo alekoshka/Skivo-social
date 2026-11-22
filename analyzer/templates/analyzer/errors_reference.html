@@ -1,0 +1,21 @@
+{% extends 'analyzer/base.html' %}
+{% load i18n %}
+{% block title %}{% translate "Error reference" %}{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>{% translate "Error reference" %}</h1>
+  <p class="muted">{% translate "Which errors model 2 recognises and how they affect the score (GOE: 1 step = 10% of the base value). Check the values against the current ISU communications." %}</p>
+  <div class="error-list">
+    {% for code, spec in errors %}
+      <article class="error-card sev-{{ spec.severity }}">
+        <header><div><h3>{{ spec.title }}</h3><p class="muted small"><code>{{ code }}</code>{% if spec.goe %} · GOE {{ spec.goe }}{% endif %}</p></div></header>
+        <p>{{ spec.description }}</p>
+        <div class="two-col">
+          <div><h4>{% translate "Typical causes" %}</h4><ul>{% for c in spec.typical_causes %}<li>{{ c }}</li>{% endfor %}</ul></div>
+          <div><h4>{% translate "Advice" %}</h4><ul>{% for a in spec.advice %}<li>{{ a }}</li>{% endfor %}</ul></div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends 'analyzer/base.html' %}
+{% load static i18n l10n analyzer_extras %}
+{% block title %}{% translate "Compare attempts" %} — {{ video.title }}{% endblock %}
+{% block content %}
+<div class="detail-head">
+  <div>
+    <h1>{% translate "Compare attempts" %}</h1>
+    <p class="muted"><a href="{% url 'analyzer:detail' video.pk %}">← {{ video.title }}</a>{% if code %} · {{ code|jump_label }}{% endif %}{% if video.athlete %} · {{ video.athlete }}{% endif %}</p>
+  </div>
+</div>
+
+<section class="panel">
+  <form method="get" class="filters compare-pick">
+    <label class="field"><span>{% translate "Second attempt" %}</span>
+      <select name="with" onchange="this.form.submit()">
+        <option value="">{% translate "Choose from the history…" %}</option>
+        {% if same %}<optgroup label="{% translate 'Same skater, same jump and revolutions' %}">
+          {% for v, c in same %}<option value="{{ v.pk }}" {% if other and v.pk == other.pk %}selected{% endif %}>{{ v.created_at|date:"SHORT_DATE_FORMAT" }} · {{ c|default:"—" }} · {{ v.title }}</option>{% endfor %}
+        </optgroup>{% endif %}
+        {% if other_jumps %}<optgroup label="{% translate 'Same skater, other jumps' %}">
+          {% for v, c in other_jumps %}<option value="{{ v.pk }}" {% if other and v.pk == other.pk %}selected{% endif %}>{{ v.created_at|date:"SHORT_DATE_FORMAT" }} · {{ c|default:"—" }} · {{ v.title }}</option>{% endfor %}
+        </optgroup>{% endif %}
+        {% if others %}<optgroup label="{% translate 'Other skaters' %}">
+          {% for v, c in others %}<option value="{{ v.pk }}" {% if other and v.pk == other.pk %}selected{% endif %}>{{ v.athlete|default:"—" }} · {{ c|default:"—" }} · {{ v.title }}</option>{% endfor %}
+        </optgroup>{% endif %}
+      </select>
+    </label>
+    <noscript><button class="btn" type="submit">{% translate "Show" %}</button></noscript>
+  </form>
+</section>
+
+<div class="compare-grid">
+  {% for slot, v in pair %}
+  <section class="panel compare-player" data-slot="{{ slot }}">
+    {% if v %}
+      <h2 class="small-title">{% if slot == 'a' %}{% translate "Current attempt" %}{% else %}{% translate "Selected attempt" %}{% endif %}: {{ v.title }}</h2>
+      <p class="muted small">{{ v.created_at|date:"SHORT_DATE_FORMAT" }}{% if v.fps %} · {{ v.fps|floatformat:2 }} fps{% endif %}</p>
+      <video id="cmp-{{ slot }}" controls playsinline preload="auto" src="{{ v.video_for_player.0.url }}"></video>
+      <div class="takeoff-line small">
+        {% if v.takeoff_s is not None %}
+          {% translate "Take-off" %}: {{ v.takeoff_s|mmss }}
+          <span class="muted">({% if v.takeoff_manual_s is not None %}{% translate "manual mark" %}{% else %}{% translate "from the analysis" %}{% endif %})</span>
+        {% else %}
+          <span class="warn-text">{% translate "Take-off is not marked." %}</span>
+        {% endif %}
+        {% if can_edit %}
+          <form method="post" action="{% url 'analyzer:takeoff' v.pk %}" class="inline-form js-mark-takeoff" data-slot="{{ slot }}">
+            {% csrf_token %}<input type="hidden" name="time_s" value="">
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button class="btn btn-small" type="submit" title="{% translate 'Stop the video at the first frame where both skates are in the air' %}">{% translate "Mark take-off" %}</button>
+          </form>
+        {% endif %}
+      </div>
+    {% else %}
+      <h2 class="small-title">{% translate "Selected attempt" %}</h2>
+      <p class="empty">{% translate "Choose the second attempt above." %}</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+
+{% if other %}
+<section class="panel sync-panel" id="sync-panel">
+  <label class="check"><input type="checkbox" id="sync-toggle" checked> <strong>{% translate "Sync by take-off" %}</strong></label>
+  <p class="muted small" id="sync-help">{% translate "0.00 s is the first frame where both skates are in the air. At +0.10 s each video shows the moment 0.10 s after its own take-off (time of each original video, so different frame rates are fine)." %}</p>
+  <p class="warn-text small" id="sync-missing" hidden>{% translate "Take-off is not marked in one of the videos: sync is off, both videos can be watched separately. Pause a video at the take-off and press “Mark take-off”." %}</p>
+  <div class="sync-controls">
+    <button type="button" class="btn btn-primary" id="sync-play">▶ {% translate "Play" %}</button>
+    <button type="button" class="btn" id="sync-pause">❚❚ {% translate "Pause" %}</button>
+    <button type="button" class="btn" id="sync-zero">⤓ {% translate "To take-off" %}</button>
+    <label class="small">{% translate "Speed" %}
+      <select id="sync-speed">
+        <option value="0.1">0.1×</option><option value="0.25" selected>0.25×</option>
+        <option value="0.5">0.5×</option><option value="1">1×</option>
+      </select>
+    </label>
+    <span class="time" id="sync-readout">+0.00 s</span>
+  </div>
+  <input type="range" id="sync-slider" min="0" max="0" step="0.01" value="0" aria-label="{% translate 'Time relative to take-off' %}">
+</section>
+{{ players|json_script:"players-data" }}
+{{ ui_text|json_script:"compare-text" }}
+
+<section class="panel">
+  <h2>{% translate "Measurements" %}</h2>
+  <div class="table-wrap">
+  <table class="cmp-table">
+    <thead><tr><th></th><th>{% translate "Current attempt" %}</th><th>{% translate "Selected attempt" %}</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+        <tr><th>{{ row.label }}</th>
+          <td class="cell-{{ row.a.state }}">{{ row.a.text }}</td>
+          <td class="cell-{{ row.b.state }}">{{ row.b.text }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="muted small">{% translate "Delays are compared in seconds; frames are shown only when both videos have the same frame rate." %}</p>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'analyzer/compare.js' %}"></script>
+{% endblock %}
