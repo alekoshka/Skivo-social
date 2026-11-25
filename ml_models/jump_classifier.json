@@ -1,0 +1,113 @@
+{
+ "name": "skatingverse-tcn-v2",
+ "dataset": "SkatingVerse (FG 2024), train split",
+ "trained": "2026-12-03",
+ "clips": 6821,
+ "val_clips": 1025,
+ "kinds": [
+  "T",
+  "S",
+  "Lo",
+  "F",
+  "Lz",
+  "A",
+  "none"
+ ],
+ "rate_hz": 25.0,
+ "pre_s": 0.4,
+ "post_s": 1.6,
+ "channels": 50,
+ "val": {
+  "kind_acc": 0.9317,
+  "jump_kind_acc": 0.9237,
+  "revs_acc": 0.9742,
+  "jump_full_acc": 0.9057
+ },
+ "confusion": [
+  [
+   223,
+   4,
+   0,
+   3,
+   1,
+   0,
+   1
+  ],
+  [
+   3,
+   94,
+   1,
+   0,
+   1,
+   1,
+   0
+  ],
+  [
+   1,
+   0,
+   105,
+   1,
+   0,
+   1,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   98,
+   20,
+   0,
+   0
+  ],
+  [
+   2,
+   0,
+   0,
+   18,
+   108,
+   0,
+   0
+  ],
+  [
+   3,
+   1,
+   0,
+   1,
+   0,
+   195,
+   2
+  ],
+  [
+   0,
+   0,
+   0,
+   2,
+   0,
+   0,
+   132
+  ]
+ ],
+ "by_confidence": {
+  "0.5": {
+   "coverage": 0.976,
+   "kind_acc": 0.933
+  },
+  "0.6": {
+   "coverage": 0.946,
+   "kind_acc": 0.944
+  },
+  "0.7": {
+   "coverage": 0.914,
+   "kind_acc": 0.957
+  },
+  "0.8": {
+   "coverage": 0.883,
+   "kind_acc": 0.97
+  },
+  "0.9": {
+   "coverage": 0.82,
+   "kind_acc": 0.981
+  }
+ }
+}

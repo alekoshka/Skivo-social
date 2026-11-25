@@ -1,0 +1,10 @@
+# Обучение распознавания прыжка (SkatingVerse). Ставится в ОТДЕЛЬНОЕ окружение вне OneDrive:
+#   py -3.12 -m venv %USERPROFILE%\fja-data\train-venv
+#   %USERPROFILE%\fja-data\train-venv\Scripts\pip install -r training\requirements.txt
+#   %USERPROFILE%\fja-data\train-venv\Scripts\pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+# (свежие сборки torch блокирует Smart App Control Windows; 2.6.0 проходит)
+numpy==2.5.4
+opencv-python==5.1.0.*
+mediapipe==1.2.3
+onnx
+onnxruntime
