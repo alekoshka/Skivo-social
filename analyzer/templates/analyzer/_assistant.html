@@ -1,0 +1,53 @@
+{% load static i18n %}
+{# ИИ-помощник «Тони»: кнопка и окно чата поверх страницы. Логика — static/analyzer/assistant.js #}
+<button type="button" class="assistant-launcher" id="assistant-open"
+        aria-haspopup="dialog" aria-controls="assistant-panel" aria-expanded="false">
+  <img src="{% static 'analyzer/assistant/tony.png' %}" alt="" width="40" height="40">
+  <span>{% translate "Assistant" %}</span>
+</button>
+
+<section class="assistant-panel" id="assistant-panel" role="dialog" aria-modal="false"
+         aria-labelledby="assistant-title" hidden
+         data-history-url="{% url 'analyzer:assistant_history' %}"
+         data-send-url="{% url 'analyzer:assistant_send' %}"
+         data-reset-url="{% url 'analyzer:assistant_reset' %}">
+  <header class="assistant-head">
+    <img class="assistant-avatar" src="{% static 'analyzer/assistant/tony.png' %}" alt="" width="44" height="44">
+    <div class="assistant-head-text">
+      <h2 id="assistant-title">{% translate "Tony, your assistant" %}</h2>
+      <p class="muted small">{% translate "AI can be wrong. Check technique advice with your coach." %}</p>
+    </div>
+    <button type="button" class="assistant-icon-btn" id="assistant-reset" title="{% translate 'New conversation' %}">
+      <span aria-hidden="true">↺</span><span class="visually-hidden">{% translate "New conversation" %}</span>
+    </button>
+    <button type="button" class="assistant-icon-btn" id="assistant-close" title="{% translate 'Close' %}">
+      <span aria-hidden="true">✕</span><span class="visually-hidden">{% translate "Close" %}</span>
+    </button>
+  </header>
+
+  <div class="assistant-log" id="assistant-log" aria-live="polite" aria-relevant="additions">
+    <div class="assistant-msg from-assistant">
+      <p>{% translate "Hi! What would you like to ask today?" %}</p>
+    </div>
+  </div>
+  <p class="assistant-typing" id="assistant-typing" hidden>{% translate "The assistant is typing…" %}</p>
+
+  <form class="assistant-form" id="assistant-form" novalidate>
+    <div class="assistant-error" id="assistant-error" role="alert" hidden>
+      <span id="assistant-error-text"></span>
+      <button type="button" class="btn btn-small" id="assistant-retry">{% translate "Send again" %}</button>
+    </div>
+    <label class="visually-hidden" for="assistant-input">{% translate "Your message" %}</label>
+    <textarea id="assistant-input" name="text" rows="2" maxlength="2000"
+              placeholder="{% translate 'Write a question or tell me what is bothering you…' %}"></textarea>
+    {% if assistant_video %}
+      <label class="assistant-attach small">
+        <input type="checkbox" id="assistant-attach" value="{{ assistant_video.pk }}">
+        {% translate "Attach this jump's analysis results (numbers only, the video stays on the site)" %}
+      </label>
+    {% endif %}
+    <button type="submit" class="btn btn-primary" id="assistant-send">{% translate "Send" %}</button>
+  </form>
+</section>
+{{ assistant_i18n|json_script:"assistant-i18n" }}
+<script src="{% static 'analyzer/assistant.js' %}" defer></script>
