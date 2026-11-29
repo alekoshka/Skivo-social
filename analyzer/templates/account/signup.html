@@ -1,0 +1,62 @@
+{% extends "analyzer/base.html" %}
+{% load i18n socialaccount %}
+{% block title %}{% translate "Sign up" %} — Skivo{% endblock %}
+{% block body_class %}sk-auth{% endblock %}
+{% block content %}
+<section class="sk-auth-screen">
+  <div class="sk-auth-head">
+    <a class="sk-icon-btn" href="{% url 'account_login' %}" aria-label="{% translate 'Back' %}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  </div>
+
+  <div class="sk-auth-form" style="margin-top:0">
+    <h1>{% translate "Create an account" %}</h1>
+    <p class="sk-lead">{% translate "Jump analysis videos, your coach and your goals — in one place." %}</p>
+
+    {% if google_oauth_enabled %}
+      {# Регистрация через Google — тот же вход: первый вход создаёт аккаунт #}
+      <form method="post" action="{% provider_login_url 'google' process='login' %}">
+        {% csrf_token %}
+        {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
+        <button type="submit" class="sk-google">{% include "account/_google_mark.html" %}{% translate "Continue with Google" %}</button>
+      </form>
+      <div class="sk-divider">{% translate "or with email" %}</div>
+    {% endif %}
+
+    <form method="post" action="{% url 'account_signup' %}" class="sk-auth-form" style="margin:0" novalidate aria-label="{% translate 'Sign up' %}">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="sk-alert" role="alert">{% for error in form.non_field_errors %}{{ error }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>
+      {% endif %}
+      <label class="sk-field{% if form.email.errors %} has-error{% endif %}" for="id_email">
+        <span class="sk-label">Email</span>
+        <input class="sk-input" type="email" name="email" id="id_email" value="{{ form.email.value|default:'' }}"
+               autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" required autofocus
+               {% if form.email.errors %}aria-invalid="true" aria-describedby="email-err"{% endif %}>
+        {% if form.email.errors %}
+          <span id="email-err" class="field-error" role="alert">{% for error in form.email.errors %}{{ error }} {% endfor %}<a href="{% url 'account_login' %}">{% translate "Log in?" %}</a></span>
+        {% endif %}
+      </label>
+      <label class="sk-field{% if form.password1.errors %} has-error{% endif %}" for="id_password1">
+        <span class="sk-label">{% translate "Password" %}</span>
+        <span class="sk-pw">
+          <input class="sk-input" type="password" name="password1" id="id_password1" autocomplete="new-password" minlength="8" required
+                 aria-describedby="pw-hint"{% if form.password1.errors %} aria-invalid="true"{% endif %}>
+          {% include "account/_pw_toggle.html" %}
+        </span>
+        <small id="pw-hint">{% translate "At least 8 characters; not only digits and not too common." %}</small>
+        {% for error in form.password1.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+      </label>
+      <p class="sk-info"><span class="sk-info-i" aria-hidden="true">i</span>
+        <span>{% translate "Skivo’s AI analyses every uploaded video and learns from them — this makes jump scoring more accurate." %}</span></p>
+      {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
+      <button type="submit" class="btn btn-primary btn-block">{% translate "Sign up" %}</button>
+    </form>
+  </div>
+
+  <div class="sk-auth-foot">
+    <p>{% translate "Already have an account?" %}
+      <a href="{% url 'account_login' %}{% if redirect_field_value %}?{{ redirect_field_name }}={{ redirect_field_value|urlencode }}{% endif %}">{% translate "Log in" %}</a></p>
+  </div>
+</section>
+{% endblock %}

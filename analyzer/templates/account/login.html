@@ -1,0 +1,61 @@
+{% extends "analyzer/base.html" %}
+{% load i18n socialaccount %}
+{% block title %}{% translate "Log in" %} — Skivo{% endblock %}
+{% block body_class %}sk-auth{% endblock %}
+{% block content %}
+<section class="sk-auth-screen">
+  <div class="sk-auth-brand">
+    <a class="sk-logo" href="{% url 'analyzer:list' %}">{% include "analyzer/_logo.html" with size=56 %}<h1 class="sk-logo-word">skivo</h1></a>
+    <p class="sk-auth-tagline">{% translate "A figure skating social network with an analysis of every jump" %}</p>
+  </div>
+
+  <div class="sk-auth-form">
+    {% if google_oauth_enabled %}
+      {# Вход через Google — только POST с CSRF (SOCIALACCOUNT_LOGIN_ON_GET = False) #}
+      <form method="post" action="{% provider_login_url 'google' process='login' %}">
+        {% csrf_token %}
+        {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
+        <button type="submit" class="sk-google">{% include "account/_google_mark.html" %}{% translate "Continue with Google" %}</button>
+      </form>
+      <div class="sk-divider">{% translate "or" %}</div>
+    {% endif %}
+
+    <form method="post" action="{% url 'account_login' %}" class="sk-auth-form" style="margin:0" novalidate aria-label="{% translate 'Log in' %}">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div id="login-error" class="sk-alert" role="alert">
+          {% for error in form.non_field_errors %}{{ error }}{% if not forloop.last %}<br>{% endif %}{% endfor %}
+          {% translate "Check the keyboard layout and try again." %}
+        </div>
+      {% endif %}
+      <label class="sk-field" for="id_login">
+        <span class="sk-label">{% translate "Email or username" %}</span>
+        <input class="sk-input" type="text" name="login" id="id_login" value="{{ form.login.value|default:'' }}"
+               autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="you@example.com" required autofocus
+               {% if form.errors %}aria-invalid="true" aria-describedby="login-error"{% endif %}>
+        {% for error in form.login.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </label>
+      <label class="sk-field" for="id_password">
+        <span class="sk-label">{% translate "Password" %}</span>
+        <span class="sk-pw">
+          <input class="sk-input" type="password" name="password" id="id_password" autocomplete="current-password" required
+                 {% if form.errors %}aria-invalid="true" aria-describedby="login-error"{% endif %}>
+          {% include "account/_pw_toggle.html" %}
+        </span>
+        {% for error in form.password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </label>
+      <a class="sk-forgot" href="{% url 'account_reset_password' %}">{% translate "Forgot password?" %}</a>
+      {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
+      <button type="submit" class="btn btn-primary btn-block">{% translate "Log in" %}</button>
+    </form>
+  </div>
+
+  <div class="sk-auth-foot">
+    {% if signup_open %}
+      <p>{% translate "No account yet?" %}
+        <a href="{% url 'account_signup' %}{% if redirect_field_value %}?{{ redirect_field_name }}={{ redirect_field_value|urlencode }}{% endif %}">{% translate "Sign up" %}</a></p>
+    {% endif %}
+    {% include "analyzer/_lang_form.html" with with_icon=True suffix="-auth" %}
+  </div>
+</section>
+{% endblock %}

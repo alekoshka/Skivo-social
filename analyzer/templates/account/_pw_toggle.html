@@ -1,0 +1,5 @@
+{% load i18n %}{# Кнопка «Показать / Скрыть» пароль — видна только с JS (skivo.js) #}
+<button type="button" class="sk-pw-toggle" hidden aria-pressed="false"
+        data-show="{% translate 'Show' %}" data-hide="{% translate 'Hide' %}"
+        data-show-label="{% translate 'Show password' %}" data-hide-label="{% translate 'Hide password' %}"
+        aria-label="{% translate 'Show password' %}">{% translate "Show" %}</button>

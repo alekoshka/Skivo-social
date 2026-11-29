@@ -45,7 +45,10 @@ SECRET_KEY = 'django-insecure-tunfmq^75!r3$m#9rd5^wo@m#-(zv%7#&*$av#=$2fxhyx@i1)
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["finally-dictation-parka.ngrok-free.dev", "127.0.0.1"]
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.ngrok-free.dev",
+]
 
 
 # Application definition
@@ -58,6 +61,12 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'analyzer',
+    'profiles',     # профиль, роли, тренеры, статистика, настройки (README.md)
+    # Вход: логин/пароль Django + Google OAuth (django-allauth), маршруты под /accounts/
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
 ]
 
 MIDDLEWARE = [
@@ -68,6 +77,7 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -86,6 +96,8 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'django.template.context_processors.i18n',
                 'analyzer.context_processors.assistant',
+                'analyzer.context_processors.auth',
+                'profiles.context_processors.profile',
             ],
         },
     },
@@ -124,6 +136,68 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
+
+
+# Вход в аккаунт (django-allauth). Модель пользователя — стандартная auth.User:
+# существующие пользователи (и администратор) входят по прежним логину и паролю.
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',            # админка, прежние пользователи
+    'allauth.account.auth_backends.AuthenticationBackend',  # форма входа allauth, Google
+]
+LOGIN_URL = 'account_login'
+LOGIN_REDIRECT_URL = 'social:feed'      # после входа — лента подписок (или безопасный ?next=)
+LOGOUT_REDIRECT_URL = 'analyzer:list'   # после выхода — список видео
+
+ACCOUNT_LOGIN_METHODS = {'username', 'email'}   # вход по логину или email
+# Регистрация как в макете: только email и пароль (с кнопкой «Показать» вместо повтора).
+# Имя пользователя allauth создаёт из email автоматически; сменить — на шаге «Ваш профиль».
+ACCOUNT_SIGNUP_FIELDS = ['email*', 'password1*']
+ACCOUNT_UNIQUE_EMAIL = True
+ACCOUNT_SESSION_REMEMBER = True         # без галочки «Запомнить меня» — как в приложении
+ACCOUNT_LOGOUT_ON_GET = False           # выход только POST-запросом с CSRF
+# письмо с подтверждением уходит, но вход не блокирует (без SMTP письма — в консоль)
+ACCOUNT_EMAIL_VERIFICATION = 'optional'
+ACCOUNT_ADAPTER = 'analyzer.auth_adapters.AccountAdapter'
+SOCIALACCOUNT_ADAPTER = 'analyzer.auth_adapters.SocialAccountAdapter'
+# Регистрация по логину и паролю открыта (/accounts/signup/); False — закрыть
+# (тогда аккаунты создаёт администратор, а через Google — allauth на первом входе).
+ACCOUNT_PASSWORD_SIGNUP_OPEN = True
+
+
+# Google OAuth: ключи только из окружения / локального .env (в git и код не попадают).
+# Без обоих значений провайдер не настроен, кнопки нет, вход по паролю работает.
+GOOGLE_OAUTH_CLIENT_ID = os.environ.get('GOOGLE_OAUTH_CLIENT_ID', '').strip()
+GOOGLE_OAUTH_CLIENT_SECRET = os.environ.get('GOOGLE_OAUTH_CLIENT_SECRET', '').strip()
+GOOGLE_OAUTH_ENABLED = bool(GOOGLE_OAUTH_CLIENT_ID and GOOGLE_OAUTH_CLIENT_SECRET)
+
+SOCIALACCOUNT_LOGIN_ON_GET = False      # вход через Google запускается POST-запросом с CSRF
+SOCIALACCOUNT_AUTO_SIGNUP = True        # первый вход через Google создаёт аккаунт
+# Не связывать Google-аккаунт с существующим пользователем по совпавшему email
+# (стандартная защита allauth от захвата аккаунта)
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = False
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = False
+SOCIALACCOUNT_STORE_TOKENS = False
+SOCIALACCOUNT_PROVIDERS = {
+    'google': {
+        'SCOPE': ['openid', 'email', 'profile'],
+        'AUTH_PARAMS': {'access_type': 'online'},
+        'OAUTH_PKCE_ENABLED': True,
+        'APPS': [{
+            'client_id': GOOGLE_OAUTH_CLIENT_ID,
+            'secret': GOOGLE_OAUTH_CLIENT_SECRET,
+            'key': '',
+        }] if GOOGLE_OAUTH_ENABLED else [],
+    },
+}
+
+
+# Профиль пользователя (profiles/). Возраст — по дате рождения, которую указывает сам пользователь.
+PROFILES = {
+    'MINOR_AGE': 18,              # младше — согласие родителя, только приватный профиль и видео
+    'AVATAR_MAX_MB': 5,
+    'AVATAR_SIZE_PX': 512,
+    'MAX_PENDING_REQUESTS': 10,
+}
 
 
 # Internationalization
@@ -259,11 +333,24 @@ ANALYZER = {
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+# Почта (подтверждение email, сброс пароля, уведомления). Нет EMAIL_HOST в окружении/.env —
+# письма печатаются в консоль runserver. Логин/пароль SMTP — только в окружении, не в коде.
+_EMAIL_HOST = os.environ.get('EMAIL_HOST', '').strip()
+if _EMAIL_HOST:
+    MAILERS = {'default': {
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {
+            'host': _EMAIL_HOST,
+            'port': int(os.environ.get('EMAIL_PORT', '587')),
+            'username': os.environ.get('EMAIL_HOST_USER', ''),
+            'password': os.environ.get('EMAIL_HOST_PASSWORD', ''),
+            'use_tls': os.environ.get('EMAIL_USE_TLS', '1') not in ('0', 'false', 'False', ''),
+            'timeout': 15,
+        },
+    }}
+else:
+    MAILERS = {'default': {'BACKEND': 'django.core.mail.backends.console.EmailBackend'}}
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Skivo <no-reply@localhost>')
 
 # ИИ-помощник в чате (analyzer/assistant.py). Ключи API — ТОЛЬКО в переменных окружения
 # (или в локальном .env, который не коммитится): ANTHROPIC_API_KEY (или профиль `ant auth login`)
