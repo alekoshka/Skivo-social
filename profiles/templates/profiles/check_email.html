@@ -1,0 +1,26 @@
+{% extends "analyzer/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Check your email" %} — Skivo{% endblock %}
+{% block body_class %}sk-auth{% endblock %}
+{% block content %}
+<div class="sk-auth-screen">
+  <div class="sk-sent">
+    <div class="sk-sent-ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+    {% if verified %}
+      <h1>{% translate "Email confirmed" %}</h1>
+      <p class="muted">{% blocktranslate trimmed with email=email %}<b>{{ email }}</b> is confirmed.{% endblocktranslate %}</p>
+    {% else %}
+      <h1>{% translate "Check your email" %}</h1>
+      <p class="muted">{% blocktranslate trimmed with email=email %}We sent a confirmation link to <b>{{ email }}</b>. You can confirm it later — Skivo already works.{% endblocktranslate %}</p>
+    {% endif %}
+  </div>
+  <a class="btn btn-primary btn-block" href="{{ continue_url }}">{% translate "Continue" %}</a>
+  {% if not verified %}
+    {% if webmail %}<a class="btn btn-block" href="{{ webmail }}" target="_blank" rel="noopener noreferrer">{% translate "Open mail" %}</a>{% endif %}
+    <form method="post" style="text-align:center">
+      {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+      <button class="sk-inline-btn" type="submit" name="action" value="resend">{% translate "Send the link again" %}</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

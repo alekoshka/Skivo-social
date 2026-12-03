@@ -1,0 +1,23 @@
+{% load i18n %}
+<section class="pf-card">
+  <h2>{% translate "Training history" %}</h2>
+  {% if sessions %}
+    <p class="muted small">{% translate "Grouped by the day the videos were uploaded." %}</p>
+    {% for s in sessions %}
+      <details class="pf-session"{% if forloop.first %} open{% endif %}>
+        <summary><span>{{ s.day|date:"DATE_FORMAT" }}</span>
+          <span class="muted small">{% blocktranslate trimmed with n=s.count c=s.clean %}jumps: {{ n }}, clean: {{ c }}{% endblocktranslate %} · {{ s.codes|join:", " }}</span></summary>
+        <ul class="pf-list">
+          {% for r in s.attempts %}
+            <li><div class="grow"><a href="{% url 'analyzer:detail' r.video_id %}">{{ r.title }}</a>
+              <div class="muted small">{{ r.code }} · {{ r.total|floatformat:2 }}</div></div>
+              <span class="pf-verdict {% if r.clean %}ok{% elif r.verdict == 'fall' or r.verdict == 'errors' %}bad{% endif %}">{% if r.clean %}{% translate "clean" %}{% else %}{% translate "with errors" %}{% endif %}</span></li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endfor %}
+    {% if sessions_total > sessions|length %}<p class="muted small">{% blocktranslate trimmed with n=sessions|length %}The latest {{ n }} days are shown.{% endblocktranslate %}</p>{% endif %}
+  {% else %}
+    {% include "profiles/_empty_stats.html" %}
+  {% endif %}
+</section>

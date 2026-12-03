@@ -1,0 +1,15 @@
+{% load l10n %}{# Горизонтальные столбцы: сколько попыток с этой ошибкой #}
+<figure class="pf-chart">
+  {% localize off %}
+  <svg viewBox="0 0 {{ bars.width }} {{ bars.height }}" role="img" aria-label="{{ caption }}">
+    {% for r in bars.rows %}
+      <g data-tip="{{ r.tip }}" tabindex="0">
+        <text class="bar-label" x="{{ bars.x0 }}" y="{{ r.label_y }}">{{ r.label }}</text>
+        <path class="bar" d="{{ r.d }}"/>
+        <text class="bar-value" x="{{ r.value_x }}" y="{{ r.value_y }}">{{ r.value }}</text>
+      </g>
+    {% endfor %}
+  </svg>
+  {% endlocalize %}
+  <div class="pf-tip" hidden></div>
+</figure>

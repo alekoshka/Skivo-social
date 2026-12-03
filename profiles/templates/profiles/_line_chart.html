@@ -1,0 +1,28 @@
+{% load i18n l10n %}{# Линия: балл попыток одного прыжка по порядку. Таблица с теми же числами — ниже #}
+<figure class="pf-chart">
+  {% localize off %}
+  <svg viewBox="0 0 {{ line.width }} {{ line.height }}" role="img" aria-label="{{ caption }}">
+    {% for g in line.grid %}
+      <line class="grid" x1="{{ line.left }}" x2="{{ line.right }}" y1="{{ g.y }}" y2="{{ g.y }}"/>
+      <text class="axis" x="{{ line.left|add:'-8' }}" y="{{ g.y }}" dy="4" text-anchor="end">{{ g.label }}</text>
+    {% endfor %}
+    <path class="area" d="{{ line.area }}"/>
+    <path class="line" d="{{ line.path }}"/>
+    {% for d in line.dots %}
+      <a href="{{ d.href }}" data-tip="{{ d.tip }}" aria-label="{{ d.tip }}">
+        <circle class="hit" cx="{{ d.x }}" cy="{{ d.y }}" r="12"/>
+        <circle class="dot{% if d.clean %} clean{% endif %}" cx="{{ d.x }}" cy="{{ d.y }}" r="5"/>
+      </a>
+    {% endfor %}
+    {% for x in line.xlabels %}
+      <text class="axis" x="{{ x.x }}" y="{{ line.base|add:'18' }}" text-anchor="middle">{{ x.label }}</text>
+    {% endfor %}
+    <text class="end-label" x="{{ line.last.x }}" y="{{ line.last.y }}" dy="-12" text-anchor="end">{{ line.last.value|floatformat:2 }}</text>
+  </svg>
+  {% endlocalize %}
+  <div class="pf-tip" hidden></div>
+  <figcaption class="pf-legend">
+    <span><span class="pf-key filled"></span>{% translate "clean attempt" %}</span>
+    <span><span class="pf-key"></span>{% translate "attempt with errors" %}</span>
+  </figcaption>
+</figure>

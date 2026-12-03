@@ -1,0 +1,16 @@
+{% load i18n %}{# Арсенал прыжков: ✓ — есть чистые попытки по анализу ИИ, … — учу #}
+<section class="sk-arsenal" aria-labelledby="arsenal-h">
+  <div class="sk-arsenal-head">
+    <h2 id="arsenal-h">{% translate "Jump arsenal" %}</h2>
+    <span>{% translate "✓ clean by AI analysis · … learning" %}</span>
+  </div>
+  {% if arsenal %}
+    <ul class="sk-arsenal-grid" role="list" style="list-style:none;margin:0;padding:0">
+      {% for j in arsenal %}
+        <li class="sk-jump {% if j.ok %}ok{% else %}learn{% endif %}" aria-label="{{ j.aria }}">{{ j.code }}<small aria-hidden="true">{% if j.ok %}✓{% else %}…{% endif %}</small></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="sk-arsenal-empty">{% if own %}{% translate "Clean jumps from your analysed videos and the jumps you are learning will appear here." %}{% else %}{% translate "Nothing here yet." %}{% endif %}</p>
+  {% endif %}
+</section>

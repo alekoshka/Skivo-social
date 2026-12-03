@@ -1,0 +1,16 @@
+{% load i18n %}
+<div class="pf-tiles">
+  <div class="pf-tile"><div class="label">{% translate "Analysed jumps" %}</div>
+    <div class="value">{{ summary.jumps }}</div>
+    <div class="sub">{% blocktranslate trimmed with n=summary.videos %}videos uploaded: {{ n }}{% endblocktranslate %}</div></div>
+  <div class="pf-tile"><div class="label">{% translate "Clean jumps" %}</div>
+    <div class="value">{% if summary.clean_rate is not None %}{{ summary.clean_rate }}%{% else %}—{% endif %}</div>
+    <div class="sub">{% if summary.jumps %}{% blocktranslate trimmed with c=summary.clean n=summary.jumps %}{{ c }} of {{ n }}{% endblocktranslate %}{% else %}{% translate "no data yet" %}{% endif %}</div></div>
+  <div class="pf-tile"><div class="label">{% translate "Training days" %}</div>
+    <div class="value">{{ summary.sessions }}</div>
+    <div class="sub">{% if summary.last_day %}{% translate "last" %}: {{ summary.last_day|date:"SHORT_DATE_FORMAT" }}{% else %}{% translate "no data yet" %}{% endif %}</div></div>
+  <div class="pf-tile"><div class="label">{% translate "Best score" %}</div>
+    <div class="value">{% if summary.best %}{{ summary.best.total|floatformat:2 }}{% else %}—{% endif %}</div>
+    <div class="sub">{% if summary.best %}{{ summary.best.code }} · {{ summary.best.day|date:"SHORT_DATE_FORMAT" }}{% else %}{% translate "no data yet" %}{% endif %}</div></div>
+</div>
+{% if summary.processing %}<p class="pf-note">{% blocktranslate trimmed with n=summary.processing %}Videos still being analysed: {{ n }}. They will be counted when the analysis is ready.{% endblocktranslate %}</p>{% endif %}

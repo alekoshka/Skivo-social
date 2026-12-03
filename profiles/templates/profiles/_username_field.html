@@ -1,0 +1,13 @@
+{% load i18n %}{# Имя пользователя: «@» перед полем, проверка «свободно» на лету #}
+{% with field=form.username %}
+<div class="sk-field{% if field.errors %} has-error{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  <div class="sk-handle"><span aria-hidden="true">@</span>
+    <input type="text" name="{{ field.html_name }}" id="{{ field.id_for_label }}" value="{{ field.value|default_if_none:'' }}" maxlength="150"
+      autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="{{ field.id_for_label }}-status"
+      data-username-check="{% url 'profiles:username_check' %}" data-status-id="{{ field.id_for_label }}-status"{% if field.errors %} aria-invalid="true"{% endif %}>
+  </div>
+  <small id="{{ field.id_for_label }}-status" class="sk-un-status" aria-live="polite" data-wait="{% translate 'Checking…' %}"></small>
+  {% for e in field.errors %}<small class="field-error" role="alert">{{ e }}</small>{% endfor %}
+</div>
+{% endwith %}

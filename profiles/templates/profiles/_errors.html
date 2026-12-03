@@ -1,0 +1,19 @@
+{% load i18n %}
+<section class="pf-card">
+  <h2>{% translate "Recurring errors" %}</h2>
+  {% if recurring %}
+    <p class="muted small">{% translate "Errors found by the automatic analysis in at least two attempts. Check them with your coach." %}</p>
+    {% include "profiles/_bar_chart.html" with caption=_("Recurring errors") %}
+    <ul class="pf-list">
+      {% for e in recurring %}
+        <li><div class="grow"><strong>{{ e.title }}</strong>
+          <div class="muted small">{% blocktranslate trimmed with n=e.count share=e.share %}{{ n }} attempts ({{ share }}%){% endblocktranslate %} · {{ e.jumps|join:", " }} · {% translate "last" %}: {{ e.last|date:"SHORT_DATE_FORMAT" }}</div></div></li>
+      {% endfor %}
+    </ul>
+    <p class="small"><a href="{% url 'analyzer:errors' %}">{% translate "Error reference: causes and advice" %}</a></p>
+  {% elif summary.jumps %}
+    <p class="pf-empty">{% translate "No error has repeated so far." %}</p>
+  {% else %}
+    <p class="pf-empty">{% translate "Appears after the first analysed jumps." %}</p>
+  {% endif %}
+</section>

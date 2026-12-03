@@ -1,0 +1,43 @@
+{% extends "profiles/base_profile.html" %}
+{% load i18n %}
+{% block title %}{% if which == 'followers' %}{% translate "Followers" %}{% else %}{% translate "Following" %}{% endif %} · {{ owner.username }} — Skivo{% endblock %}
+{% block pf_content %}
+<div class="sk-profile">
+  <div class="sk-profile-bar with-back">
+    <a class="sk-icon-btn" href="{% if own %}{% url 'profiles:home' %}{% else %}{% url 'profiles:view' owner.username %}{% endif %}" aria-label="{% translate 'Back' %}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <span class="sk-handle-title">{{ owner.username }}</span>
+  </div>
+  <nav class="sk-tabs" aria-label="{% translate 'Followers and following' %}">
+    <a href="{% url 'profiles:followers' owner.username %}" aria-selected="{% if which == 'followers' %}true{% else %}false{% endif %}"{% if which == 'followers' %} aria-current="page"{% endif %}>{% blocktranslate trimmed with n=counts.followers %}Followers · {{ n }}{% endblocktranslate %}</a>
+    <a href="{% url 'profiles:following' owner.username %}" aria-selected="{% if which == 'following' %}true{% else %}false{% endif %}"{% if which == 'following' %} aria-current="page"{% endif %}>{% blocktranslate trimmed with n=counts.following %}Following · {{ n }}{% endblocktranslate %}</a>
+  </nav>
+  {% if people %}
+    <ul class="sk-people">
+      {% for p in people %}
+        <li>
+          {% include "profiles/_avatar.html" with p=p.profile size="md" %}
+          <div class="sk-row-text">
+            {% if p.visible %}<a href="{% if p.user == request.user %}{% url 'profiles:home' %}{% else %}{% url 'profiles:view' p.user.username %}{% endif %}"><strong>{{ p.profile.display_name }}</strong></a>{% else %}<strong>{{ p.profile.display_name }}</strong>{% endif %}
+            <small>@{{ p.user.username }} · {{ p.profile.role_label }}</small>
+          </div>
+          {% if own and which == 'followers' %}
+            <form method="post" action="{% url 'profiles:remove_follower' p.user.username %}">{% csrf_token %}
+              <button class="btn btn-small" type="submit" data-confirm="{% translate 'Remove this follower?' %}">{% translate "Remove" %}</button></form>
+          {% elif p.following %}
+            <form method="post" action="{% url 'profiles:unfollow' p.user.username %}">{% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button class="btn btn-small" type="submit">{% translate "Following" %} ✓</button></form>
+          {% elif p.can_follow %}
+            <form method="post" action="{% url 'profiles:follow' p.user.username %}">{% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button class="btn btn-small btn-primary" type="submit">{% translate "Follow" %}</button></form>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="sk-empty"><strong>{% if which == 'followers' %}{% translate "No followers yet" %}{% else %}{% translate "Not following anyone yet" %}{% endif %}</strong></div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends "profiles/base_profile.html" %}
+{% load i18n %}
+{% block title %}{% translate "Settings and privacy" %} — Skivo{% endblock %}
+{% block pf_content %}
+{% translate "Saved." as saved_text %}
+<div class="sk-settings">
+  <div class="sk-settings-bar">
+    <a class="sk-icon-btn" href="{% url 'profiles:home' %}" aria-label="{% translate 'Back' %}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <h1>{% translate "Settings and privacy" %}</h1>
+  </div>
+
+  <a class="sk-link-row" href="{% url 'profiles:edit' %}">{% translate "Edit profile" %}
+    <svg class="sk-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+
+  {# ---------- приватность ---------- #}
+  <section class="sk-group" id="privacy" aria-labelledby="privacy-h">
+    <h2 id="privacy-h">{% translate "Privacy" %}</h2>
+    {% with f=forms.privacy.0 %}
+    <form method="post" class="sk-group-card" data-autosave data-saved="{{ saved_text }}" novalidate>
+      {% csrf_token %}<input type="hidden" name="tab" value="privacy">
+      {% for e in f.non_field_errors %}<p class="sk-alert" role="alert">{{ e }}</p>{% endfor %}
+      {% include "profiles/_select_row.html" with field=f.profile_visibility %}
+      {% translate "Each video’s visibility can be changed on its edit page. Coaches see private videos only if you allow it for that coach." as video_help %}
+      {% include "profiles/_select_row.html" with field=f.default_video_visibility help=video_help %}
+      <a class="sk-row" href="{% url 'profiles:hidden_viewers' %}">
+        <span class="sk-row-text"><strong>{% translate "Hide my videos from…" %}</strong>
+          <small>{% translate "Chosen people do not see your videos and are not told about it." %}</small></span>
+        <svg class="sk-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      {% include "profiles/_select_row.html" with field=f.messages_from %}
+      {% if profile.is_minor %}<p>{% translate "Profiles and videos of skaters under 18 are always private." %}</p>{% endif %}
+      <p>{% translate "What the assistant may use when you tick “Use my profile data” in the chat. Your name, email, date of birth, location, height, weight and videos are never sent." %}</p>
+      {% include "profiles/_switch_row.html" with field=f.ai_use_profile %}
+      {% include "profiles/_switch_row.html" with field=f.ai_use_stats %}
+      {% include "profiles/_switch_row.html" with field=f.ai_use_goals %}
+      {% include "profiles/_switch_row.html" with field=f.ai_use_coach_notes %}
+      {% if profile.is_minor %}
+        <a class="sk-row" href="{% url 'profiles:guardian' %}">
+          <span class="sk-row-text"><strong>{% translate "Parent or guardian consent" %}</strong>
+            <small>{% if profile.has_guardian_consent %}{% blocktranslate trimmed with name=profile.guardian_name date=profile.guardian_consent_at|date:"SHORT_DATE_FORMAT" %}Consent given by {{ name }} on {{ date }}.{% endblocktranslate %}{% else %}{% translate "You are under 18. Until a parent or guardian gives consent, your profile and videos are private, coaches cannot be linked and the AI assistant does not get your profile data." %}{% endif %}</small></span>
+          <svg class="sk-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      {% endif %}
+      <div class="sk-save-row js-hide"><button class="btn btn-primary" type="submit">{% translate "Save" %}</button></div>
+    </form>
+    {% endwith %}
+  </section>
+
+  {# ---------- уведомления ---------- #}
+  <section class="sk-group" id="notifications" aria-labelledby="notifications-h">
+    <h2 id="notifications-h">{% translate "Notifications" %}</h2>
+    {% with f=forms.notifications.0 %}
+    <form method="post" class="sk-group-card" data-autosave data-saved="{{ saved_text }}" novalidate>
+      {% csrf_token %}<input type="hidden" name="tab" value="notifications">
+      {% for field in f %}{% include "profiles/_switch_row.html" %}{% endfor %}
+      {% if not user.email %}<p>{% translate "Your account has no email address, so email notifications cannot be delivered." %}</p>{% endif %}
+      <div class="sk-save-row js-hide"><button class="btn btn-primary" type="submit">{% translate "Save" %}</button></div>
+    </form>
+    {% endwith %}
+  </section>
+
+  {# ---------- язык и тема ---------- #}
+  <section class="sk-group" id="preferences" aria-labelledby="preferences-h">
+    <h2 id="preferences-h">{% translate "Language and theme" %}</h2>
+    {% with f=forms.preferences.0 %}
+    <form method="post" class="sk-group-card" data-autosave data-saved="{{ saved_text }}" novalidate>
+      {% csrf_token %}<input type="hidden" name="tab" value="preferences">
+      <div class="sk-row">
+        <label class="sk-row-text" for="{{ f.language.auto_id }}"><strong>{{ f.language.label }}</strong></label>
+        {{ f.language }}
+      </div>
+      <div class="sk-row">
+        <span class="sk-row-text" id="theme-label"><strong>{{ f.theme.label }}</strong></span>
+        <div class="sk-seg" role="radiogroup" aria-labelledby="theme-label">
+          {% for c in f.theme %}<label>{{ c.tag }}<span>{{ c.choice_label }}</span></label>{% endfor %}
+        </div>
+      </div>
+      <p>{% translate "The language switch at the top of the page also works; the language saved here is applied every time you sign in." %}</p>
+      <div class="sk-save-row js-hide"><button class="btn btn-primary" type="submit">{% translate "Save" %}</button></div>
+    </form>
+    {% endwith %}
+  </section>
+
+  {# ---------- аккаунт и данные ---------- #}
+  <section class="sk-group" id="account" aria-labelledby="account-h">
+    <h2 id="account-h">{% translate "Account and data" %}</h2>
+    <div class="sk-group-card">
+      <a class="sk-row" href="{% url 'account_email' %}">
+        <span class="sk-row-text"><strong>{% translate "Email" %}</strong><small>{{ user.email|default:_("not set") }}</small></span>
+        <svg class="sk-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a class="sk-row" href="{% url 'socialaccount_connections' %}">
+        <span class="sk-row-text"><strong>Google</strong></span>
+        <span class="sk-value{% if google_linked %} ok{% endif %}">{% if google_linked %}{% translate "linked" %}{% else %}{% translate "not linked" %}{% endif %}</span>
+        <svg class="sk-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a class="sk-row" href="{% if has_password %}{% url 'account_change_password' %}{% else %}{% url 'account_set_password' %}{% endif %}">
+        <span class="sk-row-text"><strong>{% translate "Password" %}</strong><small>{% if has_password %}{% translate "set" %}{% else %}{% translate "not set — you sign in with Google" %}{% endif %}</small></span>
+        <svg class="sk-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a class="sk-row" href="{% url 'profiles:export' %}">
+        <span class="sk-row-text"><strong>{% translate "Download my data" %}</strong><small>{% translate "Download everything the site stores about you (profile, goals, coach links, video list and notes) as a JSON file." %}</small></span>
+        <svg class="sk-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+      <div class="sk-row">
+        <form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button class="sk-row-btn" type="submit">{% translate "Log out" %}</button></form>
+      </div>
+      <a class="sk-row danger" href="{% url 'profiles:delete' %}">{% translate "Delete account" %}</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

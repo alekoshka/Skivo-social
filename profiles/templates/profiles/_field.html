@@ -1,0 +1,17 @@
+{% load i18n %}{# Поле формы в стиле профиля: переключатели, «чипы», обычные поля #}
+{% if field.is_hidden %}{{ field }}{% else %}
+<div class="field pf-field{% if wide %} wide{% endif %}{% if field.errors %} has-error{% endif %}">
+  {% if field.widget_type == 'checkbox' %}
+    <label class="pf-switch">{{ field }}<span class="pf-switch-ui" aria-hidden="true"></span><span>{{ field.label }}</span></label>
+  {% elif field.widget_type == 'radioselect' or field.widget_type == 'checkboxselectmultiple' %}
+    <fieldset class="pf-choices"><legend>{{ field.label }}</legend>
+      {% for c in field %}<label class="pf-chip">{{ c.tag }}<span>{{ c.choice_label }}</span></label>{% endfor %}
+    </fieldset>
+  {% else %}
+    <label for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <span class="muted small">({% translate "optional" %})</span>{% endif %}</label>
+    {{ field }}
+  {% endif %}
+  {% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}
+  {% for e in field.errors %}<small class="field-error" role="alert">{{ e }}</small>{% endfor %}
+</div>
+{% endif %}

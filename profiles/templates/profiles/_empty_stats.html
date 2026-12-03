@@ -1,0 +1,11 @@
+{% load i18n %}
+<div class="pf-empty">
+  <span class="pf-empty-ico" aria-hidden="true">⛸</span>
+  {% if own %}
+    <p><strong>{% translate "No analysed jumps yet" %}</strong></p>
+    <p>{% translate "Upload a video of a jump while signed in. Statistics appear after the analysis is ready." %}</p>
+    <a class="btn btn-primary" href="{% url 'analyzer:list' %}">{% translate "Upload a video" %}</a>
+  {% else %}
+    <p>{% translate "This athlete has no analysed jumps yet." %}</p>
+  {% endif %}
+</div>

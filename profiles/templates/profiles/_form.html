@@ -1,0 +1,11 @@
+{# Все поля формы; поля из wide_fields — на всю ширину #}
+{% for e in form.non_field_errors %}<p class="field-error" role="alert">{{ e }}</p>{% endfor %}
+<div class="pf-form-grid">
+  {% for field in form %}
+    {% if field.widget_type == 'textarea' or field.widget_type == 'checkboxselectmultiple' or field.widget_type == 'radioselect' or field.widget_type == 'checkbox' %}
+      {% include "profiles/_field.html" with wide=True %}
+    {% else %}
+      {% include "profiles/_field.html" %}
+    {% endif %}
+  {% endfor %}
+</div>

@@ -1,0 +1,36 @@
+{% extends "profiles/base_profile.html" %}
+{% load i18n static %}
+{% block title %}{{ other_profile.display_name }} · {% translate "Messages" %} — Skivo{% endblock %}
+{% block body_class %}sk-chat-page{% endblock %}
+{% block pf_content %}
+<div class="sk-profile sk-chat">
+  <div class="sk-profile-bar with-back">
+    <a class="sk-icon-btn" href="{% url 'chat:inbox' %}" aria-label="{% translate 'Back' %}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+    {% include "profiles/_avatar.html" with p=other_profile size="sm" %}
+    <span class="sk-handle-title">{% if visible %}<a href="{% url 'profiles:view' other.username %}">{{ other_profile.display_name }}</a>{% else %}{{ other_profile.display_name }}{% endif %}</span>
+  </div>
+  <ol class="sk-msgs" id="chat-log" aria-live="polite" aria-label="{% translate 'Messages' %}"
+      data-poll="{% url 'chat:poll' other.username %}" data-last="{{ last_id }}">
+    {% for m in items %}
+      <li class="sk-msg{% if m.sender_id == request.user.pk %} mine{% endif %}" data-id="{{ m.pk }}">
+        <span class="sk-msg-text">{{ m.text|linebreaksbr }}</span>
+        <time datetime="{{ m.created_at|date:'c' }}">{{ m.created_at|date:"SHORT_DATE_FORMAT" }} {{ m.created_at|time:"H:i" }}</time>
+      </li>
+    {% empty %}
+      <li class="sk-msg-empty">{% translate "No messages yet. Say hello!" %}</li>
+    {% endfor %}
+  </ol>
+  {% if allowed %}
+    <form method="post" class="sk-compose" id="chat-form" data-error="{% translate 'The message was not sent.' %}">
+      {% csrf_token %}
+      <label class="visually-hidden" for="chat-text">{% translate "Message" %}</label>
+      <textarea id="chat-text" name="text" rows="1" maxlength="2000" required placeholder="{% translate 'Write a message…' %}"></textarea>
+      <button class="btn btn-primary" type="submit">{% translate "Send" %}</button>
+    </form>
+  {% else %}
+    <p class="sk-status-line" style="padding:12px 16px">{% translate "This person does not accept messages from you." %}</p>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}{{ block.super }}<script src="{% static 'profiles/chat.js' %}" defer></script>{% endblock %}

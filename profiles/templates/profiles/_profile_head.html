@@ -1,0 +1,33 @@
+{% load i18n %}{# Шапка профиля: аватар, счётчики, имя, роль, «о себе», арсенал #}
+<div class="sk-profile-head">
+  <div class="sk-profile-top">
+    {% include "profiles/_avatar.html" with p=profile size="lg" %}
+    <div class="sk-stats">
+      <a href="?tab=videos"><b>{{ videos_count }}</b><span>{% translate "videos" %}</span></a>
+      <a href="{% url 'profiles:followers' owner.username %}"><b>{{ follow_counts.followers }}</b><span>{% translate "followers" %}</span></a>
+      <a href="{% url 'profiles:following' owner.username %}"><b>{{ follow_counts.following }}</b><span>{% translate "following" %}</span></a>
+    </div>
+  </div>
+  <div>
+    <div class="sk-name-row">
+      <span class="sk-name">{{ profile.display_name }}</span>
+      <span class="sk-chip{% if profile.is_coach %} sk-chip-accent{% endif %}">{{ profile.role_label }}</span>
+      {% if not link or link.share_profile %}
+        {% if profile.discipline %}<span class="sk-chip">{{ profile.get_discipline_display }}</span>{% endif %}
+        {% if profile.rank and profile.rank != 'none' %}<span class="sk-chip">{{ profile.get_rank_display }}</span>{% endif %}
+      {% endif %}
+      {% if own or link and link.share_profile %}
+        {% if profile.experience_years is not None %}<span class="sk-chip">{% blocktranslate trimmed with n=profile.experience_years %}skating: {{ n }} yr{% endblocktranslate %}</span>{% endif %}
+        {% if profile.rotation_direction %}<span class="sk-chip">↻ {{ profile.get_rotation_direction_display }}</span>{% endif %}
+      {% endif %}
+      {% if link and link.share_physical %}
+        {% if profile.age is not None %}<span class="sk-chip">{% blocktranslate trimmed with n=profile.age %}age: {{ n }}{% endblocktranslate %}</span>{% endif %}
+        {% if profile.height_cm %}<span class="sk-chip">{{ profile.height_cm }} {% translate "cm" %}</span>{% endif %}
+        {% if profile.weight_kg %}<span class="sk-chip">{{ profile.weight_kg }} {% translate "kg" %}</span>{% endif %}
+      {% endif %}
+    </div>
+    {% if profile.bio %}{% if own or not link or link.share_profile %}<p class="sk-bio" style="margin:6px 0 0">{{ profile.bio|linebreaksbr }}</p>{% endif %}{% endif %}
+    {% if own and profile.city or own and profile.country %}<p class="sk-status-line" style="margin:4px 0 0">📍 {{ profile.city }}{% if profile.city and profile.country %}, {% endif %}{{ profile.country }}</p>{% endif %}
+  </div>
+  {% if arsenal is not None %}{% include "profiles/_arsenal.html" %}{% endif %}
+</div>

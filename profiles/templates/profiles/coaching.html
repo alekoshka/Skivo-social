@@ -1,0 +1,119 @@
+{% extends "profiles/base_profile.html" %}
+{% load i18n profile_tags %}
+{% block title %}{% if profile.is_coach %}{% translate "My athletes" %}{% else %}{% translate "My coaches" %}{% endif %} — Skivo{% endblock %}
+{% block pf_content %}
+<h1 style="margin-bottom:.75rem">{% if profile.is_coach %}{% translate "My athletes" %}{% else %}{% translate "My coaches" %}{% endif %}</h1>
+
+{% if profile.restricted %}
+  <div class="pf-card pf-note warn">{% translate "A parent or guardian must give consent before you can link a coach." %}
+    <a href="{% url 'profiles:guardian' %}">{% translate "Guardian consent" %}</a></div>
+{% endif %}
+
+<section class="pf-card">
+  <h2>{% if profile.is_coach %}{% translate "Invite an athlete" %}{% else %}{% translate "Find a coach" %}{% endif %}</h2>
+  <p class="muted small">{% if profile.is_coach %}{% translate "Enter the athlete’s username. The athlete decides what to share with you." %}{% else %}{% translate "Enter your coach’s username. After the coach accepts, you decide what the coach can see." %}{% endif %}</p>
+  <form method="post" action="{% url 'profiles:coach_request' %}" class="pf-form">
+    {% csrf_token %}
+    {% include "profiles/_form.html" with form=request_form %}
+    <div class="pf-actions"><button class="btn btn-primary" type="submit">{% translate "Send request" %}</button></div>
+  </form>
+</section>
+
+{% if incoming %}
+  <section class="pf-card">
+    <h2>{% translate "Requests to you" %}</h2>
+    <ul class="pf-list">
+      {% for l in incoming %}{% with other=l.initiated_by %}
+        <li id="link-{{ l.pk }}" style="align-items:flex-start">
+          {% include "profiles/_avatar.html" with p=other.profile size="md" %}
+          <div class="grow">
+            <strong>{{ other.profile.display_name }}</strong> <span class="muted small">@{{ other.username }} · {{ other.profile.role_label }}</span>
+            {% if l.message %}<p class="small" style="margin:.3rem 0">«{{ l.message }}»</p>{% endif %}
+            <form method="post" action="{% url 'profiles:coach_respond' l.pk 'accept' %}" class="pf-form" style="margin-top:.5rem">
+              {% csrf_token %}
+              {% if l.athlete_id == user.pk %}
+                {% with f=sharing_forms|get_item:l.pk %}
+                  <p class="small muted" style="margin:.2rem 0 .4rem">{% translate "What this coach may see:" %}</p>
+                  {% for field in f %}{% include "profiles/_field.html" %}{% endfor %}
+                {% endwith %}
+              {% endif %}
+              <div class="pf-actions">
+                <button class="btn btn-primary btn-small" type="submit">{% translate "Accept" %}</button>
+                <button class="btn btn-small" type="submit" formaction="{% url 'profiles:coach_respond' l.pk 'decline' %}">{% translate "Decline" %}</button>
+              </div>
+            </form>
+          </div>
+        </li>
+      {% endwith %}{% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+<section class="pf-card">
+  <h2>{% translate "Active" %}</h2>
+  {% if active %}
+    <ul class="pf-list">
+      {% for l in active %}{% with other=l|other_party:user %}
+        <li id="link-{{ l.pk }}" style="align-items:flex-start">
+          {% include "profiles/_avatar.html" with p=other.profile size="md" %}
+          <div class="grow">
+            <strong>{{ other.profile.display_name }}</strong> <span class="muted small">@{{ other.username }}</span>
+            <div class="muted small">{% translate "since" %} {{ l.responded_at|date:"SHORT_DATE_FORMAT" }}</div>
+            {% if l.athlete_id == user.pk %}
+              <details style="margin-top:.4rem"><summary class="small" style="cursor:pointer;color:var(--accent)">{% translate "What this coach may see" %}</summary>
+                <form method="post" action="{% url 'profiles:coach_sharing' l.pk %}" class="pf-form" style="margin-top:.5rem">
+                  {% csrf_token %}
+                  {% with f=sharing_forms|get_item:l.pk %}{% for field in f %}{% include "profiles/_field.html" %}{% endfor %}{% endwith %}
+                  <button class="btn btn-small btn-primary" type="submit">{% translate "Save" %}</button>
+                </form>
+              </details>
+            {% else %}
+              <div class="pf-chips" style="margin-top:.35rem">
+                {% if l.share_profile %}<span class="pf-chip-tag">{% translate "Sport profile" %}</span>{% endif %}
+                {% if l.share_stats %}<span class="pf-chip-tag">{% translate "Statistics" %}</span>{% endif %}
+                {% if l.share_videos %}<span class="pf-chip-tag">{% translate "Private videos" %}</span>{% endif %}
+                {% if l.share_goals %}<span class="pf-chip-tag">{% translate "Goals" %}</span>{% endif %}
+                {% if l.share_physical %}<span class="pf-chip-tag">{% translate "Age, height and weight" %}</span>{% endif %}
+              </div>
+            {% endif %}
+          </div>
+          <div class="actions">
+            {% if l.coach_id == user.pk %}<a class="btn btn-small btn-primary" href="{% url 'profiles:view' other.username %}">{% translate "Open" %}</a>{% endif %}
+            <form method="post" action="{% url 'profiles:coach_respond' l.pk 'end' %}">{% csrf_token %}
+              <button class="btn btn-small btn-danger" type="submit" data-confirm="{% translate 'End this link?' %}">{% translate "End link" %}</button></form>
+          </div>
+        </li>
+      {% endwith %}{% endfor %}
+    </ul>
+  {% else %}
+    <p class="pf-empty">{% if profile.is_coach %}{% translate "No athletes yet." %}{% else %}{% translate "No coaches yet." %}{% endif %}</p>
+  {% endif %}
+</section>
+
+{% if outgoing %}
+  <section class="pf-card">
+    <h2>{% translate "Waiting for an answer" %}</h2>
+    <ul class="pf-list">
+      {% for l in outgoing %}{% with other=l|other_party:user %}
+        <li id="link-{{ l.pk }}">
+          {% include "profiles/_avatar.html" with p=other.profile size="md" %}
+          <div class="grow"><strong>{{ other.profile.display_name }}</strong> <span class="muted small">@{{ other.username }} · {{ l.created_at|date:"SHORT_DATE_FORMAT" }}</span></div>
+          <form method="post" action="{% url 'profiles:coach_respond' l.pk 'cancel' %}">{% csrf_token %}
+            <button class="btn btn-small" type="submit">{% translate "Cancel" %}</button></form>
+        </li>
+      {% endwith %}{% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+{% if past %}
+  <details class="pf-card"><summary style="cursor:pointer;font-weight:600">{% translate "History" %}</summary>
+    <ul class="pf-list">
+      {% for l in past %}{% with other=l|other_party:user %}
+        <li><div class="grow">{{ other.profile.display_name }} <span class="muted small">@{{ other.username }}</span></div>
+          <span class="pf-verdict">{{ l.get_status_display }}</span></li>
+      {% endwith %}{% endfor %}
+    </ul>
+  </details>
+{% endif %}
+{% endblock %}

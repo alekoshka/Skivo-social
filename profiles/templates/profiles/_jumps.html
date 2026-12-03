@@ -1,0 +1,28 @@
+{% load i18n %}
+<section class="pf-card">
+  <h2>{% translate "Statistics by jump" %}</h2>
+  {% if per_jump %}
+    <div class="pf-scroll"><table class="pf-table">
+      <thead><tr><th>{% translate "Jump" %}</th><th class="num">{% translate "Attempts" %}</th><th class="num">{% translate "Clean" %}</th>
+        <th class="num">{% translate "Average score" %}</th><th class="num">{% translate "Best" %}</th><th class="num">{% translate "Air time, s" %}</th><th class="num">{% translate "Trend" %}</th><th>{% translate "Last" %}</th></tr></thead>
+      <tbody>
+        {% for j in per_jump %}
+          <tr>
+            <td><a href="?tab=overview&amp;jump={{ j.code|urlencode }}">{{ j.label }}</a></td>
+            <td class="num">{{ j.attempts }}</td>
+            <td class="num">{{ j.clean }} ({{ j.clean_rate }}%)
+              <div class="pf-progress" aria-hidden="true"><span style="width: {{ j.clean_rate }}%"></span></div></td>
+            <td class="num">{{ j.avg|floatformat:2 }}</td>
+            <td class="num">{{ j.best|floatformat:2 }}</td>
+            <td class="num">{{ j.avg_air|default_if_none:"—" }}</td>
+            <td class="num">{% if j.trend is None %}<span class="muted" title="{% translate 'Needs at least 6 attempts' %}">—</span>{% elif j.trend > 0 %}▲ +{{ j.trend|floatformat:2 }}{% elif j.trend < 0 %}▼ {{ j.trend|floatformat:2 }}{% else %}= 0{% endif %}</td>
+            <td>{{ j.last|date:"SHORT_DATE_FORMAT" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+    <p class="muted small">{% translate "Trend: average score of the last three attempts minus the first three (from 6 attempts)." %}</p>
+  {% else %}
+    {% include "profiles/_empty_stats.html" %}
+  {% endif %}
+</section>

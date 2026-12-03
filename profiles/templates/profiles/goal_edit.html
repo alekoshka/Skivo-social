@@ -1,0 +1,16 @@
+{% extends "profiles/base_profile.html" %}
+{% load i18n %}
+{% block title %}{{ goal.title }} — Skivo{% endblock %}
+{% block pf_content %}
+<section class="pf-card" style="max-width:720px">
+  <h1>{% translate "Edit goal" %}</h1>
+  <form method="post" class="pf-form" novalidate>
+    {% csrf_token %}
+    {% include "profiles/_form.html" %}
+    <div class="pf-actions">
+      <a class="btn" href="{% url 'profiles:home' %}?tab=goals">{% translate "Cancel" %}</a>
+      <button class="btn btn-primary" type="submit">{% translate "Save" %}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

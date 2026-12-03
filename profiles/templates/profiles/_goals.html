@@ -1,0 +1,40 @@
+{% load i18n %}{# Цели: own — с кнопками управления #}
+{% if goals %}
+  <ul class="pf-list">
+    {% for item in goals %}{% with g=item.goal p=item.progress %}
+      <li>
+        <div class="grow">
+          <strong>{{ g.title }}</strong>
+          {% if g.status == 'achieved' %}<span class="pf-verdict ok">{% translate "Achieved" %}</span>{% elif g.status == 'archived' %}<span class="pf-verdict">{% translate "Archived" %}</span>{% elif p.overdue %}<span class="pf-verdict bad">{% translate "Deadline passed" %}</span>{% endif %}
+          <div class="muted small">
+            {% if item.jump_label %}{{ item.jump_label }}{% endif %}{% if g.deadline %} · {% translate "until" %} {{ g.deadline|date:"SHORT_DATE_FORMAT" }}{% endif %}
+          </div>
+          {% if p.measurable %}
+            {% if p.target %}
+              <div class="pf-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ p.percent }}"><span style="width: {{ p.percent }}%"></span></div>
+              <div class="small">{% blocktranslate trimmed with c=p.clean t=p.target %}{{ c }} of {{ t }} clean attempts{% endblocktranslate %}{% if p.reached and g.status == 'active' %} — {% translate "target reached!" %}{% endif %}</div>
+            {% else %}
+              <div class="small">{% blocktranslate trimmed with c=p.clean a=p.attempts %}Since the goal was set: {{ a }} attempts, {{ c }} clean{% endblocktranslate %}</div>
+            {% endif %}
+          {% endif %}
+        </div>
+        {% if own %}
+          <div class="actions">
+            <form method="post" action="{% url 'profiles:goal_status' g.pk %}">{% csrf_token %}
+              {% if g.status == 'active' %}
+                <button class="btn btn-small" name="action" value="achieved">✓ {% translate "Achieved" %}</button>
+                <button class="btn btn-small" name="action" value="archived">{% translate "Archive" %}</button>
+              {% else %}
+                <button class="btn btn-small" name="action" value="active">{% translate "Back to active" %}</button>
+              {% endif %}
+              <button class="btn btn-small btn-danger" name="action" value="delete" data-confirm="{% translate 'Delete this goal?' %}">{% translate "Delete" %}</button>
+            </form>
+            <a class="btn btn-small" href="{% url 'profiles:goal_edit' g.pk %}">{% translate "Edit" %}</a>
+          </div>
+        {% endif %}
+      </li>
+    {% endwith %}{% endfor %}
+  </ul>
+{% else %}
+  <p class="pf-empty">{% if own %}{% translate "No goals yet. Set one below: for example, five clean double Axels by the end of the month." %}{% else %}{% translate "No goals yet." %}{% endif %}</p>
+{% endif %}

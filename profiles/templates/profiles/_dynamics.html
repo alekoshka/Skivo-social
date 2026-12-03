@@ -1,0 +1,30 @@
+{% load i18n %}
+<section class="pf-card">
+  <div class="pf-card-head">
+    <h2>{% translate "Score dynamics" %}</h2>
+    {% if jump_codes|length > 1 %}
+      <form method="get" class="row">
+        <input type="hidden" name="tab" value="{{ tab|default:'overview' }}">
+        <label class="visually-hidden" for="dyn-jump">{% translate "Jump" %}</label>
+        <select id="dyn-jump" name="jump" data-autosubmit>
+          {% for c in per_jump %}<option value="{{ c.code }}" {% if c.code == chosen_jump %}selected{% endif %}>{{ c.label }}</option>{% endfor %}
+        </select>
+        <noscript><button class="btn btn-small" type="submit">OK</button></noscript>
+      </form>
+    {% endif %}
+  </div>
+  {% if line %}
+    <p class="muted small">{% blocktranslate trimmed with jump=chosen_label %}Score of each analysed attempt of {{ jump }}, in upload order.{% endblocktranslate %}</p>
+    {% include "profiles/_line_chart.html" with caption=chosen_label %}
+    <details class="pf-table-toggle"><summary>{% translate "Show as a table" %}</summary>
+      <div class="pf-scroll"><table class="pf-table">
+        <thead><tr><th>{% translate "Date" %}</th><th>{% translate "Video" %}</th><th class="num">{% translate "Score" %}</th><th>{% translate "Result" %}</th></tr></thead>
+        <tbody>{% for r in dynamics %}<tr><td>{{ r.day|date:"SHORT_DATE_FORMAT" }}</td><td><a href="{% url 'analyzer:detail' r.video_id %}">{{ r.title }}</a></td><td class="num">{{ r.total|floatformat:2 }}</td><td>{% if r.clean %}{% translate "clean" %}{% else %}{% translate "with errors" %}{% endif %}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </details>
+  {% elif dynamics %}
+    <p class="pf-empty">{% blocktranslate trimmed with jump=chosen_label %}Only one analysed attempt of {{ jump }} so far — the chart appears from the second one.{% endblocktranslate %}</p>
+  {% else %}
+    {% include "profiles/_empty_stats.html" %}
+  {% endif %}
+</section>

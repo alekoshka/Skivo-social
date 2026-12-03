@@ -1,0 +1,70 @@
+{% extends "profiles/base_profile.html" %}
+{% load i18n %}
+{% block title %}{% translate "My profile" %} — Skivo{% endblock %}
+{% block pf_content %}
+<div class="sk-profile">
+  <div class="sk-profile-bar">
+    <span class="sk-handle-title">{{ profile.user.username }}</span>
+    <a class="sk-icon-btn" href="{% url 'profiles:coaching' %}" aria-label="{% if profile.is_coach %}{% translate 'My athletes' %}{% else %}{% translate 'My coaches' %}{% endif %}{% if pending_requests %} ({{ pending_requests }}){% endif %}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>
+      {% if pending_requests %}<span class="nav-badge">{{ pending_requests }}</span>{% endif %}</a>
+    <a class="sk-icon-btn" href="{% url 'profiles:settings' %}" aria-label="{% translate 'Settings and privacy' %}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></a>
+  </div>
+
+  {% include "profiles/_profile_head.html" %}
+
+  <div class="sk-profile-head" style="padding-top:12px">
+    <div class="sk-actions">
+      <a class="btn" href="{% url 'profiles:edit' %}">{% translate "Edit profile" %}</a>
+      <button class="btn" type="button" data-share="{{ request.scheme }}://{{ request.get_host }}{% url 'profiles:view' profile.user.username %}" data-copied="{% translate 'Link copied' %}">{% translate "Share profile" %}</button>
+    </div>
+  </div>
+
+  {% if profile.onboarding != 'done' %}
+    <div class="sk-banner" style="margin-top:12px">
+      <span>{% blocktranslate trimmed with p=profile.completeness %}Your profile is {{ p }}% complete. A few steps help the analysis and your coach.{% endblocktranslate %}</span>
+      <a href="{% url 'profiles:onboarding' %}?next={% url 'profiles:home' %}">{% translate "Continue setup" %}</a>
+    </div>
+  {% endif %}
+  {% if profile.restricted %}
+    <div class="sk-banner warn" style="margin-top:12px">
+      <span>{% translate "You are under 18. Until a parent or guardian gives consent, your profile and videos are private, coaches cannot be linked and the AI assistant does not get your profile data." %}</span>
+      <a href="{% url 'profiles:guardian' %}">{% translate "Guardian consent" %}</a>
+    </div>
+  {% endif %}
+
+  {% include "profiles/_profile_tabs.html" %}
+
+  {% if tab == 'videos' %}
+    <div class="sk-tab-body flush">
+      {% include "profiles/_video_grid.html" %}
+      {% if summary.processing %}<p class="sk-status-line" style="padding:0 16px 12px">{% blocktranslate trimmed with n=summary.processing %}Videos still being analysed: {{ n }}. They will be counted when the analysis is ready.{% endblocktranslate %}</p>{% endif %}
+    </div>
+  {% elif tab == 'goals' %}
+    <div class="sk-tab-body">
+      <section class="pf-card">
+        <h2>{% translate "Training goals" %}</h2>
+        {% include "profiles/_goals.html" %}
+      </section>
+      <section class="pf-card" id="new-goal">
+        <h2>{% translate "New goal" %}</h2>
+        <form method="post" action="{% url 'profiles:goal_add' %}" class="pf-form">
+          {% csrf_token %}
+          {% include "profiles/_form.html" with form=goal_form %}
+          <div class="pf-actions"><button class="btn btn-primary" type="submit">{% translate "Add goal" %}</button></div>
+        </form>
+      </section>
+    </div>
+  {% else %}
+    <div class="sk-tab-body">{% include "profiles/_stats_tabs.html" %}</div>
+  {% endif %}
+
+  {% if coaches and tab == 'videos' %}
+    <div class="sk-tab-body" style="border-top:1px solid var(--line)">
+      <h2 style="font-size:15px;margin:0 0 8px">{% translate "My coaches" %}</h2>
+      <ul class="pf-list">{% for l in coaches %}<li>{% include "profiles/_avatar.html" with p=l.coach.profile size="md" %}<div class="grow"><a href="{% url 'profiles:view' l.coach.username %}"><strong>{{ l.coach.profile.display_name }}</strong></a><div class="muted small">@{{ l.coach.username }}</div></div></li>{% endfor %}</ul>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

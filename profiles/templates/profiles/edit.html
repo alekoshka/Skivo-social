@@ -1,0 +1,58 @@
+{% extends "profiles/base_profile.html" %}
+{% load i18n %}
+{% block title %}{% translate "Edit profile" %} — Skivo{% endblock %}
+{% block pf_content %}
+<form method="post" enctype="multipart/form-data" class="sk-edit" novalidate>
+  {% csrf_token %}
+  <div class="sk-edit-bar">
+    <a href="{% url 'profiles:home' %}">{% translate "Cancel" %}</a>
+    <h1>{% translate "Edit profile" %}</h1>
+    <button type="submit">{% translate "Done" %}</button>
+  </div>
+  <div class="sk-edit-body">
+    <div class="sk-edit-avatar">
+      {% include "profiles/_avatar.html" with p=profile size="lg" img_id="avatar-preview" %}
+      <label class="sk-photo-link">{% if profile.avatar %}{% translate "Change photo" %}{% else %}{% translate "Add a photo" %}{% endif %}
+        <input type="file" name="{{ avatar_form.avatar.html_name }}" accept="image/jpeg,image/png,image/webp" data-preview="avatar-preview">
+      </label>
+      {% if profile.avatar %}
+        <button class="sk-inline-btn" type="submit" formaction="{% url 'profiles:avatar_remove' %}" formnovalidate
+          data-confirm="{% translate 'Remove the avatar?' %}" style="color:var(--critical)">{% translate "Remove photo" %}</button>
+      {% endif %}
+      {% for e in avatar_form.avatar.errors %}<small class="field-error" role="alert">{{ e }}</small>{% endfor %}
+      <small class="muted" style="text-align:center">{% translate "JPEG, PNG or WebP up to 5 MB. The photo is cropped to a square; location and camera data are removed." %}</small>
+    </div>
+
+    <section class="sk-card">
+      {% for e in basics.non_field_errors %}<p class="sk-alert" role="alert">{{ e }}</p>{% endfor %}
+      {% include "profiles/_sk_field.html" with field=basics.full_name %}
+      {% include "profiles/_username_field.html" with form=basics %}
+      {% include "profiles/_sk_field.html" with field=about.bio %}
+    </section>
+
+    {% include "profiles/_pills.html" with field=role_form.role %}
+
+    <section class="sk-card">
+      {% include "profiles/_sk_field.html" with field=about.country %}
+      {% include "profiles/_sk_field.html" with field=about.city %}
+      {% include "profiles/_sk_field.html" with field=about.birth_date %}
+    </section>
+
+    <section class="sk-card">
+      <h2>{% translate "Sport" %}</h2>
+      {% include "profiles/_sk_field.html" with field=sport.discipline %}
+      {% include "profiles/_sk_field.html" with field=sport.rank %}
+      {% include "profiles/_sk_field.html" with field=sport.skating_since %}
+      {% include "profiles/_sk_field.html" with field=sport.rotation_direction %}
+      {% include "profiles/_sk_field.html" with field=sport.height_cm %}
+      {% include "profiles/_sk_field.html" with field=sport.weight_kg %}
+    </section>
+
+    {% include "profiles/_pills.html" with field=sport.learning_jumps %}
+
+    <a class="sk-link-row" href="{% url 'profiles:settings' %}">{% translate "Settings and privacy" %}
+      <svg class="sk-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    <button class="btn btn-primary btn-block" type="submit">{% translate "Save" %}</button>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,6 @@
+{# Строка настроек с переключателем для BooleanField: field #}
+<label class="sk-row">
+  <span class="sk-row-text"><strong>{{ field.label }}</strong>{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</span>
+  <input class="sk-switch" type="checkbox" role="switch" name="{{ field.html_name }}" id="{{ field.auto_id }}"{% if field.value %} checked{% endif %}{% if field.field.disabled %} disabled{% endif %}>
+</label>
+{% for e in field.errors %}<small class="field-error" role="alert">{{ e }}</small>{% endfor %}

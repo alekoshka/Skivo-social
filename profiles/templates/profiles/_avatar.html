@@ -1,0 +1,2 @@
+{# Аватар или инициалы. p — Profile, size — sm | md | lg #}
+{% if p.avatar %}<img class="pf-avatar {{ size }}" src="{{ p.avatar.url }}" alt=""{% if img_id %} id="{{ img_id }}"{% endif %}>{% else %}<span class="pf-avatar {{ size }}" aria-hidden="true"{% if img_id %} id="{{ img_id }}"{% endif %}>{{ p.initials }}</span>{% endif %}

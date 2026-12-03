@@ -1,0 +1,94 @@
+{% extends "profiles/base_profile.html" %}
+{% load i18n %}
+{% block title %}{% translate "Welcome" %} — Skivo{% endblock %}
+{% block body_class %}sk-wizard-page{% endblock %}
+{% block pf_content %}
+<form method="post" class="sk-wizard" novalidate{% if step == 'profile' %} enctype="multipart/form-data"{% endif %}>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <div class="sk-wizard-top">
+    {% if prev_step %}
+      <a class="sk-icon-btn" href="{% url 'profiles:onboarding_step' prev_step %}?next={{ next|urlencode }}" aria-label="{% translate 'Back' %}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+    {% endif %}
+    <div class="sk-progress">
+      <span>{% blocktranslate trimmed with i=index n=total %}Step {{ i }} of {{ n }}{% endblocktranslate %}</span>
+      <div class="sk-progress-bars" aria-hidden="true">{% for s in steps %}<i{% if forloop.counter <= index %} class="on"{% endif %}></i>{% endfor %}</div>
+    </div>
+    {% if step == 'guardian' %}
+      <button class="sk-skip" type="submit" name="action" value="later" formnovalidate>{% translate "Finish later" %}</button>
+    {% else %}
+      <button class="sk-skip" type="submit" name="action" value="skip" formnovalidate>{% translate "Skip" %}</button>
+    {% endif %}
+  </div>
+
+  {% if step == 'role' %}
+    <h1>{% translate "Who are you on Skivo?" %}</h1>
+    <p class="sk-lead muted">{% translate "This sets up your profile. You can change it later." %}</p>
+  {% elif step == 'profile' %}
+    <h1>{% translate "Your profile" %}</h1>
+    <p class="sk-lead muted">{% translate "So that your coach and teammates can find you." %}</p>
+  {% else %}
+    <h1>{% translate "Parent or guardian consent" %}</h1>
+    <p class="sk-lead muted">{% translate "You are under 18. A parent or legal guardian should fill in this step. Without consent your profile and videos stay private, coaches cannot be linked and the AI assistant does not get your profile data." %}</p>
+  {% endif %}
+
+  <div class="sk-wizard-body">
+    {% for form in forms %}{% for e in form.non_field_errors %}<p class="sk-alert" role="alert">{{ e }}</p>{% endfor %}{% endfor %}
+
+    {% if step == 'role' %}
+      {% with field=forms.0.role %}
+        <fieldset style="border:0;margin:0;padding:0">
+          <legend class="visually-hidden">{% translate "Role" %}</legend>
+          <div class="sk-roles">
+            {% for value, label, hint in roles %}
+              <label class="sk-role">
+                <input type="radio" name="{{ field.html_name }}" value="{{ value }}"{% if field.value == value %} checked{% endif %}>
+                <span class="sk-role-top">
+                  <span class="sk-role-ico" aria-hidden="true">{% if value == 'coach' %}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg>{% else %}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="14" cy="4" r="2"/><path d="M6 21l4-6 3 2 2-5-4-3-4 2M17 13l3 1"/></svg>{% endif %}</span>
+                  <svg class="sk-role-check" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12l3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+                </span>
+                <strong>{{ label }}</strong>
+                <small>{{ hint }}</small>
+              </label>
+            {% endfor %}
+          </div>
+          {% for e in field.errors %}<small class="field-error" role="alert">{{ e }}</small>{% endfor %}
+        </fieldset>
+      {% endwith %}
+
+    {% elif step == 'profile' %}
+      {% with basics=forms.0 about=forms.1 avatar=forms.2 %}
+        <div class="sk-photo">
+          <label class="sk-photo-btn" aria-label="{% translate 'Add a photo' %}">
+            {% if profile.avatar %}<img id="avatar-preview" src="{{ profile.avatar.url }}" alt="">{% else %}<svg id="avatar-preview" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4"/></svg>{% endif %}
+            <input type="file" name="{{ avatar.avatar.html_name }}" accept="image/jpeg,image/png,image/webp" data-preview="avatar-preview">
+          </label>
+          <div class="sk-photo-text"><b>{% translate "Add a photo" %}</b><br>{% translate "Coaches find their athletes faster this way." %}</div>
+        </div>
+        {% for e in avatar.avatar.errors %}<small class="field-error" role="alert">{{ e }}</small>{% endfor %}
+        {% include "profiles/_sk_field.html" with field=basics.full_name %}
+        {% include "profiles/_username_field.html" with form=basics %}
+        {% include "profiles/_sk_field.html" with field=about.bio %}
+        {% include "profiles/_sk_field.html" with field=about.country %}
+        {% if geo_country %}<small class="muted" style="margin-top:-8px">{% translate "Filled in from your location — change it if it is wrong." %}</small>{% endif %}
+        {% include "profiles/_sk_field.html" with field=about.birth_date %}
+      {% endwith %}
+
+    {% else %}
+      {% for field in forms.0 %}
+        {% if field.widget_type == 'checkbox' %}
+          <label class="sk-row" style="border:0">{{ field }}<span class="sk-row-text"><strong>{{ field.label }}</strong></span></label>
+          {% for e in field.errors %}<small class="field-error" role="alert">{{ e }}</small>{% endfor %}
+        {% else %}
+          {% include "profiles/_sk_field.html" %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="sk-wizard-foot">
+    <button class="btn btn-primary" type="submit" name="action" value="save">{% if index == total %}{% translate "Finish" %}{% else %}{% translate "Next" %}{% endif %}</button>
+  </div>
+</form>
+{% endblock %}

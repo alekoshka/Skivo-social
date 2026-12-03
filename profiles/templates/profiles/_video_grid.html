@@ -1,0 +1,29 @@
+{% load i18n %}{# Сетка видео 4:5 с меткой прыжка. tiles — profiles.tiles.video_tiles #}
+{% if tiles %}
+  <div class="sk-grid">
+    {% for t in tiles %}
+      <a class="sk-tile" href="{% url 'analyzer:detail' t.video.pk %}" aria-label="{{ t.aria }}">
+        {% if t.video.thumbnail %}<img src="{{ t.video.thumbnail.url }}" alt="" loading="lazy">{% else %}
+        <svg class="sk-trace" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path d="{{ t.trace }}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-linecap="round"/></svg>{% endif %}
+        <span class="sk-tile-chip {{ t.kind }}" aria-hidden="true">{{ t.chip }}</span>
+        {% if t.private %}<span class="sk-tile-lock" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>{% elif t.followers_only %}<span class="sk-tile-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span>{% endif %}
+      </a>
+    {% endfor %}
+  </div>
+  <div class="sk-legend">
+    <span><i style="background:#fff;color:#0F1720;outline:1.5px dashed #7C8796;outline-offset:-1.5px">2Lz?</i>{% translate "AI answer, not checked by an expert" %}</span>
+    <span><i style="background:#FDEBD8;color:#8A3B06">3T&lt;?</i>{% translate "under-rotation" %}</span>
+    <span><i style="background:rgba(15,23,32,.72);color:#fff">…</i>{% translate "analysis in progress" %}</span>
+  </div>
+{% else %}
+  <div class="sk-empty">
+    <div class="sk-empty-ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></div>
+    {% if own %}
+      <strong>{% translate "No videos yet" %}</strong>
+      <p>{% translate "Upload a jump: the AI will slow it down, draw the skeleton and score it like a judge." %}</p>
+      <a class="btn btn-primary" href="{% url 'analyzer:list' %}#upload-form">{% translate "Upload a video" %}</a>
+    {% else %}
+      <strong>{% translate "No videos yet." %}</strong>
+    {% endif %}
+  </div>
+{% endif %}

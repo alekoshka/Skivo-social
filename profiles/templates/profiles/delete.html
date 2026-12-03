@@ -1,0 +1,19 @@
+{% extends "profiles/base_profile.html" %}
+{% load i18n %}
+{% block title %}{% translate "Delete account" %} — Skivo{% endblock %}
+{% block pf_content %}
+<section class="pf-card pf-danger" style="max-width:640px">
+  <h1>{% translate "Delete account" %}</h1>
+  <p>{% blocktranslate trimmed with n=video_count %}This deletes your account, profile, avatar, goals, coach links, notifications and your videos with their analyses (videos: {{ n }}). It cannot be undone.{% endblocktranslate %}</p>
+  <p class="muted small">{% translate "Notes you wrote on other people’s videos stay, without your name." %}
+    <a href="{% url 'profiles:export' %}">{% translate "Download my data" %}</a></p>
+  <form method="post" class="pf-form" novalidate>
+    {% csrf_token %}
+    {% include "profiles/_form.html" %}
+    <div class="pf-actions">
+      <a class="btn" href="{% url 'profiles:settings' %}?tab=account">{% translate "Cancel" %}</a>
+      <button class="btn btn-danger" type="submit" data-confirm="{% translate 'Delete the account and all its data for good?' %}">{% translate "Delete for good" %}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

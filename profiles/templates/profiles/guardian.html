@@ -1,0 +1,25 @@
+{% extends "profiles/base_profile.html" %}
+{% load i18n %}
+{% block title %}{% translate "Parent or guardian consent" %} — Skivo{% endblock %}
+{% block pf_content %}
+<section class="pf-card" style="max-width:720px">
+  <h1>{% translate "Parent or guardian consent" %}</h1>
+  <p>{% translate "The skater is under 18. A parent or legal guardian should read this and fill in the form." %}</p>
+  <ul class="small">
+    <li>{% translate "Without consent: the profile and all videos are private, coaches cannot be linked, the AI assistant does not get profile data." %}</li>
+    <li>{% translate "With consent: the skater can link coaches and choose what each coach sees, and can allow the AI assistant to use sport data." %}</li>
+    <li>{% translate "Profiles and videos of skaters under 18 are never public. Consent can be withdrawn at any time; coach links are then ended." %}</li>
+  </ul>
+  {% if profile.has_guardian_consent %}
+    <p class="pf-note">{% blocktranslate trimmed with name=profile.guardian_name date=profile.guardian_consent_at|date:"SHORT_DATE_FORMAT" %}Consent given by {{ name }} on {{ date }}.{% endblocktranslate %}</p>
+    <form method="post">{% csrf_token %}
+      <button class="btn btn-danger" name="action" value="revoke" data-confirm="{% translate 'Withdraw consent? Coach links will be ended.' %}">{% translate "Withdraw consent" %}</button></form>
+  {% else %}
+    <form method="post" class="pf-form" novalidate>
+      {% csrf_token %}
+      {% include "profiles/_form.html" %}
+      <div class="pf-actions"><button class="btn btn-primary" type="submit">{% translate "Give consent" %}</button></div>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

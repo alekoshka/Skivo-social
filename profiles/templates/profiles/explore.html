@@ -1,0 +1,45 @@
+{% extends "profiles/base_profile.html" %}
+{% load i18n %}
+{% block title %}{% translate "Explore" %} — Skivo{% endblock %}
+{% block pf_content %}
+<div class="sk-profile">
+  <form method="get" class="sk-chat-search" role="search" style="padding-top:16px">
+    <label class="visually-hidden" for="explore-q">{% translate "Find a person by name or username" %}</label>
+    <input id="explore-q" class="sk-input" type="search" name="q" value="{{ query }}" placeholder="{% translate 'Find a person by name or username' %}" autocomplete="off">
+    {% if jump %}<input type="hidden" name="jump" value="{{ jump }}">{% endif %}
+    <button class="btn" type="submit">{% translate "Search" %}</button>
+  </form>
+  {% if query %}
+    <section aria-label="{% translate 'Search results' %}">
+      {% if people %}
+        <ul class="sk-people">{% for p in people %}{% include "profiles/_person_row.html" %}{% endfor %}</ul>
+      {% else %}
+        <p class="sk-status-line" style="padding:0 16px 12px">{% translate "Nobody found among open profiles." %}</p>
+      {% endif %}
+    </section>
+  {% endif %}
+  <nav class="sk-jump-filter" aria-label="{% translate 'Filter by jump' %}">
+    <a href="?{% if query %}q={{ query|urlencode }}{% endif %}" {% if not jump %}aria-current="page"{% endif %}>{% translate "All jumps" %}</a>
+    {% for j in jumps %}<a href="?jump={{ j|urlencode }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}" {% if jump == j %}aria-current="page"{% endif %}>{{ j }}</a>{% endfor %}
+  </nav>
+  {% if tiles %}
+    <div class="sk-grid">
+      {% for t in tiles %}
+        <a class="sk-tile" href="{% url 'analyzer:detail' t.video.pk %}" aria-label="{{ t.video.owner.username }} — {{ t.aria }}">
+          {% if t.video.thumbnail %}<img src="{{ t.video.thumbnail.url }}" alt="" loading="lazy">{% else %}
+          <svg class="sk-trace" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path d="{{ t.trace }}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-linecap="round"/></svg>{% endif %}
+          <span class="sk-tile-author" aria-hidden="true">@{{ t.video.owner.username }}</span>
+          <span class="sk-tile-chip {{ t.kind }}" aria-hidden="true">{{ t.chip }}</span>
+        </a>
+      {% endfor %}
+    </div>
+    <nav class="sk-pager" aria-label="{% translate 'Pages' %}">
+      {% if page > 1 %}<a class="btn" href="?page={{ page|add:'-1' }}{% if jump %}&amp;jump={{ jump|urlencode }}{% endif %}">← {% translate "Newer" %}</a>{% endif %}
+      {% if more %}<a class="btn" href="?page={{ page|add:'1' }}{% if jump %}&amp;jump={{ jump|urlencode }}{% endif %}">{% translate "Older" %} →</a>{% endif %}
+    </nav>
+  {% else %}
+    <div class="sk-empty"><strong>{% translate "No public jumps yet" %}</strong>
+      <p>{% translate "When skaters share jumps with everyone, they appear here." %}</p></div>
+  {% endif %}
+</div>
+{% endblock %}

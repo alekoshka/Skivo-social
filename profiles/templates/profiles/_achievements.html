@@ -1,0 +1,16 @@
+{% load i18n %}
+<section class="pf-card">
+  <h2>{% translate "Achievements" %}</h2>
+  {% if achievements %}
+    <div class="pf-achievements">
+      {% for a in achievements %}
+        <a class="pf-achievement" href="{% url 'analyzer:detail' a.video_id %}" style="color: inherit; text-decoration: none">
+          <span class="ico" aria-hidden="true">{{ a.icon }}</span>
+          <span><strong>{{ a.title }}</strong><span class="muted small">{{ a.text }} · {{ a.day|date:"SHORT_DATE_FORMAT" }}</span></span>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="pf-empty">{% translate "Achievements are earned from real analysed jumps: the first clean jump, the first triple, three clean jumps in a row and more." %}</p>
+  {% endif %}
+</section>

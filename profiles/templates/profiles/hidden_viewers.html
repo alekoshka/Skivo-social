@@ -1,0 +1,54 @@
+{% extends "profiles/base_profile.html" %}
+{% load i18n %}
+{% block title %}{% translate "Hide my videos from…" %} — Skivo{% endblock %}
+{% block pf_content %}
+<div class="sk-settings">
+  <div class="sk-settings-bar">
+    <a class="sk-icon-btn" href="{% url 'profiles:settings' %}#privacy" aria-label="{% translate 'Back' %}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <h1>{% translate "Hide my videos from…" %}</h1>
+  </div>
+  <p class="sk-status-line" style="margin:0 4px">{% translate "These people will not see your videos — neither public ones nor those for followers. They are not told about it. Coaches you shared videos with keep access: change that in the coaching settings." %}</p>
+
+  <section class="sk-group" aria-labelledby="hidden-h">
+    <h2 id="hidden-h">{% translate "Hidden from" %}</h2>
+    <div class="sk-group-card">
+      {% if hidden %}
+        <ul class="sk-people" style="padding:0">
+          {% for h in hidden %}
+            <li>{% include "profiles/_avatar.html" with p=h.profile size="md" %}
+              <div class="sk-row-text"><strong>{{ h.profile.display_name }}</strong><small>@{{ h.user.username }}</small></div>
+              <form method="post">{% csrf_token %}<input type="hidden" name="username" value="{{ h.user.username }}">
+                <button class="btn btn-small" type="submit" name="action" value="show">{% translate "Show again" %}</button></form></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>{% translate "Nobody yet. Everyone allowed by the video’s visibility can see it." %}</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="sk-group" aria-labelledby="add-h">
+    <h2 id="add-h">{% translate "Add a person" %}</h2>
+    <div class="sk-group-card">
+      <form method="post" class="sk-chat-search" style="padding:12px 0">
+        {% csrf_token %}
+        <label class="visually-hidden" for="hide-username">{% translate "Username" %}</label>
+        <input id="hide-username" class="sk-input" name="username" placeholder="{% translate 'Username' %}" autocomplete="off" autocapitalize="none" required>
+        <button class="btn btn-primary" type="submit" name="action" value="hide">{% translate "Hide" %}</button>
+      </form>
+      {% if followers %}
+        <p style="margin-top:0">{% translate "Or pick from your followers:" %}</p>
+        <ul class="sk-people" style="padding:0">
+          {% for f in followers %}
+            <li>{% include "profiles/_avatar.html" with p=f.profile size="md" %}
+              <div class="sk-row-text"><strong>{{ f.profile.display_name }}</strong><small>@{{ f.user.username }}</small></div>
+              <form method="post">{% csrf_token %}<input type="hidden" name="username" value="{{ f.user.username }}">
+                <button class="btn btn-small" type="submit" name="action" value="hide">{% translate "Hide" %}</button></form></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

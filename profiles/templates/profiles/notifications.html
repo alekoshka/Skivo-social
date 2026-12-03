@@ -1,0 +1,32 @@
+{% extends "profiles/base_profile.html" %}
+{% load i18n %}
+{% block title %}{% translate "Notifications" %} — Skivo{% endblock %}
+{% block pf_content %}
+<section class="pf-card">
+  <div class="pf-card-head">
+    <h1 style="margin:0">{% translate "Notifications" %}</h1>
+    {% if unread_notifications %}
+      <form method="post" action="{% url 'profiles:notifications_read' %}">{% csrf_token %}
+        <button class="btn btn-small" type="submit">{% translate "Mark all as read" %}</button></form>
+    {% endif %}
+  </div>
+  {% if items %}
+    <ul class="pf-list">
+      {% for n in items %}
+        <li><div class="grow">
+          <a href="{% url 'profiles:notification_open' n.pk %}" class="{% if not n.read_at %}pf-unread{% endif %}">{{ n.text }}</a>
+          <div class="muted small">{{ n.created_at|date:"SHORT_DATETIME_FORMAT" }}</div></div>
+          {% if n.follow_back %}
+            <form method="post" action="{% url 'profiles:follow' n.follow_back %}">{% csrf_token %}
+              <input type="hidden" name="next" value="{% url 'profiles:notifications' %}">
+              <button class="btn btn-small btn-primary" type="submit">{% translate "Follow back" %}</button></form>
+          {% endif %}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="pf-empty"><span class="pf-empty-ico" aria-hidden="true">🔔</span>
+      <p>{% translate "No notifications yet. New followers, coach requests and finished analyses will appear here." %}</p></div>
+  {% endif %}
+  <p class="muted small"><a href="{% url 'profiles:settings' %}#notifications">{% translate "Notification settings" %}</a></p>
+</section>
+{% endblock %}

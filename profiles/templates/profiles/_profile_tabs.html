@@ -1,0 +1,13 @@
+{% load i18n %}{# Вкладки профиля: видео / статистика / цели #}
+<nav class="sk-tabs" aria-label="{% translate 'Profile sections' %}">
+  <a href="?tab=videos" aria-selected="{% if tab == 'videos' %}true{% else %}false{% endif %}"{% if tab == 'videos' %} aria-current="page"{% endif %}>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>{% translate "Videos" %}</span></a>
+  {% if show_stats %}
+  <a href="?tab=overview" aria-selected="{% if tab == 'overview' or tab == 'jumps' or tab == 'history' %}true{% else %}false{% endif %}"{% if tab == 'overview' or tab == 'jumps' or tab == 'history' %} aria-current="page"{% endif %}>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>{% translate "Statistics" %}</span></a>
+  {% endif %}
+  {% if show_goals %}
+  <a href="?tab=goals" aria-selected="{% if tab == 'goals' %}true{% else %}false{% endif %}"{% if tab == 'goals' %} aria-current="page"{% endif %}>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>{% translate "Goals" %}</span></a>
+  {% endif %}
+</nav>

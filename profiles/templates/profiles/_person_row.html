@@ -1,0 +1,17 @@
+{% load i18n %}{# Человек в списке: аватар, имя, роль и кнопка подписки. p — из views_social._person #}
+<li>
+  {% include "profiles/_avatar.html" with p=p.profile size="md" %}
+  <div class="sk-row-text">
+    {% if p.visible %}<a href="{% url 'profiles:view' p.user.username %}"><strong>{{ p.profile.display_name }}</strong></a>{% else %}<strong>{{ p.profile.display_name }}</strong>{% endif %}
+    <small>@{{ p.user.username }} · {{ p.profile.role_label }}</small>
+  </div>
+  {% if p.following %}
+    <form method="post" action="{% url 'profiles:unfollow' p.user.username %}">{% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button class="btn btn-small" type="submit">{% translate "Following" %} ✓</button></form>
+  {% elif p.can_follow %}
+    <form method="post" action="{% url 'profiles:follow' p.user.username %}">{% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button class="btn btn-small btn-primary" type="submit">{% translate "Follow" %}</button></form>
+  {% endif %}
+</li>

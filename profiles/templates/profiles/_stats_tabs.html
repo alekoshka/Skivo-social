@@ -1,0 +1,33 @@
+{% load i18n %}{# Вкладка «Статистика»: обзор / прыжки / история (только реальные данные анализа) #}
+<nav class="sk-subtabs" aria-label="{% translate 'Statistics sections' %}">
+  <a href="?tab=overview" {% if tab == 'overview' %}aria-current="page"{% endif %}>{% translate "Overview" %}</a>
+  <a href="?tab=jumps" {% if tab == 'jumps' %}aria-current="page"{% endif %}>{% translate "Jumps" %}</a>
+  <a href="?tab=history" {% if tab == 'history' %}aria-current="page"{% endif %}>{% translate "History" %}</a>
+</nav>
+{% if tab == 'overview' %}
+  {% include "profiles/_tiles.html" %}
+  {% include "profiles/_dynamics.html" %}
+  <div class="pf-grid-2">{% include "profiles/_errors.html" %}{% include "profiles/_achievements.html" %}</div>
+{% elif tab == 'jumps' %}
+  {% include "profiles/_jumps.html" %}
+{% else %}
+  {% include "profiles/_sessions.html" %}
+{% endif %}
+
+{% if error_reference %}
+<section class="pf-card sk-reference" aria-labelledby="ref-h">
+  <h2 id="ref-h">{% translate "Reference: errors and advice" %}</h2>
+  <p class="muted small">{% translate "Which errors model 2 recognises and how they affect the score (GOE: 1 step = 10% of the base value). Check the values against the current ISU communications." %}</p>
+  {% for code, spec in error_reference %}
+    <details class="sk-ref-item">
+      <summary><span>{{ spec.title }}</span>{% if spec.goe %}<small>GOE {{ spec.goe }}</small>{% endif %}</summary>
+      <p>{{ spec.description }}</p>
+      <div class="two-col">
+        <div><h4>{% translate "Typical causes" %}</h4><ul>{% for c in spec.typical_causes %}<li>{{ c }}</li>{% endfor %}</ul></div>
+        <div><h4>{% translate "Advice" %}</h4><ul>{% for a in spec.advice %}<li>{{ a }}</li>{% endfor %}</ul></div>
+      </div>
+    </details>
+  {% endfor %}
+  <p class="small" style="margin:.75rem 0 0"><a href="{% url 'analyzer:errors' %}">{% translate "Open the full error reference" %}</a></p>
+</section>
+{% endif %}

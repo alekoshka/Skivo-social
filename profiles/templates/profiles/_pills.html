@@ -1,0 +1,11 @@
+{# Выбор «таблетками» для RadioSelect / CheckboxSelectMultiple: field #}
+<fieldset class="sk-card">
+  <legend>{{ field.label }}</legend>
+  <div class="sk-chips">
+    {% for c in field %}
+      <label class="sk-pill">{{ c.tag }}<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>{{ c.choice_label }}</span></label>
+    {% endfor %}
+  </div>
+  {% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}
+  {% for e in field.errors %}<small class="field-error" role="alert">{{ e }}</small>{% endfor %}
+</fieldset>

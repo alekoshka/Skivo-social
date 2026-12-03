@@ -1,0 +1,53 @@
+{% extends "profiles/base_profile.html" %}
+{% load i18n %}
+{% block title %}{{ profile.display_name }} — Skivo{% endblock %}
+{% block pf_content %}
+{# Чужой профиль: тренер видит только разрешённые спортсменом разделы, остальные — публичную карточку #}
+<div class="sk-profile">
+  <div class="sk-profile-bar with-back">
+    <a class="sk-icon-btn" href="{% url 'profiles:coaching' %}" aria-label="{% translate 'Back' %}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <span class="sk-handle-title">{{ owner.username }}</span>
+  </div>
+
+  {% include "profiles/_profile_head.html" %}
+
+  <div class="sk-profile-head" style="padding-top:12px">
+    <div class="sk-actions">
+      {% if is_following %}
+        <form method="post" action="{% url 'profiles:unfollow' owner.username %}">{% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button class="btn" type="submit">{% translate "Following" %} ✓</button></form>
+      {% elif can_follow %}
+        <form method="post" action="{% url 'profiles:follow' owner.username %}">{% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button class="btn btn-primary" type="submit">{% if follows_me %}{% translate "Follow back" %}{% else %}{% translate "Follow" %}{% endif %}</button></form>
+      {% endif %}
+      {% if can_message %}<a class="btn" href="{% url 'chat:thread' owner.username %}">{% translate "Message" %}</a>{% endif %}
+      <button class="btn" type="button" data-share="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}" data-copied="{% translate 'Link copied' %}">{% translate "Share profile" %}</button>
+    </div>
+    {% if can_request %}
+      <form method="post" action="{% url 'profiles:coach_request' %}" class="sk-actions">
+        {% csrf_token %}<input type="hidden" name="username" value="{{ owner.username }}">
+        <button class="btn" type="submit">{% if me.is_coach %}{% translate "Offer coaching" %}{% else %}{% translate "Ask to be my coach" %}{% endif %}</button>
+      </form>
+    {% elif open_link %}
+      <p class="sk-status-line" style="margin:0"><a href="{% url 'profiles:coaching' %}">{% if open_link.status == 'pending' %}{% translate "Request pending" %}{% elif link %}{% translate "Your athlete" %}{% else %}{% translate "Your coach" %}{% endif %}</a></p>
+    {% endif %}
+    {% if link %}<p class="sk-status-line" style="margin:0">🔒 {% translate "You see only what this athlete shares with you" %}</p>{% endif %}
+  </div>
+
+  {% include "profiles/_profile_tabs.html" %}
+
+  {% if tab == 'videos' %}
+    <div class="sk-tab-body flush">{% include "profiles/_video_grid.html" %}</div>
+  {% elif tab == 'goals' %}
+    <div class="sk-tab-body"><section class="pf-card"><h2>{% translate "Training goals" %}</h2>{% include "profiles/_goals.html" %}</section></div>
+  {% else %}
+    <div class="sk-tab-body">{% include "profiles/_stats_tabs.html" %}</div>
+  {% endif %}
+  {% if link and not link.share_stats %}
+    <p class="sk-status-line" style="padding:0 16px 16px">{% translate "Statistics are not shared with you." %}</p>
+  {% endif %}
+</div>
+{% endblock %}

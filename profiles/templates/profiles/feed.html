@@ -1,0 +1,55 @@
+{% extends "profiles/base_profile.html" %}
+{% load i18n %}
+{% block title %}{% translate "Feed" %} — Skivo{% endblock %}
+{% block pf_content %}
+<div class="sk-feed">
+  {% if items and suggestions %}
+    <section class="sk-profile">
+      <p class="sk-status-line" style="padding:14px 16px 0;margin:0">{% translate "Here are jumps that skaters share with everyone. Follow athletes and coaches — then their jumps for followers will appear too." %}</p>
+      {% include "profiles/_feed_suggestions.html" %}
+    </section>
+  {% endif %}
+  {% if items %}
+    {% for it in items %}
+      <article class="sk-post" aria-label="{{ it.aria }}">
+        <header class="sk-post-head">
+          {% include "profiles/_avatar.html" with p=it.profile size="sm" %}
+          <div class="sk-row-text">
+            {% if it.author_visible %}<a href="{% url 'profiles:view' it.owner.username %}"><strong>{{ it.profile.display_name }}</strong></a>{% else %}<strong>{{ it.profile.display_name }}</strong>{% endif %}
+            <small>@{{ it.owner.username }} · {{ it.video.created_at|date:"SHORT_DATE_FORMAT" }}</small>
+          </div>
+          <span class="sk-tile-chip {{ it.kind }} sk-post-chip">{{ it.chip }}</span>
+        </header>
+        {% if it.src %}
+          <video class="sk-post-video" src="{{ it.src.url }}" controls playsinline muted loop preload="none"{% if it.video.thumbnail %} poster="{{ it.video.thumbnail.url }}"{% endif %}></video>
+        {% endif %}
+        <div class="sk-post-body">
+          <strong>{{ it.video.title }}</strong>
+          {% if it.video.report %}<p class="sk-status-line">{{ it.video.report.get_verdict_display }}{% if it.video.report.total is not None %} · {% translate "Score" %} {{ it.video.report.total|floatformat:2 }}{% endif %}</p>{% endif %}
+          <a class="sk-post-link" href="{% url 'analyzer:detail' it.video.pk %}">{% translate "Open the analysis" %} →</a>
+        </div>
+      </article>
+    {% endfor %}
+    <nav class="sk-pager" aria-label="{% translate 'Pages' %}">
+      {% if page > 1 %}<a class="btn" href="?page={{ page|add:'-1' }}">← {% translate "Newer" %}</a>{% endif %}
+      {% if more %}<a class="btn" href="?page={{ page|add:'1' }}">{% translate "Older" %} →</a>{% endif %}
+    </nav>
+  {% else %}
+    <section class="sk-profile sk-feed-empty">
+      <div class="sk-empty">
+        <div class="sk-empty-ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg></div>
+        {% if counts.following %}
+          <strong>{% translate "No new jumps yet" %}</strong>
+          <p>{% translate "The people you follow have not shared any jumps with you yet. Find more athletes and coaches in Explore." %}</p>
+        {% else %}
+          <strong>{% translate "Your feed is empty for now" %}</strong>
+          <p>{% translate "Jumps shared with everyone and new jumps of the people you follow will appear here. Start with your teammates and your coach." %}</p>
+        {% endif %}
+        <a class="btn btn-primary" href="{% url 'social:explore' %}">{% translate "Find athletes and coaches" %}</a>
+      </div>
+      {% include "profiles/_feed_suggestions.html" %}
+      <p class="sk-status-line" style="padding:0 16px 16px">{% translate "Your own jumps are in your profile." %} <a href="{% url 'analyzer:upload' %}">{% translate "Upload a video" %}</a></p>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

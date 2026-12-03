@@ -1,0 +1,8 @@
+{# Строка настроек с выпадающим списком для поля RadioSelect/Select: field #}
+<div class="sk-row">
+  <label class="sk-row-text" for="{{ field.auto_id }}"><strong>{{ field.label }}</strong>{% if help %}<small>{{ help }}</small>{% endif %}</label>
+  <select id="{{ field.auto_id }}" name="{{ field.html_name }}"{% if field.field.disabled %} disabled{% endif %}>
+    {% for c in field %}<option value="{{ c.data.value }}"{% if c.data.selected %} selected{% endif %}>{{ c.choice_label }}</option>{% endfor %}
+  </select>
+</div>
+{% for e in field.errors %}<small class="field-error" role="alert">{{ e }}</small>{% endfor %}
