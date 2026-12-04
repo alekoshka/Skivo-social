@@ -55,9 +55,20 @@ class Video(models.Model):
         CCW = 'ccw', _('Counter-clockwise (lands on the right foot)')
         CW = 'cw', _('Clockwise (lands on the left foot)')
 
+    class Visibility(models.TextChoices):
+        PUBLIC = 'public', _('Everyone')
+        FOLLOWERS = 'followers', _('My followers')
+        PRIVATE = 'private', _('Only me and my coaches')
+
     IN_PROGRESS = {Status.UPLOADED, Status.SLOWING, Status.POSE, Status.ANALYZING, Status.RENDERING}
 
     title = models.CharField(_('Title'), max_length=200)
+    # Владелец — вошедший пользователь, загрузивший видео. Видео без владельца (гости,
+    # старые загрузки) доступны всем, как и раньше (permissions.can_view_video).
+    owner = models.ForeignKey('auth.User', verbose_name=_('Owner'), null=True, blank=True,
+                              on_delete=models.CASCADE, related_name='videos')
+    visibility = models.CharField(_('Who can see this video'), max_length=9,
+                                  choices=Visibility.choices, default=Visibility.PUBLIC)
     athlete = models.ForeignKey(Athlete, verbose_name=_('Skater'), on_delete=models.SET_NULL,
                                 null=True, blank=True, related_name='videos')
     declared_jump = models.CharField(
@@ -322,3 +333,36 @@ class CoachNote(models.Model):
         user = self.author
         return bool(user and (user.groups.filter(name__iexact='coach').exists()
                               or user.has_perm('analyzer.coach_notes')))
+
+
+class AssistantJob(models.Model):
+    """Разбор прыжка Тони в фоне: «смотрю видео и вернусь с ответом».
+
+    Поток пишет сюда этап и результат; переписку в сессии обновляет запрос посетителя
+    (`/assistant/job/<id>/` или история), а не поток — так сессия не перезаписывается гонкой.
+    Кадры видео здесь не хранятся (только подписи моментов)."""
+
+    class Status(models.TextChoices):
+        RUNNING = 'running', 'running'
+        DONE = 'done', 'done'
+        FAILED = 'failed', 'failed'
+        DELIVERED = 'delivered', 'delivered'
+
+    session_key = models.CharField(max_length=40, db_index=True)
+    user = models.ForeignKey('auth.User', null=True, blank=True, on_delete=models.CASCADE, related_name='+')
+    video = models.ForeignKey(Video, null=True, blank=True, on_delete=models.SET_NULL, related_name='+')
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.RUNNING)
+    stage = models.CharField(max_length=10, default='analysis')     # analysis | frames | writing
+    language = models.CharField(max_length=10, default='en')
+    message = models.JSONField(default=dict)    # сообщение пользователя (текст, флаги, данные анализа)
+    context = models.JSONField(default=list)    # история переписки на момент отправки
+    reply = models.JSONField(null=True, blank=True)
+    error = models.CharField(max_length=20, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    finished_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.pk} {self.status}'

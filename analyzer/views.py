@@ -10,26 +10,59 @@ from django.views.decorators.http import require_GET, require_POST
 from . import attempts, presenters
 from .forms import ReprocessForm, VideoEditForm, VideoUploadForm
 from .models import CoachNote, JumpReport, Observation, Video
-from .permissions import can_edit
+from .permissions import can_edit, can_manage_video, can_view_video, visible_videos
 from .services import pipeline, scoring
 from .services.assessment import observations as obs_mod
 from .services.assessment.knowledge import ERRORS
 
 
+def _visible_video(request, pk, qs=None):
+    """Видео по pk, если посетитель может его видеть; иначе 404 (не раскрываем существование)."""
+    video = get_object_or_404(Video.objects.all() if qs is None else qs, pk=pk)
+    if not can_view_video(request.user, video):
+        raise Http404
+    return video
+
+
+def _managed_video(request, pk):
+    video = _visible_video(request, pk)
+    if not can_manage_video(request.user, video):
+        raise Http404
+    return video
+
+
+def _handle_upload(request):
+    """Форма загрузки: (форма, ответ-перенаправление после успешной загрузки или None)."""
+    user = request.user if request.user.is_authenticated else None
+    if request.method != 'POST':
+        return VideoUploadForm(user=user), None
+    form = VideoUploadForm(request.POST, request.FILES, user=user)
+    if form.is_valid():
+        video = form.save()
+        pipeline.start_processing(video.pk)
+        messages.success(request, _('“%(title)s” uploaded, processing started.') % {'title': video.title})
+        return form, redirect('analyzer:detail', pk=video.pk)
+    return form, None
+
+
+def video_upload(request):
+    """Отдельная страница загрузки («+» в меню)."""
+    form, done = _handle_upload(request)
+    return done or render(request, 'analyzer/video_upload.html', {'form': form})
+
+
 def video_list(request):
     """Менеджмент видео + форма загрузки."""
-    if request.method == 'POST':
-        form = VideoUploadForm(request.POST, request.FILES)
-        if form.is_valid():
-            video = form.save()
-            pipeline.start_processing(video.pk)
-            messages.success(request, _('“%(title)s” uploaded, processing started.') % {
-                'title': video.title})
-            return redirect('analyzer:detail', pk=video.pk)
-    else:
-        form = VideoUploadForm()
+    user = request.user if request.user.is_authenticated else None
+    form, done = _handle_upload(request)
+    if done:
+        return done
 
-    videos = Video.objects.select_related('report').annotate(n_errors=Count('report__errors'))
+    videos = visible_videos(request.user, Video.objects.select_related('report', 'athlete', 'owner')
+                            .annotate(n_errors=Count('report__errors')))
+    mine = bool(user and request.GET.get('mine'))
+    if mine:
+        videos = videos.filter(owner=user)
     q = request.GET.get('q', '').strip()
     if q:
         videos = videos.filter(Q(title__icontains=q) | Q(athlete__name__icontains=q))
@@ -37,7 +70,7 @@ def video_list(request):
     if status:
         videos = videos.filter(status=status)
     return render(request, 'analyzer/video_list.html', {
-        'form': form, 'videos': videos, 'q': q, 'status': status,
+        'form': form, 'videos': videos, 'q': q, 'status': status, 'mine': mine,
         'statuses': Video.Status.choices,
     })
 
@@ -50,7 +83,7 @@ def _float(value):
 
 
 def video_detail(request, pk):
-    video = get_object_or_404(Video.objects.select_related('athlete'), pk=pk)
+    video = _visible_video(request, pk, Video.objects.select_related('athlete', 'owner'))
     pipeline.mark_if_interrupted(video)
     report = JumpReport.objects.filter(video=video).prefetch_related('errors').first()
     min_conf = settings.ANALYZER.get('MIN_ERROR_CONFIDENCE', 0.6)
@@ -91,12 +124,13 @@ def video_detail(request, pk):
     code = attempts.jump_code(video, report)
     kind, revs = attempts.split_code(code)
     ref_id = _int(request.GET.get('ref'))
-    results, refs = attempts.observations_for(video, report, ref_id)
+    viewer = request.user
+    results, refs = attempts.observations_for(video, report, ref_id, viewer=viewer)
     metrics = report.metrics if report else {}
     recommendation = video.notes_list.filter(is_recommendation=True).order_by('-updated_at').first()
     f_kind = request.GET.get('kind', kind)
     f_revs = request.GET.get('revs', revs)
-    rows, rep = attempts.history(video, f_kind or None, f_revs or None)
+    rows, rep = attempts.history(video, f_kind or None, f_revs or None, viewer=viewer)
     repeat_items = presenters.repeats_view(rep)
     show_repeat = request.GET.get('repeat')
     if show_repeat:
@@ -105,9 +139,9 @@ def video_detail(request, pk):
             rows = [row for row in rows if row['video'].pk in chosen['attempts']]
     for row in rows:
         row['flagged_titles'] = [presenters.OBSERVATION_TEXTS[x.key][1] for x in row['flagged']]
-    successful_choices = [v for v, _a in attempts.successful_refs(video, code)]
+    successful_choices = [v for v, _a in attempts.successful_refs(video, code, viewer=viewer)]
     all_codes = sorted({attempts.jump_code(v, attempts._safe_report(v))
-                        for v in attempts.athlete_attempts(video)} - {''})
+                        for v in attempts.athlete_attempts(video, viewer)} - {''})
 
     return render(request, 'analyzer/video_detail.html', {
         'video': video, 'report': report, 'errors': errors, 'factor': video.slowmo_factor,
@@ -133,7 +167,8 @@ def video_detail(request, pk):
         'all_codes': all_codes, 'jump_code': code,
         # заметки
         'notes_list': video.notes_list.select_related('author'),
-        'can_edit': can_edit(request),
+        'can_edit': can_edit(request, video=video),
+        'can_manage': can_manage_video(request.user, video),
         'takeoff_s': video.takeoff_s,
     })
 
@@ -153,8 +188,8 @@ def _back(video, tab, anchor=''):
 @require_POST
 def observation_mark(request, pk, key):
     """Ручная отметка параметра: состояние («Плохо видно» и т.п.), вывод, причина, момент."""
-    video = get_object_or_404(Video, pk=pk)
-    if not can_edit(request):
+    video = _visible_video(request, pk)
+    if not can_edit(request, video=video):
         return HttpResponseForbidden()
     if key not in obs_mod.BY_KEY:
         raise Http404
@@ -176,8 +211,8 @@ def observation_mark(request, pk, key):
 
 @require_POST
 def note_create(request, pk):
-    video = get_object_or_404(Video, pk=pk)
-    if not can_edit(request):
+    video = _visible_video(request, pk)
+    if not can_edit(request, video=video):
         return HttpResponseForbidden()
     text = request.POST.get('text', '').strip()
     if text:
@@ -191,8 +226,10 @@ def note_create(request, pk):
 
 @require_POST
 def note_update(request, note_id):
-    note = get_object_or_404(CoachNote, pk=note_id)
-    if not can_edit(request, note):
+    note = get_object_or_404(CoachNote.objects.select_related('video'), pk=note_id)
+    if not can_view_video(request.user, note.video):
+        raise Http404
+    if not can_edit(request, note, video=note.video):
         return HttpResponseForbidden()
     if request.POST.get('action') == 'delete':
         note.delete()
@@ -210,8 +247,8 @@ def note_update(request, note_id):
 @require_POST
 def takeoff_mark(request, pk):
     """Ручная отметка отрыва (первый кадр, где оба конька в воздухе), сек. исходного видео."""
-    video = get_object_or_404(Video, pk=pk)
-    if not can_edit(request):
+    video = _visible_video(request, pk)
+    if not can_edit(request, video=video):
         return HttpResponseForbidden()
     video.takeoff_manual_s = None if request.POST.get('action') == 'clear' else _float(request.POST.get('time_s'))
     video.save(update_fields=['takeoff_manual_s'])
@@ -232,27 +269,30 @@ def _player_meta(video):
 
 def compare_view(request, pk):
     """Две попытки рядом, синхронизация по отрыву (время каждого исходного видео)."""
-    video = get_object_or_404(Video.objects.select_related('athlete'), pk=pk)
+    video = _visible_video(request, pk, Video.objects.select_related('athlete'))
     report = attempts._safe_report(video)
     code = attempts.jump_code(video, report)
     other = None
     other_id = _int(request.GET.get('with'))
     if other_id:
-        other = get_object_or_404(Video.objects.select_related('athlete'), pk=other_id)
-    same, other_jumps, others = attempts.compare_candidates(video, code)
-    rows = presenters.compare_rows(video, other) if other else []
+        other = _visible_video(request, other_id, Video.objects.select_related('athlete'))
+    same, other_jumps, others = attempts.compare_candidates(video, code, viewer=request.user)
+    rows = presenters.compare_rows(video, other, request.user) if other else []
     return render(request, 'analyzer/compare.html', {
         'video': video, 'other': other, 'code': code,
         'same': same, 'other_jumps': other_jumps, 'others': others,
         'players': {'a': _player_meta(video), 'b': _player_meta(other)},
         'pair': [('a', video), ('b', other)], 'ui_text': {'s': _('s')},
-        'rows': rows, 'can_edit': can_edit(request),
+        'rows': rows, 'can_edit': can_edit(request, video=video),
     })
 
 
 def report_chart(request, pk):
     """PNG-графики на языке запроса (рендер по первому запросу, затем из кэша)."""
-    report = get_object_or_404(JumpReport.objects.prefetch_related('errors'), video_id=pk)
+    report = get_object_or_404(JumpReport.objects.prefetch_related('errors').select_related('video'),
+                               video_id=pk)
+    if not can_view_video(request.user, report.video):
+        raise Http404
     if not report.series:
         raise Http404
     path = pipeline.chart_path(report, get_language())
@@ -261,7 +301,7 @@ def report_chart(request, pk):
 
 @require_GET
 def video_status(request, pk):
-    video = get_object_or_404(Video, pk=pk)
+    video = _visible_video(request, pk)
     pipeline.mark_if_interrupted(video)
     return JsonResponse({
         'status': video.status, 'status_label': str(video.get_status_display()),
@@ -271,7 +311,7 @@ def video_status(request, pk):
 
 
 def video_edit(request, pk):
-    video = get_object_or_404(Video, pk=pk)
+    video = _managed_video(request, pk)
     form = VideoEditForm(request.POST or None, instance=video)
     if request.method == 'POST' and form.is_valid():
         form.save()
@@ -282,7 +322,7 @@ def video_edit(request, pk):
 
 @require_POST
 def video_reprocess(request, pk):
-    video = get_object_or_404(Video, pk=pk)
+    video = _managed_video(request, pk)
     if video.is_processing and video.status != Video.Status.UPLOADED:
         messages.warning(request, _('The video is already being processed.'))
         return redirect('analyzer:detail', pk=pk)
@@ -300,7 +340,7 @@ def video_reprocess(request, pk):
 
 
 def video_delete(request, pk):
-    video = get_object_or_404(Video, pk=pk)
+    video = _managed_video(request, pk)
     if request.method == 'POST':
         title = video.title
         video.delete()
