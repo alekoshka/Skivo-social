@@ -41,6 +41,32 @@ h4 { font-size: .85rem; margin: .5rem 0 .25rem; color: var(--ink-2); text-transf
 .lang-form { margin-left: 1.25rem; }
 .lang-form select { font: inherit; font-size: .85rem; padding: .25rem .4rem; border-radius: 6px; border: 1px solid #36506b;
   background: #16334f; color: #fff; }
+/* Вход/выход в шапке */
+.nav-user { color: #fff; margin-left: 1.25rem; font-size: .9rem; max-width: 14rem; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.logout-form { margin-left: .6rem; }
+.nav-button { font: inherit; font-size: .85rem; padding: .25rem .6rem; border-radius: 6px; cursor: pointer;
+  border: 1px solid #36506b; background: #16334f; color: #dce8f5; }
+.nav-button:hover { color: #fff; border-color: #5a7a99; }
+/* Страница входа */
+.auth-panel { margin: 1.5rem auto; max-width: 420px; }
+.auth-panel h1 { margin-top: 0; }
+.auth-form input[type=text], .auth-form input[type=password], .auth-form input[type=email] { font: inherit; padding: .5rem .6rem;
+  border: 1px solid var(--line); border-radius: 6px; }
+.auth-errors { margin: 0 0 .75rem; padding-left: 1.1rem; }
+.auth-remember { display: flex; gap: .4rem; align-items: center; font-size: .9rem; margin-bottom: .9rem; }
+.auth-submit, .auth-google { width: 100%; }
+.auth-divider { display: flex; align-items: center; gap: .75rem; color: var(--ink-2); font-size: .85rem; margin: 1rem 0; }
+.auth-divider::before, .auth-divider::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
+.auth-google { display: flex; justify-content: center; align-items: center; gap: .5rem; cursor: pointer; font: inherit; }
+.auth-google-mark { font-weight: 700; color: var(--accent); }
+.auth-lead { margin: -.25rem 0 1rem; }
+.auth-form .field small { display: block; font-size: .8rem; margin-top: .2rem; }
+.auth-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.auth-forgot { font-size: .85rem; font-weight: normal; }
+.auth-switch { text-align: center; margin: 1.1rem 0 0; font-size: .92rem; }
+.nav-signup { padding: .25rem .7rem; border-radius: 6px; background: var(--accent); color: #fff !important; }
+.nav-signup:hover { filter: brightness(1.1); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .footer { max-width: 1440px; margin: 0 auto; padding: 0 1.5rem 2rem; display: flex; justify-content: space-between; gap: 1rem; }
 .footer a { color: var(--ink-2); }
@@ -89,6 +115,7 @@ h4 { font-size: .85rem; margin: .5rem 0 .25rem; color: var(--ink-2); text-transf
 .badge { position: absolute; left: .5rem; top: .5rem; background: rgba(15, 39, 64, .85); color: #fff; font-size: .75rem;
   padding: .15rem .5rem; border-radius: 999px; }
 .badge.status-done { background: rgba(10, 125, 35, .9); }
+.badge.badge-private { left: auto; right: .5rem; }
 .badge.status-failed { background: rgba(217, 59, 60, .92); }
 .card-body { padding: .75rem; display: flex; flex-direction: column; gap: .25rem; flex: 1; }
 .card-body h3 a { color: var(--ink); text-decoration: none; }
@@ -279,6 +306,7 @@ h4 { font-size: .85rem; margin: .5rem 0 .25rem; color: var(--ink-2); text-transf
   .topbar nav { flex-wrap: wrap; gap: .25rem .75rem; }
   .topbar a { margin-left: 0; }
   .lang-form { margin-left: 0; }
+  .nav-user, .logout-form { margin-left: 0; }
   .panel { padding: .85rem .8rem; }
   .filters { flex-wrap: wrap; }
   .filters input, .filters select { width: 100%; }
@@ -341,6 +369,36 @@ body.assistant-open .assistant-launcher { display: none; }
 .assistant-error { grid-column: 1 / -1; grid-row: 1; display: flex; gap: .5rem; align-items: center; justify-content: space-between;
   padding: .45rem .6rem; border-radius: 8px; background: #fdecec; color: #8f1d1d; font-size: .85rem; }
 .assistant-error[hidden] { display: none; }
+.assistant-form .assistant-review ~ .assistant-attach { grid-row: 4; }
+
+/* Разбор прыжка: выбор видео, пояснение, быстрые просьбы */
+.assistant-review { grid-column: 1 / -1; grid-row: 3; display: grid; gap: .3rem; color: var(--ink-2); }
+.assistant-review select { width: 100%; min-height: 2.25rem; padding: .3rem .5rem; border: 1px solid #c8d3de;
+  border-radius: 8px; font: inherit; font-size: .9rem; background: var(--surface); color: var(--ink); }
+.assistant-review-note { margin: 0; line-height: 1.35; }
+.assistant-review-note[hidden], .assistant-chips[hidden] { display: none; }
+.assistant-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.assistant-chip { min-height: 2rem; padding: .25rem .7rem; border: 1px solid var(--accent); border-radius: 999px;
+  background: transparent; color: var(--accent); font: inherit; font-size: .82rem; cursor: pointer; }
+.assistant-chip:hover { background: var(--accent); color: #fff; }
+.assistant-chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* «Смотрю видео…»: сообщение Тони с этапами разбора */
+.assistant-reviewing .assistant-steps { list-style: none; margin: .45rem 0 0; padding: 0; display: grid; gap: .2rem;
+  font-size: .85rem; color: var(--ink-2); }
+.assistant-steps li { display: flex; align-items: center; gap: .45rem; }
+.assistant-steps li::before { content: ""; flex: none; width: .6rem; height: .6rem; border-radius: 50%;
+  border: 2px solid #c8d3de; }
+.assistant-steps li.done { color: var(--ink); }
+.assistant-steps li.done::before { background: var(--good, #2e8b57); border-color: var(--good, #2e8b57); }
+.assistant-steps li.now { color: var(--ink); font-weight: 600; }
+.assistant-steps li.now::before { border-color: var(--accent); border-top-color: transparent;
+  animation: assistant-spin .9s linear infinite; }
+@keyframes assistant-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .assistant-steps li.now::before { animation: none; background: var(--accent); border-color: var(--accent); }
+}
+.panel-head-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
 
 @media (max-width: 640px) {
   .assistant-launcher { right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); }
@@ -353,3 +411,34 @@ body.assistant-open .assistant-launcher { display: none; }
   .assistant-form { padding-bottom: calc(.75rem + env(safe-area-inset-bottom)); }
   .assistant-msg { max-width: 90%; }
 }
+
+/* ===== Тёмная тема (Profile.theme; «как на устройстве» — prefers-color-scheme через
+   скрипт в <head>, который ставит data-mode). Без JS — светлая. ===== */
+:root[data-mode="dark"] {
+  --bg: #0e1621; --surface: #16212d; --ink: #e6edf3; --ink-2: #9fb0c0; --line: #26384a;
+  --accent: #4f9cf0; --accent-ink: #ffffff; --critical: #ff6b6b; --major: #f0a050;
+  --minor: #d9b84a; --good: #4cc66a;
+  color-scheme: dark;
+}
+[data-mode="dark"] .topbar { background: #0a111a; border-bottom: 1px solid var(--line); }
+[data-mode="dark"] .btn, [data-mode="dark"] .seg-btn, [data-mode="dark"] .video-card,
+[data-mode="dark"] .assistant-launcher, [data-mode="dark"] .assistant-msg.from-assistant,
+[data-mode="dark"] .form input, [data-mode="dark"] .form select, [data-mode="dark"] .form textarea,
+[data-mode="dark"] .filters input, [data-mode="dark"] .filters select { background: var(--surface); color: var(--ink); }
+[data-mode="dark"] .btn:hover { border-color: #3d5670; }
+[data-mode="dark"] .btn-primary { background: #2a6fc9; border-color: #2a6fc9; color: #fff; }
+[data-mode="dark"] .btn-primary:hover { background: #3580e0; }
+[data-mode="dark"] .btn.active, [data-mode="dark"] .seg-btn.active { background: #2a6fc9; border-color: #2a6fc9; }
+[data-mode="dark"] .msg { background: #1b2f47; } [data-mode="dark"] .msg-success { background: #173622; }
+[data-mode="dark"] .msg-error { background: #3d1c1f; } [data-mode="dark"] .msg-warning { background: #3a3016; }
+[data-mode="dark"] .thumb, [data-mode="dark"] .timeline, [data-mode="dark"] .progress,
+[data-mode="dark"] .state-not_evaluated, [data-mode="dark"] .count-neutral { background: #203040; }
+[data-mode="dark"] .verdict-box, [data-mode="dark"] .recognition, [data-mode="dark"] .error-log,
+[data-mode="dark"] .error-card.playing, [data-mode="dark"] .history-row.current,
+[data-mode="dark"] .tip, [data-mode="dark"] .badge-tip { background: #1a2a3b; }
+[data-mode="dark"] .note-good, [data-mode="dark"] .state-evaluated { background: #173622; }
+[data-mode="dark"] .note-warn, [data-mode="dark"] .obs-card.obs-poor, [data-mode="dark"] .state-poor { background: #332a12; color: #e8c766; }
+[data-mode="dark"] .tab.active { color: var(--ink); }
+[data-mode="dark"] .protocol th { border-bottom-color: var(--accent); }
+[data-mode="dark"] .tl-head { background: var(--ink); }
+[data-mode="dark"] .assistant-error { background: #3d1c1f; color: #ffb4b4; }

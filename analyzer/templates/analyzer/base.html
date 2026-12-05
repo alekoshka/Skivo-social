@@ -1,33 +1,79 @@
 {% load static i18n %}<!doctype html>
 {% get_current_language as LANGUAGE_CODE %}{% get_available_languages as LANGUAGES %}
-<html lang="{{ LANGUAGE_CODE }}">
+<html lang="{{ LANGUAGE_CODE }}" data-theme="{{ ui_theme|default:'system' }}" data-mode="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Figure Jump Analyzer{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}Skivo{% endblock %}</title>
+  <script>
+    // Тема из профиля: light / dark / system (как на устройстве). Ставится до отрисовки.
+    (function (root) {
+      root.classList.add('js');
+      var t = root.dataset.theme, m = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
+      function apply() { root.dataset.mode = t === 'dark' || (t === 'system' && m && m.matches) ? 'dark' : 'light'; }
+      apply();
+      if (m && t === 'system' && m.addEventListener) m.addEventListener('change', apply);
+    })(document.documentElement);
+  </script>
   <link rel="stylesheet" href="{% static 'analyzer/style.css' %}">
+  <link rel="stylesheet" href="{% static 'profiles/profile.css' %}">
+  <link rel="stylesheet" href="{% static 'analyzer/skivo.css' %}">
+  {% block extra_head %}{% endblock %}
 </head>
-<body>
+{% with ns=request.resolver_match.namespace url_name=request.resolver_match.url_name %}
+<body class="{% block body_class %}{% endblock %}{% if user.is_authenticated %} has-bottom-nav{% endif %}">
   <header class="topbar">
-    <a class="brand" href="{% url 'analyzer:list' %}">
-      <span class="brand-mark" aria-hidden="true">⛸</span> Figure Jump Analyzer
+    <a class="sk-logo" href="{% if user.is_authenticated %}{% url 'social:feed' %}{% else %}{% url 'analyzer:list' %}{% endif %}" aria-label="Skivo — {% if user.is_authenticated %}{% translate 'Home' %}{% else %}{% translate 'Videos' %}{% endif %}">
+      {% include "analyzer/_logo.html" with size=32 %}<span class="sk-logo-word">skivo</span>
     </a>
-    <nav>
-      <a href="{% url 'analyzer:list' %}">{% translate "Videos" %}</a>
-      <a href="{% url 'analyzer:errors' %}">{% translate "Error reference" %}</a>
-      <a href="{% url 'admin:index' %}">{% translate "Admin" %}</a>
-      <form action="{% url 'set_language' %}" method="post" class="lang-form">
-        {% csrf_token %}
-        <input name="next" type="hidden" value="{{ request.get_full_path }}">
-        <label class="visually-hidden" for="lang-select">{% translate "Language" %}</label>
-        <select name="language" id="lang-select" onchange="this.form.submit()">
-          {% for code, name in LANGUAGES %}
-            <option value="{{ code }}" lang="{{ code }}" {% if code == LANGUAGE_CODE %}selected{% endif %}>{{ name }}</option>
-          {% endfor %}
-        </select>
-        <noscript><button type="submit">OK</button></noscript>
-      </form>
+    <nav class="sk-nav" aria-label="{% translate 'Main navigation' %}">
+      {% if user.is_authenticated %}
+        <a href="{% url 'social:feed' %}" {% if ns == 'social' and url_name == 'feed' %}aria-current="page"{% endif %}>{% translate "Home" %}</a>
+        <a href="{% url 'social:explore' %}" {% if ns == 'social' and url_name == 'explore' %}aria-current="page"{% endif %}>{% translate "Explore" %}</a>
+        <a href="{% url 'analyzer:upload' %}" {% if url_name == 'upload' %}aria-current="page"{% endif %}>{% translate "Upload" %}</a>
+        <a href="{% url 'chat:inbox' %}" {% if ns == 'chat' %}aria-current="page"{% endif %}>{% translate "Messages" %}{% if unread_messages %} <span class="nav-count">{{ unread_messages }}</span>{% endif %}</a>
+        <a href="{% url 'profiles:home' %}" {% if ns == 'profiles' and url_name == 'home' %}aria-current="page"{% endif %}>{% translate "Profile" %}</a>
+      {% else %}
+        <a href="{% url 'analyzer:list' %}" {% if ns == 'analyzer' and url_name == 'list' %}aria-current="page"{% endif %}>{% translate "Videos" %}</a>
+      {% endif %}
+      {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% translate "Admin" %}</a>{% endif %}
     </nav>
+    <div class="sk-top-actions">
+      {% if user.is_authenticated %}
+        <a class="sk-icon-btn nav-bell" href="{% url 'profiles:notifications' %}" title="{% translate 'Notifications' %}">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+          <span class="visually-hidden">{% translate "Notifications" %}</span>
+          {% if unread_notifications %}<span class="nav-badge">{{ unread_notifications }}</span>{% endif %}
+        </a>
+        <details class="sk-account">
+          <summary class="nav-user nav-profile" title="{% translate 'My profile' %}">
+            {% include "profiles/_avatar.html" with p=my_profile size="sm" %}
+            <span class="sk-account-name">{{ user.get_full_name|default:user.get_username }}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="sk-menu">
+            <a href="{% url 'profiles:home' %}">{% translate "My profile" %}</a>
+            <a href="{% url 'analyzer:list' %}?mine=1">{% translate "My videos" %}</a>
+            <a href="{% url 'profiles:coaching' %}">{% if my_profile.is_coach %}{% translate "My athletes" %}{% else %}{% translate "My coaches" %}{% endif %}</a>
+            <a href="{% url 'profiles:settings' %}">{% translate "Settings and privacy" %}</a>
+            <hr>
+            {# Выход — POST с CSRF; после выхода — на главную (LOGOUT_REDIRECT_URL) #}
+            <form action="{% url 'account_logout' %}" method="post" class="logout-form">
+              {% csrf_token %}
+              <button type="submit">{% translate "Log out" %}</button>
+            </form>
+          </div>
+        </details>
+      {% elif url_name != 'account_login' %}
+        <div class="sk-guest">
+          <a class="btn btn-small" href="{% url 'account_login' %}?next={{ request.get_full_path|urlencode }}">{% translate "Log in" %}</a>
+          {% if signup_open and url_name != 'account_signup' %}
+            <a href="{% url 'account_signup' %}" class="btn btn-small btn-primary nav-signup">{% translate "Sign up" %}</a>
+          {% endif %}
+        </div>
+      {% endif %}
+      {% include "analyzer/_lang_form.html" %}
+    </div>
   </header>
   <main class="page">
     {% if messages %}
@@ -43,7 +89,30 @@
     {% endif %}
     <a href="https://db-ip.com">IP Geolocation by DB-IP</a>
   </footer>
+  {% if user.is_authenticated %}
+    {# Нижняя панель на телефоне — как в приложении #}
+    <nav class="sk-bottom-nav" aria-label="{% translate 'Main navigation' %}">
+      <a href="{% url 'social:feed' %}" {% if ns == 'social' and url_name == 'feed' %}aria-current="page"{% endif %}>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span class="sk-bn-label">{% translate "Home" %}</span></a>
+      <a href="{% url 'social:explore' %}" {% if ns == 'social' and url_name == 'explore' %}aria-current="page"{% endif %}>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sk-bn-label">{% translate "Explore" %}</span></a>
+      <a href="{% url 'analyzer:upload' %}" {% if url_name == 'upload' %}aria-current="page"{% endif %}>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+        <span class="sk-bn-label">{% translate "Upload" %}</span></a>
+      <a href="{% url 'chat:inbox' %}" {% if ns == 'chat' %}aria-current="page"{% endif %}>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+        <span class="sk-bn-label">{% translate "Messages" %}</span>
+        {% if unread_messages %}<span class="nav-badge">{{ unread_messages }}</span>{% endif %}</a>
+      <a href="{% url 'profiles:home' %}" {% if ns == 'profiles' and url_name == 'home' %}aria-current="page"{% endif %}>
+        <span class="sk-nav-avatar">{% include "profiles/_avatar.html" with p=my_profile size="sm" %}</span>
+        <span class="sk-bn-label">{% translate "Profile" %}</span></a>
+    </nav>
+  {% endif %}
   {% include "analyzer/_assistant.html" %}
+  <script src="{% static 'analyzer/skivo.js' %}" defer></script>
   {% block scripts %}{% endblock %}
 </body>
+{% endwith %}
 </html>

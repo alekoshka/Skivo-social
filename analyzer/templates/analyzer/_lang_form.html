@@ -1,0 +1,13 @@
+{% load i18n %}{% get_current_language as LANGUAGE_CODE %}{% get_available_languages as LANGUAGES %}
+<form action="{% url 'set_language' %}" method="post" class="lang-form">
+  {% csrf_token %}
+  <input name="next" type="hidden" value="{{ request.get_full_path }}">
+  {% if with_icon %}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>{% endif %}
+  <label class="visually-hidden" for="lang-select{{ suffix }}">{% translate "Language" %}</label>
+  <select name="language" id="lang-select{{ suffix }}" data-autosubmit>
+    {% for code, name in LANGUAGES %}
+      <option value="{{ code }}" lang="{{ code }}" {% if code == LANGUAGE_CODE %}selected{% endif %}>{{ name }}</option>
+    {% endfor %}
+  </select>
+  <noscript><button type="submit">OK</button></noscript>
+</form>
