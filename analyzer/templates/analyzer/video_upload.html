@@ -1,0 +1,10 @@
+{% extends 'analyzer/base.html' %}
+{% load i18n %}
+{% block title %}{% translate "Upload a video" %} — Skivo{% endblock %}
+{% block content %}
+<section class="panel sk-upload">
+  <h1>{% translate "Upload a video" %}</h1>
+  <p class="muted">{% translate "One jump per video. The skater must be fully visible, including the skates." %}</p>
+  {% include "analyzer/_upload_form.html" %}
+</section>
+{% endblock %}

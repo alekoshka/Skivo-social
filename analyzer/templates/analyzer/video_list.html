@@ -1,30 +1,17 @@
 {% extends 'analyzer/base.html' %}
 {% load i18n l10n %}
-{% block title %}{% translate "Videos" %} — Figure Jump Analyzer{% endblock %}
+{% block title %}{% translate "Videos" %} — Skivo{% endblock %}
 {% block content %}
 <div class="list-layout">
   <section class="panel upload-panel">
     <h2>{% translate "Upload a video" %}</h2>
     <p class="muted">{% translate "One jump per video. The skater must be fully visible, including the skates." %}</p>
-    <form method="post" enctype="multipart/form-data" class="form" id="upload-form">
-      {% csrf_token %}
-      {{ form.non_field_errors }}
-      {% for field in form %}
-        <label class="field">
-          <span>{{ field.label }}</span>
-          {{ field }}
-          {% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}
-          {% for e in field.errors %}<small class="field-error">{{ e }}</small>{% endfor %}
-        </label>
-      {% endfor %}
-      <button class="btn btn-primary" type="submit">{% translate "Upload and analyse" %}</button>
-      <p class="muted small" id="upload-note" hidden>{% translate "Uploading the file… do not close the page." %}</p>
-    </form>
+    {% include "analyzer/_upload_form.html" %}
   </section>
 
   <section class="panel">
     <div class="panel-head">
-      <h2>{% translate "My videos" %}</h2>
+      <h2>{% if mine %}{% translate "My videos" %}{% else %}{% translate "Videos" %}{% endif %}</h2>
       <form method="get" class="filters">
         <input type="search" name="q" value="{{ q }}" placeholder="{% translate 'Title or skater' %}">
         <select name="status">
@@ -33,6 +20,9 @@
             <option value="{{ value }}" {% if value == status %}selected{% endif %}>{{ label }}</option>
           {% endfor %}
         </select>
+        {% if user.is_authenticated %}
+          <label class="row small" style="white-space:nowrap"><input type="checkbox" name="mine" value="1" {% if mine %}checked{% endif %} style="width:auto"> {% translate "Only mine" %}</label>
+        {% endif %}
         <button class="btn" type="submit">{% translate "Search" %}</button>
       </form>
     </div>
@@ -44,6 +34,7 @@
             <a href="{% url 'analyzer:detail' v.pk %}" class="thumb">
               {% if v.thumbnail %}<img src="{{ v.thumbnail.url }}" alt="">{% else %}<span class="thumb-empty">{% translate "no thumbnail" %}</span>{% endif %}
               <span class="badge status-{{ v.status }}">{{ v.get_status_display }}{% if v.is_processing %} · {{ v.progress }}%{% endif %}</span>
+              {% if v.owner_id and v.visibility != 'public' %}<span class="badge badge-private" title="{{ v.get_visibility_display }}">{% if v.visibility == 'followers' %}👥{% else %}🔒{% endif %}</span>{% endif %}
             </a>
             <div class="card-body">
               <h3><a href="{% url 'analyzer:detail' v.pk %}">{{ v.title }}</a></h3>
@@ -54,8 +45,10 @@
               {% endif %}
               <div class="card-actions">
                 <a class="btn btn-small" href="{% url 'analyzer:detail' v.pk %}">{% translate "Open" %}</a>
-                <a class="btn btn-small" href="{% url 'analyzer:edit' v.pk %}">{% translate "Edit" %}</a>
-                <a class="btn btn-small btn-danger" href="{% url 'analyzer:delete' v.pk %}">{% translate "Delete" %}</a>
+                {% if not v.owner_id or v.owner_id == user.pk or user.is_staff %}
+                  <a class="btn btn-small" href="{% url 'analyzer:edit' v.pk %}">{% translate "Edit" %}</a>
+                  <a class="btn btn-small btn-danger" href="{% url 'analyzer:delete' v.pk %}">{% translate "Delete" %}</a>
+                {% endif %}
               </div>
             </div>
           </article>
@@ -67,10 +60,4 @@
   </section>
 </div>
 {% endblock %}
-{% block scripts %}
-<script>
-  document.getElementById('upload-form').addEventListener('submit', () => {
-    document.getElementById('upload-note').hidden = false;
-  });
-</script>
-{% endblock %}
+

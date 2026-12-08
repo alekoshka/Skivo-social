@@ -6,6 +6,11 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     # Переключатель языка (POST: language, next) — сохраняет выбор в cookie
     path('i18n/', include('django.conf.urls.i18n')),
+    # Вход/выход: логин и пароль Django + Google OAuth (django-allauth)
+    path('accounts/', include('allauth.urls')),
+    path('profile/', include('profiles.urls')),
+    path('messages/', include('profiles.urls_chat')),
+    path('', include('profiles.urls_feed')),
     path('', include('analyzer.urls')),
 ]
 

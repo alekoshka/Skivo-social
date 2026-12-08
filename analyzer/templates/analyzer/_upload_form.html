@@ -1,0 +1,20 @@
+{% load i18n %}{# Форма загрузки видео: список видео и отдельная страница «Загрузить» #}
+<form method="post" enctype="multipart/form-data" class="form" id="upload-form">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}
+    <label class="field">
+      <span>{{ field.label }}</span>
+      {{ field }}
+      {% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}
+      {% for e in field.errors %}<small class="field-error">{{ e }}</small>{% endfor %}
+    </label>
+  {% endfor %}
+  <button class="btn btn-primary" type="submit">{% translate "Upload and analyse" %}</button>
+  <p class="muted small" id="upload-note" hidden>{% translate "Uploading the file… do not close the page." %}</p>
+</form>
+<script>
+  document.getElementById('upload-form').addEventListener('submit', () => {
+    document.getElementById('upload-note').hidden = false;
+  });
+</script>
