@@ -10,7 +10,8 @@
          aria-labelledby="assistant-title" hidden
          data-history-url="{% url 'analyzer:assistant_history' %}"
          data-send-url="{% url 'analyzer:assistant_send' %}"
-         data-reset-url="{% url 'analyzer:assistant_reset' %}">
+         data-reset-url="{% url 'analyzer:assistant_reset' %}"
+         data-job-url="{% url 'analyzer:assistant_job' 0 %}">
   <header class="assistant-head">
     <img class="assistant-avatar" src="{% static 'analyzer/assistant/tony.png' %}" alt="" width="44" height="44">
     <div class="assistant-head-text">
@@ -40,10 +41,33 @@
     <label class="visually-hidden" for="assistant-input">{% translate "Your message" %}</label>
     <textarea id="assistant-input" name="text" rows="2" maxlength="2000"
               placeholder="{% translate 'Write a question or tell me what is bothering you…' %}"></textarea>
-    {% if assistant_video %}
+    {% if assistant_videos or assistant_video %}
+      {# Разбор прыжка: выбор — явное согласие отправить цифры анализа (и кадры своего видео) #}
+      <div class="assistant-review">
+        <label class="small" for="assistant-attach">{% translate "Jump to review" %}</label>
+        <select id="assistant-attach">
+          <option value="">{% translate "No jump — just chat" %}</option>
+          {% if assistant_video and assistant_video not in assistant_videos %}
+            <option value="{{ assistant_video.pk }}" data-frames="{% if assistant_video.owner_id == user.pk %}1{% endif %}">{% translate "This jump" %}: {{ assistant_video.title|truncatechars:40 }}</option>
+          {% endif %}
+          {% for v in assistant_videos %}
+            <option value="{{ v.pk }}" data-frames="1">{% if v == assistant_video %}{% translate "This jump" %}: {% endif %}{{ v.title|truncatechars:40 }}{% if v.report.recognized_jump %} · {{ v.report.recognized_jump }}{% endif %} · {{ v.created_at|date:"SHORT_DATE_FORMAT" }}</option>
+          {% endfor %}
+        </select>
+        <p class="assistant-review-note small muted" id="assistant-review-note" hidden>{% translate "Tony will get this jump’s analysis numbers and 5 key frames with the skeleton (approach, take-off, air, landing, exit). The video file itself stays on the site." %}</p>
+        <p class="assistant-review-note small muted" id="assistant-review-note-numbers" hidden>{% translate "Tony will get only this jump’s analysis numbers. The video stays on the site." %}</p>
+        <div class="assistant-chips" id="assistant-chips" hidden>
+          <button type="button" class="assistant-chip" data-prompt="{% translate 'Review this jump and give me feedback: what went well, what to fix first and how to jump it better.' %}">{% translate "Review the jump" %}</button>
+          <button type="button" class="assistant-chip" data-prompt="{% translate 'What should I fix first in this jump, and why?' %}">{% translate "What to fix first?" %}</button>
+          <button type="button" class="assistant-chip" data-prompt="{% translate 'Give me one drill for my next training to improve this jump.' %}">{% translate "Drill for training" %}</button>
+        </div>
+      </div>
+    {% endif %}
+    {% if assistant_profile_allowed %}
       <label class="assistant-attach small">
-        <input type="checkbox" id="assistant-attach" value="{{ assistant_video.pk }}">
-        {% translate "Attach this jump's analysis results (numbers only, the video stays on the site)" %}
+        <input type="checkbox" id="assistant-attach-profile">
+        {% translate "Use my profile data that I allowed in privacy settings" %}
+        <a href="{% url 'profiles:settings' %}?tab=privacy">{% translate "Settings" %}</a>
       </label>
     {% endif %}
     <button type="submit" class="btn btn-primary" id="assistant-send">{% translate "Send" %}</button>

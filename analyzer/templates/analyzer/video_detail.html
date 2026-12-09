@@ -10,12 +10,15 @@
       {% if video.declared_jump %}{% translate "declared" %} <strong>{{ video.get_declared_jump_display }}</strong>{% else %}{% translate "jump recognised automatically" %}{% endif %}
       · {{ video.get_rotation_direction_display|lower }}
       {% if video.duration %} · {{ video.duration|floatformat:2 }} {% translate "s" %}, {{ video.fps|floatformat:0 }} fps, {{ video.width }}×{{ video.height }}{% endif %}
+      {% if video.owner_id %} · {% if video.visibility == 'private' %}🔒 {% elif video.visibility == 'followers' %}👥 {% endif %}{{ video.get_visibility_display }}{% endif %}
     </p>
   </div>
-  <div class="head-actions">
-    <a class="btn" href="{% url 'analyzer:edit' video.pk %}">{% translate "Edit" %}</a>
-    <a class="btn btn-danger" href="{% url 'analyzer:delete' video.pk %}">{% translate "Delete" %}</a>
-  </div>
+  {% if can_manage %}
+    <div class="head-actions">
+      <a class="btn" href="{% url 'analyzer:edit' video.pk %}">{% translate "Edit" %}</a>
+      <a class="btn btn-danger" href="{% url 'analyzer:delete' video.pk %}">{% translate "Delete" %}</a>
+    </div>
+  {% endif %}
 </div>
 
 {% if video.is_processing %}
@@ -42,7 +45,10 @@
   <section class="panel player-panel" aria-label="{% translate 'Video' %}">
     <div class="panel-head">
       <h2>{% if video.slowed %}{% translate "Slow-motion video" %}{% else %}{% translate "Video" %}{% endif %}</h2>
-      <a class="btn btn-primary btn-small" href="{% url 'analyzer:compare' video.pk %}">⇆ {% translate "Compare attempts" %}</a>
+      <span class="panel-head-actions">
+        {% if assistant_video %}<button type="button" class="btn btn-small" data-assistant-review="{{ video.pk }}">{% translate "Ask Tony to review" %}</button>{% endif %}
+        <a class="btn btn-primary btn-small" href="{% url 'analyzer:compare' video.pk %}">⇆ {% translate "Compare attempts" %}</a>
+      </span>
     </div>
     {% if video.slowed %}
     <div class="seg" role="group" aria-label="{% translate 'Video source' %}">
@@ -111,6 +117,7 @@
       <p class="muted small">{% blocktranslate trimmed with engine=video.slowmo_engine %}Slowed down with: {{ engine }}{% endblocktranslate %}</p>
     {% endif %}
 
+    {% if can_manage %}
     <details class="reprocess">
       <summary>{% translate "Reprocess with other parameters" %}</summary>
       <form method="post" action="{% url 'analyzer:reprocess' video.pk %}" class="form form-inline">
@@ -121,6 +128,7 @@
         <button class="btn btn-primary" type="submit">{% translate "Start" %}</button>
       </form>
     </details>
+    {% endif %}
   </section>
 
   <!-- 2. Окошко «Разбор прыжка» -->
