@@ -1934,15 +1934,1707 @@ msgstr "Твоё сообщение"
 msgid "Write a question or tell me what is bothering you…"
 msgstr "Напиши вопрос или расскажи, что тебя тревожит…"
 
-msgid ""
-"Attach this jump's analysis results (numbers only, the video stays on the "
-"site)"
-msgstr ""
-"Приложить результаты анализа этого прыжка (только цифры, видео остаётся на "
-"сайте)"
-
 msgid "Send"
 msgstr "Отправить"
+
+msgid "Log in"
+msgstr "Войти"
+
+msgid "Username"
+msgstr "Логин"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "or"
+msgstr "или"
+
+msgid "Log out"
+msgstr "Выйти"
+
+msgid ""
+"Leave empty for your own jump. Successful attempts of the same skater are "
+"used for comparison."
+msgstr ""
+"Оставьте пустым, если это ваш прыжок. Для сравнения берутся удачные попытки "
+"того же спортсмена."
+
+msgid "This skater name belongs to another user’s profile."
+msgstr "Это имя спортсмена принадлежит профилю другого пользователя."
+
+msgid "Who can see this video"
+msgstr "Кто видит это видео"
+
+msgid "Everyone"
+msgstr "Все"
+
+msgid "Only me and my coaches"
+msgstr "Только я и мои тренеры"
+
+msgid "Owner"
+msgstr "Владелец"
+
+msgid "Use my profile data that I allowed in privacy settings"
+msgstr "Использовать данные профиля, разрешённые в настройках приватности"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "My profile"
+msgstr "Мой профиль"
+
+msgid "Only mine"
+msgstr "Только мои"
+
+msgid "Profiles"
+msgstr "Профили"
+
+msgid "Optional. Only you see it unless you share it with a coach."
+msgstr "Необязательно. Видите только вы, пока не откроете тренеру."
+
+msgid ""
+"With a jump chosen, progress counts your clean attempts analysed after the "
+"goal was created."
+msgstr ""
+"Если выбран прыжок, прогресс считается по чистым попыткам, "
+"проанализированным после создания цели."
+
+msgid "Letters, digits and @/./+/-/_ only."
+msgstr "Только буквы, цифры и символы @/./+/-/_."
+
+msgid "Jumps I am learning"
+msgstr "Прыжки, которые я учу"
+
+msgid "Avatar"
+msgstr "Аватар"
+
+msgid "Interface language"
+msgstr "Язык интерфейса"
+
+msgid ""
+"I am the parent or legal guardian of this skater. I allow the site to store "
+"the profile and videos, to link coaches the skater chooses and to share the "
+"data the skater allows with them and with the AI assistant."
+msgstr ""
+"Я родитель или законный представитель этого спортсмена. Я разрешаю сайту "
+"хранить профиль и видео, привязывать выбранных спортсменом тренеров и "
+"передавать им и ИИ-помощнику данные, которые спортсмен разрешит."
+
+msgid "Message (optional)"
+msgstr "Сообщение (необязательно)"
+
+msgid "Type your username to confirm"
+msgstr "Введите свой логин для подтверждения"
+
+msgid "This username is already taken."
+msgstr "Этот логин уже занят."
+
+msgid "You still coach athletes. End those links before changing the role."
+msgstr "У вас есть спортсмены. Завершите эти связи, прежде чем менять роль."
+
+msgid "Enter a real date of birth."
+msgstr "Введите настоящую дату рождения."
+
+msgid "The year cannot be in the future."
+msgstr "Год не может быть в будущем."
+
+msgid "Enter the parent’s or guardian’s own email, not yours."
+msgstr "Укажите email самого родителя или представителя, а не свой."
+
+msgid "Choose the jump to count clean attempts."
+msgstr "Выберите прыжок, чтобы считать чистые попытки."
+
+msgid "The username does not match."
+msgstr "Логин не совпадает."
+
+msgid "Wrong password."
+msgstr "Неверный пароль."
+
+msgid "Upload a JPEG, PNG or WebP image."
+msgstr "Загрузите изображение JPEG, PNG или WebP."
+
+msgid "Automatic (by country)"
+msgstr "Автоматически (по стране)"
+
+msgid "Any jump / not a jump goal"
+msgstr "Любой прыжок / цель не про прыжок"
+
+msgid "Role"
+msgstr "Роль"
+
+msgid "About me"
+msgstr "О себе"
+
+msgid "Country"
+msgstr "Страна"
+
+msgid "City"
+msgstr "Город"
+
+msgid "Date of birth"
+msgstr "Дата рождения"
+
+msgid "Discipline"
+msgstr "Дисциплина"
+
+msgid "Sport rank"
+msgstr "Спортивный разряд"
+
+msgid "Skating since (year)"
+msgstr "Катаюсь с (год)"
+
+msgid "Height, cm"
+msgstr "Рост, см"
+
+msgid "Weight, kg"
+msgstr "Вес, кг"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Coach requests — on the site"
+msgstr "Запросы тренеров — на сайте"
+
+msgid "Coach requests — by email"
+msgstr "Запросы тренеров — на почту"
+
+msgid "Finished analyses — on the site"
+msgstr "Готовые анализы — на сайте"
+
+msgid "Finished analyses — by email"
+msgstr "Готовые анализы — на почту"
+
+msgid "Who can see my profile"
+msgstr "Кто видит мой профиль"
+
+msgid "Who can see my new videos"
+msgstr "Кто видит мои новые видео"
+
+msgid "Sport profile (discipline, rank, experience, jumps I am learning)"
+msgstr "Спортивный профиль (дисциплина, разряд, стаж, изучаемые прыжки)"
+
+msgid "Jump statistics and analysis results"
+msgstr "Статистика прыжков и результаты анализа"
+
+msgid "Training goals"
+msgstr "Тренировочные цели"
+
+msgid "Coach comments on my videos"
+msgstr "Комментарии тренера к моим видео"
+
+msgid "Parent or guardian name"
+msgstr "Имя родителя или представителя"
+
+msgid "Parent or guardian email"
+msgstr "Email родителя или представителя"
+
+msgid "Guardian consent given"
+msgstr "Согласие родителя получено"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Message"
+msgstr "Сообщение"
+
+msgid "Sport profile"
+msgstr "Спортивный профиль"
+
+msgid "Statistics and jump history"
+msgstr "Статистика и история прыжков"
+
+msgid "Private videos and their analysis"
+msgstr "Личные видео и их анализ"
+
+msgid "Age, height and weight"
+msgstr "Возраст, рост и вес"
+
+msgid "Coach link"
+msgstr "Связь с тренером"
+
+msgid "Coach links"
+msgstr "Связи с тренерами"
+
+msgid "Goal"
+msgstr "Цель"
+
+msgid "Clean attempts needed"
+msgstr "Нужно чистых попыток"
+
+msgid "Deadline"
+msgstr "Срок"
+
+msgid "Training goal"
+msgstr "Тренировочная цель"
+
+msgid "Notification"
+msgstr "Уведомление"
+
+msgid "Athlete"
+msgstr "Спортсмен"
+
+msgid "Coach"
+msgstr "Тренер"
+
+msgid "Singles"
+msgstr "Одиночное катание"
+
+msgid "Pairs"
+msgstr "Парное катание"
+
+msgid "Ice dance"
+msgstr "Танцы на льду"
+
+msgid "Synchronized skating"
+msgstr "Синхронное катание"
+
+msgid "Recreational skating"
+msgstr "Любительское катание"
+
+msgid "No rank"
+msgstr "Без разряда"
+
+msgid "3rd youth rank"
+msgstr "3-й юношеский разряд"
+
+msgid "2nd youth rank"
+msgstr "2-й юношеский разряд"
+
+msgid "1st youth rank"
+msgstr "1-й юношеский разряд"
+
+msgid "3rd senior rank"
+msgstr "3-й спортивный разряд"
+
+msgid "2nd senior rank"
+msgstr "2-й спортивный разряд"
+
+msgid "1st senior rank"
+msgstr "1-й спортивный разряд"
+
+msgid "Candidate for Master of Sport"
+msgstr "Кандидат в мастера спорта"
+
+msgid "Master of Sport"
+msgstr "Мастер спорта"
+
+msgid "Master of Sport, International Class"
+msgstr "Мастер спорта международного класса"
+
+msgid "Counter-clockwise"
+msgstr "Против часовой стрелки"
+
+msgid "Clockwise"
+msgstr "По часовой стрелке"
+
+msgid "As on the device"
+msgstr "Как на устройстве"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Dark"
+msgstr "Тёмная"
+
+msgid "All signed-in users"
+msgstr "Все вошедшие пользователи"
+
+msgid "Not started"
+msgstr "Не начато"
+
+msgid "Completed"
+msgstr "Завершено"
+
+msgid "Postponed"
+msgstr "Отложено"
+
+msgid "Waiting for an answer"
+msgstr "Ждёт ответа"
+
+msgid "Active"
+msgstr "Активна"
+
+msgid "Declined"
+msgstr "Отклонён"
+
+msgid "Cancelled"
+msgstr "Отменён"
+
+msgid "Ended"
+msgstr "Завершена"
+
+msgid "In progress"
+msgstr "В процессе"
+
+msgid "Achieved"
+msgstr "Достигнута"
+
+msgid "Archived"
+msgstr "В архиве"
+
+msgid "New coach request"
+msgstr "Новый запрос тренера"
+
+msgid "Request accepted"
+msgstr "Запрос принят"
+
+msgid "Request declined"
+msgstr "Запрос отклонён"
+
+msgid "Link ended"
+msgstr "Связь завершена"
+
+msgid "Analysis finished"
+msgstr "Анализ готов"
+
+msgid "Analysis failed"
+msgstr "Ошибка анализа"
+
+msgid "%(name)s sent you a coaching request."
+msgstr "%(name)s отправил(а) вам запрос на тренерство."
+
+msgid "%(name)s accepted your coaching request."
+msgstr "%(name)s принял(а) ваш запрос."
+
+msgid "%(name)s declined your coaching request."
+msgstr "%(name)s отклонил(а) ваш запрос."
+
+msgid "%(name)s ended the coaching link."
+msgstr "%(name)s завершил(а) связь."
+
+msgid "The analysis of “%(title)s” is ready."
+msgstr "Анализ «%(title)s» готов."
+
+msgid "The analysis of “%(title)s” failed."
+msgstr "Не удалось проанализировать «%(title)s»."
+
+msgid "First analysed jump"
+msgstr "Первый проанализированный прыжок"
+
+msgid "The journey has started."
+msgstr "Путь начался."
+
+msgid "First clean jump"
+msgstr "Первый чистый прыжок"
+
+msgid "%(jump)s counted without errors."
+msgstr "%(jump)s засчитан без ошибок."
+
+msgid "First perfect jump"
+msgstr "Первый идеальный прыжок"
+
+msgid "%(jump)s performed perfectly."
+msgstr "%(jump)s выполнен идеально."
+
+msgid "First clean double"
+msgstr "Первый чистый двойной"
+
+msgid "First clean triple"
+msgstr "Первый чистый тройной"
+
+msgid "First clean quad"
+msgstr "Первый чистый четверной"
+
+msgid "First clean Axel"
+msgstr "Первый чистый аксель"
+
+msgid "Three clean jumps in a row"
+msgstr "Три чистых прыжка подряд"
+
+msgid "Consistency is a skill too."
+msgstr "Стабильность — тоже навык."
+
+msgid "Every attempt is data for progress."
+msgstr "Каждая попытка — данные для прогресса."
+
+msgid "%(n)s analysed jumps"
+msgstr "Проанализировано прыжков: %(n)s"
+
+msgid "Your profile is ready. You can change everything in Settings."
+msgstr "Профиль готов. Всё можно изменить в настройках."
+
+msgid "Avatar updated."
+msgstr "Аватар обновлён."
+
+msgid "Avatar removed."
+msgstr "Аватар удалён."
+
+msgid "Enter a username."
+msgstr "Введите логин."
+
+msgid "A parent or guardian must give consent before you can link a coach."
+msgstr ""
+"Прежде чем привязать тренера, нужно согласие родителя или законного "
+"представителя."
+
+msgid "Too many requests are waiting for an answer. Cancel some first."
+msgstr "Слишком много запросов ждут ответа. Сначала отмените некоторые."
+
+msgid "Request sent to %(name)s."
+msgstr "Запрос отправлен: %(name)s."
+
+msgid "Sharing settings saved."
+msgstr "Настройки доступа сохранены."
+
+msgid "Goal added."
+msgstr "Цель добавлена."
+
+msgid "Goal deleted."
+msgstr "Цель удалена."
+
+msgid "Your account and all its data have been deleted."
+msgstr "Ваш аккаунт и все его данные удалены."
+
+msgid "You can finish your profile any time from the profile page."
+msgstr "Заполнить профиль можно в любой момент со страницы профиля."
+
+msgid "Please correct the errors below."
+msgstr "Исправьте ошибки ниже."
+
+msgid "Consent withdrawn. Coach links and AI access are switched off."
+msgstr "Согласие отозвано. Связи с тренерами и доступ ИИ отключены."
+
+msgid "Thank you. Guardian consent is recorded."
+msgstr "Спасибо. Согласие родителя сохранено."
+
+msgid "No coach with this username."
+msgstr "Нет тренера с таким логином."
+
+msgid "No athlete with this username."
+msgstr "Нет спортсмена с таким логином."
+
+msgid "You already have a request or a link with this user."
+msgstr "У вас уже есть запрос или связь с этим пользователем."
+
+msgid "Link is active."
+msgstr "Связь активна."
+
+msgid "Request declined."
+msgstr "Запрос отклонён."
+
+msgid "Request cancelled."
+msgstr "Запрос отменён."
+
+msgid "You are the only administrator. Create another one first."
+msgstr "Вы единственный администратор. Сначала создайте другого."
+
+msgid "This athlete cannot accept coach links yet."
+msgstr "Этот спортсмен пока не может принимать запросы тренеров."
+
+msgid "Link ended."
+msgstr "Связь завершена."
+
+msgid "Achievements"
+msgstr "Достижения"
+
+msgid ""
+"Achievements are earned from real analysed jumps: the first clean jump, the "
+"first triple, three clean jumps in a row and more."
+msgstr ""
+"Достижения выдаются за настоящие проанализированные прыжки: первый чистый "
+"прыжок, первый тройной, три чистых подряд и другие."
+
+msgid "Score dynamics"
+msgstr "Динамика баллов"
+
+msgid "Show as a table"
+msgstr "Показать таблицей"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Result"
+msgstr "Результат"
+
+msgid "clean"
+msgstr "чисто"
+
+msgid "with errors"
+msgstr "с ошибками"
+
+msgid "Score of each analysed attempt of %(jump)s, in upload order."
+msgstr "Баллы каждой проанализированной попытки %(jump)s в порядке загрузки."
+
+msgid ""
+"Only one analysed attempt of %(jump)s so far — the chart appears from the "
+"second one."
+msgstr ""
+"Пока одна проанализированная попытка %(jump)s — график появится со второй."
+
+msgid "No analysed jumps yet"
+msgstr "Пока нет проанализированных прыжков"
+
+msgid ""
+"Upload a video of a jump while signed in. Statistics appear after the "
+"analysis is ready."
+msgstr ""
+"Загрузите видео прыжка, войдя в аккаунт. Статистика появится, когда анализ "
+"будет готов."
+
+msgid "This athlete has no analysed jumps yet."
+msgstr "У этого спортсмена пока нет проанализированных прыжков."
+
+msgid "Recurring errors"
+msgstr "Повторяющиеся ошибки"
+
+msgid ""
+"Errors found by the automatic analysis in at least two attempts. Check them "
+"with your coach."
+msgstr ""
+"Ошибки, которые автоматический анализ нашёл хотя бы в двух попытках. "
+"Обсудите их с тренером."
+
+msgid "last"
+msgstr "последняя"
+
+msgid "Error reference: causes and advice"
+msgstr "Справочник ошибок: причины и советы"
+
+msgid "No error has repeated so far."
+msgstr "Пока ни одна ошибка не повторялась."
+
+msgid "Appears after the first analysed jumps."
+msgstr "Появится после первых проанализированных прыжков."
+
+msgid "%(n)s attempts (%(share)s%%)"
+msgstr "%(n)s попыток (%(share)s%%)"
+
+msgid "optional"
+msgstr "необязательно"
+
+msgid "Deadline passed"
+msgstr "Срок прошёл"
+
+msgid "until"
+msgstr "до"
+
+msgid "target reached!"
+msgstr "цель достигнута!"
+
+msgid "Archive"
+msgstr "В архив"
+
+msgid "Back to active"
+msgstr "Вернуть в работу"
+
+msgid "Delete this goal?"
+msgstr "Удалить эту цель?"
+
+msgid ""
+"No goals yet. Set one below: for example, five clean double Axels by the end"
+" of the month."
+msgstr ""
+"Целей пока нет. Поставьте первую ниже: например, пять чистых двойных акселей"
+" до конца месяца."
+
+msgid "No goals yet."
+msgstr "Целей пока нет."
+
+msgid "%(c)s of %(t)s clean attempts"
+msgstr "%(c)s из %(t)s чистых попыток"
+
+msgid "Since the goal was set: %(a)s attempts, %(c)s clean"
+msgstr "С момента постановки цели: попыток %(a)s, чистых %(c)s"
+
+msgid "Statistics by jump"
+msgstr "Статистика по прыжкам"
+
+msgid "Attempts"
+msgstr "Попытки"
+
+msgid "Clean"
+msgstr "Чистые"
+
+msgid "Average score"
+msgstr "Средний балл"
+
+msgid "Best"
+msgstr "Лучший"
+
+msgid "Air time, s"
+msgstr "Полёт, с"
+
+msgid "Trend"
+msgstr "Тренд"
+
+msgid "Last"
+msgstr "Последняя"
+
+msgid "Needs at least 6 attempts"
+msgstr "Нужно минимум 6 попыток"
+
+msgid ""
+"Trend: average score of the last three attempts minus the first three (from "
+"6 attempts)."
+msgstr ""
+"Тренд: средний балл трёх последних попыток минус трёх первых (от 6 попыток)."
+
+msgid "clean attempt"
+msgstr "чистая попытка"
+
+msgid "attempt with errors"
+msgstr "попытка с ошибками"
+
+msgid "Training history"
+msgstr "История тренировок"
+
+msgid "Grouped by the day the videos were uploaded."
+msgstr "По дням загрузки видео."
+
+msgid "jumps: %(n)s, clean: %(c)s"
+msgstr "прыжков: %(n)s, чистых: %(c)s"
+
+msgid "The latest %(n)s days are shown."
+msgstr "Показаны последние дни: %(n)s."
+
+msgid "Analysed jumps"
+msgstr "Проанализировано прыжков"
+
+msgid "Clean jumps"
+msgstr "Чистые прыжки"
+
+msgid "no data yet"
+msgstr "пока нет данных"
+
+msgid "Training days"
+msgstr "Тренировочных дней"
+
+msgid "Best score"
+msgstr "Лучший балл"
+
+msgid "videos uploaded: %(n)s"
+msgstr "загружено видео: %(n)s"
+
+msgid "%(c)s of %(n)s"
+msgstr "%(c)s из %(n)s"
+
+msgid ""
+"Videos still being analysed: %(n)s. They will be counted when the analysis "
+"is ready."
+msgstr ""
+"Ещё анализируются видео: %(n)s. Они будут учтены, когда анализ будет готов."
+
+msgid "Profile sections"
+msgstr "Разделы профиля"
+
+msgid "My athletes"
+msgstr "Мои спортсмены"
+
+msgid "My coaches"
+msgstr "Мои тренеры"
+
+msgid "Guardian consent"
+msgstr "Согласие родителя"
+
+msgid "Invite an athlete"
+msgstr "Пригласить спортсмена"
+
+msgid "Find a coach"
+msgstr "Найти тренера"
+
+msgid ""
+"Enter the athlete’s username. The athlete decides what to share with you."
+msgstr "Введите логин спортсмена. Спортсмен сам решает, что вам показывать."
+
+msgid ""
+"Enter your coach’s username. After the coach accepts, you decide what the "
+"coach can see."
+msgstr ""
+"Введите логин своего тренера. Когда тренер примет запрос, вы решите, что ему"
+" видно."
+
+msgid "Send request"
+msgstr "Отправить запрос"
+
+msgid "Requests to you"
+msgstr "Запросы вам"
+
+msgid "What this coach may see:"
+msgstr "Что может видеть этот тренер:"
+
+msgid "Accept"
+msgstr "Принять"
+
+msgid "Decline"
+msgstr "Отклонить"
+
+msgid "since"
+msgstr "с"
+
+msgid "What this coach may see"
+msgstr "Что может видеть этот тренер"
+
+msgid "Statistics"
+msgstr "Статистика"
+
+msgid "Private videos"
+msgstr "Личные видео"
+
+msgid "Goals"
+msgstr "Цели"
+
+msgid "End this link?"
+msgstr "Завершить эту связь?"
+
+msgid "End link"
+msgstr "Завершить связь"
+
+msgid "No athletes yet."
+msgstr "Спортсменов пока нет."
+
+msgid "No coaches yet."
+msgstr "Тренеров пока нет."
+
+msgid "Delete account"
+msgstr "Удалить аккаунт"
+
+msgid "Notes you wrote on other people’s videos stay, without your name."
+msgstr "Ваши заметки к чужим видео останутся, но без вашего имени."
+
+msgid "Download my data"
+msgstr "Скачать мои данные"
+
+msgid "Delete the account and all its data for good?"
+msgstr "Удалить аккаунт и все его данные навсегда?"
+
+msgid "Delete for good"
+msgstr "Удалить навсегда"
+
+msgid ""
+"This deletes your account, profile, avatar, goals, coach links, "
+"notifications and your videos with their analyses (videos: %(n)s). It cannot"
+" be undone."
+msgstr ""
+"Будут удалены аккаунт, профиль, аватар, цели, связи с тренерами, уведомления"
+" и ваши видео с анализами (видео: %(n)s). Отменить это нельзя."
+
+msgid "Edit goal"
+msgstr "Изменить цель"
+
+msgid "Parent or guardian consent"
+msgstr "Согласие родителя или законного представителя"
+
+msgid ""
+"The skater is under 18. A parent or legal guardian should read this and fill"
+" in the form."
+msgstr ""
+"Спортсмену меньше 18 лет. Родитель или законный представитель должен "
+"прочитать это и заполнить форму."
+
+msgid ""
+"Without consent: the profile and all videos are private, coaches cannot be "
+"linked, the AI assistant does not get profile data."
+msgstr ""
+"Без согласия: профиль и все видео приватные, тренеров привязать нельзя, ИИ-"
+"помощник не получает данные профиля."
+
+msgid ""
+"With consent: the skater can link coaches and choose what each coach sees, "
+"and can allow the AI assistant to use sport data."
+msgstr ""
+"С согласием: спортсмен может привязывать тренеров и выбирать, что видит "
+"каждый, и может разрешить ИИ-помощнику использовать спортивные данные."
+
+msgid ""
+"Profiles and videos of skaters under 18 are never public. Consent can be "
+"withdrawn at any time; coach links are then ended."
+msgstr ""
+"Профили и видео спортсменов младше 18 лет никогда не бывают публичными. "
+"Согласие можно отозвать в любой момент; связи с тренерами тогда завершаются."
+
+msgid "Withdraw consent? Coach links will be ended."
+msgstr "Отозвать согласие? Связи с тренерами будут завершены."
+
+msgid "Withdraw consent"
+msgstr "Отозвать согласие"
+
+msgid "Give consent"
+msgstr "Дать согласие"
+
+msgid "Consent given by %(name)s on %(date)s."
+msgstr "Согласие дал(а) %(name)s, %(date)s."
+
+msgid "Continue setup"
+msgstr "Продолжить заполнение"
+
+msgid ""
+"You are under 18. Until a parent or guardian gives consent, your profile and"
+" videos are private, coaches cannot be linked and the AI assistant does not "
+"get your profile data."
+msgstr ""
+"Вам меньше 18 лет. Пока родитель или представитель не даст согласие, профиль"
+" и видео приватные, тренеров привязать нельзя, а ИИ-помощник не получает "
+"данные профиля."
+
+msgid "Edit profile"
+msgstr "Редактировать профиль"
+
+msgid "Statistics sections"
+msgstr "Разделы статистики"
+
+msgid "Overview"
+msgstr "Обзор"
+
+msgid "Jumps"
+msgstr "Прыжки"
+
+msgid "New goal"
+msgstr "Новая цель"
+
+msgid "Add goal"
+msgstr "Добавить цель"
+
+msgid ""
+"Your profile is %(p)s%% complete. A few steps help the analysis and your "
+"coach."
+msgstr ""
+"Профиль заполнен на %(p)s%%. Несколько шагов помогут анализу и тренеру."
+
+msgid "skating: %(n)s yr"
+msgstr "стаж: %(n)s г."
+
+msgid "Mark all as read"
+msgstr "Отметить все прочитанными"
+
+msgid "Notification settings"
+msgstr "Настройки уведомлений"
+
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
+msgid ""
+"You are under 18. A parent or legal guardian should fill in this step. "
+"Without consent your profile and videos stay private, coaches cannot be "
+"linked and the AI assistant does not get your profile data."
+msgstr ""
+"Вам меньше 18 лет. Этот шаг должен заполнить родитель или законный "
+"представитель. Без согласия профиль и видео остаются приватными, тренеров "
+"привязать нельзя, а ИИ-помощник не получает данные профиля."
+
+msgid "Privacy"
+msgstr "Приватность"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Finish"
+msgstr "Готово"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "Skip"
+msgstr "Пропустить"
+
+msgid "Finish later"
+msgstr "Заполнить позже"
+
+msgid "Step %(i)s of %(n)s"
+msgstr "Шаг %(i)s из %(n)s"
+
+msgid "Language and theme"
+msgstr "Язык и тема"
+
+msgid "Remove the avatar?"
+msgstr "Удалить аватар?"
+
+msgid ""
+"JPEG, PNG or WebP up to 5 MB. The photo is cropped to a square; location and"
+" camera data are removed."
+msgstr ""
+"JPEG, PNG или WebP до 5 МБ. Фото обрезается до квадрата; данные о месте "
+"съёмки и камере удаляются."
+
+msgid "Sport"
+msgstr "Спорт"
+
+msgid ""
+"The language switch at the top of the page also works; the language saved "
+"here is applied every time you sign in."
+msgstr ""
+"Переключатель языка вверху страницы тоже работает; язык, сохранённый здесь, "
+"применяется при каждом входе."
+
+msgid ""
+"Your account has no email address, so email notifications cannot be "
+"delivered."
+msgstr "В аккаунте нет email, поэтому уведомления на почту не придут."
+
+msgid ""
+"Each video’s visibility can be changed on its edit page. Coaches see private"
+" videos only if you allow it for that coach."
+msgstr ""
+"Видимость каждого видео можно изменить на странице его редактирования. "
+"Тренеры видят личные видео, только если вы разрешили это конкретному "
+"тренеру."
+
+msgid "Profiles and videos of skaters under 18 are always private."
+msgstr "Профили и видео спортсменов младше 18 лет всегда приватные."
+
+msgid ""
+"What the assistant may use when you tick “Use my profile data” in the chat. "
+"Your name, email, date of birth, location, height, weight and videos are "
+"never sent."
+msgstr ""
+"Что помощник может использовать, когда вы отмечаете в чате «Использовать "
+"данные профиля». Имя, email, дата рождения, место, рост, вес и видео не "
+"отправляются никогда."
+
+msgid "Email"
+msgstr "Email"
+
+msgid "set"
+msgstr "задан"
+
+msgid "not set — you sign in with Google"
+msgstr "не задан — вы входите через Google"
+
+msgid "linked"
+msgstr "привязан"
+
+msgid "not linked"
+msgstr "не привязан"
+
+msgid ""
+"Download everything the site stores about you (profile, goals, coach links, "
+"video list and notes) as a JSON file."
+msgstr ""
+"Скачайте всё, что сайт хранит о вас (профиль, цели, связи с тренерами, "
+"список видео и заметки), в файле JSON."
+
+msgid "not set"
+msgstr "не задан"
+
+msgid "cm"
+msgstr "см"
+
+msgid "kg"
+msgstr "кг"
+
+msgid "You see only what this athlete shares with you"
+msgstr "Вы видите только то, чем делится этот спортсмен"
+
+msgid "Statistics are not shared with you."
+msgstr "Статистика вам не открыта."
+
+msgid "No videos yet."
+msgstr "Видео пока нет."
+
+msgid "age: %(n)s"
+msgstr "возраст: %(n)s"
+
+msgid "Forgot password?"
+msgstr "Забыли пароль?"
+
+msgid "No account yet?"
+msgstr "Ещё нет аккаунта?"
+
+msgid "Sign up"
+msgstr "Регистрация"
+
+msgid "Create an account"
+msgstr "Создать аккаунт"
+
+msgid "At least 8 characters; not only digits and not too common."
+msgstr "Не меньше 8 символов; не только цифры и не слишком простой."
+
+msgid "Already have an account?"
+msgstr "Уже есть аккаунт?"
+
+msgid "Hide"
+msgstr "Скрыть"
+
+msgid "Show password"
+msgstr "Показать пароль"
+
+msgid "Hide password"
+msgstr "Скрыть пароль"
+
+msgid "A figure skating social network with an analysis of every jump"
+msgstr "Соцсеть фигуристов с разбором каждого прыжка"
+
+msgid "Continue with Google"
+msgstr "Продолжить с Google"
+
+msgid "Check the keyboard layout and try again."
+msgstr "Проверьте раскладку клавиатуры и попробуйте снова."
+
+msgid "Email or username"
+msgstr "Email или имя пользователя"
+
+msgid "or with email"
+msgstr "или по почте"
+
+msgid "Log in?"
+msgstr "Войти?"
+
+msgid ""
+"Skivo’s AI analyses every uploaded video and learns from them — this makes "
+"jump scoring more accurate."
+msgstr ""
+"ИИ Skivo разбирает каждое загруженное видео и учится на них — так оценка "
+"прыжков становится точнее."
+
+msgid "Main navigation"
+msgstr "Основная навигация"
+
+msgid "Settings and privacy"
+msgstr "Настройки и приватность"
+
+msgid "Never shown to others; used only to protect young skaters."
+msgstr "Никому не показывается; нужна только для защиты юных фигуристов."
+
+msgid "Full name"
+msgstr "Имя и фамилия"
+
+msgid "analysis in progress"
+msgstr "идёт анализ"
+
+msgid "analysis failed"
+msgstr "анализ не удался"
+
+msgid "AI answer, not checked by an expert"
+msgstr "ответ ИИ, эксперт не проверял"
+
+msgid "Video: %(title)s, %(chip)s, %(state)s"
+msgstr "Видео: %(title)s, %(chip)s, %(state)s"
+
+msgid "no jump recognised"
+msgstr "прыжок не распознан"
+
+msgid "%(jump)s: clean attempts by AI analysis"
+msgstr "%(jump)s: есть чистые попытки по анализу ИИ"
+
+msgid "%(jump)s: learning"
+msgstr "%(jump)s: учу"
+
+msgid "We sent the link again."
+msgstr "Мы отправили ссылку ещё раз."
+
+msgid "Could not send the email right now. Try again in a few minutes."
+msgstr "Сейчас не удалось отправить письмо. Попробуйте через несколько минут."
+
+msgid "Username is available"
+msgstr "Имя свободно"
+
+msgid "Jump analysis and progress"
+msgstr "Разбор прыжков и прогресс"
+
+msgid "Your students’ videos and notes"
+msgstr "Видео и заметки учеников"
+
+msgid "Jump arsenal"
+msgstr "Арсенал прыжков"
+
+msgid "✓ clean by AI analysis · … learning"
+msgstr "✓ чисто по анализу ИИ · … учу"
+
+msgid ""
+"Clean jumps from your analysed videos and the jumps you are learning will "
+"appear here."
+msgstr ""
+"Здесь появятся чистые прыжки из ваших разобранных видео и прыжки, которые вы"
+" учите."
+
+msgid "Nothing here yet."
+msgstr "Пока ничего нет."
+
+msgid "videos"
+msgstr "видео"
+
+msgid "Checking…"
+msgstr "Проверяем…"
+
+msgid "under-rotation"
+msgstr "недокрут"
+
+msgid "No videos yet"
+msgstr "Видео пока нет"
+
+msgid ""
+"Upload a jump: the AI will slow it down, draw the skeleton and score it like"
+" a judge."
+msgstr ""
+"Загрузите прыжок: ИИ замедлит его, нарисует скелет и оценит как судья."
+
+msgid "Check your email"
+msgstr "Проверьте почту"
+
+msgid "Email confirmed"
+msgstr "Почта подтверждена"
+
+msgid "Continue"
+msgstr "Продолжить"
+
+msgid "Open mail"
+msgstr "Открыть почту"
+
+msgid "Send the link again"
+msgstr "Отправить ссылку ещё раз"
+
+msgid "<b>%(email)s</b> is confirmed."
+msgstr "<b>%(email)s</b> подтверждена."
+
+msgid ""
+"We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
+"Skivo already works."
+msgstr ""
+"Мы отправили ссылку для подтверждения на <b>%(email)s</b>. Подтвердить можно"
+" и позже — Skivo уже работает."
+
+msgid "Change photo"
+msgstr "Изменить фото"
+
+msgid "Add a photo"
+msgstr "Добавить фото"
+
+msgid "Remove photo"
+msgstr "Удалить фото"
+
+msgid "Link copied"
+msgstr "Ссылка скопирована"
+
+msgid "Share profile"
+msgstr "Поделиться профилем"
+
+msgid "Who are you on Skivo?"
+msgstr "Кто вы в Skivo?"
+
+msgid "Your profile"
+msgstr "Ваш профиль"
+
+msgid "So that your coach and teammates can find you."
+msgstr "Чтобы тренер и товарищи по команде могли вас найти."
+
+msgid "Coaches find their athletes faster this way."
+msgstr "Так тренеры быстрее находят своих учеников."
+
+msgid "Filled in from your location — change it if it is wrong."
+msgstr "Заполнено по вашему местоположению — исправьте, если неверно."
+
+msgid "Account and data"
+msgstr "Аккаунт и данные"
+
+msgid "Offer coaching"
+msgstr "Предложить тренировки"
+
+msgid "Ask to be my coach"
+msgstr "Попросить стать тренером"
+
+msgid "Request pending"
+msgstr "Запрос ждёт ответа"
+
+msgid "Your athlete"
+msgstr "Ваш ученик"
+
+msgid "Your coach"
+msgstr "Ваш тренер"
+
+msgid "Jump analysis videos, your coach and your goals — in one place."
+msgstr "Видео с разбором прыжков, ваш тренер и цели — в одном месте."
+
+msgid "This sets up your profile. You can change it later."
+msgstr "От этого зависит вид профиля. Это можно изменить позже."
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "My followers"
+msgstr "Мои подписчики"
+
+msgid "Home"
+msgstr "Главная"
+
+msgid "Explore"
+msgstr "Обзор"
+
+msgid "Upload"
+msgstr "Загрузить"
+
+msgid "Messages"
+msgstr "Сообщения"
+
+msgid "New followers — on the site"
+msgstr "Новые подписчики — на сайте"
+
+msgid "Who can message me"
+msgstr "Кто может мне писать"
+
+msgid "Follow"
+msgstr "Подписаться"
+
+msgid "Follows"
+msgstr "Подписки"
+
+msgid "Conversation"
+msgstr "Беседа"
+
+msgid "Conversations"
+msgstr "Беседы"
+
+msgid "Hidden viewer"
+msgstr "Скрыто от"
+
+msgid "Hidden viewers"
+msgstr "Скрыто от"
+
+msgid "New follower"
+msgstr "Новый подписчик"
+
+msgid "Everyone who can see my profile"
+msgstr "Все, кто видит мой профиль"
+
+msgid "Only people I follow"
+msgstr "Только те, на кого я подписан"
+
+msgid "Nobody"
+msgstr "Никто"
+
+msgid "%(name)s started following you."
+msgstr "%(name)s подписался(-ась) на вас."
+
+msgid "This person does not accept messages from you."
+msgstr "Этот человек не принимает от вас сообщения."
+
+msgid "You are sending messages too fast. Wait a minute."
+msgstr "Вы отправляете сообщения слишком часто. Подождите минуту."
+
+msgid "No user with this username."
+msgstr "Пользователя с таким именем нет."
+
+msgid "Write a message of up to 2000 characters."
+msgstr "Напишите сообщение до 2000 символов."
+
+msgid "%(name)s will no longer see your videos."
+msgstr "%(name)s больше не увидит ваши видео."
+
+msgid "%(name)s can see your videos again."
+msgstr "%(name)s снова видит ваши видео."
+
+msgid "Following"
+msgstr "Подписки"
+
+msgid "followers"
+msgstr "подписчики"
+
+msgid "following"
+msgstr "подписки"
+
+msgid "Reference: errors and advice"
+msgstr "Справочник: ошибки и советы"
+
+msgid "Open the full error reference"
+msgstr "Открыть полный справочник ошибок"
+
+msgid "Find a person by name or username"
+msgstr "Найти человека по имени или логину"
+
+msgid "Search results"
+msgstr "Результаты поиска"
+
+msgid "Nobody found among open profiles."
+msgstr "Среди открытых профилей никого не найдено."
+
+msgid "Filter by jump"
+msgstr "Фильтр по прыжку"
+
+msgid "Pages"
+msgstr "Страницы"
+
+msgid "Newer"
+msgstr "Новее"
+
+msgid "Older"
+msgstr "Старее"
+
+msgid "No public jumps yet"
+msgstr "Публичных прыжков пока нет"
+
+msgid "When skaters share jumps with everyone, they appear here."
+msgstr "Здесь появятся прыжки, которыми фигуристы делятся со всеми."
+
+msgid "Feed"
+msgstr "Лента"
+
+msgid "Open the analysis"
+msgstr "Открыть разбор"
+
+msgid "No new jumps yet"
+msgstr "Новых прыжков пока нет"
+
+msgid ""
+"The people you follow have not shared any jumps with you yet. Find more "
+"athletes and coaches in Explore."
+msgstr ""
+"Те, на кого вы подписаны, пока не поделились с вами прыжками. Найдите ещё "
+"спортсменов и тренеров в «Обзоре»."
+
+msgid "Your feed is empty for now"
+msgstr "Лента пока пустая"
+
+msgid "Find athletes and coaches"
+msgstr "Найти спортсменов и тренеров"
+
+msgid "They share their jumps"
+msgstr "Они делятся прыжками"
+
+msgid "Your own jumps are in your profile."
+msgstr "Ваши прыжки — в профиле."
+
+msgid "public videos: %(n)s"
+msgstr "публичных видео: %(n)s"
+
+msgid "Followers"
+msgstr "Подписчики"
+
+msgid "Followers and following"
+msgstr "Подписчики и подписки"
+
+msgid "Remove this follower?"
+msgstr "Убрать этого подписчика?"
+
+msgid "No followers yet"
+msgstr "Подписчиков пока нет"
+
+msgid "Not following anyone yet"
+msgstr "Пока ни на кого не подписаны"
+
+msgid "Followers · %(n)s"
+msgstr "Подписчики · %(n)s"
+
+msgid "Following · %(n)s"
+msgstr "Подписки · %(n)s"
+
+msgid "Hide my videos from…"
+msgstr "Скрыть мои видео от…"
+
+msgid ""
+"These people will not see your videos — neither public ones nor those for "
+"followers. They are not told about it. Coaches you shared videos with keep "
+"access: change that in the coaching settings."
+msgstr ""
+"Эти люди не увидят ваши видео — ни публичные, ни для подписчиков. Им об этом"
+" не сообщается. Тренеры, которым вы открыли видео, сохраняют доступ: это "
+"меняется в настройках тренеров."
+
+msgid "Hidden from"
+msgstr "Скрыто от"
+
+msgid "Show again"
+msgstr "Снова показывать"
+
+msgid "Nobody yet. Everyone allowed by the video’s visibility can see it."
+msgstr "Пока никого. Видео видят все, кому это позволяет его видимость."
+
+msgid "Add a person"
+msgstr "Добавить человека"
+
+msgid "Or pick from your followers:"
+msgstr "Или выберите из подписчиков:"
+
+msgid "Write"
+msgstr "Написать"
+
+msgid ""
+"Nobody found. You can write to people whose profile you can see, unless they"
+" have turned messages off."
+msgstr ""
+"Никого не нашли. Писать можно тем, чей профиль вам виден, если они не "
+"выключили сообщения."
+
+msgid "You:"
+msgstr "Вы:"
+
+msgid "No messages yet"
+msgstr "Сообщений пока нет"
+
+msgid "Find an athlete or a coach above, or press “Message” on their profile."
+msgstr ""
+"Найдите спортсмена или тренера выше или нажмите «Написать» в его профиле."
+
+msgid "Unread: %(n)s"
+msgstr "Непрочитанных: %(n)s"
+
+msgid "Follow back"
+msgstr "Подписаться в ответ"
+
+msgid ""
+"No notifications yet. New followers, coach requests and finished analyses "
+"will appear here."
+msgstr ""
+"Уведомлений пока нет. Здесь появятся новые подписчики, запросы тренеров и "
+"готовые разборы."
+
+msgid "Chosen people do not see your videos and are not told about it."
+msgstr "Выбранные люди не видят ваши видео и не узнают об этом."
+
+msgid "No messages yet. Say hello!"
+msgstr "Сообщений пока нет. Поздоровайтесь!"
+
+msgid "The message was not sent."
+msgstr "Сообщение не отправлено."
+
+msgid "Write a message…"
+msgstr "Напишите сообщение…"
+
+msgid ""
+"Here are jumps that skaters share with everyone. Follow athletes and coaches"
+" — then their jumps for followers will appear too."
+msgstr ""
+"Здесь прыжки, которыми фигуристы делятся со всеми. Подпишитесь на "
+"спортсменов и тренеров — тогда появятся и их прыжки для подписчиков."
+
+msgid ""
+"Jumps shared with everyone and new jumps of the people you follow will "
+"appear here. Start with your teammates and your coach."
+msgstr ""
+"Здесь появятся прыжки, которыми делятся со всеми, и новые прыжки тех, на "
+"кого вы подписаны. Начните с товарищей по команде и своего тренера."
+
+msgid "Analysis and key frames attached"
+msgstr "Приложены анализ и ключевые кадры"
+
+msgid ""
+"Looking at your jump now — I will come back with the answer. You can close "
+"the chat: the answer will wait for you here."
+msgstr ""
+"Смотрю твой прыжок — вернусь с ответом. Чат можно закрыть: ответ будет ждать"
+" здесь."
+
+msgid "Reading the analysis results…"
+msgstr "Читаю результаты анализа…"
+
+msgid "Looking at the key frames of the jump…"
+msgstr "Смотрю ключевые кадры прыжка…"
+
+msgid "Writing the feedback…"
+msgstr "Пишу разбор…"
+
+msgid ""
+"Review this jump and give me feedback: what went well, what to fix first and"
+" how to jump it better."
+msgstr ""
+"Разбери этот прыжок и дай отзыв: что получилось, что исправить в первую "
+"очередь и как прыгнуть лучше."
+
+msgid ""
+"Tony is still reviewing your jump. Wait for the answer, then write again."
+msgstr "Тони ещё разбирает твой прыжок. Дождись ответа и напиши снова."
+
+msgid "This jump has no finished analysis yet, so there is nothing to review."
+msgstr "У этого прыжка ещё нет готового анализа — разбирать пока нечего."
+
+msgid "Jump to review"
+msgstr "Прыжок для разбора"
+
+msgid "No jump — just chat"
+msgstr "Без прыжка — просто поговорить"
+
+msgid "This jump"
+msgstr "Этот прыжок"
+
+msgid ""
+"Tony will get this jump’s analysis numbers and 5 key frames with the "
+"skeleton (approach, take-off, air, landing, exit). The video file itself "
+"stays on the site."
+msgstr ""
+"Тони получит цифры анализа этого прыжка и 5 ключевых кадров со скелетом "
+"(заход, толчок, полёт, приземление, выезд). Сам видеофайл остаётся на сайте."
+
+msgid ""
+"Tony will get only this jump’s analysis numbers. The video stays on the "
+"site."
+msgstr ""
+"Тони получит только цифры анализа этого прыжка. Видео остаётся на сайте."
+
+msgid "Review the jump"
+msgstr "Разобрать прыжок"
+
+msgid "What should I fix first in this jump, and why?"
+msgstr "Что мне исправить в этом прыжке в первую очередь и почему?"
+
+msgid "What to fix first?"
+msgstr "Что исправить первым?"
+
+msgid "Give me one drill for my next training to improve this jump."
+msgstr ""
+"Дай мне одно упражнение на следующую тренировку, чтобы улучшить этот прыжок."
+
+msgid "Drill for training"
+msgstr "Упражнение на тренировку"
+
+msgid "Ask Tony to review"
+msgstr "Попросить Тони разобрать"
+
+msgid "Tony answered"
+msgstr "Тони ответил"
+
+msgid "Tony finished reviewing “%(title)s”. Open the chat to read the answer."
+msgstr ""
+"Тони закончил разбор «%(title)s». Откройте чат, чтобы прочитать ответ."
+
+#~ msgid ""
+#~ "Attach this jump's analysis results (numbers only, the video stays on the "
+#~ "site)"
+#~ msgstr ""
+#~ "Приложить результаты анализа этого прыжка (только цифры, видео остаётся на "
+#~ "сайте)"
+
+#~ msgid ""
+#~ "Follow athletes and coaches — their new jumps with the AI analysis will "
+#~ "appear here. Start with your teammates and your coach."
+#~ msgstr ""
+#~ "Подпишитесь на спортсменов и тренеров — здесь появятся их новые прыжки с "
+#~ "разбором ИИ. Начните с товарищей по команде и своего тренера."
+
+#~ msgid ""
+#~ "No notifications yet. Coach requests and finished analyses will appear here."
+#~ msgstr ""
+#~ "Уведомлений пока нет. Здесь появятся запросы тренеров и готовые анализы."
+
+#~ msgid "jumps"
+#~ msgstr "прыжков"
+
+#~ msgid "athletes"
+#~ msgstr "учеников"
+
+#~ msgid "Jump analysis videos, your coach and your team — in one feed."
+#~ msgstr ""
+
+#~ msgid "This sets up your profile and feed. You can change it later."
+#~ msgstr ""
+
+#~ msgid "Remember me"
+#~ msgstr "Запомнить меня"
+
+#~ msgid "Sign in with Google"
+#~ msgstr "Войти через Google"
+
+#~ msgid "Athletes"
+#~ msgstr "Спортсмены"
+
+#~ msgid "Coaches"
+#~ msgstr "Тренеры"
+
+#~ msgid "Profile completeness"
+#~ msgstr "Заполненность профиля"
+
+#~ msgid "All goals"
+#~ msgstr "Все цели"
+
+#~ msgid "Welcome! Who are you here?"
+#~ msgstr "Добро пожаловать! Кто вы здесь?"
+
+#~ msgid ""
+#~ "Athletes analyse their jumps; coaches follow their athletes. You can change "
+#~ "this later."
+#~ msgstr ""
+#~ "Спортсмены анализируют свои прыжки, тренеры следят за спортсменами. Это "
+#~ "можно изменить позже."
+
+#~ msgid "A little about you"
+#~ msgstr "Немного о вас"
+
+#~ msgid ""
+#~ "All fields are optional. Your date of birth is never shown to others; it is "
+#~ "used only to protect young skaters."
+#~ msgstr ""
+#~ "Все поля необязательные. Дата рождения не показывается другим: она нужна "
+#~ "только для защиты юных спортсменов."
+
+#~ msgid "Upload photo"
+#~ msgstr "Загрузить фото"
+
+#~ msgid "Your skating"
+#~ msgstr "Ваше катание"
+
+#~ msgid ""
+#~ "This helps to read the analysis and to pick the right advice. Height and "
+#~ "weight are optional and private."
+#~ msgstr ""
+#~ "Это помогает читать анализ и подбирать подходящие советы. Рост и вес "
+#~ "необязательны и видны только вам."
+
+#~ msgid "Your first goal"
+#~ msgstr "Ваша первая цель"
+
+#~ msgid ""
+#~ "Optional. With a jump chosen, progress is counted from your analysed "
+#~ "attempts."
+#~ msgstr ""
+#~ "Необязательно. Если выбран прыжок, прогресс считается по проанализированным "
+#~ "попыткам."
+
+#~ msgid ""
+#~ "Choose who sees your profile and videos, and what the AI assistant may use. "
+#~ "Everything is off by default."
+#~ msgstr ""
+#~ "Выберите, кто видит ваш профиль и видео и что может использовать ИИ-"
+#~ "помощник. По умолчанию всё выключено."
+
+#~ msgid "Settings sections"
+#~ msgstr "Разделы настроек"
+
+#~ msgid "Account"
+#~ msgstr "Аккаунт"
+
+#~ msgid "Name and role"
+#~ msgstr "Имя и роль"
+
+#~ msgid "Manage consent"
+#~ msgstr "Управлять согласием"
+
+#~ msgid "Who can see"
+#~ msgstr "Кто видит"
+
+#~ msgid "AI assistant"
+#~ msgstr "ИИ-помощник"
+
+#~ msgid "Sign-in"
+#~ msgstr "Вход"
+
+#~ msgid "Manage"
+#~ msgstr "Управлять"
+
+#~ msgid "Change"
+#~ msgstr "Изменить"
+
+#~ msgid "Set"
+#~ msgstr "Задать"
+
+#~ msgid "My data"
+#~ msgstr "Мои данные"
+
+#~ msgid ""
+#~ "Your profile, videos with their analyses, goals and coach links will be "
+#~ "deleted for good."
+#~ msgstr ""
+#~ "Профиль, видео с анализами, цели и связи с тренерами будут удалены навсегда."
+
+#~ msgid "Public videos"
+#~ msgstr "Публичные видео"
+
+#~ msgid "Username or email"
+#~ msgstr "Логин или email"
+
+#~ msgid "Upload jumps, track your progress and connect with your coach."
+#~ msgstr "Загружайте прыжки, следите за прогрессом и работайте с тренером."
+
+#~ msgid "Sign up with Google"
+#~ msgstr "Зарегистрироваться через Google"
+
+#~ msgid "Used to restore your password. Never shown to other users."
+#~ msgstr ""
+#~ "Нужен для восстановления пароля. Другим пользователям не показывается."
+
+#~ msgid "Repeat password"
+#~ msgstr "Повторите пароль"
+
+#~ msgid "Create account"
+#~ msgstr "Создать аккаунт"
 
 #~ msgid "Extra browser speed:"
 #~ msgstr "Доп. скорость в браузере:"

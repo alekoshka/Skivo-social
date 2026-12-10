@@ -1,6 +1,6 @@
 """Аналог makemessages + compilemessages без GNU gettext (на Windows его нет).
 
-1. Извлекает строки из analyzer/**/*.py (_(), gettext, gettext_lazy) и шаблонов
+1. Извлекает строки из analyzer/**/*.py и profiles/**/*.py (_(), gettext, gettext_lazy) и шаблонов
    ({% translate %}, {% blocktranslate trimmed %}, _("...") в фильтрах).
 2. Обновляет locale/<язык>/LC_MESSAGES/django.po: новые строки добавляются пустыми,
    готовые переводы сохраняются, исчезнувшие помечаются obsolete.
@@ -21,6 +21,7 @@ TR = re.compile(r'''\{%\s*(?:translate|trans)\s+(["'])(.*?)\1''')
 FILTER = re.compile(r'''_\((["'])(.*?)\1\)''')
 BLOCK = re.compile(r'\{%\s*blocktranslate([^%]*)%\}(.*?)\{%\s*endblocktranslate\s*%\}', re.S)
 DIRS = {'zh-hans': 'zh_Hans'}
+APPS = ['profiles']   # кроме analyzer
 
 
 def extract(app_dir: Path) -> list[str]:
@@ -69,6 +70,8 @@ class Command(BaseCommand):
             raise CommandError('pip install polib') from exc
         app_dir = Path(__file__).resolve().parents[2]
         ids = extract(app_dir)
+        for extra in APPS:   # другие приложения проекта со строками интерфейса
+            ids += [i for i in extract(app_dir.parent / extra) if i not in ids]
         locale = Path(settings.LOCALE_PATHS[0])
         problems = 0
         for code, _name in settings.LANGUAGES:

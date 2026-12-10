@@ -1804,13 +1804,1618 @@ msgstr "あなたのメッセージ"
 msgid "Write a question or tell me what is bothering you…"
 msgstr "質問を書くか、気になっていることを話してね…"
 
-msgid ""
-"Attach this jump's analysis results (numbers only, the video stays on the "
-"site)"
-msgstr "このジャンプの分析結果を添付する（数値のみ、動画はサイトに残ります）"
-
 msgid "Send"
 msgstr "送信"
+
+msgid "Log in"
+msgstr "ログイン"
+
+msgid "Username"
+msgstr "ユーザー名"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "or"
+msgstr "または"
+
+msgid "Log out"
+msgstr "ログアウト"
+
+msgid ""
+"Leave empty for your own jump. Successful attempts of the same skater are "
+"used for comparison."
+msgstr "自分のジャンプなら空欄のままにしてください。同じ選手の成功した試技と比較します。"
+
+msgid "This skater name belongs to another user’s profile."
+msgstr "この選手名は別のユーザーのプロフィールに属しています。"
+
+msgid "Who can see this video"
+msgstr "この動画を見られる人"
+
+msgid "Everyone"
+msgstr "全員"
+
+msgid "Only me and my coaches"
+msgstr "自分とコーチのみ"
+
+msgid "Owner"
+msgstr "所有者"
+
+msgid "Use my profile data that I allowed in privacy settings"
+msgstr "プライバシー設定で許可したプロフィールデータを使う"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "My profile"
+msgstr "マイプロフィール"
+
+msgid "Only mine"
+msgstr "自分のもののみ"
+
+msgid "Profiles"
+msgstr "プロフィール"
+
+msgid "Optional. Only you see it unless you share it with a coach."
+msgstr "任意。コーチに共有しない限り、あなただけに表示されます。"
+
+msgid ""
+"With a jump chosen, progress counts your clean attempts analysed after the "
+"goal was created."
+msgstr "ジャンプを選ぶと、目標作成後に解析されたクリーンな試技で進捗を数えます。"
+
+msgid "Letters, digits and @/./+/-/_ only."
+msgstr "英字・数字と @/./+/-/_ のみ。"
+
+msgid "Jumps I am learning"
+msgstr "練習中のジャンプ"
+
+msgid "Avatar"
+msgstr "アバター"
+
+msgid "Interface language"
+msgstr "表示言語"
+
+msgid ""
+"I am the parent or legal guardian of this skater. I allow the site to store "
+"the profile and videos, to link coaches the skater chooses and to share the "
+"data the skater allows with them and with the AI assistant."
+msgstr ""
+"私はこの選手の保護者または法定代理人です。サイトがプロフィールと動画を保存し、選手が選んだコーチと連携し、選手が許可したデータをコーチと AI "
+"アシスタントに共有することを許可します。"
+
+msgid "Message (optional)"
+msgstr "メッセージ（任意）"
+
+msgid "Type your username to confirm"
+msgstr "確認のためユーザー名を入力してください"
+
+msgid "This username is already taken."
+msgstr "このユーザー名は既に使われています。"
+
+msgid "You still coach athletes. End those links before changing the role."
+msgstr "まだ指導中の選手がいます。役割を変更する前に連携を終了してください。"
+
+msgid "Enter a real date of birth."
+msgstr "正しい生年月日を入力してください。"
+
+msgid "The year cannot be in the future."
+msgstr "未来の年は指定できません。"
+
+msgid "Enter the parent’s or guardian’s own email, not yours."
+msgstr "ご自身ではなく、保護者または代理人のメールアドレスを入力してください。"
+
+msgid "Choose the jump to count clean attempts."
+msgstr "クリーンな試技を数えるジャンプを選んでください。"
+
+msgid "The username does not match."
+msgstr "ユーザー名が一致しません。"
+
+msgid "Wrong password."
+msgstr "パスワードが違います。"
+
+msgid "Upload a JPEG, PNG or WebP image."
+msgstr "JPEG、PNG、WebP の画像をアップロードしてください。"
+
+msgid "Automatic (by country)"
+msgstr "自動（国に基づく）"
+
+msgid "Any jump / not a jump goal"
+msgstr "任意のジャンプ / ジャンプ以外の目標"
+
+msgid "Role"
+msgstr "役割"
+
+msgid "About me"
+msgstr "自己紹介"
+
+msgid "Country"
+msgstr "国"
+
+msgid "City"
+msgstr "都市"
+
+msgid "Date of birth"
+msgstr "生年月日"
+
+msgid "Discipline"
+msgstr "種目"
+
+msgid "Sport rank"
+msgstr "競技級"
+
+msgid "Skating since (year)"
+msgstr "スケート開始年"
+
+msgid "Height, cm"
+msgstr "身長（cm）"
+
+msgid "Weight, kg"
+msgstr "体重（kg）"
+
+msgid "Theme"
+msgstr "テーマ"
+
+msgid "Coach requests — on the site"
+msgstr "コーチからのリクエスト — サイト内"
+
+msgid "Coach requests — by email"
+msgstr "コーチからのリクエスト — メール"
+
+msgid "Finished analyses — on the site"
+msgstr "解析完了 — サイト内"
+
+msgid "Finished analyses — by email"
+msgstr "解析完了 — メール"
+
+msgid "Who can see my profile"
+msgstr "プロフィールを見られる人"
+
+msgid "Who can see my new videos"
+msgstr "新しい動画を見られる人"
+
+msgid "Sport profile (discipline, rank, experience, jumps I am learning)"
+msgstr "競技プロフィール（種目、級、経験、練習中のジャンプ）"
+
+msgid "Jump statistics and analysis results"
+msgstr "ジャンプ統計と解析結果"
+
+msgid "Training goals"
+msgstr "練習の目標"
+
+msgid "Coach comments on my videos"
+msgstr "自分の動画へのコーチのコメント"
+
+msgid "Parent or guardian name"
+msgstr "保護者または代理人の氏名"
+
+msgid "Parent or guardian email"
+msgstr "保護者または代理人のメール"
+
+msgid "Guardian consent given"
+msgstr "保護者の同意あり"
+
+msgid "Profile"
+msgstr "プロフィール"
+
+msgid "Message"
+msgstr "メッセージ"
+
+msgid "Sport profile"
+msgstr "競技プロフィール"
+
+msgid "Statistics and jump history"
+msgstr "統計とジャンプ履歴"
+
+msgid "Private videos and their analysis"
+msgstr "非公開動画とその解析"
+
+msgid "Age, height and weight"
+msgstr "年齢・身長・体重"
+
+msgid "Coach link"
+msgstr "コーチ連携"
+
+msgid "Coach links"
+msgstr "コーチ連携"
+
+msgid "Goal"
+msgstr "目標"
+
+msgid "Clean attempts needed"
+msgstr "必要なクリーン試技数"
+
+msgid "Deadline"
+msgstr "期限"
+
+msgid "Training goal"
+msgstr "練習の目標"
+
+msgid "Notification"
+msgstr "通知"
+
+msgid "Athlete"
+msgstr "選手"
+
+msgid "Coach"
+msgstr "コーチ"
+
+msgid "Singles"
+msgstr "シングル"
+
+msgid "Pairs"
+msgstr "ペア"
+
+msgid "Ice dance"
+msgstr "アイスダンス"
+
+msgid "Synchronized skating"
+msgstr "シンクロナイズド"
+
+msgid "Recreational skating"
+msgstr "レクリエーション"
+
+msgid "No rank"
+msgstr "級なし"
+
+msgid "3rd youth rank"
+msgstr "ジュニア3級"
+
+msgid "2nd youth rank"
+msgstr "ジュニア2級"
+
+msgid "1st youth rank"
+msgstr "ジュニア1級"
+
+msgid "3rd senior rank"
+msgstr "3級"
+
+msgid "2nd senior rank"
+msgstr "2級"
+
+msgid "1st senior rank"
+msgstr "1級"
+
+msgid "Candidate for Master of Sport"
+msgstr "マスター・オブ・スポーツ候補"
+
+msgid "Master of Sport"
+msgstr "マスター・オブ・スポーツ"
+
+msgid "Master of Sport, International Class"
+msgstr "国際級マスター・オブ・スポーツ"
+
+msgid "Counter-clockwise"
+msgstr "反時計回り"
+
+msgid "Clockwise"
+msgstr "時計回り"
+
+msgid "As on the device"
+msgstr "端末の設定に合わせる"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "Dark"
+msgstr "ダーク"
+
+msgid "All signed-in users"
+msgstr "ログイン中の全ユーザー"
+
+msgid "Not started"
+msgstr "未着手"
+
+msgid "Completed"
+msgstr "完了"
+
+msgid "Postponed"
+msgstr "後で"
+
+msgid "Waiting for an answer"
+msgstr "返答待ち"
+
+msgid "Active"
+msgstr "有効"
+
+msgid "Declined"
+msgstr "辞退"
+
+msgid "Cancelled"
+msgstr "取り消し"
+
+msgid "Ended"
+msgstr "終了"
+
+msgid "In progress"
+msgstr "進行中"
+
+msgid "Achieved"
+msgstr "達成"
+
+msgid "Archived"
+msgstr "アーカイブ済み"
+
+msgid "New coach request"
+msgstr "新しいコーチリクエスト"
+
+msgid "Request accepted"
+msgstr "リクエストが承認されました"
+
+msgid "Request declined"
+msgstr "リクエストが辞退されました"
+
+msgid "Link ended"
+msgstr "連携が終了しました"
+
+msgid "Analysis finished"
+msgstr "解析が完了しました"
+
+msgid "Analysis failed"
+msgstr "解析に失敗しました"
+
+msgid "%(name)s sent you a coaching request."
+msgstr "%(name)s さんからコーチリクエストが届きました。"
+
+msgid "%(name)s accepted your coaching request."
+msgstr "%(name)s さんがリクエストを承認しました。"
+
+msgid "%(name)s declined your coaching request."
+msgstr "%(name)s さんがリクエストを辞退しました。"
+
+msgid "%(name)s ended the coaching link."
+msgstr "%(name)s さんが連携を終了しました。"
+
+msgid "The analysis of “%(title)s” is ready."
+msgstr "「%(title)s」の解析が完了しました。"
+
+msgid "The analysis of “%(title)s” failed."
+msgstr "「%(title)s」の解析に失敗しました。"
+
+msgid "First analysed jump"
+msgstr "初めて解析されたジャンプ"
+
+msgid "The journey has started."
+msgstr "ここから始まります。"
+
+msgid "First clean jump"
+msgstr "初めてのクリーンなジャンプ"
+
+msgid "%(jump)s counted without errors."
+msgstr "%(jump)s をミスなく成功。"
+
+msgid "First perfect jump"
+msgstr "初めての完璧なジャンプ"
+
+msgid "%(jump)s performed perfectly."
+msgstr "%(jump)s を完璧に成功。"
+
+msgid "First clean double"
+msgstr "初めてのクリーンな2回転"
+
+msgid "First clean triple"
+msgstr "初めてのクリーンな3回転"
+
+msgid "First clean quad"
+msgstr "初めてのクリーンな4回転"
+
+msgid "First clean Axel"
+msgstr "初めてのクリーンなアクセル"
+
+msgid "Three clean jumps in a row"
+msgstr "3本連続でクリーン"
+
+msgid "Consistency is a skill too."
+msgstr "安定感も実力のうちです。"
+
+msgid "Every attempt is data for progress."
+msgstr "すべての試技が上達のデータです。"
+
+msgid "%(n)s analysed jumps"
+msgstr "%(n)s 本のジャンプを解析"
+
+msgid "Your profile is ready. You can change everything in Settings."
+msgstr "プロフィールの準備ができました。設定でいつでも変更できます。"
+
+msgid "Avatar updated."
+msgstr "アバターを更新しました。"
+
+msgid "Avatar removed."
+msgstr "アバターを削除しました。"
+
+msgid "Enter a username."
+msgstr "ユーザー名を入力してください。"
+
+msgid "A parent or guardian must give consent before you can link a coach."
+msgstr "コーチと連携するには保護者または法定代理人の同意が必要です。"
+
+msgid "Too many requests are waiting for an answer. Cancel some first."
+msgstr "返答待ちのリクエストが多すぎます。先にいくつか取り消してください。"
+
+msgid "Request sent to %(name)s."
+msgstr "%(name)s さんにリクエストを送りました。"
+
+msgid "Sharing settings saved."
+msgstr "共有設定を保存しました。"
+
+msgid "Goal added."
+msgstr "目標を追加しました。"
+
+msgid "Goal deleted."
+msgstr "目標を削除しました。"
+
+msgid "Your account and all its data have been deleted."
+msgstr "アカウントとすべてのデータを削除しました。"
+
+msgid "You can finish your profile any time from the profile page."
+msgstr "プロフィールはプロフィールページからいつでも入力できます。"
+
+msgid "Please correct the errors below."
+msgstr "以下のエラーを修正してください。"
+
+msgid "Consent withdrawn. Coach links and AI access are switched off."
+msgstr "同意を取り消しました。コーチ連携と AI へのアクセスは無効になりました。"
+
+msgid "Thank you. Guardian consent is recorded."
+msgstr "ありがとうございます。保護者の同意を保存しました。"
+
+msgid "No coach with this username."
+msgstr "このユーザー名のコーチはいません。"
+
+msgid "No athlete with this username."
+msgstr "このユーザー名の選手はいません。"
+
+msgid "You already have a request or a link with this user."
+msgstr "このユーザーとは既にリクエストまたは連携があります。"
+
+msgid "Link is active."
+msgstr "連携が有効になりました。"
+
+msgid "Request declined."
+msgstr "リクエストを辞退しました。"
+
+msgid "Request cancelled."
+msgstr "リクエストを取り消しました。"
+
+msgid "You are the only administrator. Create another one first."
+msgstr "管理者はあなた一人です。先に別の管理者を作成してください。"
+
+msgid "This athlete cannot accept coach links yet."
+msgstr "この選手はまだコーチ連携を受け付けられません。"
+
+msgid "Link ended."
+msgstr "連携を終了しました。"
+
+msgid "Achievements"
+msgstr "実績"
+
+msgid ""
+"Achievements are earned from real analysed jumps: the first clean jump, the "
+"first triple, three clean jumps in a row and more."
+msgstr "実績は実際に解析されたジャンプで得られます：初めてのクリーンなジャンプ、初めての3回転、3本連続クリーンなど。"
+
+msgid "Score dynamics"
+msgstr "得点の推移"
+
+msgid "Show as a table"
+msgstr "表で表示"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Result"
+msgstr "結果"
+
+msgid "clean"
+msgstr "クリーン"
+
+msgid "with errors"
+msgstr "ミスあり"
+
+msgid "Score of each analysed attempt of %(jump)s, in upload order."
+msgstr "%(jump)s の解析済み試技ごとの得点（アップロード順）。"
+
+msgid ""
+"Only one analysed attempt of %(jump)s so far — the chart appears from the "
+"second one."
+msgstr "%(jump)s の解析済み試技はまだ1本です — グラフは2本目から表示されます。"
+
+msgid "No analysed jumps yet"
+msgstr "解析済みのジャンプはまだありません"
+
+msgid ""
+"Upload a video of a jump while signed in. Statistics appear after the "
+"analysis is ready."
+msgstr "ログインしてジャンプの動画をアップロードしてください。解析が終わると統計が表示されます。"
+
+msgid "This athlete has no analysed jumps yet."
+msgstr "この選手には解析済みのジャンプがまだありません。"
+
+msgid "Recurring errors"
+msgstr "繰り返すミス"
+
+msgid ""
+"Errors found by the automatic analysis in at least two attempts. Check them "
+"with your coach."
+msgstr "自動解析が2回以上の試技で見つけたミスです。コーチと一緒に確認しましょう。"
+
+msgid "last"
+msgstr "最新"
+
+msgid "Error reference: causes and advice"
+msgstr "ミスのガイド：原因とアドバイス"
+
+msgid "No error has repeated so far."
+msgstr "今のところ繰り返しているミスはありません。"
+
+msgid "Appears after the first analysed jumps."
+msgstr "最初のジャンプが解析されると表示されます。"
+
+msgid "%(n)s attempts (%(share)s%%)"
+msgstr "%(n)s 回の試技（%(share)s%%）"
+
+msgid "optional"
+msgstr "任意"
+
+msgid "Deadline passed"
+msgstr "期限切れ"
+
+msgid "until"
+msgstr "期限"
+
+msgid "target reached!"
+msgstr "目標達成！"
+
+msgid "Archive"
+msgstr "アーカイブ"
+
+msgid "Back to active"
+msgstr "進行中に戻す"
+
+msgid "Delete this goal?"
+msgstr "この目標を削除しますか？"
+
+msgid ""
+"No goals yet. Set one below: for example, five clean double Axels by the end"
+" of the month."
+msgstr "目標はまだありません。下で最初の目標を設定しましょう：例えば、月末までにクリーンなダブルアクセルを5本。"
+
+msgid "No goals yet."
+msgstr "目標はまだありません。"
+
+msgid "%(c)s of %(t)s clean attempts"
+msgstr "クリーン試技 %(t)s 本中 %(c)s 本"
+
+msgid "Since the goal was set: %(a)s attempts, %(c)s clean"
+msgstr "目標作成以降：試技 %(a)s 本、クリーン %(c)s 本"
+
+msgid "Statistics by jump"
+msgstr "ジャンプ別の統計"
+
+msgid "Attempts"
+msgstr "試技"
+
+msgid "Clean"
+msgstr "クリーン"
+
+msgid "Average score"
+msgstr "平均得点"
+
+msgid "Best"
+msgstr "最高"
+
+msgid "Air time, s"
+msgstr "滞空時間（秒）"
+
+msgid "Trend"
+msgstr "傾向"
+
+msgid "Last"
+msgstr "最新"
+
+msgid "Needs at least 6 attempts"
+msgstr "6本以上の試技が必要です"
+
+msgid ""
+"Trend: average score of the last three attempts minus the first three (from "
+"6 attempts)."
+msgstr "傾向：直近3本の平均得点から最初の3本の平均を引いた値（6本から）。"
+
+msgid "clean attempt"
+msgstr "クリーンな試技"
+
+msgid "attempt with errors"
+msgstr "ミスのある試技"
+
+msgid "Training history"
+msgstr "練習履歴"
+
+msgid "Grouped by the day the videos were uploaded."
+msgstr "動画をアップロードした日ごとにまとめています。"
+
+msgid "jumps: %(n)s, clean: %(c)s"
+msgstr "ジャンプ：%(n)s、クリーン：%(c)s"
+
+msgid "The latest %(n)s days are shown."
+msgstr "直近 %(n)s 日を表示しています。"
+
+msgid "Analysed jumps"
+msgstr "解析済みジャンプ"
+
+msgid "Clean jumps"
+msgstr "クリーンなジャンプ"
+
+msgid "no data yet"
+msgstr "まだデータがありません"
+
+msgid "Training days"
+msgstr "練習日数"
+
+msgid "Best score"
+msgstr "最高得点"
+
+msgid "videos uploaded: %(n)s"
+msgstr "アップロードした動画：%(n)s"
+
+msgid "%(c)s of %(n)s"
+msgstr "%(n)s 中 %(c)s"
+
+msgid ""
+"Videos still being analysed: %(n)s. They will be counted when the analysis "
+"is ready."
+msgstr "解析中の動画：%(n)s。解析が終わると集計されます。"
+
+msgid "Profile sections"
+msgstr "プロフィールの項目"
+
+msgid "My athletes"
+msgstr "自分の選手"
+
+msgid "My coaches"
+msgstr "自分のコーチ"
+
+msgid "Guardian consent"
+msgstr "保護者の同意"
+
+msgid "Invite an athlete"
+msgstr "選手を招待"
+
+msgid "Find a coach"
+msgstr "コーチを探す"
+
+msgid ""
+"Enter the athlete’s username. The athlete decides what to share with you."
+msgstr "選手のユーザー名を入力してください。何を共有するかは選手が決めます。"
+
+msgid ""
+"Enter your coach’s username. After the coach accepts, you decide what the "
+"coach can see."
+msgstr "コーチのユーザー名を入力してください。コーチが承認した後、何を見せるかはあなたが決めます。"
+
+msgid "Send request"
+msgstr "リクエストを送る"
+
+msgid "Requests to you"
+msgstr "届いたリクエスト"
+
+msgid "What this coach may see:"
+msgstr "このコーチが見られるもの："
+
+msgid "Accept"
+msgstr "承認"
+
+msgid "Decline"
+msgstr "辞退"
+
+msgid "since"
+msgstr "開始"
+
+msgid "What this coach may see"
+msgstr "このコーチが見られるもの"
+
+msgid "Statistics"
+msgstr "統計"
+
+msgid "Private videos"
+msgstr "非公開動画"
+
+msgid "Goals"
+msgstr "目標"
+
+msgid "End this link?"
+msgstr "この連携を終了しますか？"
+
+msgid "End link"
+msgstr "連携を終了"
+
+msgid "No athletes yet."
+msgstr "選手はまだいません。"
+
+msgid "No coaches yet."
+msgstr "コーチはまだいません。"
+
+msgid "Delete account"
+msgstr "アカウントを削除"
+
+msgid "Notes you wrote on other people’s videos stay, without your name."
+msgstr "他の人の動画に書いたメモは残りますが、名前は表示されません。"
+
+msgid "Download my data"
+msgstr "データをダウンロード"
+
+msgid "Delete the account and all its data for good?"
+msgstr "アカウントとすべてのデータを完全に削除しますか？"
+
+msgid "Delete for good"
+msgstr "完全に削除"
+
+msgid ""
+"This deletes your account, profile, avatar, goals, coach links, "
+"notifications and your videos with their analyses (videos: %(n)s). It cannot"
+" be undone."
+msgstr "アカウント、プロフィール、アバター、目標、コーチ連携、通知、そして解析付きの動画（動画：%(n)s）が削除されます。元に戻せません。"
+
+msgid "Edit goal"
+msgstr "目標を編集"
+
+msgid "Parent or guardian consent"
+msgstr "保護者または法定代理人の同意"
+
+msgid ""
+"The skater is under 18. A parent or legal guardian should read this and fill"
+" in the form."
+msgstr "選手は18歳未満です。保護者または法定代理人がこれを読み、フォームに記入してください。"
+
+msgid ""
+"Without consent: the profile and all videos are private, coaches cannot be "
+"linked, the AI assistant does not get profile data."
+msgstr "同意なし：プロフィールとすべての動画は非公開、コーチとの連携は不可、AI アシスタントはプロフィールデータを受け取りません。"
+
+msgid ""
+"With consent: the skater can link coaches and choose what each coach sees, "
+"and can allow the AI assistant to use sport data."
+msgstr "同意あり：選手はコーチと連携し、それぞれに見せる内容を選び、AI アシスタントに競技データの利用を許可できます。"
+
+msgid ""
+"Profiles and videos of skaters under 18 are never public. Consent can be "
+"withdrawn at any time; coach links are then ended."
+msgstr "18歳未満の選手のプロフィールと動画は公開されません。同意はいつでも取り消せ、その場合コーチ連携は終了します。"
+
+msgid "Withdraw consent? Coach links will be ended."
+msgstr "同意を取り消しますか？コーチ連携は終了します。"
+
+msgid "Withdraw consent"
+msgstr "同意を取り消す"
+
+msgid "Give consent"
+msgstr "同意する"
+
+msgid "Consent given by %(name)s on %(date)s."
+msgstr "%(date)s に %(name)s さんが同意しました。"
+
+msgid "Continue setup"
+msgstr "設定を続ける"
+
+msgid ""
+"You are under 18. Until a parent or guardian gives consent, your profile and"
+" videos are private, coaches cannot be linked and the AI assistant does not "
+"get your profile data."
+msgstr ""
+"あなたは18歳未満です。保護者または代理人が同意するまで、プロフィールと動画は非公開で、コーチとの連携はできず、AI "
+"アシスタントはプロフィールデータを受け取りません。"
+
+msgid "Edit profile"
+msgstr "プロフィールを編集"
+
+msgid "Statistics sections"
+msgstr "統計の項目"
+
+msgid "Overview"
+msgstr "概要"
+
+msgid "Jumps"
+msgstr "ジャンプ"
+
+msgid "New goal"
+msgstr "新しい目標"
+
+msgid "Add goal"
+msgstr "目標を追加"
+
+msgid ""
+"Your profile is %(p)s%% complete. A few steps help the analysis and your "
+"coach."
+msgstr "プロフィールは %(p)s%% 完成しています。あと少しの入力で解析とコーチの役に立ちます。"
+
+msgid "skating: %(n)s yr"
+msgstr "スケート歴：%(n)s 年"
+
+msgid "Mark all as read"
+msgstr "すべて既読にする"
+
+msgid "Notification settings"
+msgstr "通知設定"
+
+msgid "Welcome"
+msgstr "ようこそ"
+
+msgid ""
+"You are under 18. A parent or legal guardian should fill in this step. "
+"Without consent your profile and videos stay private, coaches cannot be "
+"linked and the AI assistant does not get your profile data."
+msgstr ""
+"あなたは18歳未満です。この手順は保護者または法定代理人が記入してください。同意がない間、プロフィールと動画は非公開のままで、コーチとの連携はできず、AI"
+" アシスタントはプロフィールデータを受け取りません。"
+
+msgid "Privacy"
+msgstr "プライバシー"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Finish"
+msgstr "完了"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "Skip"
+msgstr "スキップ"
+
+msgid "Finish later"
+msgstr "後で入力"
+
+msgid "Step %(i)s of %(n)s"
+msgstr "ステップ %(i)s / %(n)s"
+
+msgid "Language and theme"
+msgstr "言語とテーマ"
+
+msgid "Remove the avatar?"
+msgstr "アバターを削除しますか？"
+
+msgid ""
+"JPEG, PNG or WebP up to 5 MB. The photo is cropped to a square; location and"
+" camera data are removed."
+msgstr "JPEG、PNG、WebP（5 MB まで）。写真は正方形に切り抜かれ、位置情報とカメラ情報は削除されます。"
+
+msgid "Sport"
+msgstr "競技"
+
+msgid ""
+"The language switch at the top of the page also works; the language saved "
+"here is applied every time you sign in."
+msgstr "ページ上部の言語切り替えも使えます。ここで保存した言語はログインのたびに適用されます。"
+
+msgid ""
+"Your account has no email address, so email notifications cannot be "
+"delivered."
+msgstr "アカウントにメールアドレスがないため、メール通知は送れません。"
+
+msgid ""
+"Each video’s visibility can be changed on its edit page. Coaches see private"
+" videos only if you allow it for that coach."
+msgstr "各動画の公開範囲は編集ページで変更できます。コーチが非公開動画を見られるのは、そのコーチに許可した場合だけです。"
+
+msgid "Profiles and videos of skaters under 18 are always private."
+msgstr "18歳未満の選手のプロフィールと動画は常に非公開です。"
+
+msgid ""
+"What the assistant may use when you tick “Use my profile data” in the chat. "
+"Your name, email, date of birth, location, height, weight and videos are "
+"never sent."
+msgstr ""
+"チャットで「プロフィールデータを使う」にチェックしたとき、アシスタントが使える内容です。名前、メール、生年月日、居住地、身長、体重、動画は送信されません。"
+
+msgid "Email"
+msgstr "メール"
+
+msgid "set"
+msgstr "設定済み"
+
+msgid "not set — you sign in with Google"
+msgstr "未設定 — Google でログインしています"
+
+msgid "linked"
+msgstr "連携済み"
+
+msgid "not linked"
+msgstr "未連携"
+
+msgid ""
+"Download everything the site stores about you (profile, goals, coach links, "
+"video list and notes) as a JSON file."
+msgstr "サイトが保存しているあなたの情報（プロフィール、目標、コーチ連携、動画一覧、メモ）を JSON ファイルでダウンロードします。"
+
+msgid "not set"
+msgstr "未設定"
+
+msgid "cm"
+msgstr "cm"
+
+msgid "kg"
+msgstr "kg"
+
+msgid "You see only what this athlete shares with you"
+msgstr "この選手があなたと共有している内容のみ表示されます"
+
+msgid "Statistics are not shared with you."
+msgstr "統計は共有されていません。"
+
+msgid "No videos yet."
+msgstr "動画はまだありません。"
+
+msgid "age: %(n)s"
+msgstr "年齢：%(n)s"
+
+msgid "Forgot password?"
+msgstr "パスワードをお忘れですか？"
+
+msgid "No account yet?"
+msgstr "アカウントをお持ちでないですか？"
+
+msgid "Sign up"
+msgstr "新規登録"
+
+msgid "Create an account"
+msgstr "アカウントを作成"
+
+msgid "At least 8 characters; not only digits and not too common."
+msgstr "8文字以上。数字だけや、よくあるパスワードは使えません。"
+
+msgid "Already have an account?"
+msgstr "すでにアカウントをお持ちですか？"
+
+msgid "Hide"
+msgstr "隠す"
+
+msgid "Show password"
+msgstr "パスワードを表示"
+
+msgid "Hide password"
+msgstr "パスワードを隠す"
+
+msgid "A figure skating social network with an analysis of every jump"
+msgstr "すべてのジャンプを分析するフィギュアスケートのSNS"
+
+msgid "Continue with Google"
+msgstr "Googleで続ける"
+
+msgid "Check the keyboard layout and try again."
+msgstr "キーボードの入力モードを確認して、もう一度お試しください。"
+
+msgid "Email or username"
+msgstr "メールアドレスまたはユーザー名"
+
+msgid "or with email"
+msgstr "またはメールアドレスで"
+
+msgid "Log in?"
+msgstr "ログインしますか？"
+
+msgid ""
+"Skivo’s AI analyses every uploaded video and learns from them — this makes "
+"jump scoring more accurate."
+msgstr "SkivoのAIはアップロードされた動画をすべて分析し、そこから学習します。これによりジャンプの採点がより正確になります。"
+
+msgid "Main navigation"
+msgstr "メインナビゲーション"
+
+msgid "Settings and privacy"
+msgstr "設定とプライバシー"
+
+msgid "Never shown to others; used only to protect young skaters."
+msgstr "他の人には表示されません。若いスケーターを守るためだけに使います。"
+
+msgid "Full name"
+msgstr "氏名"
+
+msgid "analysis in progress"
+msgstr "分析中"
+
+msgid "analysis failed"
+msgstr "分析に失敗しました"
+
+msgid "AI answer, not checked by an expert"
+msgstr "AIの回答（専門家は未確認）"
+
+msgid "Video: %(title)s, %(chip)s, %(state)s"
+msgstr "動画：%(title)s、%(chip)s、%(state)s"
+
+msgid "no jump recognised"
+msgstr "ジャンプは認識されませんでした"
+
+msgid "%(jump)s: clean attempts by AI analysis"
+msgstr "%(jump)s：AI分析でクリーンな試技あり"
+
+msgid "%(jump)s: learning"
+msgstr "%(jump)s：練習中"
+
+msgid "We sent the link again."
+msgstr "リンクを再送しました。"
+
+msgid "Could not send the email right now. Try again in a few minutes."
+msgstr "現在メールを送信できません。数分後にもう一度お試しください。"
+
+msgid "Username is available"
+msgstr "このユーザー名は使用できます"
+
+msgid "Jump analysis and progress"
+msgstr "ジャンプ分析と上達の記録"
+
+msgid "Your students’ videos and notes"
+msgstr "生徒の動画とメモ"
+
+msgid "Jump arsenal"
+msgstr "ジャンプのレパートリー"
+
+msgid "✓ clean by AI analysis · … learning"
+msgstr "✓ AI分析でクリーン · … 練習中"
+
+msgid ""
+"Clean jumps from your analysed videos and the jumps you are learning will "
+"appear here."
+msgstr "分析済みの動画でクリーンだったジャンプと、練習中のジャンプがここに表示されます。"
+
+msgid "Nothing here yet."
+msgstr "まだ何もありません。"
+
+msgid "videos"
+msgstr "動画"
+
+msgid "Checking…"
+msgstr "確認中…"
+
+msgid "under-rotation"
+msgstr "回転不足"
+
+msgid "No videos yet"
+msgstr "まだ動画がありません"
+
+msgid ""
+"Upload a jump: the AI will slow it down, draw the skeleton and score it like"
+" a judge."
+msgstr "ジャンプをアップロードすると、AIがスロー再生にし、骨格を描き、審判のように採点します。"
+
+msgid "Check your email"
+msgstr "メールを確認してください"
+
+msgid "Email confirmed"
+msgstr "メールアドレスを確認しました"
+
+msgid "Continue"
+msgstr "続ける"
+
+msgid "Open mail"
+msgstr "メールを開く"
+
+msgid "Send the link again"
+msgstr "リンクを再送する"
+
+msgid "<b>%(email)s</b> is confirmed."
+msgstr "<b>%(email)s</b> は確認済みです。"
+
+msgid ""
+"We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
+"Skivo already works."
+msgstr "<b>%(email)s</b> に確認リンクを送りました。確認は後でもかまいません。Skivoはすでに使えます。"
+
+msgid "Change photo"
+msgstr "写真を変更"
+
+msgid "Add a photo"
+msgstr "写真を追加"
+
+msgid "Remove photo"
+msgstr "写真を削除"
+
+msgid "Link copied"
+msgstr "リンクをコピーしました"
+
+msgid "Share profile"
+msgstr "プロフィールを共有"
+
+msgid "Who are you on Skivo?"
+msgstr "Skivoでのあなたの役割は？"
+
+msgid "Your profile"
+msgstr "あなたのプロフィール"
+
+msgid "So that your coach and teammates can find you."
+msgstr "コーチやチームメイトがあなたを見つけられるように。"
+
+msgid "Coaches find their athletes faster this way."
+msgstr "コーチが選手を見つけやすくなります。"
+
+msgid "Filled in from your location — change it if it is wrong."
+msgstr "現在地から入力しました。違う場合は変更してください。"
+
+msgid "Account and data"
+msgstr "アカウントとデータ"
+
+msgid "Offer coaching"
+msgstr "コーチを申し出る"
+
+msgid "Ask to be my coach"
+msgstr "コーチを依頼する"
+
+msgid "Request pending"
+msgstr "リクエストの返答待ち"
+
+msgid "Your athlete"
+msgstr "あなたの選手"
+
+msgid "Your coach"
+msgstr "あなたのコーチ"
+
+msgid "Jump analysis videos, your coach and your goals — in one place."
+msgstr "ジャンプ分析の動画、コーチ、目標をひとつの場所に。"
+
+msgid "This sets up your profile. You can change it later."
+msgstr "プロフィールの設定に使います。後で変更できます。"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "My followers"
+msgstr "自分のフォロワー"
+
+msgid "Home"
+msgstr "ホーム"
+
+msgid "Explore"
+msgstr "発見"
+
+msgid "Upload"
+msgstr "投稿"
+
+msgid "Messages"
+msgstr "メッセージ"
+
+msgid "New followers — on the site"
+msgstr "新しいフォロワー — サイト内"
+
+msgid "Who can message me"
+msgstr "メッセージを送れる人"
+
+msgid "Follow"
+msgstr "フォローする"
+
+msgid "Follows"
+msgstr "フォロー"
+
+msgid "Conversation"
+msgstr "会話"
+
+msgid "Conversations"
+msgstr "会話"
+
+msgid "Hidden viewer"
+msgstr "非表示の相手"
+
+msgid "Hidden viewers"
+msgstr "非表示の相手"
+
+msgid "New follower"
+msgstr "新しいフォロワー"
+
+msgid "Everyone who can see my profile"
+msgstr "プロフィールを見られる全員"
+
+msgid "Only people I follow"
+msgstr "フォローしている人のみ"
+
+msgid "Nobody"
+msgstr "誰も不可"
+
+msgid "%(name)s started following you."
+msgstr "%(name)sさんがあなたをフォローしました。"
+
+msgid "This person does not accept messages from you."
+msgstr "この人はあなたからのメッセージを受け付けていません。"
+
+msgid "You are sending messages too fast. Wait a minute."
+msgstr "メッセージの送信が速すぎます。1分お待ちください。"
+
+msgid "No user with this username."
+msgstr "このユーザー名のユーザーはいません。"
+
+msgid "Write a message of up to 2000 characters."
+msgstr "2000文字以内でメッセージを書いてください。"
+
+msgid "%(name)s will no longer see your videos."
+msgstr "%(name)sさんにはあなたの動画が表示されなくなります。"
+
+msgid "%(name)s can see your videos again."
+msgstr "%(name)sさんは再びあなたの動画を見られます。"
+
+msgid "Following"
+msgstr "フォロー中"
+
+msgid "followers"
+msgstr "フォロワー"
+
+msgid "following"
+msgstr "フォロー中"
+
+msgid "Reference: errors and advice"
+msgstr "参考：エラーとアドバイス"
+
+msgid "Open the full error reference"
+msgstr "エラー一覧をすべて開く"
+
+msgid "Find a person by name or username"
+msgstr "名前またはユーザー名で検索"
+
+msgid "Search results"
+msgstr "検索結果"
+
+msgid "Nobody found among open profiles."
+msgstr "公開プロフィールに該当者はいません。"
+
+msgid "Filter by jump"
+msgstr "ジャンプで絞り込む"
+
+msgid "Pages"
+msgstr "ページ"
+
+msgid "Newer"
+msgstr "新しい投稿"
+
+msgid "Older"
+msgstr "以前の投稿"
+
+msgid "No public jumps yet"
+msgstr "公開されたジャンプはまだありません"
+
+msgid "When skaters share jumps with everyone, they appear here."
+msgstr "スケーターが全員に公開したジャンプがここに表示されます。"
+
+msgid "Feed"
+msgstr "フィード"
+
+msgid "Open the analysis"
+msgstr "分析を開く"
+
+msgid "No new jumps yet"
+msgstr "新しいジャンプはまだありません"
+
+msgid ""
+"The people you follow have not shared any jumps with you yet. Find more "
+"athletes and coaches in Explore."
+msgstr "フォロー中の人はまだジャンプを共有していません。「発見」で選手やコーチを探しましょう。"
+
+msgid "Your feed is empty for now"
+msgstr "フィードはまだ空です"
+
+msgid "Find athletes and coaches"
+msgstr "選手やコーチを探す"
+
+msgid "They share their jumps"
+msgstr "ジャンプを公開している人"
+
+msgid "Your own jumps are in your profile."
+msgstr "自分のジャンプはプロフィールにあります。"
+
+msgid "public videos: %(n)s"
+msgstr "公開動画：%(n)s"
+
+msgid "Followers"
+msgstr "フォロワー"
+
+msgid "Followers and following"
+msgstr "フォロワーとフォロー中"
+
+msgid "Remove this follower?"
+msgstr "このフォロワーを削除しますか？"
+
+msgid "No followers yet"
+msgstr "まだフォロワーはいません"
+
+msgid "Not following anyone yet"
+msgstr "まだ誰もフォローしていません"
+
+msgid "Followers · %(n)s"
+msgstr "フォロワー · %(n)s"
+
+msgid "Following · %(n)s"
+msgstr "フォロー中 · %(n)s"
+
+msgid "Hide my videos from…"
+msgstr "動画を非表示にする相手…"
+
+msgid ""
+"These people will not see your videos — neither public ones nor those for "
+"followers. They are not told about it. Coaches you shared videos with keep "
+"access: change that in the coaching settings."
+msgstr ""
+"この人たちにはあなたの動画（公開・フォロワー限定とも）が表示されません。本人には通知されません。動画を共有したコーチは引き続き閲覧できます（コーチ設定で変更できます）。"
+
+msgid "Hidden from"
+msgstr "非表示の相手"
+
+msgid "Show again"
+msgstr "再表示する"
+
+msgid "Nobody yet. Everyone allowed by the video’s visibility can see it."
+msgstr "まだいません。動画の公開範囲に含まれる人は誰でも見られます。"
+
+msgid "Add a person"
+msgstr "相手を追加"
+
+msgid "Or pick from your followers:"
+msgstr "またはフォロワーから選ぶ："
+
+msgid "Write"
+msgstr "メッセージ"
+
+msgid ""
+"Nobody found. You can write to people whose profile you can see, unless they"
+" have turned messages off."
+msgstr "見つかりません。プロフィールを見られる相手で、メッセージを受け付けている人に送れます。"
+
+msgid "You:"
+msgstr "あなた："
+
+msgid "No messages yet"
+msgstr "メッセージはまだありません"
+
+msgid "Find an athlete or a coach above, or press “Message” on their profile."
+msgstr "上で選手やコーチを探すか、プロフィールの「メッセージ」を押してください。"
+
+msgid "Unread: %(n)s"
+msgstr "未読：%(n)s"
+
+msgid "Follow back"
+msgstr "フォローバック"
+
+msgid ""
+"No notifications yet. New followers, coach requests and finished analyses "
+"will appear here."
+msgstr "通知はまだありません。新しいフォロワー、コーチのリクエスト、完了した分析がここに表示されます。"
+
+msgid "Chosen people do not see your videos and are not told about it."
+msgstr "選んだ人には動画が表示されず、通知もされません。"
+
+msgid "No messages yet. Say hello!"
+msgstr "メッセージはまだありません。あいさつしましょう！"
+
+msgid "The message was not sent."
+msgstr "メッセージは送信されませんでした。"
+
+msgid "Write a message…"
+msgstr "メッセージを入力…"
+
+msgid ""
+"Here are jumps that skaters share with everyone. Follow athletes and coaches"
+" — then their jumps for followers will appear too."
+msgstr "ここには全員に公開されたジャンプが表示されます。選手やコーチをフォローすると、フォロワー限定のジャンプも表示されます。"
+
+msgid ""
+"Jumps shared with everyone and new jumps of the people you follow will "
+"appear here. Start with your teammates and your coach."
+msgstr "全員に公開されたジャンプと、フォロー中の人の新しいジャンプがここに表示されます。まずはチームメイトやコーチから。"
+
+msgid "Analysis and key frames attached"
+msgstr "分析とキーフレームを添付しました"
+
+msgid ""
+"Looking at your jump now — I will come back with the answer. You can close "
+"the chat: the answer will wait for you here."
+msgstr "今ジャンプを見ています。答えを持って戻ります。チャットは閉じても大丈夫、答えはここで待っています。"
+
+msgid "Reading the analysis results…"
+msgstr "分析結果を読んでいます…"
+
+msgid "Looking at the key frames of the jump…"
+msgstr "ジャンプのキーフレームを見ています…"
+
+msgid "Writing the feedback…"
+msgstr "フィードバックを書いています…"
+
+msgid ""
+"Review this jump and give me feedback: what went well, what to fix first and"
+" how to jump it better."
+msgstr "このジャンプを分析してフィードバックをください：良かった点、最初に直すこと、もっと上手に跳ぶ方法。"
+
+msgid ""
+"Tony is still reviewing your jump. Wait for the answer, then write again."
+msgstr "トニーはまだジャンプを分析中です。答えを待ってから、もう一度書いてください。"
+
+msgid "This jump has no finished analysis yet, so there is nothing to review."
+msgstr "このジャンプにはまだ分析結果がないため、レビューできません。"
+
+msgid "Jump to review"
+msgstr "レビューするジャンプ"
+
+msgid "No jump — just chat"
+msgstr "ジャンプなし — 会話のみ"
+
+msgid "This jump"
+msgstr "このジャンプ"
+
+msgid ""
+"Tony will get this jump’s analysis numbers and 5 key frames with the "
+"skeleton (approach, take-off, air, landing, exit). The video file itself "
+"stays on the site."
+msgstr ""
+"トニーにはこのジャンプの分析数値と骨格付きキーフレーム5枚（助走、踏み切り、空中、着氷、滑り出し）が渡されます。動画ファイル自体はサイトに残ります。"
+
+msgid ""
+"Tony will get only this jump’s analysis numbers. The video stays on the "
+"site."
+msgstr "トニーに渡るのはこのジャンプの分析数値だけです。動画はサイトに残ります。"
+
+msgid "Review the jump"
+msgstr "ジャンプを分析"
+
+msgid "What should I fix first in this jump, and why?"
+msgstr "このジャンプでまず何を直すべきですか？その理由は？"
+
+msgid "What to fix first?"
+msgstr "まず何を直す？"
+
+msgid "Give me one drill for my next training to improve this jump."
+msgstr "このジャンプを良くするため、次の練習でやるドリルを1つ教えてください。"
+
+msgid "Drill for training"
+msgstr "練習用ドリル"
+
+msgid "Ask Tony to review"
+msgstr "トニーに分析を頼む"
+
+msgid "Tony answered"
+msgstr "トニーが返信しました"
+
+msgid "Tony finished reviewing “%(title)s”. Open the chat to read the answer."
+msgstr "トニーが「%(title)s」の分析を終えました。チャットを開いて答えを読んでください。"
+
+#~ msgid ""
+#~ "Attach this jump's analysis results (numbers only, the video stays on the "
+#~ "site)"
+#~ msgstr "このジャンプの分析結果を添付する（数値のみ、動画はサイトに残ります）"
+
+#~ msgid ""
+#~ "Follow athletes and coaches — their new jumps with the AI analysis will "
+#~ "appear here. Start with your teammates and your coach."
+#~ msgstr "選手やコーチをフォローすると、AI分析付きの新しいジャンプがここに表示されます。まずはチームメイトやコーチから。"
+
+#~ msgid ""
+#~ "No notifications yet. Coach requests and finished analyses will appear here."
+#~ msgstr "通知はまだありません。コーチからのリクエストや解析完了がここに表示されます。"
+
+#~ msgid "jumps"
+#~ msgstr "ジャンプ"
+
+#~ msgid "athletes"
+#~ msgstr "選手"
+
+#~ msgid "Jump analysis videos, your coach and your team — in one feed."
+#~ msgstr ""
+
+#~ msgid "This sets up your profile and feed. You can change it later."
+#~ msgstr ""
+
+#~ msgid "Remember me"
+#~ msgstr "ログイン状態を保持"
+
+#~ msgid "Sign in with Google"
+#~ msgstr "Google でログイン"
+
+#~ msgid "Athletes"
+#~ msgstr "選手"
+
+#~ msgid "Coaches"
+#~ msgstr "コーチ"
+
+#~ msgid "Profile completeness"
+#~ msgstr "プロフィールの完成度"
+
+#~ msgid "All goals"
+#~ msgstr "すべての目標"
+
+#~ msgid "Welcome! Who are you here?"
+#~ msgstr "ようこそ！あなたはどちらですか？"
+
+#~ msgid ""
+#~ "Athletes analyse their jumps; coaches follow their athletes. You can change "
+#~ "this later."
+#~ msgstr "選手は自分のジャンプを解析し、コーチは選手を見守ります。後から変更できます。"
+
+#~ msgid "A little about you"
+#~ msgstr "あなたについて少し"
+
+#~ msgid ""
+#~ "All fields are optional. Your date of birth is never shown to others; it is "
+#~ "used only to protect young skaters."
+#~ msgstr "すべて任意です。生年月日は他の人には表示されず、若い選手を守るためだけに使われます。"
+
+#~ msgid "Upload photo"
+#~ msgstr "写真をアップロード"
+
+#~ msgid "Your skating"
+#~ msgstr "あなたのスケート"
+
+#~ msgid ""
+#~ "This helps to read the analysis and to pick the right advice. Height and "
+#~ "weight are optional and private."
+#~ msgstr "解析の理解と適切なアドバイス選びに役立ちます。身長と体重は任意で、非公開です。"
+
+#~ msgid "Your first goal"
+#~ msgstr "最初の目標"
+
+#~ msgid ""
+#~ "Optional. With a jump chosen, progress is counted from your analysed "
+#~ "attempts."
+#~ msgstr "任意。ジャンプを選ぶと、解析済みの試技から進捗が計算されます。"
+
+#~ msgid ""
+#~ "Choose who sees your profile and videos, and what the AI assistant may use. "
+#~ "Everything is off by default."
+#~ msgstr "プロフィールと動画を誰が見られるか、AI アシスタントが何を使えるかを選んでください。初期設定ではすべてオフです。"
+
+#~ msgid "Settings sections"
+#~ msgstr "設定の項目"
+
+#~ msgid "Account"
+#~ msgstr "アカウント"
+
+#~ msgid "Name and role"
+#~ msgstr "名前と役割"
+
+#~ msgid "Manage consent"
+#~ msgstr "同意を管理"
+
+#~ msgid "Who can see"
+#~ msgstr "閲覧できる人"
+
+#~ msgid "AI assistant"
+#~ msgstr "AI アシスタント"
+
+#~ msgid "Sign-in"
+#~ msgstr "ログイン"
+
+#~ msgid "Manage"
+#~ msgstr "管理"
+
+#~ msgid "Change"
+#~ msgstr "変更"
+
+#~ msgid "Set"
+#~ msgstr "設定"
+
+#~ msgid "My data"
+#~ msgstr "自分のデータ"
+
+#~ msgid ""
+#~ "Your profile, videos with their analyses, goals and coach links will be "
+#~ "deleted for good."
+#~ msgstr "プロフィール、解析付きの動画、目標、コーチ連携が完全に削除されます。"
+
+#~ msgid "Public videos"
+#~ msgstr "公開動画"
+
+#~ msgid "Username or email"
+#~ msgstr "ユーザー名またはメール"
+
+#~ msgid "Upload jumps, track your progress and connect with your coach."
+#~ msgstr "ジャンプをアップロードし、上達を確認し、コーチと練習しましょう。"
+
+#~ msgid "Sign up with Google"
+#~ msgstr "Google で登録"
+
+#~ msgid "Used to restore your password. Never shown to other users."
+#~ msgstr "パスワードの再設定に使います。他のユーザーには表示されません。"
+
+#~ msgid "Repeat password"
+#~ msgstr "パスワード（確認）"
+
+#~ msgid "Create account"
+#~ msgstr "アカウントを作成"
 
 #~ msgid "Extra browser speed:"
 #~ msgstr "ブラウザでの追加速度："

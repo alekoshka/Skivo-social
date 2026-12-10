@@ -1808,13 +1808,1625 @@ msgstr "내 메시지"
 msgid "Write a question or tell me what is bothering you…"
 msgstr "질문을 쓰거나 걱정되는 걸 이야기해 줘…"
 
-msgid ""
-"Attach this jump's analysis results (numbers only, the video stays on the "
-"site)"
-msgstr "이 점프의 분석 결과 첨부 (숫자만, 영상은 사이트에 남아요)"
-
 msgid "Send"
 msgstr "보내기"
+
+msgid "Log in"
+msgstr "로그인"
+
+msgid "Username"
+msgstr "사용자 이름"
+
+msgid "Password"
+msgstr "비밀번호"
+
+msgid "or"
+msgstr "또는"
+
+msgid "Log out"
+msgstr "로그아웃"
+
+msgid ""
+"Leave empty for your own jump. Successful attempts of the same skater are "
+"used for comparison."
+msgstr "본인 점프라면 비워 두세요. 같은 선수의 성공한 시도와 비교합니다."
+
+msgid "This skater name belongs to another user’s profile."
+msgstr "이 선수 이름은 다른 사용자의 프로필에 속해 있습니다."
+
+msgid "Who can see this video"
+msgstr "이 영상을 볼 수 있는 사람"
+
+msgid "Everyone"
+msgstr "모두"
+
+msgid "Only me and my coaches"
+msgstr "나와 내 코치만"
+
+msgid "Owner"
+msgstr "소유자"
+
+msgid "Use my profile data that I allowed in privacy settings"
+msgstr "개인정보 설정에서 허용한 프로필 데이터 사용"
+
+msgid "Settings"
+msgstr "설정"
+
+msgid "Notifications"
+msgstr "알림"
+
+msgid "My profile"
+msgstr "내 프로필"
+
+msgid "Only mine"
+msgstr "내 것만"
+
+msgid "Profiles"
+msgstr "프로필"
+
+msgid "Optional. Only you see it unless you share it with a coach."
+msgstr "선택 사항. 코치와 공유하지 않으면 나만 볼 수 있습니다."
+
+msgid ""
+"With a jump chosen, progress counts your clean attempts analysed after the "
+"goal was created."
+msgstr "점프를 선택하면 목표 생성 이후 분석된 클린 시도로 진행률을 계산합니다."
+
+msgid "Letters, digits and @/./+/-/_ only."
+msgstr "영문, 숫자, @/./+/-/_ 만 사용할 수 있습니다."
+
+msgid "Jumps I am learning"
+msgstr "배우고 있는 점프"
+
+msgid "Avatar"
+msgstr "아바타"
+
+msgid "Interface language"
+msgstr "인터페이스 언어"
+
+msgid ""
+"I am the parent or legal guardian of this skater. I allow the site to store "
+"the profile and videos, to link coaches the skater chooses and to share the "
+"data the skater allows with them and with the AI assistant."
+msgstr ""
+"저는 이 선수의 부모 또는 법정 대리인입니다. 사이트가 프로필과 영상을 보관하고, 선수가 선택한 코치와 연결하며, 선수가 허용한 데이터를"
+" 코치 및 AI 어시스턴트와 공유하는 것을 허락합니다."
+
+msgid "Message (optional)"
+msgstr "메시지 (선택)"
+
+msgid "Type your username to confirm"
+msgstr "확인을 위해 사용자 이름을 입력하세요"
+
+msgid "This username is already taken."
+msgstr "이미 사용 중인 사용자 이름입니다."
+
+msgid "You still coach athletes. End those links before changing the role."
+msgstr "아직 지도 중인 선수가 있습니다. 역할을 바꾸기 전에 연결을 종료하세요."
+
+msgid "Enter a real date of birth."
+msgstr "실제 생년월일을 입력하세요."
+
+msgid "The year cannot be in the future."
+msgstr "미래 연도는 입력할 수 없습니다."
+
+msgid "Enter the parent’s or guardian’s own email, not yours."
+msgstr "본인이 아닌 부모 또는 대리인의 이메일을 입력하세요."
+
+msgid "Choose the jump to count clean attempts."
+msgstr "클린 시도를 셀 점프를 선택하세요."
+
+msgid "The username does not match."
+msgstr "사용자 이름이 일치하지 않습니다."
+
+msgid "Wrong password."
+msgstr "비밀번호가 틀렸습니다."
+
+msgid "Upload a JPEG, PNG or WebP image."
+msgstr "JPEG, PNG 또는 WebP 이미지를 업로드하세요."
+
+msgid "Automatic (by country)"
+msgstr "자동 (국가 기준)"
+
+msgid "Any jump / not a jump goal"
+msgstr "모든 점프 / 점프 외 목표"
+
+msgid "Role"
+msgstr "역할"
+
+msgid "About me"
+msgstr "자기소개"
+
+msgid "Country"
+msgstr "국가"
+
+msgid "City"
+msgstr "도시"
+
+msgid "Date of birth"
+msgstr "생년월일"
+
+msgid "Discipline"
+msgstr "종목"
+
+msgid "Sport rank"
+msgstr "등급"
+
+msgid "Skating since (year)"
+msgstr "스케이트 시작 연도"
+
+msgid "Height, cm"
+msgstr "키, cm"
+
+msgid "Weight, kg"
+msgstr "몸무게, kg"
+
+msgid "Theme"
+msgstr "테마"
+
+msgid "Coach requests — on the site"
+msgstr "코치 요청 — 사이트"
+
+msgid "Coach requests — by email"
+msgstr "코치 요청 — 이메일"
+
+msgid "Finished analyses — on the site"
+msgstr "분석 완료 — 사이트"
+
+msgid "Finished analyses — by email"
+msgstr "분석 완료 — 이메일"
+
+msgid "Who can see my profile"
+msgstr "내 프로필을 볼 수 있는 사람"
+
+msgid "Who can see my new videos"
+msgstr "내 새 영상을 볼 수 있는 사람"
+
+msgid "Sport profile (discipline, rank, experience, jumps I am learning)"
+msgstr "선수 프로필 (종목, 등급, 경력, 배우는 점프)"
+
+msgid "Jump statistics and analysis results"
+msgstr "점프 통계 및 분석 결과"
+
+msgid "Training goals"
+msgstr "훈련 목표"
+
+msgid "Coach comments on my videos"
+msgstr "내 영상에 대한 코치 코멘트"
+
+msgid "Parent or guardian name"
+msgstr "부모 또는 대리인 이름"
+
+msgid "Parent or guardian email"
+msgstr "부모 또는 대리인 이메일"
+
+msgid "Guardian consent given"
+msgstr "부모 동의 완료"
+
+msgid "Profile"
+msgstr "프로필"
+
+msgid "Message"
+msgstr "메시지"
+
+msgid "Sport profile"
+msgstr "선수 프로필"
+
+msgid "Statistics and jump history"
+msgstr "통계 및 점프 기록"
+
+msgid "Private videos and their analysis"
+msgstr "비공개 영상과 분석"
+
+msgid "Age, height and weight"
+msgstr "나이, 키, 몸무게"
+
+msgid "Coach link"
+msgstr "코치 연결"
+
+msgid "Coach links"
+msgstr "코치 연결"
+
+msgid "Goal"
+msgstr "목표"
+
+msgid "Clean attempts needed"
+msgstr "필요한 클린 시도 수"
+
+msgid "Deadline"
+msgstr "기한"
+
+msgid "Training goal"
+msgstr "훈련 목표"
+
+msgid "Notification"
+msgstr "알림"
+
+msgid "Athlete"
+msgstr "선수"
+
+msgid "Coach"
+msgstr "코치"
+
+msgid "Singles"
+msgstr "싱글"
+
+msgid "Pairs"
+msgstr "페어"
+
+msgid "Ice dance"
+msgstr "아이스댄스"
+
+msgid "Synchronized skating"
+msgstr "싱크로나이즈드"
+
+msgid "Recreational skating"
+msgstr "취미 스케이팅"
+
+msgid "No rank"
+msgstr "등급 없음"
+
+msgid "3rd youth rank"
+msgstr "주니어 3급"
+
+msgid "2nd youth rank"
+msgstr "주니어 2급"
+
+msgid "1st youth rank"
+msgstr "주니어 1급"
+
+msgid "3rd senior rank"
+msgstr "3급"
+
+msgid "2nd senior rank"
+msgstr "2급"
+
+msgid "1st senior rank"
+msgstr "1급"
+
+msgid "Candidate for Master of Sport"
+msgstr "마스터 오브 스포츠 후보"
+
+msgid "Master of Sport"
+msgstr "마스터 오브 스포츠"
+
+msgid "Master of Sport, International Class"
+msgstr "국제급 마스터 오브 스포츠"
+
+msgid "Counter-clockwise"
+msgstr "반시계 방향"
+
+msgid "Clockwise"
+msgstr "시계 방향"
+
+msgid "As on the device"
+msgstr "기기 설정과 같게"
+
+msgid "Light"
+msgstr "라이트"
+
+msgid "Dark"
+msgstr "다크"
+
+msgid "All signed-in users"
+msgstr "로그인한 모든 사용자"
+
+msgid "Not started"
+msgstr "시작 안 함"
+
+msgid "Completed"
+msgstr "완료"
+
+msgid "Postponed"
+msgstr "나중에"
+
+msgid "Waiting for an answer"
+msgstr "응답 대기 중"
+
+msgid "Active"
+msgstr "활성"
+
+msgid "Declined"
+msgstr "거절됨"
+
+msgid "Cancelled"
+msgstr "취소됨"
+
+msgid "Ended"
+msgstr "종료됨"
+
+msgid "In progress"
+msgstr "진행 중"
+
+msgid "Achieved"
+msgstr "달성"
+
+msgid "Archived"
+msgstr "보관됨"
+
+msgid "New coach request"
+msgstr "새 코치 요청"
+
+msgid "Request accepted"
+msgstr "요청 수락됨"
+
+msgid "Request declined"
+msgstr "요청 거절됨"
+
+msgid "Link ended"
+msgstr "연결 종료됨"
+
+msgid "Analysis finished"
+msgstr "분석 완료"
+
+msgid "Analysis failed"
+msgstr "분석 실패"
+
+msgid "%(name)s sent you a coaching request."
+msgstr "%(name)s 님이 코치 요청을 보냈습니다."
+
+msgid "%(name)s accepted your coaching request."
+msgstr "%(name)s 님이 요청을 수락했습니다."
+
+msgid "%(name)s declined your coaching request."
+msgstr "%(name)s 님이 요청을 거절했습니다."
+
+msgid "%(name)s ended the coaching link."
+msgstr "%(name)s 님이 연결을 종료했습니다."
+
+msgid "The analysis of “%(title)s” is ready."
+msgstr "“%(title)s” 분석이 완료되었습니다."
+
+msgid "The analysis of “%(title)s” failed."
+msgstr "“%(title)s” 분석에 실패했습니다."
+
+msgid "First analysed jump"
+msgstr "첫 분석 점프"
+
+msgid "The journey has started."
+msgstr "여정이 시작되었습니다."
+
+msgid "First clean jump"
+msgstr "첫 클린 점프"
+
+msgid "%(jump)s counted without errors."
+msgstr "%(jump)s 실수 없이 성공."
+
+msgid "First perfect jump"
+msgstr "첫 완벽한 점프"
+
+msgid "%(jump)s performed perfectly."
+msgstr "%(jump)s 완벽하게 성공."
+
+msgid "First clean double"
+msgstr "첫 클린 2회전"
+
+msgid "First clean triple"
+msgstr "첫 클린 3회전"
+
+msgid "First clean quad"
+msgstr "첫 클린 4회전"
+
+msgid "First clean Axel"
+msgstr "첫 클린 악셀"
+
+msgid "Three clean jumps in a row"
+msgstr "클린 점프 3연속"
+
+msgid "Consistency is a skill too."
+msgstr "꾸준함도 실력입니다."
+
+msgid "Every attempt is data for progress."
+msgstr "모든 시도가 발전을 위한 데이터입니다."
+
+msgid "%(n)s analysed jumps"
+msgstr "점프 %(n)s개 분석"
+
+msgid "Your profile is ready. You can change everything in Settings."
+msgstr "프로필이 준비되었습니다. 설정에서 언제든 바꿀 수 있습니다."
+
+msgid "Avatar updated."
+msgstr "아바타가 업데이트되었습니다."
+
+msgid "Avatar removed."
+msgstr "아바타가 삭제되었습니다."
+
+msgid "Enter a username."
+msgstr "사용자 이름을 입력하세요."
+
+msgid "A parent or guardian must give consent before you can link a coach."
+msgstr "코치와 연결하려면 부모 또는 법정 대리인의 동의가 필요합니다."
+
+msgid "Too many requests are waiting for an answer. Cancel some first."
+msgstr "응답 대기 중인 요청이 너무 많습니다. 먼저 일부를 취소하세요."
+
+msgid "Request sent to %(name)s."
+msgstr "%(name)s 님에게 요청을 보냈습니다."
+
+msgid "Sharing settings saved."
+msgstr "공유 설정이 저장되었습니다."
+
+msgid "Goal added."
+msgstr "목표가 추가되었습니다."
+
+msgid "Goal deleted."
+msgstr "목표가 삭제되었습니다."
+
+msgid "Your account and all its data have been deleted."
+msgstr "계정과 모든 데이터가 삭제되었습니다."
+
+msgid "You can finish your profile any time from the profile page."
+msgstr "프로필 페이지에서 언제든 프로필을 완성할 수 있습니다."
+
+msgid "Please correct the errors below."
+msgstr "아래 오류를 수정하세요."
+
+msgid "Consent withdrawn. Coach links and AI access are switched off."
+msgstr "동의가 철회되었습니다. 코치 연결과 AI 접근이 꺼졌습니다."
+
+msgid "Thank you. Guardian consent is recorded."
+msgstr "감사합니다. 부모 동의가 저장되었습니다."
+
+msgid "No coach with this username."
+msgstr "해당 사용자 이름의 코치가 없습니다."
+
+msgid "No athlete with this username."
+msgstr "해당 사용자 이름의 선수가 없습니다."
+
+msgid "You already have a request or a link with this user."
+msgstr "이 사용자와 이미 요청 또는 연결이 있습니다."
+
+msgid "Link is active."
+msgstr "연결이 활성화되었습니다."
+
+msgid "Request declined."
+msgstr "요청을 거절했습니다."
+
+msgid "Request cancelled."
+msgstr "요청을 취소했습니다."
+
+msgid "You are the only administrator. Create another one first."
+msgstr "관리자가 한 명뿐입니다. 먼저 다른 관리자를 만드세요."
+
+msgid "This athlete cannot accept coach links yet."
+msgstr "이 선수는 아직 코치 연결을 받을 수 없습니다."
+
+msgid "Link ended."
+msgstr "연결이 종료되었습니다."
+
+msgid "Achievements"
+msgstr "업적"
+
+msgid ""
+"Achievements are earned from real analysed jumps: the first clean jump, the "
+"first triple, three clean jumps in a row and more."
+msgstr "업적은 실제로 분석된 점프로 얻습니다: 첫 클린 점프, 첫 3회전, 클린 3연속 등."
+
+msgid "Score dynamics"
+msgstr "점수 변화"
+
+msgid "Show as a table"
+msgstr "표로 보기"
+
+msgid "Date"
+msgstr "날짜"
+
+msgid "Result"
+msgstr "결과"
+
+msgid "clean"
+msgstr "클린"
+
+msgid "with errors"
+msgstr "실수 있음"
+
+msgid "Score of each analysed attempt of %(jump)s, in upload order."
+msgstr "%(jump)s 분석 시도별 점수, 업로드 순서."
+
+msgid ""
+"Only one analysed attempt of %(jump)s so far — the chart appears from the "
+"second one."
+msgstr "아직 %(jump)s 분석 시도가 하나뿐입니다 — 그래프는 두 번째부터 표시됩니다."
+
+msgid "No analysed jumps yet"
+msgstr "아직 분석된 점프가 없습니다"
+
+msgid ""
+"Upload a video of a jump while signed in. Statistics appear after the "
+"analysis is ready."
+msgstr "로그인한 상태로 점프 영상을 업로드하세요. 분석이 끝나면 통계가 표시됩니다."
+
+msgid "This athlete has no analysed jumps yet."
+msgstr "이 선수는 아직 분석된 점프가 없습니다."
+
+msgid "Recurring errors"
+msgstr "반복되는 실수"
+
+msgid ""
+"Errors found by the automatic analysis in at least two attempts. Check them "
+"with your coach."
+msgstr "자동 분석이 두 번 이상의 시도에서 찾은 실수입니다. 코치와 함께 확인하세요."
+
+msgid "last"
+msgstr "최근"
+
+msgid "Error reference: causes and advice"
+msgstr "실수 가이드: 원인과 조언"
+
+msgid "No error has repeated so far."
+msgstr "아직 반복된 실수가 없습니다."
+
+msgid "Appears after the first analysed jumps."
+msgstr "첫 점프가 분석되면 표시됩니다."
+
+msgid "%(n)s attempts (%(share)s%%)"
+msgstr "시도 %(n)s회 (%(share)s%%)"
+
+msgid "optional"
+msgstr "선택"
+
+msgid "Deadline passed"
+msgstr "기한 지남"
+
+msgid "until"
+msgstr "까지"
+
+msgid "target reached!"
+msgstr "목표 달성!"
+
+msgid "Archive"
+msgstr "보관"
+
+msgid "Back to active"
+msgstr "다시 진행"
+
+msgid "Delete this goal?"
+msgstr "이 목표를 삭제할까요?"
+
+msgid ""
+"No goals yet. Set one below: for example, five clean double Axels by the end"
+" of the month."
+msgstr "아직 목표가 없습니다. 아래에서 첫 목표를 정하세요: 예를 들어 월말까지 클린 더블 악셀 5개."
+
+msgid "No goals yet."
+msgstr "아직 목표가 없습니다."
+
+msgid "%(c)s of %(t)s clean attempts"
+msgstr "클린 시도 %(t)s개 중 %(c)s개"
+
+msgid "Since the goal was set: %(a)s attempts, %(c)s clean"
+msgstr "목표 생성 이후: 시도 %(a)s회, 클린 %(c)s회"
+
+msgid "Statistics by jump"
+msgstr "점프별 통계"
+
+msgid "Attempts"
+msgstr "시도"
+
+msgid "Clean"
+msgstr "클린"
+
+msgid "Average score"
+msgstr "평균 점수"
+
+msgid "Best"
+msgstr "최고"
+
+msgid "Air time, s"
+msgstr "체공 시간, 초"
+
+msgid "Trend"
+msgstr "추세"
+
+msgid "Last"
+msgstr "최근"
+
+msgid "Needs at least 6 attempts"
+msgstr "시도 6회 이상 필요"
+
+msgid ""
+"Trend: average score of the last three attempts minus the first three (from "
+"6 attempts)."
+msgstr "추세: 최근 세 시도의 평균 점수에서 처음 세 시도의 평균을 뺀 값 (6회부터)."
+
+msgid "clean attempt"
+msgstr "클린 시도"
+
+msgid "attempt with errors"
+msgstr "실수가 있는 시도"
+
+msgid "Training history"
+msgstr "훈련 기록"
+
+msgid "Grouped by the day the videos were uploaded."
+msgstr "영상 업로드 날짜별로 묶었습니다."
+
+msgid "jumps: %(n)s, clean: %(c)s"
+msgstr "점프: %(n)s, 클린: %(c)s"
+
+msgid "The latest %(n)s days are shown."
+msgstr "최근 %(n)s일을 표시합니다."
+
+msgid "Analysed jumps"
+msgstr "분석된 점프"
+
+msgid "Clean jumps"
+msgstr "클린 점프"
+
+msgid "no data yet"
+msgstr "아직 데이터 없음"
+
+msgid "Training days"
+msgstr "훈련 일수"
+
+msgid "Best score"
+msgstr "최고 점수"
+
+msgid "videos uploaded: %(n)s"
+msgstr "업로드한 영상: %(n)s"
+
+msgid "%(c)s of %(n)s"
+msgstr "%(n)s 중 %(c)s"
+
+msgid ""
+"Videos still being analysed: %(n)s. They will be counted when the analysis "
+"is ready."
+msgstr "아직 분석 중인 영상: %(n)s. 분석이 끝나면 집계됩니다."
+
+msgid "Profile sections"
+msgstr "프로필 섹션"
+
+msgid "My athletes"
+msgstr "내 선수"
+
+msgid "My coaches"
+msgstr "내 코치"
+
+msgid "Guardian consent"
+msgstr "부모 동의"
+
+msgid "Invite an athlete"
+msgstr "선수 초대"
+
+msgid "Find a coach"
+msgstr "코치 찾기"
+
+msgid ""
+"Enter the athlete’s username. The athlete decides what to share with you."
+msgstr "선수의 사용자 이름을 입력하세요. 무엇을 공유할지는 선수가 정합니다."
+
+msgid ""
+"Enter your coach’s username. After the coach accepts, you decide what the "
+"coach can see."
+msgstr "코치의 사용자 이름을 입력하세요. 코치가 수락하면 무엇을 볼 수 있을지 내가 정합니다."
+
+msgid "Send request"
+msgstr "요청 보내기"
+
+msgid "Requests to you"
+msgstr "받은 요청"
+
+msgid "What this coach may see:"
+msgstr "이 코치가 볼 수 있는 것:"
+
+msgid "Accept"
+msgstr "수락"
+
+msgid "Decline"
+msgstr "거절"
+
+msgid "since"
+msgstr "시작"
+
+msgid "What this coach may see"
+msgstr "이 코치가 볼 수 있는 것"
+
+msgid "Statistics"
+msgstr "통계"
+
+msgid "Private videos"
+msgstr "비공개 영상"
+
+msgid "Goals"
+msgstr "목표"
+
+msgid "End this link?"
+msgstr "이 연결을 종료할까요?"
+
+msgid "End link"
+msgstr "연결 종료"
+
+msgid "No athletes yet."
+msgstr "아직 선수가 없습니다."
+
+msgid "No coaches yet."
+msgstr "아직 코치가 없습니다."
+
+msgid "Delete account"
+msgstr "계정 삭제"
+
+msgid "Notes you wrote on other people’s videos stay, without your name."
+msgstr "다른 사람의 영상에 남긴 메모는 이름 없이 남습니다."
+
+msgid "Download my data"
+msgstr "내 데이터 다운로드"
+
+msgid "Delete the account and all its data for good?"
+msgstr "계정과 모든 데이터를 영구 삭제할까요?"
+
+msgid "Delete for good"
+msgstr "영구 삭제"
+
+msgid ""
+"This deletes your account, profile, avatar, goals, coach links, "
+"notifications and your videos with their analyses (videos: %(n)s). It cannot"
+" be undone."
+msgstr ""
+"계정, 프로필, 아바타, 목표, 코치 연결, 알림, 그리고 분석이 포함된 영상(영상: %(n)s)이 삭제됩니다. 되돌릴 수 없습니다."
+
+msgid "Edit goal"
+msgstr "목표 수정"
+
+msgid "Parent or guardian consent"
+msgstr "부모 또는 법정 대리인 동의"
+
+msgid ""
+"The skater is under 18. A parent or legal guardian should read this and fill"
+" in the form."
+msgstr "선수가 18세 미만입니다. 부모 또는 법정 대리인이 읽고 양식을 작성해야 합니다."
+
+msgid ""
+"Without consent: the profile and all videos are private, coaches cannot be "
+"linked, the AI assistant does not get profile data."
+msgstr "동의 전: 프로필과 모든 영상은 비공개이고, 코치를 연결할 수 없으며, AI 어시스턴트는 프로필 데이터를 받지 않습니다."
+
+msgid ""
+"With consent: the skater can link coaches and choose what each coach sees, "
+"and can allow the AI assistant to use sport data."
+msgstr ""
+"동의 후: 선수는 코치를 연결하고, 각 코치가 볼 내용을 고르고, AI 어시스턴트가 선수 데이터를 사용하도록 허용할 수 있습니다."
+
+msgid ""
+"Profiles and videos of skaters under 18 are never public. Consent can be "
+"withdrawn at any time; coach links are then ended."
+msgstr ""
+"18세 미만 선수의 프로필과 영상은 절대 공개되지 않습니다. 동의는 언제든 철회할 수 있으며, 그러면 코치 연결이 종료됩니다."
+
+msgid "Withdraw consent? Coach links will be ended."
+msgstr "동의를 철회할까요? 코치 연결이 종료됩니다."
+
+msgid "Withdraw consent"
+msgstr "동의 철회"
+
+msgid "Give consent"
+msgstr "동의하기"
+
+msgid "Consent given by %(name)s on %(date)s."
+msgstr "%(name)s 님이 %(date)s에 동의했습니다."
+
+msgid "Continue setup"
+msgstr "설정 계속하기"
+
+msgid ""
+"You are under 18. Until a parent or guardian gives consent, your profile and"
+" videos are private, coaches cannot be linked and the AI assistant does not "
+"get your profile data."
+msgstr ""
+"18세 미만입니다. 부모 또는 대리인이 동의할 때까지 프로필과 영상은 비공개이고, 코치를 연결할 수 없으며, AI 어시스턴트는 프로필 "
+"데이터를 받지 않습니다."
+
+msgid "Edit profile"
+msgstr "프로필 수정"
+
+msgid "Statistics sections"
+msgstr "통계 섹션"
+
+msgid "Overview"
+msgstr "개요"
+
+msgid "Jumps"
+msgstr "점프"
+
+msgid "New goal"
+msgstr "새 목표"
+
+msgid "Add goal"
+msgstr "목표 추가"
+
+msgid ""
+"Your profile is %(p)s%% complete. A few steps help the analysis and your "
+"coach."
+msgstr "프로필이 %(p)s%% 완성되었습니다. 몇 단계만 더 채우면 분석과 코치에게 도움이 됩니다."
+
+msgid "skating: %(n)s yr"
+msgstr "스케이트 경력: %(n)s년"
+
+msgid "Mark all as read"
+msgstr "모두 읽음으로 표시"
+
+msgid "Notification settings"
+msgstr "알림 설정"
+
+msgid "Welcome"
+msgstr "환영합니다"
+
+msgid ""
+"You are under 18. A parent or legal guardian should fill in this step. "
+"Without consent your profile and videos stay private, coaches cannot be "
+"linked and the AI assistant does not get your profile data."
+msgstr ""
+"18세 미만입니다. 이 단계는 부모 또는 법정 대리인이 작성해야 합니다. 동의 전까지 프로필과 영상은 비공개이고, 코치를 연결할 수 "
+"없으며, AI 어시스턴트는 프로필 데이터를 받지 않습니다."
+
+msgid "Privacy"
+msgstr "개인정보"
+
+msgid "Back"
+msgstr "뒤로"
+
+msgid "Finish"
+msgstr "완료"
+
+msgid "Next"
+msgstr "다음"
+
+msgid "Skip"
+msgstr "건너뛰기"
+
+msgid "Finish later"
+msgstr "나중에 완료"
+
+msgid "Step %(i)s of %(n)s"
+msgstr "%(n)s단계 중 %(i)s단계"
+
+msgid "Language and theme"
+msgstr "언어 및 테마"
+
+msgid "Remove the avatar?"
+msgstr "아바타를 삭제할까요?"
+
+msgid ""
+"JPEG, PNG or WebP up to 5 MB. The photo is cropped to a square; location and"
+" camera data are removed."
+msgstr "5MB 이하의 JPEG, PNG 또는 WebP. 사진은 정사각형으로 잘리며 위치 및 카메라 정보는 삭제됩니다."
+
+msgid "Sport"
+msgstr "종목"
+
+msgid ""
+"The language switch at the top of the page also works; the language saved "
+"here is applied every time you sign in."
+msgstr "페이지 상단의 언어 전환도 사용할 수 있으며, 여기서 저장한 언어는 로그인할 때마다 적용됩니다."
+
+msgid ""
+"Your account has no email address, so email notifications cannot be "
+"delivered."
+msgstr "계정에 이메일 주소가 없어 이메일 알림을 보낼 수 없습니다."
+
+msgid ""
+"Each video’s visibility can be changed on its edit page. Coaches see private"
+" videos only if you allow it for that coach."
+msgstr "각 영상의 공개 범위는 편집 페이지에서 바꿀 수 있습니다. 코치는 내가 허용한 경우에만 비공개 영상을 볼 수 있습니다."
+
+msgid "Profiles and videos of skaters under 18 are always private."
+msgstr "18세 미만 선수의 프로필과 영상은 항상 비공개입니다."
+
+msgid ""
+"What the assistant may use when you tick “Use my profile data” in the chat. "
+"Your name, email, date of birth, location, height, weight and videos are "
+"never sent."
+msgstr ""
+"채팅에서 「프로필 데이터 사용」을 선택했을 때 어시스턴트가 쓸 수 있는 내용입니다. 이름, 이메일, 생년월일, 위치, 키, 몸무게, "
+"영상은 절대 전송되지 않습니다."
+
+msgid "Email"
+msgstr "이메일"
+
+msgid "set"
+msgstr "설정됨"
+
+msgid "not set — you sign in with Google"
+msgstr "설정 안 됨 — Google로 로그인합니다"
+
+msgid "linked"
+msgstr "연결됨"
+
+msgid "not linked"
+msgstr "연결 안 됨"
+
+msgid ""
+"Download everything the site stores about you (profile, goals, coach links, "
+"video list and notes) as a JSON file."
+msgstr "사이트가 보관한 내 정보(프로필, 목표, 코치 연결, 영상 목록, 메모)를 JSON 파일로 다운로드합니다."
+
+msgid "not set"
+msgstr "설정 안 됨"
+
+msgid "cm"
+msgstr "cm"
+
+msgid "kg"
+msgstr "kg"
+
+msgid "You see only what this athlete shares with you"
+msgstr "이 선수가 공유한 내용만 볼 수 있습니다"
+
+msgid "Statistics are not shared with you."
+msgstr "통계가 공유되지 않았습니다."
+
+msgid "No videos yet."
+msgstr "아직 영상이 없습니다."
+
+msgid "age: %(n)s"
+msgstr "나이: %(n)s"
+
+msgid "Forgot password?"
+msgstr "비밀번호를 잊으셨나요?"
+
+msgid "No account yet?"
+msgstr "아직 계정이 없나요?"
+
+msgid "Sign up"
+msgstr "회원가입"
+
+msgid "Create an account"
+msgstr "계정 만들기"
+
+msgid "At least 8 characters; not only digits and not too common."
+msgstr "8자 이상, 숫자만으로 되거나 너무 흔하면 안 됩니다."
+
+msgid "Already have an account?"
+msgstr "이미 계정이 있나요?"
+
+msgid "Hide"
+msgstr "숨기기"
+
+msgid "Show password"
+msgstr "비밀번호 표시"
+
+msgid "Hide password"
+msgstr "비밀번호 숨기기"
+
+msgid "A figure skating social network with an analysis of every jump"
+msgstr "모든 점프를 분석하는 피겨스케이팅 소셜 네트워크"
+
+msgid "Continue with Google"
+msgstr "Google로 계속하기"
+
+msgid "Check the keyboard layout and try again."
+msgstr "키보드 자판을 확인하고 다시 시도하세요."
+
+msgid "Email or username"
+msgstr "이메일 또는 사용자 이름"
+
+msgid "or with email"
+msgstr "또는 이메일로"
+
+msgid "Log in?"
+msgstr "로그인할까요?"
+
+msgid ""
+"Skivo’s AI analyses every uploaded video and learns from them — this makes "
+"jump scoring more accurate."
+msgstr "Skivo AI는 업로드된 모든 영상을 분석하고 학습합니다. 그래서 점프 채점이 더 정확해집니다."
+
+msgid "Main navigation"
+msgstr "주요 탐색"
+
+msgid "Settings and privacy"
+msgstr "설정 및 개인정보"
+
+msgid "Never shown to others; used only to protect young skaters."
+msgstr "다른 사람에게 표시되지 않으며, 어린 선수 보호에만 사용됩니다."
+
+msgid "Full name"
+msgstr "이름"
+
+msgid "analysis in progress"
+msgstr "분석 중"
+
+msgid "analysis failed"
+msgstr "분석 실패"
+
+msgid "AI answer, not checked by an expert"
+msgstr "AI 결과, 전문가 미확인"
+
+msgid "Video: %(title)s, %(chip)s, %(state)s"
+msgstr "영상: %(title)s, %(chip)s, %(state)s"
+
+msgid "no jump recognised"
+msgstr "점프가 인식되지 않음"
+
+msgid "%(jump)s: clean attempts by AI analysis"
+msgstr "%(jump)s: AI 분석상 깨끗한 시도 있음"
+
+msgid "%(jump)s: learning"
+msgstr "%(jump)s: 연습 중"
+
+msgid "We sent the link again."
+msgstr "링크를 다시 보냈습니다."
+
+msgid "Could not send the email right now. Try again in a few minutes."
+msgstr "지금은 이메일을 보낼 수 없습니다. 몇 분 후 다시 시도하세요."
+
+msgid "Username is available"
+msgstr "사용 가능한 이름입니다"
+
+msgid "Jump analysis and progress"
+msgstr "점프 분석과 성장 기록"
+
+msgid "Your students’ videos and notes"
+msgstr "제자들의 영상과 메모"
+
+msgid "Jump arsenal"
+msgstr "점프 레퍼토리"
+
+msgid "✓ clean by AI analysis · … learning"
+msgstr "✓ AI 분석상 깨끗함 · … 연습 중"
+
+msgid ""
+"Clean jumps from your analysed videos and the jumps you are learning will "
+"appear here."
+msgstr "분석된 영상의 깨끗한 점프와 연습 중인 점프가 여기에 표시됩니다."
+
+msgid "Nothing here yet."
+msgstr "아직 아무것도 없습니다."
+
+msgid "videos"
+msgstr "영상"
+
+msgid "Checking…"
+msgstr "확인 중…"
+
+msgid "under-rotation"
+msgstr "회전 부족"
+
+msgid "No videos yet"
+msgstr "아직 영상이 없습니다"
+
+msgid ""
+"Upload a jump: the AI will slow it down, draw the skeleton and score it like"
+" a judge."
+msgstr "점프를 업로드하세요. AI가 느리게 재생하고 골격을 그려 심판처럼 채점합니다."
+
+msgid "Check your email"
+msgstr "이메일을 확인하세요"
+
+msgid "Email confirmed"
+msgstr "이메일이 확인되었습니다"
+
+msgid "Continue"
+msgstr "계속"
+
+msgid "Open mail"
+msgstr "메일 열기"
+
+msgid "Send the link again"
+msgstr "링크 다시 보내기"
+
+msgid "<b>%(email)s</b> is confirmed."
+msgstr "<b>%(email)s</b> 확인이 완료되었습니다."
+
+msgid ""
+"We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
+"Skivo already works."
+msgstr ""
+"<b>%(email)s</b>(으)로 확인 링크를 보냈습니다. 나중에 확인해도 됩니다. Skivo는 이미 사용할 수 있습니다."
+
+msgid "Change photo"
+msgstr "사진 변경"
+
+msgid "Add a photo"
+msgstr "사진 추가"
+
+msgid "Remove photo"
+msgstr "사진 삭제"
+
+msgid "Link copied"
+msgstr "링크가 복사되었습니다"
+
+msgid "Share profile"
+msgstr "프로필 공유"
+
+msgid "Who are you on Skivo?"
+msgstr "Skivo에서 당신은 누구인가요?"
+
+msgid "Your profile"
+msgstr "내 프로필"
+
+msgid "So that your coach and teammates can find you."
+msgstr "코치와 팀원이 나를 찾을 수 있도록."
+
+msgid "Coaches find their athletes faster this way."
+msgstr "코치가 선수를 더 빨리 찾을 수 있습니다."
+
+msgid "Filled in from your location — change it if it is wrong."
+msgstr "위치를 기준으로 입력했습니다. 틀리면 바꿔 주세요."
+
+msgid "Account and data"
+msgstr "계정 및 데이터"
+
+msgid "Offer coaching"
+msgstr "코칭 제안하기"
+
+msgid "Ask to be my coach"
+msgstr "코치 요청하기"
+
+msgid "Request pending"
+msgstr "요청 대기 중"
+
+msgid "Your athlete"
+msgstr "내 선수"
+
+msgid "Your coach"
+msgstr "내 코치"
+
+msgid "Jump analysis videos, your coach and your goals — in one place."
+msgstr "점프 분석 영상, 코치, 목표를 한곳에서."
+
+msgid "This sets up your profile. You can change it later."
+msgstr "프로필 설정에 사용됩니다. 나중에 바꿀 수 있습니다."
+
+msgid "Remove"
+msgstr "삭제"
+
+msgid "My followers"
+msgstr "내 팔로워"
+
+msgid "Home"
+msgstr "홈"
+
+msgid "Explore"
+msgstr "탐색"
+
+msgid "Upload"
+msgstr "업로드"
+
+msgid "Messages"
+msgstr "메시지"
+
+msgid "New followers — on the site"
+msgstr "새 팔로워 — 사이트에서"
+
+msgid "Who can message me"
+msgstr "나에게 메시지를 보낼 수 있는 사람"
+
+msgid "Follow"
+msgstr "팔로우"
+
+msgid "Follows"
+msgstr "팔로우"
+
+msgid "Conversation"
+msgstr "대화"
+
+msgid "Conversations"
+msgstr "대화"
+
+msgid "Hidden viewer"
+msgstr "숨김 대상"
+
+msgid "Hidden viewers"
+msgstr "숨김 대상"
+
+msgid "New follower"
+msgstr "새 팔로워"
+
+msgid "Everyone who can see my profile"
+msgstr "내 프로필을 볼 수 있는 모든 사람"
+
+msgid "Only people I follow"
+msgstr "내가 팔로우하는 사람만"
+
+msgid "Nobody"
+msgstr "아무도 없음"
+
+msgid "%(name)s started following you."
+msgstr "%(name)s님이 회원님을 팔로우하기 시작했습니다."
+
+msgid "This person does not accept messages from you."
+msgstr "이 사용자는 회원님의 메시지를 받지 않습니다."
+
+msgid "You are sending messages too fast. Wait a minute."
+msgstr "메시지를 너무 빨리 보내고 있습니다. 1분 기다려 주세요."
+
+msgid "No user with this username."
+msgstr "이 이름의 사용자가 없습니다."
+
+msgid "Write a message of up to 2000 characters."
+msgstr "2000자 이내로 메시지를 작성하세요."
+
+msgid "%(name)s will no longer see your videos."
+msgstr "%(name)s님은 더 이상 회원님의 영상을 볼 수 없습니다."
+
+msgid "%(name)s can see your videos again."
+msgstr "%(name)s님이 다시 회원님의 영상을 볼 수 있습니다."
+
+msgid "Following"
+msgstr "팔로잉"
+
+msgid "followers"
+msgstr "팔로워"
+
+msgid "following"
+msgstr "팔로잉"
+
+msgid "Reference: errors and advice"
+msgstr "참고: 오류와 조언"
+
+msgid "Open the full error reference"
+msgstr "전체 오류 참고 자료 열기"
+
+msgid "Find a person by name or username"
+msgstr "이름 또는 사용자 이름으로 찾기"
+
+msgid "Search results"
+msgstr "검색 결과"
+
+msgid "Nobody found among open profiles."
+msgstr "공개 프로필에서 찾을 수 없습니다."
+
+msgid "Filter by jump"
+msgstr "점프별 필터"
+
+msgid "Pages"
+msgstr "페이지"
+
+msgid "Newer"
+msgstr "최신"
+
+msgid "Older"
+msgstr "이전"
+
+msgid "No public jumps yet"
+msgstr "아직 공개된 점프가 없습니다"
+
+msgid "When skaters share jumps with everyone, they appear here."
+msgstr "선수들이 모두에게 공개한 점프가 여기에 표시됩니다."
+
+msgid "Feed"
+msgstr "피드"
+
+msgid "Open the analysis"
+msgstr "분석 열기"
+
+msgid "No new jumps yet"
+msgstr "아직 새 점프가 없습니다"
+
+msgid ""
+"The people you follow have not shared any jumps with you yet. Find more "
+"athletes and coaches in Explore."
+msgstr "팔로우한 사람들이 아직 점프를 공유하지 않았습니다. 탐색에서 더 많은 선수와 코치를 찾아보세요."
+
+msgid "Your feed is empty for now"
+msgstr "피드가 아직 비어 있습니다"
+
+msgid "Find athletes and coaches"
+msgstr "선수와 코치 찾기"
+
+msgid "They share their jumps"
+msgstr "점프를 공유하는 사람들"
+
+msgid "Your own jumps are in your profile."
+msgstr "내 점프는 프로필에 있습니다."
+
+msgid "public videos: %(n)s"
+msgstr "공개 영상: %(n)s"
+
+msgid "Followers"
+msgstr "팔로워"
+
+msgid "Followers and following"
+msgstr "팔로워와 팔로잉"
+
+msgid "Remove this follower?"
+msgstr "이 팔로워를 삭제할까요?"
+
+msgid "No followers yet"
+msgstr "아직 팔로워가 없습니다"
+
+msgid "Not following anyone yet"
+msgstr "아직 팔로우한 사람이 없습니다"
+
+msgid "Followers · %(n)s"
+msgstr "팔로워 · %(n)s"
+
+msgid "Following · %(n)s"
+msgstr "팔로잉 · %(n)s"
+
+msgid "Hide my videos from…"
+msgstr "내 영상을 숨길 사람…"
+
+msgid ""
+"These people will not see your videos — neither public ones nor those for "
+"followers. They are not told about it. Coaches you shared videos with keep "
+"access: change that in the coaching settings."
+msgstr ""
+"이 사람들은 회원님의 영상(공개 및 팔로워 전용)을 볼 수 없으며 이 사실을 알림받지 않습니다. 영상을 공유한 코치는 계속 볼 수 "
+"있으며, 코치 설정에서 바꿀 수 있습니다."
+
+msgid "Hidden from"
+msgstr "숨긴 대상"
+
+msgid "Show again"
+msgstr "다시 표시"
+
+msgid "Nobody yet. Everyone allowed by the video’s visibility can see it."
+msgstr "아직 없습니다. 영상 공개 범위에 포함된 사람은 모두 볼 수 있습니다."
+
+msgid "Add a person"
+msgstr "사람 추가"
+
+msgid "Or pick from your followers:"
+msgstr "또는 팔로워 중에서 선택:"
+
+msgid "Write"
+msgstr "메시지 보내기"
+
+msgid ""
+"Nobody found. You can write to people whose profile you can see, unless they"
+" have turned messages off."
+msgstr "찾을 수 없습니다. 프로필을 볼 수 있고 메시지를 끄지 않은 사람에게 보낼 수 있습니다."
+
+msgid "You:"
+msgstr "나:"
+
+msgid "No messages yet"
+msgstr "아직 메시지가 없습니다"
+
+msgid "Find an athlete or a coach above, or press “Message” on their profile."
+msgstr "위에서 선수나 코치를 찾거나 프로필에서 “메시지”를 누르세요."
+
+msgid "Unread: %(n)s"
+msgstr "읽지 않음: %(n)s"
+
+msgid "Follow back"
+msgstr "맞팔로우"
+
+msgid ""
+"No notifications yet. New followers, coach requests and finished analyses "
+"will appear here."
+msgstr "아직 알림이 없습니다. 새 팔로워, 코치 요청, 완료된 분석이 여기에 표시됩니다."
+
+msgid "Chosen people do not see your videos and are not told about it."
+msgstr "선택한 사람은 회원님의 영상을 볼 수 없으며 이를 알지 못합니다."
+
+msgid "No messages yet. Say hello!"
+msgstr "아직 메시지가 없습니다. 인사해 보세요!"
+
+msgid "The message was not sent."
+msgstr "메시지가 전송되지 않았습니다."
+
+msgid "Write a message…"
+msgstr "메시지를 입력하세요…"
+
+msgid ""
+"Here are jumps that skaters share with everyone. Follow athletes and coaches"
+" — then their jumps for followers will appear too."
+msgstr "모두에게 공개된 점프가 여기에 표시됩니다. 선수와 코치를 팔로우하면 팔로워 전용 점프도 함께 표시됩니다."
+
+msgid ""
+"Jumps shared with everyone and new jumps of the people you follow will "
+"appear here. Start with your teammates and your coach."
+msgstr "모두에게 공개된 점프와 팔로우한 사람의 새 점프가 여기에 표시됩니다. 팀원과 코치부터 시작해 보세요."
+
+msgid "Analysis and key frames attached"
+msgstr "분석 결과와 주요 프레임 첨부됨"
+
+msgid ""
+"Looking at your jump now — I will come back with the answer. You can close "
+"the chat: the answer will wait for you here."
+msgstr "지금 점프를 보고 있어요. 답을 가지고 돌아올게요. 채팅을 닫아도 돼요. 답변은 여기서 기다리고 있을게요."
+
+msgid "Reading the analysis results…"
+msgstr "분석 결과를 읽는 중…"
+
+msgid "Looking at the key frames of the jump…"
+msgstr "점프의 주요 프레임을 보는 중…"
+
+msgid "Writing the feedback…"
+msgstr "피드백을 작성하는 중…"
+
+msgid ""
+"Review this jump and give me feedback: what went well, what to fix first and"
+" how to jump it better."
+msgstr "이 점프를 분석하고 피드백을 주세요: 잘된 점, 가장 먼저 고칠 점, 더 잘 뛰는 방법."
+
+msgid ""
+"Tony is still reviewing your jump. Wait for the answer, then write again."
+msgstr "토니가 아직 점프를 분석하고 있어요. 답변을 기다린 후 다시 써 주세요."
+
+msgid "This jump has no finished analysis yet, so there is nothing to review."
+msgstr "이 점프는 아직 분석이 끝나지 않아 검토할 내용이 없습니다."
+
+msgid "Jump to review"
+msgstr "검토할 점프"
+
+msgid "No jump — just chat"
+msgstr "점프 없이 대화만"
+
+msgid "This jump"
+msgstr "이 점프"
+
+msgid ""
+"Tony will get this jump’s analysis numbers and 5 key frames with the "
+"skeleton (approach, take-off, air, landing, exit). The video file itself "
+"stays on the site."
+msgstr ""
+"토니는 이 점프의 분석 수치와 골격이 표시된 주요 프레임 5장(진입, 도약, 공중, 착지, 빠져나오기)을 받습니다. 영상 파일 자체는 "
+"사이트에 남습니다."
+
+msgid ""
+"Tony will get only this jump’s analysis numbers. The video stays on the "
+"site."
+msgstr "토니는 이 점프의 분석 수치만 받습니다. 영상은 사이트에 남습니다."
+
+msgid "Review the jump"
+msgstr "점프 분석"
+
+msgid "What should I fix first in this jump, and why?"
+msgstr "이 점프에서 가장 먼저 무엇을 고쳐야 하고, 왜 그런가요?"
+
+msgid "What to fix first?"
+msgstr "먼저 고칠 점은?"
+
+msgid "Give me one drill for my next training to improve this jump."
+msgstr "이 점프를 개선하기 위해 다음 훈련에서 할 연습 하나를 알려 주세요."
+
+msgid "Drill for training"
+msgstr "훈련용 연습"
+
+msgid "Ask Tony to review"
+msgstr "토니에게 분석 요청"
+
+msgid "Tony answered"
+msgstr "토니가 답변함"
+
+msgid "Tony finished reviewing “%(title)s”. Open the chat to read the answer."
+msgstr "토니가 “%(title)s” 분석을 마쳤습니다. 채팅을 열어 답변을 확인하세요."
+
+#~ msgid ""
+#~ "Attach this jump's analysis results (numbers only, the video stays on the "
+#~ "site)"
+#~ msgstr "이 점프의 분석 결과 첨부 (숫자만, 영상은 사이트에 남아요)"
+
+#~ msgid ""
+#~ "Follow athletes and coaches — their new jumps with the AI analysis will "
+#~ "appear here. Start with your teammates and your coach."
+#~ msgstr "선수와 코치를 팔로우하면 AI 분석이 포함된 새 점프가 여기에 표시됩니다. 팀원과 코치부터 시작해 보세요."
+
+#~ msgid ""
+#~ "No notifications yet. Coach requests and finished analyses will appear here."
+#~ msgstr "아직 알림이 없습니다. 코치 요청과 완료된 분석이 여기에 표시됩니다."
+
+#~ msgid "jumps"
+#~ msgstr "점프"
+
+#~ msgid "athletes"
+#~ msgstr "선수"
+
+#~ msgid "Jump analysis videos, your coach and your team — in one feed."
+#~ msgstr ""
+
+#~ msgid "This sets up your profile and feed. You can change it later."
+#~ msgstr ""
+
+#~ msgid "Remember me"
+#~ msgstr "로그인 상태 유지"
+
+#~ msgid "Sign in with Google"
+#~ msgstr "Google로 로그인"
+
+#~ msgid "Athletes"
+#~ msgstr "선수"
+
+#~ msgid "Coaches"
+#~ msgstr "코치"
+
+#~ msgid "Profile completeness"
+#~ msgstr "프로필 완성도"
+
+#~ msgid "All goals"
+#~ msgstr "모든 목표"
+
+#~ msgid "Welcome! Who are you here?"
+#~ msgstr "환영합니다! 여기서 어떤 역할인가요?"
+
+#~ msgid ""
+#~ "Athletes analyse their jumps; coaches follow their athletes. You can change "
+#~ "this later."
+#~ msgstr "선수는 자신의 점프를 분석하고, 코치는 선수를 지켜봅니다. 나중에 바꿀 수 있습니다."
+
+#~ msgid "A little about you"
+#~ msgstr "나에 대해 조금"
+
+#~ msgid ""
+#~ "All fields are optional. Your date of birth is never shown to others; it is "
+#~ "used only to protect young skaters."
+#~ msgstr "모든 항목은 선택입니다. 생년월일은 다른 사람에게 표시되지 않으며 어린 선수 보호에만 쓰입니다."
+
+#~ msgid "Upload photo"
+#~ msgstr "사진 업로드"
+
+#~ msgid "Your skating"
+#~ msgstr "나의 스케이팅"
+
+#~ msgid ""
+#~ "This helps to read the analysis and to pick the right advice. Height and "
+#~ "weight are optional and private."
+#~ msgstr "분석을 이해하고 알맞은 조언을 고르는 데 도움이 됩니다. 키와 몸무게는 선택이며 비공개입니다."
+
+#~ msgid "Your first goal"
+#~ msgstr "첫 목표"
+
+#~ msgid ""
+#~ "Optional. With a jump chosen, progress is counted from your analysed "
+#~ "attempts."
+#~ msgstr "선택 사항. 점프를 선택하면 분석된 시도로 진행률을 계산합니다."
+
+#~ msgid ""
+#~ "Choose who sees your profile and videos, and what the AI assistant may use. "
+#~ "Everything is off by default."
+#~ msgstr "프로필과 영상을 누가 볼 수 있는지, AI 어시스턴트가 무엇을 쓸 수 있는지 고르세요. 기본값은 모두 꺼짐입니다."
+
+#~ msgid "Settings sections"
+#~ msgstr "설정 섹션"
+
+#~ msgid "Account"
+#~ msgstr "계정"
+
+#~ msgid "Name and role"
+#~ msgstr "이름과 역할"
+
+#~ msgid "Manage consent"
+#~ msgstr "동의 관리"
+
+#~ msgid "Who can see"
+#~ msgstr "볼 수 있는 사람"
+
+#~ msgid "AI assistant"
+#~ msgstr "AI 어시스턴트"
+
+#~ msgid "Sign-in"
+#~ msgstr "로그인"
+
+#~ msgid "Manage"
+#~ msgstr "관리"
+
+#~ msgid "Change"
+#~ msgstr "변경"
+
+#~ msgid "Set"
+#~ msgstr "설정"
+
+#~ msgid "My data"
+#~ msgstr "내 데이터"
+
+#~ msgid ""
+#~ "Your profile, videos with their analyses, goals and coach links will be "
+#~ "deleted for good."
+#~ msgstr "프로필, 분석이 포함된 영상, 목표, 코치 연결이 영구 삭제됩니다."
+
+#~ msgid "Public videos"
+#~ msgstr "공개 영상"
+
+#~ msgid "Username or email"
+#~ msgstr "사용자 이름 또는 이메일"
+
+#~ msgid "Upload jumps, track your progress and connect with your coach."
+#~ msgstr "점프를 업로드하고, 발전을 확인하고, 코치와 함께하세요."
+
+#~ msgid "Sign up with Google"
+#~ msgstr "Google로 가입"
+
+#~ msgid "Used to restore your password. Never shown to other users."
+#~ msgstr "비밀번호 복구에 사용됩니다. 다른 사용자에게 표시되지 않습니다."
+
+#~ msgid "Repeat password"
+#~ msgstr "비밀번호 확인"
+
+#~ msgid "Create account"
+#~ msgstr "계정 만들기"
 
 #~ msgid "Extra browser speed:"
 #~ msgstr "브라우저 추가 속도:"

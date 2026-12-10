@@ -1997,15 +1997,1747 @@ msgstr "Deine Nachricht"
 msgid "Write a question or tell me what is bothering you…"
 msgstr "Schreib eine Frage oder erzähl, was dich beschäftigt…"
 
-msgid ""
-"Attach this jump's analysis results (numbers only, the video stays on the "
-"site)"
-msgstr ""
-"Analyseergebnisse dieses Sprungs anhängen (nur Zahlen, das Video bleibt auf "
-"der Website)"
-
 msgid "Send"
 msgstr "Senden"
+
+msgid "Log in"
+msgstr "Anmelden"
+
+msgid "Username"
+msgstr "Benutzername"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "or"
+msgstr "oder"
+
+msgid "Log out"
+msgstr "Abmelden"
+
+msgid ""
+"Leave empty for your own jump. Successful attempts of the same skater are "
+"used for comparison."
+msgstr ""
+"Für deinen eigenen Sprung leer lassen. Zum Vergleich werden gelungene "
+"Versuche desselben Läufers genutzt."
+
+msgid "This skater name belongs to another user’s profile."
+msgstr "Dieser Läufername gehört zum Profil eines anderen Nutzers."
+
+msgid "Who can see this video"
+msgstr "Wer dieses Video sehen kann"
+
+msgid "Everyone"
+msgstr "Alle"
+
+msgid "Only me and my coaches"
+msgstr "Nur ich und meine Trainer"
+
+msgid "Owner"
+msgstr "Besitzer"
+
+msgid "Use my profile data that I allowed in privacy settings"
+msgstr "Im Datenschutz freigegebene Profildaten verwenden"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Notifications"
+msgstr "Benachrichtigungen"
+
+msgid "My profile"
+msgstr "Mein Profil"
+
+msgid "Only mine"
+msgstr "Nur meine"
+
+msgid "Profiles"
+msgstr "Profile"
+
+msgid "Optional. Only you see it unless you share it with a coach."
+msgstr "Optional. Nur du siehst es, außer du gibst es für einen Trainer frei."
+
+msgid ""
+"With a jump chosen, progress counts your clean attempts analysed after the "
+"goal was created."
+msgstr ""
+"Mit gewähltem Sprung zählt der Fortschritt saubere Versuche, die nach dem "
+"Anlegen des Ziels analysiert wurden."
+
+msgid "Letters, digits and @/./+/-/_ only."
+msgstr "Nur Buchstaben, Ziffern und @/./+/-/_."
+
+msgid "Jumps I am learning"
+msgstr "Sprünge, die ich lerne"
+
+msgid "Avatar"
+msgstr "Avatar"
+
+msgid "Interface language"
+msgstr "Sprache der Oberfläche"
+
+msgid ""
+"I am the parent or legal guardian of this skater. I allow the site to store "
+"the profile and videos, to link coaches the skater chooses and to share the "
+"data the skater allows with them and with the AI assistant."
+msgstr ""
+"Ich bin Elternteil oder gesetzlicher Vertreter dieses Läufers. Ich erlaube "
+"der Website, Profil und Videos zu speichern, vom Läufer gewählte Trainer zu "
+"verknüpfen und die vom Läufer freigegebenen Daten mit ihnen und dem KI-"
+"Assistenten zu teilen."
+
+msgid "Message (optional)"
+msgstr "Nachricht (optional)"
+
+msgid "Type your username to confirm"
+msgstr "Gib zur Bestätigung deinen Benutzernamen ein"
+
+msgid "This username is already taken."
+msgstr "Dieser Benutzername ist bereits vergeben."
+
+msgid "You still coach athletes. End those links before changing the role."
+msgstr ""
+"Du trainierst noch Athleten. Beende diese Verbindungen, bevor du die Rolle "
+"wechselst."
+
+msgid "Enter a real date of birth."
+msgstr "Gib ein echtes Geburtsdatum ein."
+
+msgid "The year cannot be in the future."
+msgstr "Das Jahr darf nicht in der Zukunft liegen."
+
+msgid "Enter the parent’s or guardian’s own email, not yours."
+msgstr ""
+"Gib die E-Mail des Elternteils oder Vertreters ein, nicht deine eigene."
+
+msgid "Choose the jump to count clean attempts."
+msgstr "Wähle den Sprung, um saubere Versuche zu zählen."
+
+msgid "The username does not match."
+msgstr "Der Benutzername stimmt nicht überein."
+
+msgid "Wrong password."
+msgstr "Falsches Passwort."
+
+msgid "Upload a JPEG, PNG or WebP image."
+msgstr "Lade ein JPEG-, PNG- oder WebP-Bild hoch."
+
+msgid "Automatic (by country)"
+msgstr "Automatisch (nach Land)"
+
+msgid "Any jump / not a jump goal"
+msgstr "Beliebiger Sprung / Ziel ohne Sprung"
+
+msgid "Role"
+msgstr "Rolle"
+
+msgid "About me"
+msgstr "Über mich"
+
+msgid "Country"
+msgstr "Land"
+
+msgid "City"
+msgstr "Stadt"
+
+msgid "Date of birth"
+msgstr "Geburtsdatum"
+
+msgid "Discipline"
+msgstr "Disziplin"
+
+msgid "Sport rank"
+msgstr "Sportliche Klasse"
+
+msgid "Skating since (year)"
+msgstr "Laufe seit (Jahr)"
+
+msgid "Height, cm"
+msgstr "Größe, cm"
+
+msgid "Weight, kg"
+msgstr "Gewicht, kg"
+
+msgid "Theme"
+msgstr "Design"
+
+msgid "Coach requests — on the site"
+msgstr "Traineranfragen — auf der Website"
+
+msgid "Coach requests — by email"
+msgstr "Traineranfragen — per E-Mail"
+
+msgid "Finished analyses — on the site"
+msgstr "Fertige Analysen — auf der Website"
+
+msgid "Finished analyses — by email"
+msgstr "Fertige Analysen — per E-Mail"
+
+msgid "Who can see my profile"
+msgstr "Wer mein Profil sehen kann"
+
+msgid "Who can see my new videos"
+msgstr "Wer meine neuen Videos sehen kann"
+
+msgid "Sport profile (discipline, rank, experience, jumps I am learning)"
+msgstr "Sportprofil (Disziplin, Klasse, Erfahrung, gelernte Sprünge)"
+
+msgid "Jump statistics and analysis results"
+msgstr "Sprungstatistik und Analyseergebnisse"
+
+msgid "Training goals"
+msgstr "Trainingsziele"
+
+msgid "Coach comments on my videos"
+msgstr "Trainerkommentare zu meinen Videos"
+
+msgid "Parent or guardian name"
+msgstr "Name des Elternteils oder Vertreters"
+
+msgid "Parent or guardian email"
+msgstr "E-Mail des Elternteils oder Vertreters"
+
+msgid "Guardian consent given"
+msgstr "Einwilligung der Eltern erteilt"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Message"
+msgstr "Nachricht"
+
+msgid "Sport profile"
+msgstr "Sportprofil"
+
+msgid "Statistics and jump history"
+msgstr "Statistik und Sprungverlauf"
+
+msgid "Private videos and their analysis"
+msgstr "Private Videos und ihre Analyse"
+
+msgid "Age, height and weight"
+msgstr "Alter, Größe und Gewicht"
+
+msgid "Coach link"
+msgstr "Trainerverbindung"
+
+msgid "Coach links"
+msgstr "Trainerverbindungen"
+
+msgid "Goal"
+msgstr "Ziel"
+
+msgid "Clean attempts needed"
+msgstr "Benötigte saubere Versuche"
+
+msgid "Deadline"
+msgstr "Frist"
+
+msgid "Training goal"
+msgstr "Trainingsziel"
+
+msgid "Notification"
+msgstr "Benachrichtigung"
+
+msgid "Athlete"
+msgstr "Athlet"
+
+msgid "Coach"
+msgstr "Trainer"
+
+msgid "Singles"
+msgstr "Einzellauf"
+
+msgid "Pairs"
+msgstr "Paarlauf"
+
+msgid "Ice dance"
+msgstr "Eistanz"
+
+msgid "Synchronized skating"
+msgstr "Synchronlauf"
+
+msgid "Recreational skating"
+msgstr "Freizeitlauf"
+
+msgid "No rank"
+msgstr "Ohne Klasse"
+
+msgid "3rd youth rank"
+msgstr "3. Jugendklasse"
+
+msgid "2nd youth rank"
+msgstr "2. Jugendklasse"
+
+msgid "1st youth rank"
+msgstr "1. Jugendklasse"
+
+msgid "3rd senior rank"
+msgstr "3. Leistungsklasse"
+
+msgid "2nd senior rank"
+msgstr "2. Leistungsklasse"
+
+msgid "1st senior rank"
+msgstr "1. Leistungsklasse"
+
+msgid "Candidate for Master of Sport"
+msgstr "Meisterschaftskandidat"
+
+msgid "Master of Sport"
+msgstr "Meister des Sports"
+
+msgid "Master of Sport, International Class"
+msgstr "Meister des Sports internationaler Klasse"
+
+msgid "Counter-clockwise"
+msgstr "Gegen den Uhrzeigersinn"
+
+msgid "Clockwise"
+msgstr "Im Uhrzeigersinn"
+
+msgid "As on the device"
+msgstr "Wie auf dem Gerät"
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "All signed-in users"
+msgstr "Alle angemeldeten Nutzer"
+
+msgid "Not started"
+msgstr "Nicht begonnen"
+
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+msgid "Postponed"
+msgstr "Verschoben"
+
+msgid "Waiting for an answer"
+msgstr "Wartet auf Antwort"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Declined"
+msgstr "Abgelehnt"
+
+msgid "Cancelled"
+msgstr "Zurückgezogen"
+
+msgid "Ended"
+msgstr "Beendet"
+
+msgid "In progress"
+msgstr "In Arbeit"
+
+msgid "Achieved"
+msgstr "Erreicht"
+
+msgid "Archived"
+msgstr "Archiviert"
+
+msgid "New coach request"
+msgstr "Neue Traineranfrage"
+
+msgid "Request accepted"
+msgstr "Anfrage angenommen"
+
+msgid "Request declined"
+msgstr "Anfrage abgelehnt"
+
+msgid "Link ended"
+msgstr "Verbindung beendet"
+
+msgid "Analysis finished"
+msgstr "Analyse fertig"
+
+msgid "Analysis failed"
+msgstr "Analyse fehlgeschlagen"
+
+msgid "%(name)s sent you a coaching request."
+msgstr "%(name)s hat dir eine Traineranfrage gesendet."
+
+msgid "%(name)s accepted your coaching request."
+msgstr "%(name)s hat deine Anfrage angenommen."
+
+msgid "%(name)s declined your coaching request."
+msgstr "%(name)s hat deine Anfrage abgelehnt."
+
+msgid "%(name)s ended the coaching link."
+msgstr "%(name)s hat die Verbindung beendet."
+
+msgid "The analysis of “%(title)s” is ready."
+msgstr "Die Analyse von „%(title)s“ ist fertig."
+
+msgid "The analysis of “%(title)s” failed."
+msgstr "Die Analyse von „%(title)s“ ist fehlgeschlagen."
+
+msgid "First analysed jump"
+msgstr "Erster analysierter Sprung"
+
+msgid "The journey has started."
+msgstr "Die Reise beginnt."
+
+msgid "First clean jump"
+msgstr "Erster sauberer Sprung"
+
+msgid "%(jump)s counted without errors."
+msgstr "%(jump)s fehlerfrei gewertet."
+
+msgid "First perfect jump"
+msgstr "Erster perfekter Sprung"
+
+msgid "%(jump)s performed perfectly."
+msgstr "%(jump)s perfekt gesprungen."
+
+msgid "First clean double"
+msgstr "Erster sauberer Doppelsprung"
+
+msgid "First clean triple"
+msgstr "Erster sauberer Dreifachsprung"
+
+msgid "First clean quad"
+msgstr "Erster sauberer Vierfachsprung"
+
+msgid "First clean Axel"
+msgstr "Erster sauberer Axel"
+
+msgid "Three clean jumps in a row"
+msgstr "Drei saubere Sprünge in Folge"
+
+msgid "Consistency is a skill too."
+msgstr "Beständigkeit ist auch eine Fähigkeit."
+
+msgid "Every attempt is data for progress."
+msgstr "Jeder Versuch ist ein Datenpunkt für den Fortschritt."
+
+msgid "%(n)s analysed jumps"
+msgstr "%(n)s Sprünge analysiert"
+
+msgid "Your profile is ready. You can change everything in Settings."
+msgstr "Dein Profil ist bereit. Alles lässt sich in den Einstellungen ändern."
+
+msgid "Avatar updated."
+msgstr "Avatar aktualisiert."
+
+msgid "Avatar removed."
+msgstr "Avatar entfernt."
+
+msgid "Enter a username."
+msgstr "Gib einen Benutzernamen ein."
+
+msgid "A parent or guardian must give consent before you can link a coach."
+msgstr ""
+"Ein Elternteil oder gesetzlicher Vertreter muss zustimmen, bevor du einen "
+"Trainer verknüpfen kannst."
+
+msgid "Too many requests are waiting for an answer. Cancel some first."
+msgstr "Zu viele Anfragen warten auf Antwort. Ziehe zuerst einige zurück."
+
+msgid "Request sent to %(name)s."
+msgstr "Anfrage an %(name)s gesendet."
+
+msgid "Sharing settings saved."
+msgstr "Freigabe-Einstellungen gespeichert."
+
+msgid "Goal added."
+msgstr "Ziel hinzugefügt."
+
+msgid "Goal deleted."
+msgstr "Ziel gelöscht."
+
+msgid "Your account and all its data have been deleted."
+msgstr "Dein Konto und alle zugehörigen Daten wurden gelöscht."
+
+msgid "You can finish your profile any time from the profile page."
+msgstr "Du kannst dein Profil jederzeit auf der Profilseite vervollständigen."
+
+msgid "Please correct the errors below."
+msgstr "Bitte korrigiere die Fehler unten."
+
+msgid "Consent withdrawn. Coach links and AI access are switched off."
+msgstr ""
+"Einwilligung widerrufen. Trainerverbindungen und KI-Zugriff sind "
+"deaktiviert."
+
+msgid "Thank you. Guardian consent is recorded."
+msgstr "Danke. Die Einwilligung der Eltern ist gespeichert."
+
+msgid "No coach with this username."
+msgstr "Kein Trainer mit diesem Benutzernamen."
+
+msgid "No athlete with this username."
+msgstr "Kein Athlet mit diesem Benutzernamen."
+
+msgid "You already have a request or a link with this user."
+msgstr "Mit diesem Nutzer besteht bereits eine Anfrage oder Verbindung."
+
+msgid "Link is active."
+msgstr "Die Verbindung ist aktiv."
+
+msgid "Request declined."
+msgstr "Anfrage abgelehnt."
+
+msgid "Request cancelled."
+msgstr "Anfrage zurückgezogen."
+
+msgid "You are the only administrator. Create another one first."
+msgstr "Du bist der einzige Administrator. Lege zuerst einen weiteren an."
+
+msgid "This athlete cannot accept coach links yet."
+msgstr "Dieser Athlet kann noch keine Trainerverbindungen annehmen."
+
+msgid "Link ended."
+msgstr "Verbindung beendet."
+
+msgid "Achievements"
+msgstr "Erfolge"
+
+msgid ""
+"Achievements are earned from real analysed jumps: the first clean jump, the "
+"first triple, three clean jumps in a row and more."
+msgstr ""
+"Erfolge gibt es für echte analysierte Sprünge: erster sauberer Sprung, "
+"erster Dreifachsprung, drei saubere in Folge und mehr."
+
+msgid "Score dynamics"
+msgstr "Punkteverlauf"
+
+msgid "Show as a table"
+msgstr "Als Tabelle anzeigen"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Result"
+msgstr "Ergebnis"
+
+msgid "clean"
+msgstr "sauber"
+
+msgid "with errors"
+msgstr "mit Fehlern"
+
+msgid "Score of each analysed attempt of %(jump)s, in upload order."
+msgstr ""
+"Punkte jedes analysierten %(jump)s-Versuchs in der Reihenfolge des "
+"Hochladens."
+
+msgid ""
+"Only one analysed attempt of %(jump)s so far — the chart appears from the "
+"second one."
+msgstr ""
+"Bisher nur ein analysierter %(jump)s-Versuch — das Diagramm erscheint ab dem"
+" zweiten."
+
+msgid "No analysed jumps yet"
+msgstr "Noch keine analysierten Sprünge"
+
+msgid ""
+"Upload a video of a jump while signed in. Statistics appear after the "
+"analysis is ready."
+msgstr ""
+"Lade angemeldet ein Sprungvideo hoch. Die Statistik erscheint, sobald die "
+"Analyse fertig ist."
+
+msgid "This athlete has no analysed jumps yet."
+msgstr "Dieser Athlet hat noch keine analysierten Sprünge."
+
+msgid "Recurring errors"
+msgstr "Wiederkehrende Fehler"
+
+msgid ""
+"Errors found by the automatic analysis in at least two attempts. Check them "
+"with your coach."
+msgstr ""
+"Fehler, die die automatische Analyse in mindestens zwei Versuchen gefunden "
+"hat. Besprich sie mit deinem Trainer."
+
+msgid "last"
+msgstr "zuletzt"
+
+msgid "Error reference: causes and advice"
+msgstr "Fehlerleitfaden: Ursachen und Tipps"
+
+msgid "No error has repeated so far."
+msgstr "Bisher hat sich kein Fehler wiederholt."
+
+msgid "Appears after the first analysed jumps."
+msgstr "Erscheint nach den ersten analysierten Sprüngen."
+
+msgid "%(n)s attempts (%(share)s%%)"
+msgstr "%(n)s Versuche (%(share)s%%)"
+
+msgid "optional"
+msgstr "optional"
+
+msgid "Deadline passed"
+msgstr "Überfällig"
+
+msgid "until"
+msgstr "bis"
+
+msgid "target reached!"
+msgstr "Ziel erreicht!"
+
+msgid "Archive"
+msgstr "Archivieren"
+
+msgid "Back to active"
+msgstr "Wieder aktivieren"
+
+msgid "Delete this goal?"
+msgstr "Dieses Ziel löschen?"
+
+msgid ""
+"No goals yet. Set one below: for example, five clean double Axels by the end"
+" of the month."
+msgstr ""
+"Noch keine Ziele. Setze unten das erste: zum Beispiel fünf saubere "
+"Doppelaxel bis Monatsende."
+
+msgid "No goals yet."
+msgstr "Noch keine Ziele."
+
+msgid "%(c)s of %(t)s clean attempts"
+msgstr "%(c)s von %(t)s sauberen Versuchen"
+
+msgid "Since the goal was set: %(a)s attempts, %(c)s clean"
+msgstr "Seit Anlegen des Ziels: %(a)s Versuche, %(c)s sauber"
+
+msgid "Statistics by jump"
+msgstr "Statistik nach Sprung"
+
+msgid "Attempts"
+msgstr "Versuche"
+
+msgid "Clean"
+msgstr "Sauber"
+
+msgid "Average score"
+msgstr "Ø Punkte"
+
+msgid "Best"
+msgstr "Bester"
+
+msgid "Air time, s"
+msgstr "Flugzeit, s"
+
+msgid "Trend"
+msgstr "Trend"
+
+msgid "Last"
+msgstr "Letzter"
+
+msgid "Needs at least 6 attempts"
+msgstr "Mindestens 6 Versuche nötig"
+
+msgid ""
+"Trend: average score of the last three attempts minus the first three (from "
+"6 attempts)."
+msgstr ""
+"Trend: Ø Punkte der letzten drei Versuche minus Ø der ersten drei (ab 6 "
+"Versuchen)."
+
+msgid "clean attempt"
+msgstr "sauberer Versuch"
+
+msgid "attempt with errors"
+msgstr "Versuch mit Fehlern"
+
+msgid "Training history"
+msgstr "Trainingsverlauf"
+
+msgid "Grouped by the day the videos were uploaded."
+msgstr "Nach Tag des Video-Uploads gruppiert."
+
+msgid "jumps: %(n)s, clean: %(c)s"
+msgstr "Sprünge: %(n)s, sauber: %(c)s"
+
+msgid "The latest %(n)s days are shown."
+msgstr "Die letzten %(n)s Tage werden angezeigt."
+
+msgid "Analysed jumps"
+msgstr "Analysierte Sprünge"
+
+msgid "Clean jumps"
+msgstr "Saubere Sprünge"
+
+msgid "no data yet"
+msgstr "noch keine Daten"
+
+msgid "Training days"
+msgstr "Trainingstage"
+
+msgid "Best score"
+msgstr "Beste Punktzahl"
+
+msgid "videos uploaded: %(n)s"
+msgstr "hochgeladene Videos: %(n)s"
+
+msgid "%(c)s of %(n)s"
+msgstr "%(c)s von %(n)s"
+
+msgid ""
+"Videos still being analysed: %(n)s. They will be counted when the analysis "
+"is ready."
+msgstr ""
+"Videos in Analyse: %(n)s. Sie werden gezählt, sobald die Analyse fertig ist."
+
+msgid "Profile sections"
+msgstr "Profilbereiche"
+
+msgid "My athletes"
+msgstr "Meine Athleten"
+
+msgid "My coaches"
+msgstr "Meine Trainer"
+
+msgid "Guardian consent"
+msgstr "Einwilligung der Eltern"
+
+msgid "Invite an athlete"
+msgstr "Athlet einladen"
+
+msgid "Find a coach"
+msgstr "Trainer finden"
+
+msgid ""
+"Enter the athlete’s username. The athlete decides what to share with you."
+msgstr ""
+"Gib den Benutzernamen des Athleten ein. Der Athlet entscheidet, was er mit "
+"dir teilt."
+
+msgid ""
+"Enter your coach’s username. After the coach accepts, you decide what the "
+"coach can see."
+msgstr ""
+"Gib den Benutzernamen deines Trainers ein. Nach seiner Annahme entscheidest "
+"du, was er sehen darf."
+
+msgid "Send request"
+msgstr "Anfrage senden"
+
+msgid "Requests to you"
+msgstr "Eingegangene Anfragen"
+
+msgid "What this coach may see:"
+msgstr "Was dieser Trainer sehen kann:"
+
+msgid "Accept"
+msgstr "Annehmen"
+
+msgid "Decline"
+msgstr "Ablehnen"
+
+msgid "since"
+msgstr "seit"
+
+msgid "What this coach may see"
+msgstr "Was dieser Trainer sehen kann"
+
+msgid "Statistics"
+msgstr "Statistik"
+
+msgid "Private videos"
+msgstr "Private Videos"
+
+msgid "Goals"
+msgstr "Ziele"
+
+msgid "End this link?"
+msgstr "Diese Verbindung beenden?"
+
+msgid "End link"
+msgstr "Verbindung beenden"
+
+msgid "No athletes yet."
+msgstr "Noch keine Athleten."
+
+msgid "No coaches yet."
+msgstr "Noch keine Trainer."
+
+msgid "Delete account"
+msgstr "Konto löschen"
+
+msgid "Notes you wrote on other people’s videos stay, without your name."
+msgstr ""
+"Deine Notizen zu Videos anderer bleiben erhalten, aber ohne deinen Namen."
+
+msgid "Download my data"
+msgstr "Meine Daten herunterladen"
+
+msgid "Delete the account and all its data for good?"
+msgstr "Konto und alle Daten endgültig löschen?"
+
+msgid "Delete for good"
+msgstr "Endgültig löschen"
+
+msgid ""
+"This deletes your account, profile, avatar, goals, coach links, "
+"notifications and your videos with their analyses (videos: %(n)s). It cannot"
+" be undone."
+msgstr ""
+"Dadurch werden dein Konto, Profil, Avatar, Ziele, Trainerverbindungen, "
+"Benachrichtigungen und deine Videos mit ihren Analysen gelöscht (Videos: "
+"%(n)s). Das kann nicht rückgängig gemacht werden."
+
+msgid "Edit goal"
+msgstr "Ziel bearbeiten"
+
+msgid "Parent or guardian consent"
+msgstr "Einwilligung von Eltern oder gesetzlichem Vertreter"
+
+msgid ""
+"The skater is under 18. A parent or legal guardian should read this and fill"
+" in the form."
+msgstr ""
+"Der Läufer ist unter 18. Ein Elternteil oder gesetzlicher Vertreter sollte "
+"dies lesen und das Formular ausfüllen."
+
+msgid ""
+"Without consent: the profile and all videos are private, coaches cannot be "
+"linked, the AI assistant does not get profile data."
+msgstr ""
+"Ohne Einwilligung: Profil und alle Videos sind privat, es können keine "
+"Trainer verknüpft werden, der KI-Assistent erhält keine Profildaten."
+
+msgid ""
+"With consent: the skater can link coaches and choose what each coach sees, "
+"and can allow the AI assistant to use sport data."
+msgstr ""
+"Mit Einwilligung: Der Läufer kann Trainer verknüpfen, für jeden festlegen, "
+"was er sieht, und dem KI-Assistenten die Nutzung seiner Sportdaten erlauben."
+
+msgid ""
+"Profiles and videos of skaters under 18 are never public. Consent can be "
+"withdrawn at any time; coach links are then ended."
+msgstr ""
+"Profile und Videos von Läufern unter 18 sind nie öffentlich. Die "
+"Einwilligung kann jederzeit widerrufen werden; Trainerverbindungen enden "
+"dann."
+
+msgid "Withdraw consent? Coach links will be ended."
+msgstr "Einwilligung widerrufen? Trainerverbindungen werden beendet."
+
+msgid "Withdraw consent"
+msgstr "Einwilligung widerrufen"
+
+msgid "Give consent"
+msgstr "Einwilligung erteilen"
+
+msgid "Consent given by %(name)s on %(date)s."
+msgstr "Einwilligung erteilt von %(name)s am %(date)s."
+
+msgid "Continue setup"
+msgstr "Einrichtung fortsetzen"
+
+msgid ""
+"You are under 18. Until a parent or guardian gives consent, your profile and"
+" videos are private, coaches cannot be linked and the AI assistant does not "
+"get your profile data."
+msgstr ""
+"Du bist unter 18. Bis ein Elternteil oder Vertreter zustimmt, sind Profil "
+"und Videos privat, es können keine Trainer verknüpft werden und der KI-"
+"Assistent erhält keine Profildaten."
+
+msgid "Edit profile"
+msgstr "Profil bearbeiten"
+
+msgid "Statistics sections"
+msgstr "Statistikbereiche"
+
+msgid "Overview"
+msgstr "Übersicht"
+
+msgid "Jumps"
+msgstr "Sprünge"
+
+msgid "New goal"
+msgstr "Neues Ziel"
+
+msgid "Add goal"
+msgstr "Ziel hinzufügen"
+
+msgid ""
+"Your profile is %(p)s%% complete. A few steps help the analysis and your "
+"coach."
+msgstr ""
+"Dein Profil ist zu %(p)s%% vollständig. Ein paar Schritte helfen der Analyse"
+" und deinem Trainer."
+
+msgid "skating: %(n)s yr"
+msgstr "läuft seit: %(n)s J."
+
+msgid "Mark all as read"
+msgstr "Alle als gelesen markieren"
+
+msgid "Notification settings"
+msgstr "Benachrichtigungseinstellungen"
+
+msgid "Welcome"
+msgstr "Willkommen"
+
+msgid ""
+"You are under 18. A parent or legal guardian should fill in this step. "
+"Without consent your profile and videos stay private, coaches cannot be "
+"linked and the AI assistant does not get your profile data."
+msgstr ""
+"Du bist unter 18. Ein Elternteil oder gesetzlicher Vertreter sollte diesen "
+"Schritt ausfüllen. Ohne Einwilligung bleiben Profil und Videos privat, es "
+"können keine Trainer verknüpft werden und der KI-Assistent erhält keine "
+"Profildaten."
+
+msgid "Privacy"
+msgstr "Datenschutz"
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "Finish"
+msgstr "Fertig"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "Skip"
+msgstr "Überspringen"
+
+msgid "Finish later"
+msgstr "Später fertigstellen"
+
+msgid "Step %(i)s of %(n)s"
+msgstr "Schritt %(i)s von %(n)s"
+
+msgid "Language and theme"
+msgstr "Sprache und Design"
+
+msgid "Remove the avatar?"
+msgstr "Avatar entfernen?"
+
+msgid ""
+"JPEG, PNG or WebP up to 5 MB. The photo is cropped to a square; location and"
+" camera data are removed."
+msgstr ""
+"JPEG, PNG oder WebP bis 5 MB. Das Foto wird quadratisch zugeschnitten; Orts-"
+" und Kameradaten werden entfernt."
+
+msgid "Sport"
+msgstr "Sport"
+
+msgid ""
+"The language switch at the top of the page also works; the language saved "
+"here is applied every time you sign in."
+msgstr ""
+"Der Sprachumschalter oben auf der Seite funktioniert ebenfalls; die hier "
+"gespeicherte Sprache wird bei jeder Anmeldung angewendet."
+
+msgid ""
+"Your account has no email address, so email notifications cannot be "
+"delivered."
+msgstr ""
+"Dein Konto hat keine E-Mail-Adresse, daher können keine E-Mail-"
+"Benachrichtigungen gesendet werden."
+
+msgid ""
+"Each video’s visibility can be changed on its edit page. Coaches see private"
+" videos only if you allow it for that coach."
+msgstr ""
+"Die Sichtbarkeit jedes Videos änderst du auf seiner Bearbeitungsseite. "
+"Trainer sehen private Videos nur, wenn du es für diesen Trainer erlaubst."
+
+msgid "Profiles and videos of skaters under 18 are always private."
+msgstr "Profile und Videos von Läufern unter 18 sind immer privat."
+
+msgid ""
+"What the assistant may use when you tick “Use my profile data” in the chat. "
+"Your name, email, date of birth, location, height, weight and videos are "
+"never sent."
+msgstr ""
+"Was der Assistent nutzen darf, wenn du im Chat „Profildaten verwenden“ "
+"ankreuzt. Name, E-Mail, Geburtsdatum, Ort, Größe, Gewicht und Videos werden "
+"nie gesendet."
+
+msgid "Email"
+msgstr "E-Mail"
+
+msgid "set"
+msgstr "gesetzt"
+
+msgid "not set — you sign in with Google"
+msgstr "nicht gesetzt — du meldest dich mit Google an"
+
+msgid "linked"
+msgstr "verknüpft"
+
+msgid "not linked"
+msgstr "nicht verknüpft"
+
+msgid ""
+"Download everything the site stores about you (profile, goals, coach links, "
+"video list and notes) as a JSON file."
+msgstr ""
+"Lade alles herunter, was die Website über dich speichert (Profil, Ziele, "
+"Trainerverbindungen, Videoliste und Notizen), als JSON-Datei."
+
+msgid "not set"
+msgstr "nicht festgelegt"
+
+msgid "cm"
+msgstr "cm"
+
+msgid "kg"
+msgstr "kg"
+
+msgid "You see only what this athlete shares with you"
+msgstr "Du siehst nur, was dieser Athlet mit dir teilt"
+
+msgid "Statistics are not shared with you."
+msgstr "Die Statistik ist für dich nicht freigegeben."
+
+msgid "No videos yet."
+msgstr "Noch keine Videos."
+
+msgid "age: %(n)s"
+msgstr "Alter: %(n)s"
+
+msgid "Forgot password?"
+msgstr "Passwort vergessen?"
+
+msgid "No account yet?"
+msgstr "Noch kein Konto?"
+
+msgid "Sign up"
+msgstr "Registrieren"
+
+msgid "Create an account"
+msgstr "Konto erstellen"
+
+msgid "At least 8 characters; not only digits and not too common."
+msgstr "Mindestens 8 Zeichen; nicht nur Ziffern und nicht zu gängig."
+
+msgid "Already have an account?"
+msgstr "Schon ein Konto?"
+
+msgid "Hide"
+msgstr "Ausblenden"
+
+msgid "Show password"
+msgstr "Passwort anzeigen"
+
+msgid "Hide password"
+msgstr "Passwort ausblenden"
+
+msgid "A figure skating social network with an analysis of every jump"
+msgstr "Das soziale Netzwerk für Eiskunstlauf – mit Analyse jedes Sprungs"
+
+msgid "Continue with Google"
+msgstr "Weiter mit Google"
+
+msgid "Check the keyboard layout and try again."
+msgstr "Prüfen Sie die Tastaturbelegung und versuchen Sie es erneut."
+
+msgid "Email or username"
+msgstr "E-Mail oder Benutzername"
+
+msgid "or with email"
+msgstr "oder mit E-Mail"
+
+msgid "Log in?"
+msgstr "Anmelden?"
+
+msgid ""
+"Skivo’s AI analyses every uploaded video and learns from them — this makes "
+"jump scoring more accurate."
+msgstr ""
+"Die KI von Skivo analysiert jedes hochgeladene Video und lernt daraus – so "
+"wird die Sprungbewertung genauer."
+
+msgid "Main navigation"
+msgstr "Hauptnavigation"
+
+msgid "Settings and privacy"
+msgstr "Einstellungen und Privatsphäre"
+
+msgid "Never shown to others; used only to protect young skaters."
+msgstr "Wird nie anderen gezeigt; dient nur dem Schutz junger Läufer."
+
+msgid "Full name"
+msgstr "Vollständiger Name"
+
+msgid "analysis in progress"
+msgstr "Analyse läuft"
+
+msgid "analysis failed"
+msgstr "Analyse fehlgeschlagen"
+
+msgid "AI answer, not checked by an expert"
+msgstr "KI-Antwort, nicht von einem Experten geprüft"
+
+msgid "Video: %(title)s, %(chip)s, %(state)s"
+msgstr "Video: %(title)s, %(chip)s, %(state)s"
+
+msgid "no jump recognised"
+msgstr "kein Sprung erkannt"
+
+msgid "%(jump)s: clean attempts by AI analysis"
+msgstr "%(jump)s: saubere Versuche laut KI-Analyse"
+
+msgid "%(jump)s: learning"
+msgstr "%(jump)s: lerne ich"
+
+msgid "We sent the link again."
+msgstr "Wir haben den Link erneut gesendet."
+
+msgid "Could not send the email right now. Try again in a few minutes."
+msgstr ""
+"Die E-Mail konnte gerade nicht gesendet werden. Versuchen Sie es in ein paar"
+" Minuten erneut."
+
+msgid "Username is available"
+msgstr "Benutzername ist verfügbar"
+
+msgid "Jump analysis and progress"
+msgstr "Sprunganalyse und Fortschritt"
+
+msgid "Your students’ videos and notes"
+msgstr "Videos und Notizen Ihrer Schüler"
+
+msgid "Jump arsenal"
+msgstr "Sprungrepertoire"
+
+msgid "✓ clean by AI analysis · … learning"
+msgstr "✓ sauber laut KI · … lerne ich"
+
+msgid ""
+"Clean jumps from your analysed videos and the jumps you are learning will "
+"appear here."
+msgstr ""
+"Hier erscheinen saubere Sprünge aus Ihren analysierten Videos und die "
+"Sprünge, die Sie lernen."
+
+msgid "Nothing here yet."
+msgstr "Noch nichts hier."
+
+msgid "videos"
+msgstr "Videos"
+
+msgid "Checking…"
+msgstr "Wird geprüft…"
+
+msgid "under-rotation"
+msgstr "Unterrotation"
+
+msgid "No videos yet"
+msgstr "Noch keine Videos"
+
+msgid ""
+"Upload a jump: the AI will slow it down, draw the skeleton and score it like"
+" a judge."
+msgstr ""
+"Laden Sie einen Sprung hoch: Die KI verlangsamt ihn, zeichnet das Skelett "
+"und bewertet ihn wie ein Preisrichter."
+
+msgid "Check your email"
+msgstr "Prüfen Sie Ihre E-Mails"
+
+msgid "Email confirmed"
+msgstr "E-Mail bestätigt"
+
+msgid "Continue"
+msgstr "Weiter"
+
+msgid "Open mail"
+msgstr "E-Mail öffnen"
+
+msgid "Send the link again"
+msgstr "Link erneut senden"
+
+msgid "<b>%(email)s</b> is confirmed."
+msgstr "<b>%(email)s</b> ist bestätigt."
+
+msgid ""
+"We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
+"Skivo already works."
+msgstr ""
+"Wir haben einen Bestätigungslink an <b>%(email)s</b> gesendet. Sie können "
+"später bestätigen – Skivo funktioniert bereits."
+
+msgid "Change photo"
+msgstr "Foto ändern"
+
+msgid "Add a photo"
+msgstr "Foto hinzufügen"
+
+msgid "Remove photo"
+msgstr "Foto entfernen"
+
+msgid "Link copied"
+msgstr "Link kopiert"
+
+msgid "Share profile"
+msgstr "Profil teilen"
+
+msgid "Who are you on Skivo?"
+msgstr "Wer sind Sie bei Skivo?"
+
+msgid "Your profile"
+msgstr "Ihr Profil"
+
+msgid "So that your coach and teammates can find you."
+msgstr "Damit Ihr Trainer und Ihr Team Sie finden."
+
+msgid "Coaches find their athletes faster this way."
+msgstr "So finden Trainer ihre Athleten schneller."
+
+msgid "Filled in from your location — change it if it is wrong."
+msgstr ""
+"Anhand Ihres Standorts ausgefüllt – ändern Sie es, falls es falsch ist."
+
+msgid "Account and data"
+msgstr "Konto und Daten"
+
+msgid "Offer coaching"
+msgstr "Training anbieten"
+
+msgid "Ask to be my coach"
+msgstr "Als Trainer anfragen"
+
+msgid "Request pending"
+msgstr "Anfrage ausstehend"
+
+msgid "Your athlete"
+msgstr "Ihr Athlet"
+
+msgid "Your coach"
+msgstr "Ihr Trainer"
+
+msgid "Jump analysis videos, your coach and your goals — in one place."
+msgstr "Sprunganalyse-Videos, dein Trainer und deine Ziele – an einem Ort."
+
+msgid "This sets up your profile. You can change it later."
+msgstr "Davon hängt Ihr Profil ab. Sie können es später ändern."
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "My followers"
+msgstr "Meine Follower"
+
+msgid "Home"
+msgstr "Start"
+
+msgid "Explore"
+msgstr "Entdecken"
+
+msgid "Upload"
+msgstr "Hochladen"
+
+msgid "Messages"
+msgstr "Nachrichten"
+
+msgid "New followers — on the site"
+msgstr "Neue Follower – auf der Website"
+
+msgid "Who can message me"
+msgstr "Wer mir schreiben darf"
+
+msgid "Follow"
+msgstr "Folgen"
+
+msgid "Follows"
+msgstr "Abonnements"
+
+msgid "Conversation"
+msgstr "Unterhaltung"
+
+msgid "Conversations"
+msgstr "Unterhaltungen"
+
+msgid "Hidden viewer"
+msgstr "Ausgeblendete Person"
+
+msgid "Hidden viewers"
+msgstr "Ausgeblendete Personen"
+
+msgid "New follower"
+msgstr "Neuer Follower"
+
+msgid "Everyone who can see my profile"
+msgstr "Alle, die mein Profil sehen"
+
+msgid "Only people I follow"
+msgstr "Nur Personen, denen ich folge"
+
+msgid "Nobody"
+msgstr "Niemand"
+
+msgid "%(name)s started following you."
+msgstr "%(name)s folgt Ihnen jetzt."
+
+msgid "This person does not accept messages from you."
+msgstr "Diese Person nimmt keine Nachrichten von Ihnen an."
+
+msgid "You are sending messages too fast. Wait a minute."
+msgstr "Sie senden zu schnell Nachrichten. Warten Sie eine Minute."
+
+msgid "No user with this username."
+msgstr "Kein Benutzer mit diesem Namen."
+
+msgid "Write a message of up to 2000 characters."
+msgstr "Schreiben Sie eine Nachricht mit bis zu 2000 Zeichen."
+
+msgid "%(name)s will no longer see your videos."
+msgstr "%(name)s sieht Ihre Videos nicht mehr."
+
+msgid "%(name)s can see your videos again."
+msgstr "%(name)s kann Ihre Videos wieder sehen."
+
+msgid "Following"
+msgstr "Gefolgt"
+
+msgid "followers"
+msgstr "Follower"
+
+msgid "following"
+msgstr "gefolgt"
+
+msgid "Reference: errors and advice"
+msgstr "Nachschlagen: Fehler und Tipps"
+
+msgid "Open the full error reference"
+msgstr "Vollständige Fehlerübersicht öffnen"
+
+msgid "Find a person by name or username"
+msgstr "Person nach Name oder Benutzername suchen"
+
+msgid "Search results"
+msgstr "Suchergebnisse"
+
+msgid "Nobody found among open profiles."
+msgstr "Unter den offenen Profilen wurde niemand gefunden."
+
+msgid "Filter by jump"
+msgstr "Nach Sprung filtern"
+
+msgid "Pages"
+msgstr "Seiten"
+
+msgid "Newer"
+msgstr "Neuere"
+
+msgid "Older"
+msgstr "Ältere"
+
+msgid "No public jumps yet"
+msgstr "Noch keine öffentlichen Sprünge"
+
+msgid "When skaters share jumps with everyone, they appear here."
+msgstr "Sprünge, die Läufer mit allen teilen, erscheinen hier."
+
+msgid "Feed"
+msgstr "Feed"
+
+msgid "Open the analysis"
+msgstr "Analyse öffnen"
+
+msgid "No new jumps yet"
+msgstr "Noch keine neuen Sprünge"
+
+msgid ""
+"The people you follow have not shared any jumps with you yet. Find more "
+"athletes and coaches in Explore."
+msgstr ""
+"Die Personen, denen Sie folgen, haben noch keine Sprünge mit Ihnen geteilt. "
+"Finden Sie weitere Athleten und Trainer unter Entdecken."
+
+msgid "Your feed is empty for now"
+msgstr "Ihr Feed ist noch leer"
+
+msgid "Find athletes and coaches"
+msgstr "Athleten und Trainer finden"
+
+msgid "They share their jumps"
+msgstr "Sie teilen ihre Sprünge"
+
+msgid "Your own jumps are in your profile."
+msgstr "Ihre eigenen Sprünge finden Sie in Ihrem Profil."
+
+msgid "public videos: %(n)s"
+msgstr "öffentliche Videos: %(n)s"
+
+msgid "Followers"
+msgstr "Follower"
+
+msgid "Followers and following"
+msgstr "Follower und Gefolgte"
+
+msgid "Remove this follower?"
+msgstr "Diesen Follower entfernen?"
+
+msgid "No followers yet"
+msgstr "Noch keine Follower"
+
+msgid "Not following anyone yet"
+msgstr "Folgt noch niemandem"
+
+msgid "Followers · %(n)s"
+msgstr "Follower · %(n)s"
+
+msgid "Following · %(n)s"
+msgstr "Gefolgt · %(n)s"
+
+msgid "Hide my videos from…"
+msgstr "Meine Videos ausblenden für…"
+
+msgid ""
+"These people will not see your videos — neither public ones nor those for "
+"followers. They are not told about it. Coaches you shared videos with keep "
+"access: change that in the coaching settings."
+msgstr ""
+"Diese Personen sehen Ihre Videos nicht – weder öffentliche noch die für "
+"Follower. Sie werden darüber nicht informiert. Trainer, für die Sie Videos "
+"freigegeben haben, behalten den Zugriff: Das ändern Sie in den "
+"Trainereinstellungen."
+
+msgid "Hidden from"
+msgstr "Ausgeblendet für"
+
+msgid "Show again"
+msgstr "Wieder zeigen"
+
+msgid "Nobody yet. Everyone allowed by the video’s visibility can see it."
+msgstr ""
+"Noch niemand. Alle, die die Sichtbarkeit des Videos erlaubt, können es "
+"sehen."
+
+msgid "Add a person"
+msgstr "Person hinzufügen"
+
+msgid "Or pick from your followers:"
+msgstr "Oder wählen Sie aus Ihren Followern:"
+
+msgid "Write"
+msgstr "Schreiben"
+
+msgid ""
+"Nobody found. You can write to people whose profile you can see, unless they"
+" have turned messages off."
+msgstr ""
+"Niemand gefunden. Sie können Personen schreiben, deren Profil Sie sehen, "
+"sofern sie Nachrichten nicht deaktiviert haben."
+
+msgid "You:"
+msgstr "Sie:"
+
+msgid "No messages yet"
+msgstr "Noch keine Nachrichten"
+
+msgid "Find an athlete or a coach above, or press “Message” on their profile."
+msgstr ""
+"Suchen Sie oben einen Athleten oder Trainer oder tippen Sie in dessen Profil"
+" auf „Nachricht“."
+
+msgid "Unread: %(n)s"
+msgstr "Ungelesen: %(n)s"
+
+msgid "Follow back"
+msgstr "Zurückfolgen"
+
+msgid ""
+"No notifications yet. New followers, coach requests and finished analyses "
+"will appear here."
+msgstr ""
+"Noch keine Benachrichtigungen. Neue Follower, Traineranfragen und fertige "
+"Analysen erscheinen hier."
+
+msgid "Chosen people do not see your videos and are not told about it."
+msgstr ""
+"Ausgewählte Personen sehen Ihre Videos nicht und erfahren nichts davon."
+
+msgid "No messages yet. Say hello!"
+msgstr "Noch keine Nachrichten. Sagen Sie Hallo!"
+
+msgid "The message was not sent."
+msgstr "Die Nachricht wurde nicht gesendet."
+
+msgid "Write a message…"
+msgstr "Nachricht schreiben…"
+
+msgid ""
+"Here are jumps that skaters share with everyone. Follow athletes and coaches"
+" — then their jumps for followers will appear too."
+msgstr ""
+"Hier sind Sprünge, die Läufer mit allen teilen. Folgen Sie Athleten und "
+"Trainern – dann erscheinen auch ihre Sprünge für Follower."
+
+msgid ""
+"Jumps shared with everyone and new jumps of the people you follow will "
+"appear here. Start with your teammates and your coach."
+msgstr ""
+"Hier erscheinen Sprünge, die mit allen geteilt werden, und neue Sprünge der "
+"Personen, denen Sie folgen. Beginnen Sie mit Ihrem Team und Ihrem Trainer."
+
+msgid "Analysis and key frames attached"
+msgstr "Analyse und Schlüsselbilder angehängt"
+
+msgid ""
+"Looking at your jump now — I will come back with the answer. You can close "
+"the chat: the answer will wait for you here."
+msgstr ""
+"Ich schaue mir deinen Sprung an – ich melde mich mit der Antwort. Du kannst "
+"den Chat schließen: Die Antwort wartet hier auf dich."
+
+msgid "Reading the analysis results…"
+msgstr "Ich lese die Analyseergebnisse…"
+
+msgid "Looking at the key frames of the jump…"
+msgstr "Ich sehe mir die Schlüsselbilder des Sprungs an…"
+
+msgid "Writing the feedback…"
+msgstr "Ich schreibe das Feedback…"
+
+msgid ""
+"Review this jump and give me feedback: what went well, what to fix first and"
+" how to jump it better."
+msgstr ""
+"Analysiere diesen Sprung und gib mir Feedback: Was hat geklappt, was zuerst "
+"korrigieren und wie springe ich ihn besser?"
+
+msgid ""
+"Tony is still reviewing your jump. Wait for the answer, then write again."
+msgstr ""
+"Tony analysiert deinen Sprung noch. Warte auf die Antwort und schreib dann "
+"erneut."
+
+msgid "This jump has no finished analysis yet, so there is nothing to review."
+msgstr ""
+"Für diesen Sprung gibt es noch keine fertige Analyse, daher gibt es nichts "
+"zu besprechen."
+
+msgid "Jump to review"
+msgstr "Sprung zur Analyse"
+
+msgid "No jump — just chat"
+msgstr "Kein Sprung – nur chatten"
+
+msgid "This jump"
+msgstr "Dieser Sprung"
+
+msgid ""
+"Tony will get this jump’s analysis numbers and 5 key frames with the "
+"skeleton (approach, take-off, air, landing, exit). The video file itself "
+"stays on the site."
+msgstr ""
+"Tony erhält die Analysewerte dieses Sprungs und 5 Schlüsselbilder mit "
+"Skelett (Anlauf, Absprung, Flug, Landung, Auslauf). Die Videodatei selbst "
+"bleibt auf der Website."
+
+msgid ""
+"Tony will get only this jump’s analysis numbers. The video stays on the "
+"site."
+msgstr ""
+"Tony erhält nur die Analysewerte dieses Sprungs. Das Video bleibt auf der "
+"Website."
+
+msgid "Review the jump"
+msgstr "Sprung analysieren"
+
+msgid "What should I fix first in this jump, and why?"
+msgstr "Was sollte ich an diesem Sprung zuerst korrigieren, und warum?"
+
+msgid "What to fix first?"
+msgstr "Was zuerst korrigieren?"
+
+msgid "Give me one drill for my next training to improve this jump."
+msgstr ""
+"Gib mir eine Übung für mein nächstes Training, um diesen Sprung zu "
+"verbessern."
+
+msgid "Drill for training"
+msgstr "Übung fürs Training"
+
+msgid "Ask Tony to review"
+msgstr "Tony um Analyse bitten"
+
+msgid "Tony answered"
+msgstr "Tony hat geantwortet"
+
+msgid "Tony finished reviewing “%(title)s”. Open the chat to read the answer."
+msgstr ""
+"Tony hat „%(title)s“ analysiert. Öffnen Sie den Chat, um die Antwort zu "
+"lesen."
+
+#~ msgid ""
+#~ "Attach this jump's analysis results (numbers only, the video stays on the "
+#~ "site)"
+#~ msgstr ""
+#~ "Analyseergebnisse dieses Sprungs anhängen (nur Zahlen, das Video bleibt auf "
+#~ "der Website)"
+
+#~ msgid ""
+#~ "Follow athletes and coaches — their new jumps with the AI analysis will "
+#~ "appear here. Start with your teammates and your coach."
+#~ msgstr ""
+#~ "Folgen Sie Athleten und Trainern – ihre neuen Sprünge mit KI-Analyse "
+#~ "erscheinen hier. Beginnen Sie mit Ihrem Team und Ihrem Trainer."
+
+#~ msgid ""
+#~ "No notifications yet. Coach requests and finished analyses will appear here."
+#~ msgstr ""
+#~ "Noch keine Benachrichtigungen. Traineranfragen und fertige Analysen "
+#~ "erscheinen hier."
+
+#~ msgid "jumps"
+#~ msgstr "Sprünge"
+
+#~ msgid "athletes"
+#~ msgstr "Athleten"
+
+#~ msgid "Jump analysis videos, your coach and your team — in one feed."
+#~ msgstr ""
+
+#~ msgid "This sets up your profile and feed. You can change it later."
+#~ msgstr ""
+
+#~ msgid "Remember me"
+#~ msgstr "Angemeldet bleiben"
+
+#~ msgid "Sign in with Google"
+#~ msgstr "Mit Google anmelden"
+
+#~ msgid "Athletes"
+#~ msgstr "Athleten"
+
+#~ msgid "Coaches"
+#~ msgstr "Trainer"
+
+#~ msgid "Profile completeness"
+#~ msgstr "Profilvollständigkeit"
+
+#~ msgid "All goals"
+#~ msgstr "Alle Ziele"
+
+#~ msgid "Welcome! Who are you here?"
+#~ msgstr "Willkommen! Wer bist du hier?"
+
+#~ msgid ""
+#~ "Athletes analyse their jumps; coaches follow their athletes. You can change "
+#~ "this later."
+#~ msgstr ""
+#~ "Athleten analysieren ihre Sprünge, Trainer begleiten ihre Athleten. Das "
+#~ "lässt sich später ändern."
+
+#~ msgid "A little about you"
+#~ msgstr "Ein wenig über dich"
+
+#~ msgid ""
+#~ "All fields are optional. Your date of birth is never shown to others; it is "
+#~ "used only to protect young skaters."
+#~ msgstr ""
+#~ "Alle Felder sind optional. Dein Geburtsdatum wird nie anderen gezeigt; es "
+#~ "dient nur dem Schutz junger Läufer."
+
+#~ msgid "Upload photo"
+#~ msgstr "Foto hochladen"
+
+#~ msgid "Your skating"
+#~ msgstr "Dein Eislauf"
+
+#~ msgid ""
+#~ "This helps to read the analysis and to pick the right advice. Height and "
+#~ "weight are optional and private."
+#~ msgstr ""
+#~ "Das hilft, die Analyse zu lesen und passende Tipps zu wählen. Größe und "
+#~ "Gewicht sind optional und privat."
+
+#~ msgid "Your first goal"
+#~ msgstr "Dein erstes Ziel"
+
+#~ msgid ""
+#~ "Optional. With a jump chosen, progress is counted from your analysed "
+#~ "attempts."
+#~ msgstr ""
+#~ "Optional. Mit gewähltem Sprung wird der Fortschritt aus deinen analysierten "
+#~ "Versuchen berechnet."
+
+#~ msgid ""
+#~ "Choose who sees your profile and videos, and what the AI assistant may use. "
+#~ "Everything is off by default."
+#~ msgstr ""
+#~ "Lege fest, wer dein Profil und deine Videos sieht und was der KI-Assistent "
+#~ "nutzen darf. Standardmäßig ist alles aus."
+
+#~ msgid "Settings sections"
+#~ msgstr "Einstellungsbereiche"
+
+#~ msgid "Account"
+#~ msgstr "Konto"
+
+#~ msgid "Name and role"
+#~ msgstr "Name und Rolle"
+
+#~ msgid "Manage consent"
+#~ msgstr "Einwilligung verwalten"
+
+#~ msgid "Who can see"
+#~ msgstr "Wer sehen kann"
+
+#~ msgid "AI assistant"
+#~ msgstr "KI-Assistent"
+
+#~ msgid "Sign-in"
+#~ msgstr "Anmeldung"
+
+#~ msgid "Manage"
+#~ msgstr "Verwalten"
+
+#~ msgid "Change"
+#~ msgstr "Ändern"
+
+#~ msgid "Set"
+#~ msgstr "Festlegen"
+
+#~ msgid "My data"
+#~ msgstr "Meine Daten"
+
+#~ msgid ""
+#~ "Your profile, videos with their analyses, goals and coach links will be "
+#~ "deleted for good."
+#~ msgstr ""
+#~ "Dein Profil, deine Videos mit Analysen, Ziele und Trainerverbindungen werden"
+#~ " endgültig gelöscht."
+
+#~ msgid "Public videos"
+#~ msgstr "Öffentliche Videos"
+
+#~ msgid "Username or email"
+#~ msgstr "Benutzername oder E-Mail"
+
+#~ msgid "Upload jumps, track your progress and connect with your coach."
+#~ msgstr ""
+#~ "Lade Sprünge hoch, verfolge deinen Fortschritt und arbeite mit deinem "
+#~ "Trainer."
+
+#~ msgid "Sign up with Google"
+#~ msgstr "Mit Google registrieren"
+
+#~ msgid "Used to restore your password. Never shown to other users."
+#~ msgstr ""
+#~ "Dient zur Wiederherstellung des Passworts. Wird anderen Nutzern nie "
+#~ "angezeigt."
+
+#~ msgid "Repeat password"
+#~ msgstr "Passwort wiederholen"
+
+#~ msgid "Create account"
+#~ msgstr "Konto erstellen"
 
 #~ msgid "Extra browser speed:"
 #~ msgstr "Zusätzliche Browsergeschwindigkeit:"

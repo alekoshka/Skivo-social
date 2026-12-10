@@ -1794,13 +1794,1609 @@ msgstr "你的消息"
 msgid "Write a question or tell me what is bothering you…"
 msgstr "写下你的问题，或说说你在担心什么…"
 
-msgid ""
-"Attach this jump's analysis results (numbers only, the video stays on the "
-"site)"
-msgstr "附上这次跳跃的分析结果（仅数字，视频留在网站上）"
-
 msgid "Send"
 msgstr "发送"
+
+msgid "Log in"
+msgstr "登录"
+
+msgid "Username"
+msgstr "用户名"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "or"
+msgstr "或"
+
+msgid "Log out"
+msgstr "退出"
+
+msgid ""
+"Leave empty for your own jump. Successful attempts of the same skater are "
+"used for comparison."
+msgstr "如果是你自己的跳跃，请留空。将使用同一选手的成功尝试进行对比。"
+
+msgid "This skater name belongs to another user’s profile."
+msgstr "该选手名称属于另一位用户的资料。"
+
+msgid "Who can see this video"
+msgstr "谁可以观看此视频"
+
+msgid "Everyone"
+msgstr "所有人"
+
+msgid "Only me and my coaches"
+msgstr "仅我和我的教练"
+
+msgid "Owner"
+msgstr "所有者"
+
+msgid "Use my profile data that I allowed in privacy settings"
+msgstr "使用隐私设置中允许的资料数据"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "My profile"
+msgstr "我的资料"
+
+msgid "Only mine"
+msgstr "仅我的"
+
+msgid "Profiles"
+msgstr "资料"
+
+msgid "Optional. Only you see it unless you share it with a coach."
+msgstr "可选。仅你可见，除非你向教练共享。"
+
+msgid ""
+"With a jump chosen, progress counts your clean attempts analysed after the "
+"goal was created."
+msgstr "选择跳跃后，进度按设定目标之后分析的干净尝试计算。"
+
+msgid "Letters, digits and @/./+/-/_ only."
+msgstr "仅限字母、数字和 @/./+/-/_。"
+
+msgid "Jumps I am learning"
+msgstr "我正在学习的跳跃"
+
+msgid "Avatar"
+msgstr "头像"
+
+msgid "Interface language"
+msgstr "界面语言"
+
+msgid ""
+"I am the parent or legal guardian of this skater. I allow the site to store "
+"the profile and videos, to link coaches the skater chooses and to share the "
+"data the skater allows with them and with the AI assistant."
+msgstr "我是该选手的父母或法定代理人。我允许网站保存资料和视频、关联选手选择的教练，并将选手允许的数据与他们及 AI 助手共享。"
+
+msgid "Message (optional)"
+msgstr "留言（可选）"
+
+msgid "Type your username to confirm"
+msgstr "输入你的用户名以确认"
+
+msgid "This username is already taken."
+msgstr "该用户名已被使用。"
+
+msgid "You still coach athletes. End those links before changing the role."
+msgstr "你仍在指导运动员。请先结束这些关联再更改角色。"
+
+msgid "Enter a real date of birth."
+msgstr "请输入真实的出生日期。"
+
+msgid "The year cannot be in the future."
+msgstr "年份不能在未来。"
+
+msgid "Enter the parent’s or guardian’s own email, not yours."
+msgstr "请输入父母或代理人的邮箱，而不是你自己的。"
+
+msgid "Choose the jump to count clean attempts."
+msgstr "选择跳跃以统计干净的尝试。"
+
+msgid "The username does not match."
+msgstr "用户名不匹配。"
+
+msgid "Wrong password."
+msgstr "密码错误。"
+
+msgid "Upload a JPEG, PNG or WebP image."
+msgstr "请上传 JPEG、PNG 或 WebP 图片。"
+
+msgid "Automatic (by country)"
+msgstr "自动（按国家）"
+
+msgid "Any jump / not a jump goal"
+msgstr "任意跳跃 / 非跳跃目标"
+
+msgid "Role"
+msgstr "角色"
+
+msgid "About me"
+msgstr "关于我"
+
+msgid "Country"
+msgstr "国家"
+
+msgid "City"
+msgstr "城市"
+
+msgid "Date of birth"
+msgstr "出生日期"
+
+msgid "Discipline"
+msgstr "项目"
+
+msgid "Sport rank"
+msgstr "运动等级"
+
+msgid "Skating since (year)"
+msgstr "开始滑冰年份"
+
+msgid "Height, cm"
+msgstr "身高，厘米"
+
+msgid "Weight, kg"
+msgstr "体重，公斤"
+
+msgid "Theme"
+msgstr "主题"
+
+msgid "Coach requests — on the site"
+msgstr "教练请求 — 站内"
+
+msgid "Coach requests — by email"
+msgstr "教练请求 — 邮件"
+
+msgid "Finished analyses — on the site"
+msgstr "分析完成 — 站内"
+
+msgid "Finished analyses — by email"
+msgstr "分析完成 — 邮件"
+
+msgid "Who can see my profile"
+msgstr "谁可以查看我的资料"
+
+msgid "Who can see my new videos"
+msgstr "谁可以观看我的新视频"
+
+msgid "Sport profile (discipline, rank, experience, jumps I am learning)"
+msgstr "运动资料（项目、等级、经验、正在学习的跳跃）"
+
+msgid "Jump statistics and analysis results"
+msgstr "跳跃统计和分析结果"
+
+msgid "Training goals"
+msgstr "训练目标"
+
+msgid "Coach comments on my videos"
+msgstr "教练对我视频的评论"
+
+msgid "Parent or guardian name"
+msgstr "父母或代理人姓名"
+
+msgid "Parent or guardian email"
+msgstr "父母或代理人邮箱"
+
+msgid "Guardian consent given"
+msgstr "已获得父母同意"
+
+msgid "Profile"
+msgstr "资料"
+
+msgid "Message"
+msgstr "留言"
+
+msgid "Sport profile"
+msgstr "运动资料"
+
+msgid "Statistics and jump history"
+msgstr "统计和跳跃历史"
+
+msgid "Private videos and their analysis"
+msgstr "私密视频及其分析"
+
+msgid "Age, height and weight"
+msgstr "年龄、身高和体重"
+
+msgid "Coach link"
+msgstr "教练关联"
+
+msgid "Coach links"
+msgstr "教练关联"
+
+msgid "Goal"
+msgstr "目标"
+
+msgid "Clean attempts needed"
+msgstr "所需干净尝试次数"
+
+msgid "Deadline"
+msgstr "截止日期"
+
+msgid "Training goal"
+msgstr "训练目标"
+
+msgid "Notification"
+msgstr "通知"
+
+msgid "Athlete"
+msgstr "运动员"
+
+msgid "Coach"
+msgstr "教练"
+
+msgid "Singles"
+msgstr "单人滑"
+
+msgid "Pairs"
+msgstr "双人滑"
+
+msgid "Ice dance"
+msgstr "冰舞"
+
+msgid "Synchronized skating"
+msgstr "同步滑"
+
+msgid "Recreational skating"
+msgstr "业余滑冰"
+
+msgid "No rank"
+msgstr "无等级"
+
+msgid "3rd youth rank"
+msgstr "少年三级"
+
+msgid "2nd youth rank"
+msgstr "少年二级"
+
+msgid "1st youth rank"
+msgstr "少年一级"
+
+msgid "3rd senior rank"
+msgstr "三级运动员"
+
+msgid "2nd senior rank"
+msgstr "二级运动员"
+
+msgid "1st senior rank"
+msgstr "一级运动员"
+
+msgid "Candidate for Master of Sport"
+msgstr "运动健将候选人"
+
+msgid "Master of Sport"
+msgstr "运动健将"
+
+msgid "Master of Sport, International Class"
+msgstr "国际级运动健将"
+
+msgid "Counter-clockwise"
+msgstr "逆时针"
+
+msgid "Clockwise"
+msgstr "顺时针"
+
+msgid "As on the device"
+msgstr "跟随设备"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "All signed-in users"
+msgstr "所有已登录用户"
+
+msgid "Not started"
+msgstr "未开始"
+
+msgid "Completed"
+msgstr "已完成"
+
+msgid "Postponed"
+msgstr "已推迟"
+
+msgid "Waiting for an answer"
+msgstr "等待回复"
+
+msgid "Active"
+msgstr "进行中"
+
+msgid "Declined"
+msgstr "已拒绝"
+
+msgid "Cancelled"
+msgstr "已取消"
+
+msgid "Ended"
+msgstr "已结束"
+
+msgid "In progress"
+msgstr "进行中"
+
+msgid "Achieved"
+msgstr "已达成"
+
+msgid "Archived"
+msgstr "已归档"
+
+msgid "New coach request"
+msgstr "新的教练请求"
+
+msgid "Request accepted"
+msgstr "请求已接受"
+
+msgid "Request declined"
+msgstr "请求已拒绝"
+
+msgid "Link ended"
+msgstr "关联已结束"
+
+msgid "Analysis finished"
+msgstr "分析已完成"
+
+msgid "Analysis failed"
+msgstr "分析失败"
+
+msgid "%(name)s sent you a coaching request."
+msgstr "%(name)s 向你发送了教练请求。"
+
+msgid "%(name)s accepted your coaching request."
+msgstr "%(name)s 接受了你的请求。"
+
+msgid "%(name)s declined your coaching request."
+msgstr "%(name)s 拒绝了你的请求。"
+
+msgid "%(name)s ended the coaching link."
+msgstr "%(name)s 结束了关联。"
+
+msgid "The analysis of “%(title)s” is ready."
+msgstr "“%(title)s”的分析已完成。"
+
+msgid "The analysis of “%(title)s” failed."
+msgstr "“%(title)s”的分析失败。"
+
+msgid "First analysed jump"
+msgstr "第一个分析的跳跃"
+
+msgid "The journey has started."
+msgstr "旅程开始了。"
+
+msgid "First clean jump"
+msgstr "第一个干净的跳跃"
+
+msgid "%(jump)s counted without errors."
+msgstr "%(jump)s 无错误成功。"
+
+msgid "First perfect jump"
+msgstr "第一个完美跳跃"
+
+msgid "%(jump)s performed perfectly."
+msgstr "%(jump)s 完美完成。"
+
+msgid "First clean double"
+msgstr "第一个干净的两周跳"
+
+msgid "First clean triple"
+msgstr "第一个干净的三周跳"
+
+msgid "First clean quad"
+msgstr "第一个干净的四周跳"
+
+msgid "First clean Axel"
+msgstr "第一个干净的阿克塞尔跳"
+
+msgid "Three clean jumps in a row"
+msgstr "连续三个干净跳跃"
+
+msgid "Consistency is a skill too."
+msgstr "稳定也是一种能力。"
+
+msgid "Every attempt is data for progress."
+msgstr "每次尝试都是进步的数据。"
+
+msgid "%(n)s analysed jumps"
+msgstr "已分析 %(n)s 个跳跃"
+
+msgid "Your profile is ready. You can change everything in Settings."
+msgstr "你的资料已就绪。所有内容都可以在设置中修改。"
+
+msgid "Avatar updated."
+msgstr "头像已更新。"
+
+msgid "Avatar removed."
+msgstr "头像已移除。"
+
+msgid "Enter a username."
+msgstr "请输入用户名。"
+
+msgid "A parent or guardian must give consent before you can link a coach."
+msgstr "关联教练前需要父母或法定代理人同意。"
+
+msgid "Too many requests are waiting for an answer. Cancel some first."
+msgstr "等待回复的请求太多。请先取消一些。"
+
+msgid "Request sent to %(name)s."
+msgstr "请求已发送给 %(name)s。"
+
+msgid "Sharing settings saved."
+msgstr "共享设置已保存。"
+
+msgid "Goal added."
+msgstr "目标已添加。"
+
+msgid "Goal deleted."
+msgstr "目标已删除。"
+
+msgid "Your account and all its data have been deleted."
+msgstr "你的账户及其所有数据已被删除。"
+
+msgid "You can finish your profile any time from the profile page."
+msgstr "你可以随时在资料页面完善资料。"
+
+msgid "Please correct the errors below."
+msgstr "请修正下面的错误。"
+
+msgid "Consent withdrawn. Coach links and AI access are switched off."
+msgstr "同意已撤回。教练关联和 AI 访问已关闭。"
+
+msgid "Thank you. Guardian consent is recorded."
+msgstr "谢谢。父母同意已保存。"
+
+msgid "No coach with this username."
+msgstr "没有该用户名的教练。"
+
+msgid "No athlete with this username."
+msgstr "没有该用户名的运动员。"
+
+msgid "You already have a request or a link with this user."
+msgstr "你与该用户已有请求或关联。"
+
+msgid "Link is active."
+msgstr "关联已生效。"
+
+msgid "Request declined."
+msgstr "请求已拒绝。"
+
+msgid "Request cancelled."
+msgstr "请求已取消。"
+
+msgid "You are the only administrator. Create another one first."
+msgstr "你是唯一的管理员。请先创建另一个管理员。"
+
+msgid "This athlete cannot accept coach links yet."
+msgstr "该运动员暂时无法接受教练关联。"
+
+msgid "Link ended."
+msgstr "关联已结束。"
+
+msgid "Achievements"
+msgstr "成就"
+
+msgid ""
+"Achievements are earned from real analysed jumps: the first clean jump, the "
+"first triple, three clean jumps in a row and more."
+msgstr "成就来自真实分析的跳跃：第一个干净跳跃、第一个三周跳、连续三个干净跳跃等。"
+
+msgid "Score dynamics"
+msgstr "得分变化"
+
+msgid "Show as a table"
+msgstr "以表格显示"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Result"
+msgstr "结果"
+
+msgid "clean"
+msgstr "干净"
+
+msgid "with errors"
+msgstr "有错误"
+
+msgid "Score of each analysed attempt of %(jump)s, in upload order."
+msgstr "%(jump)s 每次分析尝试的得分，按上传顺序排列。"
+
+msgid ""
+"Only one analysed attempt of %(jump)s so far — the chart appears from the "
+"second one."
+msgstr "目前只有一次 %(jump)s 的分析尝试 — 从第二次开始显示图表。"
+
+msgid "No analysed jumps yet"
+msgstr "还没有分析过的跳跃"
+
+msgid ""
+"Upload a video of a jump while signed in. Statistics appear after the "
+"analysis is ready."
+msgstr "登录后上传跳跃视频。分析完成后会显示统计。"
+
+msgid "This athlete has no analysed jumps yet."
+msgstr "该运动员还没有分析过的跳跃。"
+
+msgid "Recurring errors"
+msgstr "反复出现的错误"
+
+msgid ""
+"Errors found by the automatic analysis in at least two attempts. Check them "
+"with your coach."
+msgstr "自动分析在至少两次尝试中发现的错误。请与教练一起查看。"
+
+msgid "last"
+msgstr "最近"
+
+msgid "Error reference: causes and advice"
+msgstr "错误指南：原因和建议"
+
+msgid "No error has repeated so far."
+msgstr "目前没有重复出现的错误。"
+
+msgid "Appears after the first analysed jumps."
+msgstr "在首批跳跃分析后显示。"
+
+msgid "%(n)s attempts (%(share)s%%)"
+msgstr "%(n)s 次尝试（%(share)s%%）"
+
+msgid "optional"
+msgstr "可选"
+
+msgid "Deadline passed"
+msgstr "已逾期"
+
+msgid "until"
+msgstr "截至"
+
+msgid "target reached!"
+msgstr "目标达成！"
+
+msgid "Archive"
+msgstr "归档"
+
+msgid "Back to active"
+msgstr "恢复为进行中"
+
+msgid "Delete this goal?"
+msgstr "删除此目标？"
+
+msgid ""
+"No goals yet. Set one below: for example, five clean double Axels by the end"
+" of the month."
+msgstr "还没有目标。在下面设定第一个：例如，月底前完成五个干净的两周半阿克塞尔跳。"
+
+msgid "No goals yet."
+msgstr "还没有目标。"
+
+msgid "%(c)s of %(t)s clean attempts"
+msgstr "%(t)s 次干净尝试中的 %(c)s 次"
+
+msgid "Since the goal was set: %(a)s attempts, %(c)s clean"
+msgstr "自设定目标以来：%(a)s 次尝试，%(c)s 次干净"
+
+msgid "Statistics by jump"
+msgstr "按跳跃统计"
+
+msgid "Attempts"
+msgstr "尝试"
+
+msgid "Clean"
+msgstr "干净"
+
+msgid "Average score"
+msgstr "平均得分"
+
+msgid "Best"
+msgstr "最佳"
+
+msgid "Air time, s"
+msgstr "滞空时间，秒"
+
+msgid "Trend"
+msgstr "趋势"
+
+msgid "Last"
+msgstr "最近"
+
+msgid "Needs at least 6 attempts"
+msgstr "至少需要 6 次尝试"
+
+msgid ""
+"Trend: average score of the last three attempts minus the first three (from "
+"6 attempts)."
+msgstr "趋势：最近三次尝试的平均得分减去最初三次的平均得分（6 次尝试起）。"
+
+msgid "clean attempt"
+msgstr "干净的尝试"
+
+msgid "attempt with errors"
+msgstr "有错误的尝试"
+
+msgid "Training history"
+msgstr "训练历史"
+
+msgid "Grouped by the day the videos were uploaded."
+msgstr "按视频上传日期分组。"
+
+msgid "jumps: %(n)s, clean: %(c)s"
+msgstr "跳跃：%(n)s，干净：%(c)s"
+
+msgid "The latest %(n)s days are shown."
+msgstr "显示最近 %(n)s 天。"
+
+msgid "Analysed jumps"
+msgstr "已分析的跳跃"
+
+msgid "Clean jumps"
+msgstr "干净的跳跃"
+
+msgid "no data yet"
+msgstr "暂无数据"
+
+msgid "Training days"
+msgstr "训练天数"
+
+msgid "Best score"
+msgstr "最高得分"
+
+msgid "videos uploaded: %(n)s"
+msgstr "已上传视频：%(n)s"
+
+msgid "%(c)s of %(n)s"
+msgstr "%(n)s 中的 %(c)s"
+
+msgid ""
+"Videos still being analysed: %(n)s. They will be counted when the analysis "
+"is ready."
+msgstr "仍在分析的视频：%(n)s。分析完成后将计入。"
+
+msgid "Profile sections"
+msgstr "资料分区"
+
+msgid "My athletes"
+msgstr "我的运动员"
+
+msgid "My coaches"
+msgstr "我的教练"
+
+msgid "Guardian consent"
+msgstr "父母同意"
+
+msgid "Invite an athlete"
+msgstr "邀请运动员"
+
+msgid "Find a coach"
+msgstr "寻找教练"
+
+msgid ""
+"Enter the athlete’s username. The athlete decides what to share with you."
+msgstr "输入运动员的用户名。由运动员决定与你共享什么。"
+
+msgid ""
+"Enter your coach’s username. After the coach accepts, you decide what the "
+"coach can see."
+msgstr "输入你教练的用户名。教练接受后，由你决定其可以看到什么。"
+
+msgid "Send request"
+msgstr "发送请求"
+
+msgid "Requests to you"
+msgstr "收到的请求"
+
+msgid "What this coach may see:"
+msgstr "该教练可以看到："
+
+msgid "Accept"
+msgstr "接受"
+
+msgid "Decline"
+msgstr "拒绝"
+
+msgid "since"
+msgstr "自"
+
+msgid "What this coach may see"
+msgstr "该教练可以看到的内容"
+
+msgid "Statistics"
+msgstr "统计"
+
+msgid "Private videos"
+msgstr "私密视频"
+
+msgid "Goals"
+msgstr "目标"
+
+msgid "End this link?"
+msgstr "结束此关联？"
+
+msgid "End link"
+msgstr "结束关联"
+
+msgid "No athletes yet."
+msgstr "还没有运动员。"
+
+msgid "No coaches yet."
+msgstr "还没有教练。"
+
+msgid "Delete account"
+msgstr "删除账户"
+
+msgid "Notes you wrote on other people’s videos stay, without your name."
+msgstr "你在他人视频上写的笔记会保留，但不显示你的名字。"
+
+msgid "Download my data"
+msgstr "下载我的数据"
+
+msgid "Delete the account and all its data for good?"
+msgstr "永久删除账户及其所有数据？"
+
+msgid "Delete for good"
+msgstr "永久删除"
+
+msgid ""
+"This deletes your account, profile, avatar, goals, coach links, "
+"notifications and your videos with their analyses (videos: %(n)s). It cannot"
+" be undone."
+msgstr "这将删除你的账户、资料、头像、目标、教练关联、通知以及你的视频及其分析（视频：%(n)s）。此操作无法撤销。"
+
+msgid "Edit goal"
+msgstr "编辑目标"
+
+msgid "Parent or guardian consent"
+msgstr "父母或法定代理人同意"
+
+msgid ""
+"The skater is under 18. A parent or legal guardian should read this and fill"
+" in the form."
+msgstr "该选手未满 18 岁。请由父母或法定代理人阅读并填写此表。"
+
+msgid ""
+"Without consent: the profile and all videos are private, coaches cannot be "
+"linked, the AI assistant does not get profile data."
+msgstr "未同意：资料和所有视频均为私密，不能关联教练，AI 助手不会获得资料数据。"
+
+msgid ""
+"With consent: the skater can link coaches and choose what each coach sees, "
+"and can allow the AI assistant to use sport data."
+msgstr "已同意：选手可以关联教练、选择每位教练可见的内容，并允许 AI 助手使用其运动数据。"
+
+msgid ""
+"Profiles and videos of skaters under 18 are never public. Consent can be "
+"withdrawn at any time; coach links are then ended."
+msgstr "未满 18 岁选手的资料和视频永不公开。同意可随时撤回；撤回后教练关联将结束。"
+
+msgid "Withdraw consent? Coach links will be ended."
+msgstr "撤回同意？教练关联将结束。"
+
+msgid "Withdraw consent"
+msgstr "撤回同意"
+
+msgid "Give consent"
+msgstr "给予同意"
+
+msgid "Consent given by %(name)s on %(date)s."
+msgstr "%(name)s 于 %(date)s 给予了同意。"
+
+msgid "Continue setup"
+msgstr "继续设置"
+
+msgid ""
+"You are under 18. Until a parent or guardian gives consent, your profile and"
+" videos are private, coaches cannot be linked and the AI assistant does not "
+"get your profile data."
+msgstr "你未满 18 岁。在父母或代理人同意之前，你的资料和视频为私密，不能关联教练，AI 助手不会获得你的资料数据。"
+
+msgid "Edit profile"
+msgstr "编辑资料"
+
+msgid "Statistics sections"
+msgstr "统计分区"
+
+msgid "Overview"
+msgstr "概览"
+
+msgid "Jumps"
+msgstr "跳跃"
+
+msgid "New goal"
+msgstr "新目标"
+
+msgid "Add goal"
+msgstr "添加目标"
+
+msgid ""
+"Your profile is %(p)s%% complete. A few steps help the analysis and your "
+"coach."
+msgstr "你的资料已完成 %(p)s%%。再完成几步有助于分析和你的教练。"
+
+msgid "skating: %(n)s yr"
+msgstr "滑冰经验：%(n)s 年"
+
+msgid "Mark all as read"
+msgstr "全部标为已读"
+
+msgid "Notification settings"
+msgstr "通知设置"
+
+msgid "Welcome"
+msgstr "欢迎"
+
+msgid ""
+"You are under 18. A parent or legal guardian should fill in this step. "
+"Without consent your profile and videos stay private, coaches cannot be "
+"linked and the AI assistant does not get your profile data."
+msgstr "你未满 18 岁。此步骤应由父母或法定代理人填写。未同意时，你的资料和视频保持私密，不能关联教练，AI 助手不会获得你的资料数据。"
+
+msgid "Privacy"
+msgstr "隐私"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Finish"
+msgstr "完成"
+
+msgid "Next"
+msgstr "下一步"
+
+msgid "Skip"
+msgstr "跳过"
+
+msgid "Finish later"
+msgstr "稍后完成"
+
+msgid "Step %(i)s of %(n)s"
+msgstr "第 %(i)s 步，共 %(n)s 步"
+
+msgid "Language and theme"
+msgstr "语言和主题"
+
+msgid "Remove the avatar?"
+msgstr "移除头像？"
+
+msgid ""
+"JPEG, PNG or WebP up to 5 MB. The photo is cropped to a square; location and"
+" camera data are removed."
+msgstr "JPEG、PNG 或 WebP，最大 5 MB。照片将裁剪为正方形；位置和相机数据会被移除。"
+
+msgid "Sport"
+msgstr "运动"
+
+msgid ""
+"The language switch at the top of the page also works; the language saved "
+"here is applied every time you sign in."
+msgstr "页面顶部的语言切换器同样有效；此处保存的语言会在每次登录时应用。"
+
+msgid ""
+"Your account has no email address, so email notifications cannot be "
+"delivered."
+msgstr "你的账户没有邮箱地址，因此无法发送邮件通知。"
+
+msgid ""
+"Each video’s visibility can be changed on its edit page. Coaches see private"
+" videos only if you allow it for that coach."
+msgstr "每个视频的可见性可在其编辑页面更改。只有当你对某位教练开放时，该教练才能看到私密视频。"
+
+msgid "Profiles and videos of skaters under 18 are always private."
+msgstr "未满 18 岁选手的资料和视频始终为私密。"
+
+msgid ""
+"What the assistant may use when you tick “Use my profile data” in the chat. "
+"Your name, email, date of birth, location, height, weight and videos are "
+"never sent."
+msgstr "当你在聊天中勾选“使用资料数据”时，助手可以使用的内容。你的姓名、邮箱、出生日期、所在地、身高、体重和视频永远不会发送。"
+
+msgid "Email"
+msgstr "邮箱"
+
+msgid "set"
+msgstr "已设置"
+
+msgid "not set — you sign in with Google"
+msgstr "未设置 — 你通过 Google 登录"
+
+msgid "linked"
+msgstr "已关联"
+
+msgid "not linked"
+msgstr "未关联"
+
+msgid ""
+"Download everything the site stores about you (profile, goals, coach links, "
+"video list and notes) as a JSON file."
+msgstr "以 JSON 文件下载网站保存的关于你的所有内容（资料、目标、教练关联、视频列表和笔记）。"
+
+msgid "not set"
+msgstr "未设置"
+
+msgid "cm"
+msgstr "厘米"
+
+msgid "kg"
+msgstr "公斤"
+
+msgid "You see only what this athlete shares with you"
+msgstr "你只能看到该运动员与你共享的内容"
+
+msgid "Statistics are not shared with you."
+msgstr "统计未对你共享。"
+
+msgid "No videos yet."
+msgstr "还没有视频。"
+
+msgid "age: %(n)s"
+msgstr "年龄：%(n)s"
+
+msgid "Forgot password?"
+msgstr "忘记密码？"
+
+msgid "No account yet?"
+msgstr "还没有账户？"
+
+msgid "Sign up"
+msgstr "注册"
+
+msgid "Create an account"
+msgstr "创建账户"
+
+msgid "At least 8 characters; not only digits and not too common."
+msgstr "至少 8 个字符；不能全是数字，也不能过于常见。"
+
+msgid "Already have an account?"
+msgstr "已有账户？"
+
+msgid "Hide"
+msgstr "隐藏"
+
+msgid "Show password"
+msgstr "显示密码"
+
+msgid "Hide password"
+msgstr "隐藏密码"
+
+msgid "A figure skating social network with an analysis of every jump"
+msgstr "花样滑冰社交网络，逐个解析每一跳"
+
+msgid "Continue with Google"
+msgstr "使用 Google 继续"
+
+msgid "Check the keyboard layout and try again."
+msgstr "请检查键盘布局后重试。"
+
+msgid "Email or username"
+msgstr "邮箱或用户名"
+
+msgid "or with email"
+msgstr "或使用邮箱"
+
+msgid "Log in?"
+msgstr "去登录？"
+
+msgid ""
+"Skivo’s AI analyses every uploaded video and learns from them — this makes "
+"jump scoring more accurate."
+msgstr "Skivo 的 AI 会分析每个上传的视频并从中学习，让跳跃评分更准确。"
+
+msgid "Main navigation"
+msgstr "主导航"
+
+msgid "Settings and privacy"
+msgstr "设置与隐私"
+
+msgid "Never shown to others; used only to protect young skaters."
+msgstr "不会向他人展示，仅用于保护未成年滑冰者。"
+
+msgid "Full name"
+msgstr "姓名"
+
+msgid "analysis in progress"
+msgstr "正在分析"
+
+msgid "analysis failed"
+msgstr "分析失败"
+
+msgid "AI answer, not checked by an expert"
+msgstr "AI 结果，未经专家核实"
+
+msgid "Video: %(title)s, %(chip)s, %(state)s"
+msgstr "视频：%(title)s，%(chip)s，%(state)s"
+
+msgid "no jump recognised"
+msgstr "未识别出跳跃"
+
+msgid "%(jump)s: clean attempts by AI analysis"
+msgstr "%(jump)s：AI 分析有干净的尝试"
+
+msgid "%(jump)s: learning"
+msgstr "%(jump)s：正在学习"
+
+msgid "We sent the link again."
+msgstr "我们已重新发送链接。"
+
+msgid "Could not send the email right now. Try again in a few minutes."
+msgstr "暂时无法发送邮件，请几分钟后重试。"
+
+msgid "Username is available"
+msgstr "用户名可用"
+
+msgid "Jump analysis and progress"
+msgstr "跳跃分析与进步"
+
+msgid "Your students’ videos and notes"
+msgstr "学员的视频和笔记"
+
+msgid "Jump arsenal"
+msgstr "跳跃储备"
+
+msgid "✓ clean by AI analysis · … learning"
+msgstr "✓ AI 判定干净 · … 正在学习"
+
+msgid ""
+"Clean jumps from your analysed videos and the jumps you are learning will "
+"appear here."
+msgstr "这里将显示已分析视频中的干净跳跃和你正在学习的跳跃。"
+
+msgid "Nothing here yet."
+msgstr "暂无内容。"
+
+msgid "videos"
+msgstr "视频"
+
+msgid "Checking…"
+msgstr "正在检查…"
+
+msgid "under-rotation"
+msgstr "周数不足"
+
+msgid "No videos yet"
+msgstr "还没有视频"
+
+msgid ""
+"Upload a jump: the AI will slow it down, draw the skeleton and score it like"
+" a judge."
+msgstr "上传一个跳跃：AI 会放慢视频、绘制骨架并像裁判一样打分。"
+
+msgid "Check your email"
+msgstr "请查收邮件"
+
+msgid "Email confirmed"
+msgstr "邮箱已确认"
+
+msgid "Continue"
+msgstr "继续"
+
+msgid "Open mail"
+msgstr "打开邮箱"
+
+msgid "Send the link again"
+msgstr "重新发送链接"
+
+msgid "<b>%(email)s</b> is confirmed."
+msgstr "<b>%(email)s</b> 已确认。"
+
+msgid ""
+"We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
+"Skivo already works."
+msgstr "我们已向 <b>%(email)s</b> 发送确认链接。你可以稍后确认——Skivo 现在就能使用。"
+
+msgid "Change photo"
+msgstr "更换照片"
+
+msgid "Add a photo"
+msgstr "添加照片"
+
+msgid "Remove photo"
+msgstr "删除照片"
+
+msgid "Link copied"
+msgstr "链接已复制"
+
+msgid "Share profile"
+msgstr "分享主页"
+
+msgid "Who are you on Skivo?"
+msgstr "你在 Skivo 的身份是？"
+
+msgid "Your profile"
+msgstr "你的主页"
+
+msgid "So that your coach and teammates can find you."
+msgstr "方便教练和队友找到你。"
+
+msgid "Coaches find their athletes faster this way."
+msgstr "这样教练能更快找到自己的学员。"
+
+msgid "Filled in from your location — change it if it is wrong."
+msgstr "已根据你的位置填写，如有误请修改。"
+
+msgid "Account and data"
+msgstr "账号与数据"
+
+msgid "Offer coaching"
+msgstr "申请成为教练"
+
+msgid "Ask to be my coach"
+msgstr "请对方担任我的教练"
+
+msgid "Request pending"
+msgstr "请求待处理"
+
+msgid "Your athlete"
+msgstr "你的学员"
+
+msgid "Your coach"
+msgstr "你的教练"
+
+msgid "Jump analysis videos, your coach and your goals — in one place."
+msgstr "跳跃分析视频、你的教练和目标——尽在一处。"
+
+msgid "This sets up your profile. You can change it later."
+msgstr "这将设置你的主页，之后可以更改。"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "My followers"
+msgstr "我的粉丝"
+
+msgid "Home"
+msgstr "首页"
+
+msgid "Explore"
+msgstr "发现"
+
+msgid "Upload"
+msgstr "上传"
+
+msgid "Messages"
+msgstr "消息"
+
+msgid "New followers — on the site"
+msgstr "新粉丝 — 站内"
+
+msgid "Who can message me"
+msgstr "谁可以给我发消息"
+
+msgid "Follow"
+msgstr "关注"
+
+msgid "Follows"
+msgstr "关注"
+
+msgid "Conversation"
+msgstr "对话"
+
+msgid "Conversations"
+msgstr "对话"
+
+msgid "Hidden viewer"
+msgstr "屏蔽的观看者"
+
+msgid "Hidden viewers"
+msgstr "屏蔽的观看者"
+
+msgid "New follower"
+msgstr "新粉丝"
+
+msgid "Everyone who can see my profile"
+msgstr "所有能看到我主页的人"
+
+msgid "Only people I follow"
+msgstr "仅我关注的人"
+
+msgid "Nobody"
+msgstr "任何人都不行"
+
+msgid "%(name)s started following you."
+msgstr "%(name)s 关注了你。"
+
+msgid "This person does not accept messages from you."
+msgstr "对方不接收你的消息。"
+
+msgid "You are sending messages too fast. Wait a minute."
+msgstr "发送太频繁了，请稍等一分钟。"
+
+msgid "No user with this username."
+msgstr "没有该用户名的用户。"
+
+msgid "Write a message of up to 2000 characters."
+msgstr "请输入不超过 2000 个字符的消息。"
+
+msgid "%(name)s will no longer see your videos."
+msgstr "%(name)s 将不再看到你的视频。"
+
+msgid "%(name)s can see your videos again."
+msgstr "%(name)s 可以再次看到你的视频。"
+
+msgid "Following"
+msgstr "关注中"
+
+msgid "followers"
+msgstr "粉丝"
+
+msgid "following"
+msgstr "关注"
+
+msgid "Reference: errors and advice"
+msgstr "参考：错误与建议"
+
+msgid "Open the full error reference"
+msgstr "打开完整的错误参考"
+
+msgid "Find a person by name or username"
+msgstr "按姓名或用户名查找"
+
+msgid "Search results"
+msgstr "搜索结果"
+
+msgid "Nobody found among open profiles."
+msgstr "公开主页中未找到相关用户。"
+
+msgid "Filter by jump"
+msgstr "按跳跃筛选"
+
+msgid "Pages"
+msgstr "页面"
+
+msgid "Newer"
+msgstr "较新"
+
+msgid "Older"
+msgstr "较早"
+
+msgid "No public jumps yet"
+msgstr "还没有公开的跳跃"
+
+msgid "When skaters share jumps with everyone, they appear here."
+msgstr "滑冰者公开分享的跳跃会显示在这里。"
+
+msgid "Feed"
+msgstr "动态"
+
+msgid "Open the analysis"
+msgstr "查看分析"
+
+msgid "No new jumps yet"
+msgstr "还没有新的跳跃"
+
+msgid ""
+"The people you follow have not shared any jumps with you yet. Find more "
+"athletes and coaches in Explore."
+msgstr "你关注的人还没有与你分享跳跃。到“发现”里找更多运动员和教练吧。"
+
+msgid "Your feed is empty for now"
+msgstr "你的动态暂时是空的"
+
+msgid "Find athletes and coaches"
+msgstr "寻找运动员和教练"
+
+msgid "They share their jumps"
+msgstr "他们分享了跳跃"
+
+msgid "Your own jumps are in your profile."
+msgstr "你自己的跳跃在个人主页中。"
+
+msgid "public videos: %(n)s"
+msgstr "公开视频：%(n)s"
+
+msgid "Followers"
+msgstr "粉丝"
+
+msgid "Followers and following"
+msgstr "粉丝与关注"
+
+msgid "Remove this follower?"
+msgstr "移除该粉丝？"
+
+msgid "No followers yet"
+msgstr "还没有粉丝"
+
+msgid "Not following anyone yet"
+msgstr "还没有关注任何人"
+
+msgid "Followers · %(n)s"
+msgstr "粉丝 · %(n)s"
+
+msgid "Following · %(n)s"
+msgstr "关注 · %(n)s"
+
+msgid "Hide my videos from…"
+msgstr "对谁隐藏我的视频…"
+
+msgid ""
+"These people will not see your videos — neither public ones nor those for "
+"followers. They are not told about it. Coaches you shared videos with keep "
+"access: change that in the coaching settings."
+msgstr "这些人将看不到你的视频（包括公开和仅粉丝可见的视频），且不会收到通知。你已开放视频的教练仍可访问，可在教练设置中更改。"
+
+msgid "Hidden from"
+msgstr "已对其隐藏"
+
+msgid "Show again"
+msgstr "重新显示"
+
+msgid "Nobody yet. Everyone allowed by the video’s visibility can see it."
+msgstr "暂无。视频可见范围内的人都能看到。"
+
+msgid "Add a person"
+msgstr "添加用户"
+
+msgid "Or pick from your followers:"
+msgstr "或从粉丝中选择："
+
+msgid "Write"
+msgstr "发消息"
+
+msgid ""
+"Nobody found. You can write to people whose profile you can see, unless they"
+" have turned messages off."
+msgstr "未找到。你可以给能看到其主页、且未关闭消息的人发消息。"
+
+msgid "You:"
+msgstr "你："
+
+msgid "No messages yet"
+msgstr "还没有消息"
+
+msgid "Find an athlete or a coach above, or press “Message” on their profile."
+msgstr "在上方查找运动员或教练，或在其主页点击“发消息”。"
+
+msgid "Unread: %(n)s"
+msgstr "未读：%(n)s"
+
+msgid "Follow back"
+msgstr "回关"
+
+msgid ""
+"No notifications yet. New followers, coach requests and finished analyses "
+"will appear here."
+msgstr "暂无通知。新粉丝、教练请求和已完成的分析会显示在这里。"
+
+msgid "Chosen people do not see your videos and are not told about it."
+msgstr "被选中的人看不到你的视频，也不会收到通知。"
+
+msgid "No messages yet. Say hello!"
+msgstr "还没有消息，打个招呼吧！"
+
+msgid "The message was not sent."
+msgstr "消息未发送。"
+
+msgid "Write a message…"
+msgstr "输入消息…"
+
+msgid ""
+"Here are jumps that skaters share with everyone. Follow athletes and coaches"
+" — then their jumps for followers will appear too."
+msgstr "这里是滑冰者公开分享的跳跃。关注运动员和教练后，他们仅粉丝可见的跳跃也会出现。"
+
+msgid ""
+"Jumps shared with everyone and new jumps of the people you follow will "
+"appear here. Start with your teammates and your coach."
+msgstr "公开分享的跳跃和你关注的人的新跳跃会显示在这里。先从队友和你的教练开始吧。"
+
+msgid "Analysis and key frames attached"
+msgstr "已附上分析和关键帧"
+
+msgid ""
+"Looking at your jump now — I will come back with the answer. You can close "
+"the chat: the answer will wait for you here."
+msgstr "我正在看你的跳跃，稍后回复你。可以先关闭聊天，回答会在这里等你。"
+
+msgid "Reading the analysis results…"
+msgstr "正在读取分析结果…"
+
+msgid "Looking at the key frames of the jump…"
+msgstr "正在查看跳跃的关键帧…"
+
+msgid "Writing the feedback…"
+msgstr "正在写反馈…"
+
+msgid ""
+"Review this jump and give me feedback: what went well, what to fix first and"
+" how to jump it better."
+msgstr "请分析这个跳跃并给我反馈：哪里做得好，最先要改什么，怎样跳得更好。"
+
+msgid ""
+"Tony is still reviewing your jump. Wait for the answer, then write again."
+msgstr "Tony 还在分析你的跳跃。请等回答后再发消息。"
+
+msgid "This jump has no finished analysis yet, so there is nothing to review."
+msgstr "这个跳跃还没有完成分析，暂时无法点评。"
+
+msgid "Jump to review"
+msgstr "要点评的跳跃"
+
+msgid "No jump — just chat"
+msgstr "不选跳跃，只是聊天"
+
+msgid "This jump"
+msgstr "这个跳跃"
+
+msgid ""
+"Tony will get this jump’s analysis numbers and 5 key frames with the "
+"skeleton (approach, take-off, air, landing, exit). The video file itself "
+"stays on the site."
+msgstr "Tony 会收到这个跳跃的分析数据和 5 张带骨架的关键帧（助滑、起跳、空中、落冰、滑出）。视频文件本身留在网站上。"
+
+msgid ""
+"Tony will get only this jump’s analysis numbers. The video stays on the "
+"site."
+msgstr "Tony 只会收到这个跳跃的分析数据。视频留在网站上。"
+
+msgid "Review the jump"
+msgstr "点评跳跃"
+
+msgid "What should I fix first in this jump, and why?"
+msgstr "这个跳跃我最先该改什么？为什么？"
+
+msgid "What to fix first?"
+msgstr "先改什么？"
+
+msgid "Give me one drill for my next training to improve this jump."
+msgstr "给我一个下次训练的练习，用来改进这个跳跃。"
+
+msgid "Drill for training"
+msgstr "训练练习"
+
+msgid "Ask Tony to review"
+msgstr "请 Tony 点评"
+
+msgid "Tony answered"
+msgstr "Tony 已回复"
+
+msgid "Tony finished reviewing “%(title)s”. Open the chat to read the answer."
+msgstr "Tony 已完成对“%(title)s”的点评。打开聊天查看回答。"
+
+#~ msgid ""
+#~ "Attach this jump's analysis results (numbers only, the video stays on the "
+#~ "site)"
+#~ msgstr "附上这次跳跃的分析结果（仅数字，视频留在网站上）"
+
+#~ msgid ""
+#~ "Follow athletes and coaches — their new jumps with the AI analysis will "
+#~ "appear here. Start with your teammates and your coach."
+#~ msgstr "关注运动员和教练，他们带 AI 分析的新跳跃会显示在这里。先从队友和你的教练开始吧。"
+
+#~ msgid ""
+#~ "No notifications yet. Coach requests and finished analyses will appear here."
+#~ msgstr "还没有通知。教练请求和已完成的分析会显示在这里。"
+
+#~ msgid "jumps"
+#~ msgstr "跳跃"
+
+#~ msgid "athletes"
+#~ msgstr "学员"
+
+#~ msgid "Jump analysis videos, your coach and your team — in one feed."
+#~ msgstr ""
+
+#~ msgid "This sets up your profile and feed. You can change it later."
+#~ msgstr ""
+
+#~ msgid "Remember me"
+#~ msgstr "记住我"
+
+#~ msgid "Sign in with Google"
+#~ msgstr "使用 Google 登录"
+
+#~ msgid "Athletes"
+#~ msgstr "运动员"
+
+#~ msgid "Coaches"
+#~ msgstr "教练"
+
+#~ msgid "Profile completeness"
+#~ msgstr "资料完整度"
+
+#~ msgid "All goals"
+#~ msgstr "所有目标"
+
+#~ msgid "Welcome! Who are you here?"
+#~ msgstr "欢迎！你在这里的身份是？"
+
+#~ msgid ""
+#~ "Athletes analyse their jumps; coaches follow their athletes. You can change "
+#~ "this later."
+#~ msgstr "运动员分析自己的跳跃；教练跟进自己的运动员。以后可以更改。"
+
+#~ msgid "A little about you"
+#~ msgstr "介绍一下你自己"
+
+#~ msgid ""
+#~ "All fields are optional. Your date of birth is never shown to others; it is "
+#~ "used only to protect young skaters."
+#~ msgstr "所有字段均为可选。出生日期不会展示给他人，仅用于保护年轻选手。"
+
+#~ msgid "Upload photo"
+#~ msgstr "上传照片"
+
+#~ msgid "Your skating"
+#~ msgstr "你的滑冰"
+
+#~ msgid ""
+#~ "This helps to read the analysis and to pick the right advice. Height and "
+#~ "weight are optional and private."
+#~ msgstr "这有助于解读分析并选择合适的建议。身高和体重为可选且私密。"
+
+#~ msgid "Your first goal"
+#~ msgstr "你的第一个目标"
+
+#~ msgid ""
+#~ "Optional. With a jump chosen, progress is counted from your analysed "
+#~ "attempts."
+#~ msgstr "可选。选择跳跃后，进度会根据你的分析尝试计算。"
+
+#~ msgid ""
+#~ "Choose who sees your profile and videos, and what the AI assistant may use. "
+#~ "Everything is off by default."
+#~ msgstr "选择谁能查看你的资料和视频，以及 AI 助手可以使用什么。默认全部关闭。"
+
+#~ msgid "Settings sections"
+#~ msgstr "设置分区"
+
+#~ msgid "Account"
+#~ msgstr "账户"
+
+#~ msgid "Name and role"
+#~ msgstr "姓名和角色"
+
+#~ msgid "Manage consent"
+#~ msgstr "管理同意"
+
+#~ msgid "Who can see"
+#~ msgstr "谁可以查看"
+
+#~ msgid "AI assistant"
+#~ msgstr "AI 助手"
+
+#~ msgid "Sign-in"
+#~ msgstr "登录"
+
+#~ msgid "Manage"
+#~ msgstr "管理"
+
+#~ msgid "Change"
+#~ msgstr "更改"
+
+#~ msgid "Set"
+#~ msgstr "设置"
+
+#~ msgid "My data"
+#~ msgstr "我的数据"
+
+#~ msgid ""
+#~ "Your profile, videos with their analyses, goals and coach links will be "
+#~ "deleted for good."
+#~ msgstr "你的资料、带分析的视频、目标和教练关联将被永久删除。"
+
+#~ msgid "Public videos"
+#~ msgstr "公开视频"
+
+#~ msgid "Username or email"
+#~ msgstr "用户名或邮箱"
+
+#~ msgid "Upload jumps, track your progress and connect with your coach."
+#~ msgstr "上传跳跃，跟踪进步，与教练合作。"
+
+#~ msgid "Sign up with Google"
+#~ msgstr "通过 Google 注册"
+
+#~ msgid "Used to restore your password. Never shown to other users."
+#~ msgstr "用于找回密码。不会向其他用户显示。"
+
+#~ msgid "Repeat password"
+#~ msgstr "重复密码"
+
+#~ msgid "Create account"
+#~ msgstr "创建账户"
 
 #~ msgid "Extra browser speed:"
 #~ msgstr "浏览器额外速度："

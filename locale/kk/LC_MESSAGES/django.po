@@ -1918,14 +1918,1727 @@ msgstr "Сенің хабарламаң"
 msgid "Write a question or tell me what is bothering you…"
 msgstr "Сұрағыңды жаз немесе не мазалайтынын айт…"
 
-msgid ""
-"Attach this jump's analysis results (numbers only, the video stays on the "
-"site)"
-msgstr ""
-"Осы секірудің талдау нәтижелерін тіркеу (тек сандар, бейне сайтта қалады)"
-
 msgid "Send"
 msgstr "Жіберу"
+
+msgid "Log in"
+msgstr "Кіру"
+
+msgid "Username"
+msgstr "Логин"
+
+msgid "Password"
+msgstr "Құпия сөз"
+
+msgid "or"
+msgstr "немесе"
+
+msgid "Log out"
+msgstr "Шығу"
+
+msgid ""
+"Leave empty for your own jump. Successful attempts of the same skater are "
+"used for comparison."
+msgstr ""
+"Өз секіруіңіз болса, бос қалдырыңыз. Салыстыру үшін сол спортшының сәтті "
+"әрекеттері алынады."
+
+msgid "This skater name belongs to another user’s profile."
+msgstr "Бұл спортшы аты басқа пайдаланушының профиліне тиесілі."
+
+msgid "Who can see this video"
+msgstr "Бұл бейнені кім көреді"
+
+msgid "Everyone"
+msgstr "Барлығы"
+
+msgid "Only me and my coaches"
+msgstr "Тек мен және жаттықтырушыларым"
+
+msgid "Owner"
+msgstr "Иесі"
+
+msgid "Use my profile data that I allowed in privacy settings"
+msgstr "Құпиялық баптауларында рұқсат етілген профиль деректерін пайдалану"
+
+msgid "Settings"
+msgstr "Баптаулар"
+
+msgid "Notifications"
+msgstr "Хабарландырулар"
+
+msgid "My profile"
+msgstr "Менің профилім"
+
+msgid "Only mine"
+msgstr "Тек менікі"
+
+msgid "Profiles"
+msgstr "Профильдер"
+
+msgid "Optional. Only you see it unless you share it with a coach."
+msgstr "Міндетті емес. Жаттықтырушыға ашпайынша, тек сіз көресіз."
+
+msgid ""
+"With a jump chosen, progress counts your clean attempts analysed after the "
+"goal was created."
+msgstr ""
+"Секіру таңдалса, прогресс мақсат қойылғаннан кейін талданған таза әрекеттер "
+"бойынша есептеледі."
+
+msgid "Letters, digits and @/./+/-/_ only."
+msgstr "Тек әріптер, сандар және @/./+/-/_ таңбалары."
+
+msgid "Jumps I am learning"
+msgstr "Үйреніп жүрген секірулерім"
+
+msgid "Avatar"
+msgstr "Аватар"
+
+msgid "Interface language"
+msgstr "Интерфейс тілі"
+
+msgid ""
+"I am the parent or legal guardian of this skater. I allow the site to store "
+"the profile and videos, to link coaches the skater chooses and to share the "
+"data the skater allows with them and with the AI assistant."
+msgstr ""
+"Мен осы спортшының ата-анасымын немесе заңды өкілімін. Сайтқа профиль мен "
+"бейнелерді сақтауға, спортшы таңдаған жаттықтырушыларды байланыстыруға және "
+"спортшы рұқсат еткен деректерді оларға және ЖИ көмекшісіне беруге рұқсат "
+"етемін."
+
+msgid "Message (optional)"
+msgstr "Хабарлама (міндетті емес)"
+
+msgid "Type your username to confirm"
+msgstr "Растау үшін логиніңізді енгізіңіз"
+
+msgid "This username is already taken."
+msgstr "Бұл логин бос емес."
+
+msgid "You still coach athletes. End those links before changing the role."
+msgstr ""
+"Сізде әлі спортшылар бар. Рөлді өзгертпес бұрын ол байланыстарды аяқтаңыз."
+
+msgid "Enter a real date of birth."
+msgstr "Нақты туған күнді енгізіңіз."
+
+msgid "The year cannot be in the future."
+msgstr "Жыл болашақта бола алмайды."
+
+msgid "Enter the parent’s or guardian’s own email, not yours."
+msgstr "Өзіңіздің емес, ата-ананың немесе өкілдің email-ін енгізіңіз."
+
+msgid "Choose the jump to count clean attempts."
+msgstr "Таза әрекеттерді санау үшін секіруді таңдаңыз."
+
+msgid "The username does not match."
+msgstr "Логин сәйкес келмейді."
+
+msgid "Wrong password."
+msgstr "Құпия сөз қате."
+
+msgid "Upload a JPEG, PNG or WebP image."
+msgstr "JPEG, PNG немесе WebP суретін жүктеңіз."
+
+msgid "Automatic (by country)"
+msgstr "Автоматты (ел бойынша)"
+
+msgid "Any jump / not a jump goal"
+msgstr "Кез келген секіру / секіруге қатысы жоқ мақсат"
+
+msgid "Role"
+msgstr "Рөл"
+
+msgid "About me"
+msgstr "Өзім туралы"
+
+msgid "Country"
+msgstr "Ел"
+
+msgid "City"
+msgstr "Қала"
+
+msgid "Date of birth"
+msgstr "Туған күні"
+
+msgid "Discipline"
+msgstr "Пән"
+
+msgid "Sport rank"
+msgstr "Спорттық разряд"
+
+msgid "Skating since (year)"
+msgstr "Сырғанай бастаған жыл"
+
+msgid "Height, cm"
+msgstr "Бойы, см"
+
+msgid "Weight, kg"
+msgstr "Салмағы, кг"
+
+msgid "Theme"
+msgstr "Тақырып"
+
+msgid "Coach requests — on the site"
+msgstr "Жаттықтырушы сұраулары — сайтта"
+
+msgid "Coach requests — by email"
+msgstr "Жаттықтырушы сұраулары — поштаға"
+
+msgid "Finished analyses — on the site"
+msgstr "Дайын талдаулар — сайтта"
+
+msgid "Finished analyses — by email"
+msgstr "Дайын талдаулар — поштаға"
+
+msgid "Who can see my profile"
+msgstr "Профилімді кім көреді"
+
+msgid "Who can see my new videos"
+msgstr "Жаңа бейнелерімді кім көреді"
+
+msgid "Sport profile (discipline, rank, experience, jumps I am learning)"
+msgstr "Спорттық профиль (пән, разряд, тәжірибе, үйреніп жүрген секірулер)"
+
+msgid "Jump statistics and analysis results"
+msgstr "Секіру статистикасы және талдау нәтижелері"
+
+msgid "Training goals"
+msgstr "Жаттығу мақсаттары"
+
+msgid "Coach comments on my videos"
+msgstr "Жаттықтырушының бейнелерім туралы пікірлері"
+
+msgid "Parent or guardian name"
+msgstr "Ата-ананың немесе өкілдің аты"
+
+msgid "Parent or guardian email"
+msgstr "Ата-ананың немесе өкілдің email-і"
+
+msgid "Guardian consent given"
+msgstr "Ата-ананың келісімі берілді"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Message"
+msgstr "Хабарлама"
+
+msgid "Sport profile"
+msgstr "Спорттық профиль"
+
+msgid "Statistics and jump history"
+msgstr "Статистика және секірулер тарихы"
+
+msgid "Private videos and their analysis"
+msgstr "Жеке бейнелер және олардың талдауы"
+
+msgid "Age, height and weight"
+msgstr "Жасы, бойы және салмағы"
+
+msgid "Coach link"
+msgstr "Жаттықтырушымен байланыс"
+
+msgid "Coach links"
+msgstr "Жаттықтырушылармен байланыстар"
+
+msgid "Goal"
+msgstr "Мақсат"
+
+msgid "Clean attempts needed"
+msgstr "Қажетті таза әрекеттер"
+
+msgid "Deadline"
+msgstr "Мерзім"
+
+msgid "Training goal"
+msgstr "Жаттығу мақсаты"
+
+msgid "Notification"
+msgstr "Хабарландыру"
+
+msgid "Athlete"
+msgstr "Спортшы"
+
+msgid "Coach"
+msgstr "Жаттықтырушы"
+
+msgid "Singles"
+msgstr "Жекелей сырғанау"
+
+msgid "Pairs"
+msgstr "Жұптық сырғанау"
+
+msgid "Ice dance"
+msgstr "Мұз үстіндегі би"
+
+msgid "Synchronized skating"
+msgstr "Синхронды сырғанау"
+
+msgid "Recreational skating"
+msgstr "Әуесқойлық сырғанау"
+
+msgid "No rank"
+msgstr "Разрядсыз"
+
+msgid "3rd youth rank"
+msgstr "3-жасөспірімдер разряды"
+
+msgid "2nd youth rank"
+msgstr "2-жасөспірімдер разряды"
+
+msgid "1st youth rank"
+msgstr "1-жасөспірімдер разряды"
+
+msgid "3rd senior rank"
+msgstr "3-спорттық разряд"
+
+msgid "2nd senior rank"
+msgstr "2-спорттық разряд"
+
+msgid "1st senior rank"
+msgstr "1-спорттық разряд"
+
+msgid "Candidate for Master of Sport"
+msgstr "Спорт шеберлігіне үміткер"
+
+msgid "Master of Sport"
+msgstr "Спорт шебері"
+
+msgid "Master of Sport, International Class"
+msgstr "Халықаралық дәрежедегі спорт шебері"
+
+msgid "Counter-clockwise"
+msgstr "Сағат тіліне қарсы"
+
+msgid "Clockwise"
+msgstr "Сағат тілімен"
+
+msgid "As on the device"
+msgstr "Құрылғыдағыдай"
+
+msgid "Light"
+msgstr "Ашық"
+
+msgid "Dark"
+msgstr "Қараңғы"
+
+msgid "All signed-in users"
+msgstr "Кірген барлық пайдаланушылар"
+
+msgid "Not started"
+msgstr "Басталмаған"
+
+msgid "Completed"
+msgstr "Аяқталды"
+
+msgid "Postponed"
+msgstr "Кейінге қалдырылды"
+
+msgid "Waiting for an answer"
+msgstr "Жауап күтуде"
+
+msgid "Active"
+msgstr "Белсенді"
+
+msgid "Declined"
+msgstr "Қабылданбады"
+
+msgid "Cancelled"
+msgstr "Болдырылмады"
+
+msgid "Ended"
+msgstr "Аяқталды"
+
+msgid "In progress"
+msgstr "Орындалуда"
+
+msgid "Achieved"
+msgstr "Жетті"
+
+msgid "Archived"
+msgstr "Мұрағатта"
+
+msgid "New coach request"
+msgstr "Жаттықтырушыдан жаңа сұрау"
+
+msgid "Request accepted"
+msgstr "Сұрау қабылданды"
+
+msgid "Request declined"
+msgstr "Сұрау қабылданбады"
+
+msgid "Link ended"
+msgstr "Байланыс аяқталды"
+
+msgid "Analysis finished"
+msgstr "Талдау дайын"
+
+msgid "Analysis failed"
+msgstr "Талдау сәтсіз"
+
+msgid "%(name)s sent you a coaching request."
+msgstr "%(name)s сізге жаттықтыру сұрауын жіберді."
+
+msgid "%(name)s accepted your coaching request."
+msgstr "%(name)s сіздің сұрауыңызды қабылдады."
+
+msgid "%(name)s declined your coaching request."
+msgstr "%(name)s сіздің сұрауыңызды қабылдамады."
+
+msgid "%(name)s ended the coaching link."
+msgstr "%(name)s байланысты аяқтады."
+
+msgid "The analysis of “%(title)s” is ready."
+msgstr "«%(title)s» талдауы дайын."
+
+msgid "The analysis of “%(title)s” failed."
+msgstr "«%(title)s» талдауы сәтсіз аяқталды."
+
+msgid "First analysed jump"
+msgstr "Алғашқы талданған секіру"
+
+msgid "The journey has started."
+msgstr "Жол басталды."
+
+msgid "First clean jump"
+msgstr "Алғашқы таза секіру"
+
+msgid "%(jump)s counted without errors."
+msgstr "%(jump)s қатесіз есептелді."
+
+msgid "First perfect jump"
+msgstr "Алғашқы мінсіз секіру"
+
+msgid "%(jump)s performed perfectly."
+msgstr "%(jump)s мінсіз орындалды."
+
+msgid "First clean double"
+msgstr "Алғашқы таза қос айналым"
+
+msgid "First clean triple"
+msgstr "Алғашқы таза үш айналым"
+
+msgid "First clean quad"
+msgstr "Алғашқы таза төрт айналым"
+
+msgid "First clean Axel"
+msgstr "Алғашқы таза аксель"
+
+msgid "Three clean jumps in a row"
+msgstr "Қатарынан үш таза секіру"
+
+msgid "Consistency is a skill too."
+msgstr "Тұрақтылық та — шеберлік."
+
+msgid "Every attempt is data for progress."
+msgstr "Әр әрекет — прогреске арналған дерек."
+
+msgid "%(n)s analysed jumps"
+msgstr "Талданған секірулер: %(n)s"
+
+msgid "Your profile is ready. You can change everything in Settings."
+msgstr "Профиль дайын. Барлығын баптауларда өзгертуге болады."
+
+msgid "Avatar updated."
+msgstr "Аватар жаңартылды."
+
+msgid "Avatar removed."
+msgstr "Аватар жойылды."
+
+msgid "Enter a username."
+msgstr "Логинді енгізіңіз."
+
+msgid "A parent or guardian must give consent before you can link a coach."
+msgstr ""
+"Жаттықтырушыны байланыстыру үшін ата-ананың немесе заңды өкілдің келісімі "
+"қажет."
+
+msgid "Too many requests are waiting for an answer. Cancel some first."
+msgstr "Жауап күтіп тұрған сұраулар тым көп. Алдымен кейбірін болдырмаңыз."
+
+msgid "Request sent to %(name)s."
+msgstr "Сұрау жіберілді: %(name)s."
+
+msgid "Sharing settings saved."
+msgstr "Қолжетімділік баптаулары сақталды."
+
+msgid "Goal added."
+msgstr "Мақсат қосылды."
+
+msgid "Goal deleted."
+msgstr "Мақсат жойылды."
+
+msgid "Your account and all its data have been deleted."
+msgstr "Аккаунтыңыз бен оның барлық деректері жойылды."
+
+msgid "You can finish your profile any time from the profile page."
+msgstr "Профильді кез келген уақытта профиль бетінен толтыра аласыз."
+
+msgid "Please correct the errors below."
+msgstr "Төмендегі қателерді түзетіңіз."
+
+msgid "Consent withdrawn. Coach links and AI access are switched off."
+msgstr ""
+"Келісім кері қайтарылды. Жаттықтырушылармен байланыстар және ЖИ "
+"қолжетімділігі өшірілді."
+
+msgid "Thank you. Guardian consent is recorded."
+msgstr "Рақмет. Ата-ананың келісімі сақталды."
+
+msgid "No coach with this username."
+msgstr "Мұндай логині бар жаттықтырушы жоқ."
+
+msgid "No athlete with this username."
+msgstr "Мұндай логині бар спортшы жоқ."
+
+msgid "You already have a request or a link with this user."
+msgstr "Бұл пайдаланушымен сұрау немесе байланыс бұрыннан бар."
+
+msgid "Link is active."
+msgstr "Байланыс белсенді."
+
+msgid "Request declined."
+msgstr "Сұрау қабылданбады."
+
+msgid "Request cancelled."
+msgstr "Сұрау болдырылмады."
+
+msgid "You are the only administrator. Create another one first."
+msgstr "Сіз жалғыз әкімшісіз. Алдымен басқасын жасаңыз."
+
+msgid "This athlete cannot accept coach links yet."
+msgstr "Бұл спортшы әзірге жаттықтырушы сұрауларын қабылдай алмайды."
+
+msgid "Link ended."
+msgstr "Байланыс аяқталды."
+
+msgid "Achievements"
+msgstr "Жетістіктер"
+
+msgid ""
+"Achievements are earned from real analysed jumps: the first clean jump, the "
+"first triple, three clean jumps in a row and more."
+msgstr ""
+"Жетістіктер нақты талданған секірулер үшін беріледі: алғашқы таза секіру, "
+"алғашқы үш айналым, қатарынан үш таза секіру және т.б."
+
+msgid "Score dynamics"
+msgstr "Ұпай динамикасы"
+
+msgid "Show as a table"
+msgstr "Кесте түрінде көрсету"
+
+msgid "Date"
+msgstr "Күні"
+
+msgid "Result"
+msgstr "Нәтиже"
+
+msgid "clean"
+msgstr "таза"
+
+msgid "with errors"
+msgstr "қателермен"
+
+msgid "Score of each analysed attempt of %(jump)s, in upload order."
+msgstr "%(jump)s әр талданған әрекетінің ұпайы, жүктеу ретімен."
+
+msgid ""
+"Only one analysed attempt of %(jump)s so far — the chart appears from the "
+"second one."
+msgstr ""
+"%(jump)s әзірге бір ғана талданған әрекеті бар — график екіншісінен бастап "
+"шығады."
+
+msgid "No analysed jumps yet"
+msgstr "Әзірге талданған секірулер жоқ"
+
+msgid ""
+"Upload a video of a jump while signed in. Statistics appear after the "
+"analysis is ready."
+msgstr ""
+"Аккаунтқа кіріп, секіру бейнесін жүктеңіз. Талдау дайын болғанда статистика "
+"шығады."
+
+msgid "This athlete has no analysed jumps yet."
+msgstr "Бұл спортшыда әзірге талданған секірулер жоқ."
+
+msgid "Recurring errors"
+msgstr "Қайталанатын қателер"
+
+msgid ""
+"Errors found by the automatic analysis in at least two attempts. Check them "
+"with your coach."
+msgstr ""
+"Автоматты талдау кемінде екі әрекетте тапқан қателер. Оларды жаттықтырушымен"
+" талқылаңыз."
+
+msgid "last"
+msgstr "соңғы"
+
+msgid "Error reference: causes and advice"
+msgstr "Қателер анықтамалығы: себептері мен кеңестер"
+
+msgid "No error has repeated so far."
+msgstr "Әзірге бірде-бір қате қайталанған жоқ."
+
+msgid "Appears after the first analysed jumps."
+msgstr "Алғашқы талданған секірулерден кейін шығады."
+
+msgid "%(n)s attempts (%(share)s%%)"
+msgstr "%(n)s әрекет (%(share)s%%)"
+
+msgid "optional"
+msgstr "міндетті емес"
+
+msgid "Deadline passed"
+msgstr "Мерзімі өтті"
+
+msgid "until"
+msgstr "дейін"
+
+msgid "target reached!"
+msgstr "мақсатқа жетті!"
+
+msgid "Archive"
+msgstr "Мұрағатқа"
+
+msgid "Back to active"
+msgstr "Белсендіге қайтару"
+
+msgid "Delete this goal?"
+msgstr "Бұл мақсатты жою керек пе?"
+
+msgid ""
+"No goals yet. Set one below: for example, five clean double Axels by the end"
+" of the month."
+msgstr ""
+"Әзірге мақсаттар жоқ. Төменде біріншісін қойыңыз: мысалы, ай соңына дейін "
+"бес таза қос аксель."
+
+msgid "No goals yet."
+msgstr "Әзірге мақсаттар жоқ."
+
+msgid "%(c)s of %(t)s clean attempts"
+msgstr "%(t)s таза әрекеттің %(c)s"
+
+msgid "Since the goal was set: %(a)s attempts, %(c)s clean"
+msgstr "Мақсат қойылғаннан бері: %(a)s әрекет, %(c)s таза"
+
+msgid "Statistics by jump"
+msgstr "Секірулер бойынша статистика"
+
+msgid "Attempts"
+msgstr "Әрекеттер"
+
+msgid "Clean"
+msgstr "Таза"
+
+msgid "Average score"
+msgstr "Орташа ұпай"
+
+msgid "Best"
+msgstr "Үздік"
+
+msgid "Air time, s"
+msgstr "Ұшу уақыты, с"
+
+msgid "Trend"
+msgstr "Үрдіс"
+
+msgid "Last"
+msgstr "Соңғы"
+
+msgid "Needs at least 6 attempts"
+msgstr "Кемінде 6 әрекет қажет"
+
+msgid ""
+"Trend: average score of the last three attempts minus the first three (from "
+"6 attempts)."
+msgstr ""
+"Үрдіс: соңғы үш әрекеттің орташа ұпайынан алғашқы үшеуінің орташасын алу (6 "
+"әрекеттен бастап)."
+
+msgid "clean attempt"
+msgstr "таза әрекет"
+
+msgid "attempt with errors"
+msgstr "қателері бар әрекет"
+
+msgid "Training history"
+msgstr "Жаттығулар тарихы"
+
+msgid "Grouped by the day the videos were uploaded."
+msgstr "Бейнелер жүктелген күндер бойынша."
+
+msgid "jumps: %(n)s, clean: %(c)s"
+msgstr "секірулер: %(n)s, таза: %(c)s"
+
+msgid "The latest %(n)s days are shown."
+msgstr "Соңғы күндер көрсетілген: %(n)s."
+
+msgid "Analysed jumps"
+msgstr "Талданған секірулер"
+
+msgid "Clean jumps"
+msgstr "Таза секірулер"
+
+msgid "no data yet"
+msgstr "әзірге дерек жоқ"
+
+msgid "Training days"
+msgstr "Жаттығу күндері"
+
+msgid "Best score"
+msgstr "Үздік ұпай"
+
+msgid "videos uploaded: %(n)s"
+msgstr "жүктелген бейнелер: %(n)s"
+
+msgid "%(c)s of %(n)s"
+msgstr "%(n)s ішінен %(c)s"
+
+msgid ""
+"Videos still being analysed: %(n)s. They will be counted when the analysis "
+"is ready."
+msgstr ""
+"Әлі талданып жатқан бейнелер: %(n)s. Талдау дайын болғанда есепке алынады."
+
+msgid "Profile sections"
+msgstr "Профиль бөлімдері"
+
+msgid "My athletes"
+msgstr "Менің спортшыларым"
+
+msgid "My coaches"
+msgstr "Менің жаттықтырушыларым"
+
+msgid "Guardian consent"
+msgstr "Ата-ананың келісімі"
+
+msgid "Invite an athlete"
+msgstr "Спортшыны шақыру"
+
+msgid "Find a coach"
+msgstr "Жаттықтырушыны табу"
+
+msgid ""
+"Enter the athlete’s username. The athlete decides what to share with you."
+msgstr "Спортшының логинін енгізіңіз. Сізге не көрсетуді спортшы өзі шешеді."
+
+msgid ""
+"Enter your coach’s username. After the coach accepts, you decide what the "
+"coach can see."
+msgstr ""
+"Жаттықтырушыңыздың логинін енгізіңіз. Жаттықтырушы қабылдағаннан кейін оған "
+"не көрінетінін сіз шешесіз."
+
+msgid "Send request"
+msgstr "Сұрау жіберу"
+
+msgid "Requests to you"
+msgstr "Сізге келген сұраулар"
+
+msgid "What this coach may see:"
+msgstr "Бұл жаттықтырушы не көре алады:"
+
+msgid "Accept"
+msgstr "Қабылдау"
+
+msgid "Decline"
+msgstr "Бас тарту"
+
+msgid "since"
+msgstr "бастап"
+
+msgid "What this coach may see"
+msgstr "Бұл жаттықтырушы не көре алады"
+
+msgid "Statistics"
+msgstr "Статистика"
+
+msgid "Private videos"
+msgstr "Жеке бейнелер"
+
+msgid "Goals"
+msgstr "Мақсаттар"
+
+msgid "End this link?"
+msgstr "Бұл байланысты аяқтау керек пе?"
+
+msgid "End link"
+msgstr "Байланысты аяқтау"
+
+msgid "No athletes yet."
+msgstr "Әзірге спортшылар жоқ."
+
+msgid "No coaches yet."
+msgstr "Әзірге жаттықтырушылар жоқ."
+
+msgid "Delete account"
+msgstr "Аккаунтты жою"
+
+msgid "Notes you wrote on other people’s videos stay, without your name."
+msgstr "Басқалардың бейнелеріне жазған жазбаларыңыз қалады, бірақ атыңызсыз."
+
+msgid "Download my data"
+msgstr "Деректерімді жүктеу"
+
+msgid "Delete the account and all its data for good?"
+msgstr "Аккаунтты және оның барлық деректерін біржола жою керек пе?"
+
+msgid "Delete for good"
+msgstr "Біржола жою"
+
+msgid ""
+"This deletes your account, profile, avatar, goals, coach links, "
+"notifications and your videos with their analyses (videos: %(n)s). It cannot"
+" be undone."
+msgstr ""
+"Аккаунт, профиль, аватар, мақсаттар, жаттықтырушылармен байланыстар, "
+"хабарландырулар және талдаулары бар бейнелеріңіз жойылады (бейнелер: %(n)s)."
+" Мұны қайтару мүмкін емес."
+
+msgid "Edit goal"
+msgstr "Мақсатты өзгерту"
+
+msgid "Parent or guardian consent"
+msgstr "Ата-ананың немесе заңды өкілдің келісімі"
+
+msgid ""
+"The skater is under 18. A parent or legal guardian should read this and fill"
+" in the form."
+msgstr ""
+"Спортшы 18 жасқа толмаған. Ата-ана немесе заңды өкіл мұны оқып, форманы "
+"толтыруы керек."
+
+msgid ""
+"Without consent: the profile and all videos are private, coaches cannot be "
+"linked, the AI assistant does not get profile data."
+msgstr ""
+"Келісімсіз: профиль мен барлық бейнелер жеке, жаттықтырушыларды "
+"байланыстыруға болмайды, ЖИ көмекшісі профиль деректерін алмайды."
+
+msgid ""
+"With consent: the skater can link coaches and choose what each coach sees, "
+"and can allow the AI assistant to use sport data."
+msgstr ""
+"Келісіммен: спортшы жаттықтырушыларды байланыстырып, әрқайсысы не көретінін "
+"таңдай алады және ЖИ көмекшісіне спорттық деректерді пайдалануға рұқсат бере"
+" алады."
+
+msgid ""
+"Profiles and videos of skaters under 18 are never public. Consent can be "
+"withdrawn at any time; coach links are then ended."
+msgstr ""
+"18 жасқа толмаған спортшылардың профильдері мен бейнелері ешқашан жария "
+"болмайды. Келісімді кез келген уақытта кері қайтаруға болады; сонда "
+"жаттықтырушылармен байланыстар аяқталады."
+
+msgid "Withdraw consent? Coach links will be ended."
+msgstr ""
+"Келісімді кері қайтару керек пе? Жаттықтырушылармен байланыстар аяқталады."
+
+msgid "Withdraw consent"
+msgstr "Келісімді кері қайтару"
+
+msgid "Give consent"
+msgstr "Келісім беру"
+
+msgid "Consent given by %(name)s on %(date)s."
+msgstr "Келісімді %(name)s берді, %(date)s."
+
+msgid "Continue setup"
+msgstr "Толтыруды жалғастыру"
+
+msgid ""
+"You are under 18. Until a parent or guardian gives consent, your profile and"
+" videos are private, coaches cannot be linked and the AI assistant does not "
+"get your profile data."
+msgstr ""
+"Сіз 18 жасқа толмағансыз. Ата-ана немесе өкіл келісім бермейінше, профиль "
+"мен бейнелер жеке, жаттықтырушыларды байланыстыруға болмайды, ал ЖИ "
+"көмекшісі профиль деректерін алмайды."
+
+msgid "Edit profile"
+msgstr "Профильді өңдеу"
+
+msgid "Statistics sections"
+msgstr "Статистика бөлімдері"
+
+msgid "Overview"
+msgstr "Шолу"
+
+msgid "Jumps"
+msgstr "Секірулер"
+
+msgid "New goal"
+msgstr "Жаңа мақсат"
+
+msgid "Add goal"
+msgstr "Мақсат қосу"
+
+msgid ""
+"Your profile is %(p)s%% complete. A few steps help the analysis and your "
+"coach."
+msgstr ""
+"Профиль %(p)s%% толтырылған. Бірнеше қадам талдауға және жаттықтырушыға "
+"көмектеседі."
+
+msgid "skating: %(n)s yr"
+msgstr "тәжірибе: %(n)s ж."
+
+msgid "Mark all as read"
+msgstr "Барлығын оқылды деп белгілеу"
+
+msgid "Notification settings"
+msgstr "Хабарландыру баптаулары"
+
+msgid "Welcome"
+msgstr "Қош келдіңіз"
+
+msgid ""
+"You are under 18. A parent or legal guardian should fill in this step. "
+"Without consent your profile and videos stay private, coaches cannot be "
+"linked and the AI assistant does not get your profile data."
+msgstr ""
+"Сіз 18 жасқа толмағансыз. Бұл қадамды ата-ана немесе заңды өкіл толтыруы "
+"керек. Келісімсіз профиль мен бейнелер жеке болып қалады, жаттықтырушыларды "
+"байланыстыруға болмайды, ал ЖИ көмекшісі профиль деректерін алмайды."
+
+msgid "Privacy"
+msgstr "Құпиялық"
+
+msgid "Back"
+msgstr "Артқа"
+
+msgid "Finish"
+msgstr "Дайын"
+
+msgid "Next"
+msgstr "Келесі"
+
+msgid "Skip"
+msgstr "Өткізіп жіберу"
+
+msgid "Finish later"
+msgstr "Кейін толтыру"
+
+msgid "Step %(i)s of %(n)s"
+msgstr "%(n)s қадамның %(i)s-қадамы"
+
+msgid "Language and theme"
+msgstr "Тіл және тақырып"
+
+msgid "Remove the avatar?"
+msgstr "Аватарды жою керек пе?"
+
+msgid ""
+"JPEG, PNG or WebP up to 5 MB. The photo is cropped to a square; location and"
+" camera data are removed."
+msgstr ""
+"5 МБ-қа дейінгі JPEG, PNG немесе WebP. Фото шаршыға қиылады; түсірілген орын"
+" мен камера деректері жойылады."
+
+msgid "Sport"
+msgstr "Спорт"
+
+msgid ""
+"The language switch at the top of the page also works; the language saved "
+"here is applied every time you sign in."
+msgstr ""
+"Беттің жоғарғы жағындағы тіл ауыстырғышы да жұмыс істейді; мұнда сақталған "
+"тіл әр кірген сайын қолданылады."
+
+msgid ""
+"Your account has no email address, so email notifications cannot be "
+"delivered."
+msgstr "Аккаунтта email жоқ, сондықтан поштаға хабарландырулар келмейді."
+
+msgid ""
+"Each video’s visibility can be changed on its edit page. Coaches see private"
+" videos only if you allow it for that coach."
+msgstr ""
+"Әр бейненің көрінуін оны өңдеу бетінде өзгертуге болады. Жаттықтырушылар "
+"жеке бейнелерді тек сіз сол жаттықтырушыға рұқсат берсеңіз ғана көреді."
+
+msgid "Profiles and videos of skaters under 18 are always private."
+msgstr ""
+"18 жасқа толмаған спортшылардың профильдері мен бейнелері әрқашан жеке."
+
+msgid ""
+"What the assistant may use when you tick “Use my profile data” in the chat. "
+"Your name, email, date of birth, location, height, weight and videos are "
+"never sent."
+msgstr ""
+"Чатта «Профиль деректерін пайдалану» белгісін қойғанда көмекші нені "
+"пайдалана алады. Атыңыз, email, туған күніңіз, орналасқан жеріңіз, бойыңыз, "
+"салмағыңыз және бейнелеріңіз ешқашан жіберілмейді."
+
+msgid "Email"
+msgstr "Email"
+
+msgid "set"
+msgstr "орнатылған"
+
+msgid "not set — you sign in with Google"
+msgstr "орнатылмаған — сіз Google арқылы кіресіз"
+
+msgid "linked"
+msgstr "байланыстырылған"
+
+msgid "not linked"
+msgstr "байланыстырылмаған"
+
+msgid ""
+"Download everything the site stores about you (profile, goals, coach links, "
+"video list and notes) as a JSON file."
+msgstr ""
+"Сайт сіз туралы сақтайтынның бәрін (профиль, мақсаттар, жаттықтырушылармен "
+"байланыстар, бейнелер тізімі және жазбалар) JSON файлы ретінде жүктеп "
+"алыңыз."
+
+msgid "not set"
+msgstr "орнатылмаған"
+
+msgid "cm"
+msgstr "см"
+
+msgid "kg"
+msgstr "кг"
+
+msgid "You see only what this athlete shares with you"
+msgstr "Сіз тек осы спортшы бөлісетінді ғана көресіз"
+
+msgid "Statistics are not shared with you."
+msgstr "Статистика сізге ашылмаған."
+
+msgid "No videos yet."
+msgstr "Әзірге бейнелер жоқ."
+
+msgid "age: %(n)s"
+msgstr "жасы: %(n)s"
+
+msgid "Forgot password?"
+msgstr "Құпия сөзді ұмыттыңыз ба?"
+
+msgid "No account yet?"
+msgstr "Аккаунтыңыз жоқ па?"
+
+msgid "Sign up"
+msgstr "Тіркелу"
+
+msgid "Create an account"
+msgstr "Аккаунт жасау"
+
+msgid "At least 8 characters; not only digits and not too common."
+msgstr "Кемінде 8 таңба; тек сандар емес және тым қарапайым емес."
+
+msgid "Already have an account?"
+msgstr "Аккаунтыңыз бар ма?"
+
+msgid "Hide"
+msgstr "Жасыру"
+
+msgid "Show password"
+msgstr "Құпиясөзді көрсету"
+
+msgid "Hide password"
+msgstr "Құпиясөзді жасыру"
+
+msgid "A figure skating social network with an analysis of every jump"
+msgstr "Әр секірісті талдайтын мәнерлеп сырғанау әлеуметтік желісі"
+
+msgid "Continue with Google"
+msgstr "Google арқылы жалғастыру"
+
+msgid "Check the keyboard layout and try again."
+msgstr "Пернетақта тілін тексеріп, қайталап көріңіз."
+
+msgid "Email or username"
+msgstr "Email немесе пайдаланушы аты"
+
+msgid "or with email"
+msgstr "немесе email арқылы"
+
+msgid "Log in?"
+msgstr "Кіру керек пе?"
+
+msgid ""
+"Skivo’s AI analyses every uploaded video and learns from them — this makes "
+"jump scoring more accurate."
+msgstr ""
+"Skivo ЖИ әр жүктелген видеоны талдап, олардан үйренеді — осылай секірісті "
+"бағалау дәлірек болады."
+
+msgid "Main navigation"
+msgstr "Негізгі навигация"
+
+msgid "Settings and privacy"
+msgstr "Баптаулар мен құпиялылық"
+
+msgid "Never shown to others; used only to protect young skaters."
+msgstr "Ешкімге көрсетілмейді; тек жас спортшыларды қорғау үшін қажет."
+
+msgid "Full name"
+msgstr "Аты-жөні"
+
+msgid "analysis in progress"
+msgstr "талдау жүріп жатыр"
+
+msgid "analysis failed"
+msgstr "талдау сәтсіз аяқталды"
+
+msgid "AI answer, not checked by an expert"
+msgstr "ЖИ жауабы, сарапшы тексермеген"
+
+msgid "Video: %(title)s, %(chip)s, %(state)s"
+msgstr "Видео: %(title)s, %(chip)s, %(state)s"
+
+msgid "no jump recognised"
+msgstr "секіріс танылмады"
+
+msgid "%(jump)s: clean attempts by AI analysis"
+msgstr "%(jump)s: ЖИ талдауы бойынша таза әрекеттер бар"
+
+msgid "%(jump)s: learning"
+msgstr "%(jump)s: үйреніп жүрмін"
+
+msgid "We sent the link again."
+msgstr "Сілтемені қайта жібердік."
+
+msgid "Could not send the email right now. Try again in a few minutes."
+msgstr "Қазір хат жіберу мүмкін болмады. Бірнеше минуттан кейін қайталаңыз."
+
+msgid "Username is available"
+msgstr "Аты бос"
+
+msgid "Jump analysis and progress"
+msgstr "Секірістерді талдау және прогресс"
+
+msgid "Your students’ videos and notes"
+msgstr "Шәкірттердің видеолары мен жазбалары"
+
+msgid "Jump arsenal"
+msgstr "Секірістер арсеналы"
+
+msgid "✓ clean by AI analysis · … learning"
+msgstr "✓ ЖИ талдауы бойынша таза · … үйреніп жүрмін"
+
+msgid ""
+"Clean jumps from your analysed videos and the jumps you are learning will "
+"appear here."
+msgstr ""
+"Мұнда талданған видеолардағы таза секірістер мен үйреніп жүрген "
+"секірістеріңіз пайда болады."
+
+msgid "Nothing here yet."
+msgstr "Әзірге ештеңе жоқ."
+
+msgid "videos"
+msgstr "видео"
+
+msgid "Checking…"
+msgstr "Тексерілуде…"
+
+msgid "under-rotation"
+msgstr "толық айналмау"
+
+msgid "No videos yet"
+msgstr "Әзірге видео жоқ"
+
+msgid ""
+"Upload a jump: the AI will slow it down, draw the skeleton and score it like"
+" a judge."
+msgstr ""
+"Секірісті жүктеңіз: ЖИ оны баяулатып, қаңқасын салып, төреші сияқты "
+"бағалайды."
+
+msgid "Check your email"
+msgstr "Поштаңызды тексеріңіз"
+
+msgid "Email confirmed"
+msgstr "Пошта расталды"
+
+msgid "Continue"
+msgstr "Жалғастыру"
+
+msgid "Open mail"
+msgstr "Поштаны ашу"
+
+msgid "Send the link again"
+msgstr "Сілтемені қайта жіберу"
+
+msgid "<b>%(email)s</b> is confirmed."
+msgstr "<b>%(email)s</b> расталды."
+
+msgid ""
+"We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
+"Skivo already works."
+msgstr ""
+"Растау сілтемесін <b>%(email)s</b> мекенжайына жібердік. Кейін растауға "
+"болады — Skivo қазірдің өзінде жұмыс істейді."
+
+msgid "Change photo"
+msgstr "Фотоны өзгерту"
+
+msgid "Add a photo"
+msgstr "Фото қосу"
+
+msgid "Remove photo"
+msgstr "Фотоны жою"
+
+msgid "Link copied"
+msgstr "Сілтеме көшірілді"
+
+msgid "Share profile"
+msgstr "Профильмен бөлісу"
+
+msgid "Who are you on Skivo?"
+msgstr "Skivo-да сіз кімсіз?"
+
+msgid "Your profile"
+msgstr "Сіздің профиліңіз"
+
+msgid "So that your coach and teammates can find you."
+msgstr "Жаттықтырушы мен командаластарыңыз сізді таба алуы үшін."
+
+msgid "Coaches find their athletes faster this way."
+msgstr "Осылай жаттықтырушылар шәкірттерін тезірек табады."
+
+msgid "Filled in from your location — change it if it is wrong."
+msgstr "Орналасқан жеріңіз бойынша толтырылды — қате болса, түзетіңіз."
+
+msgid "Account and data"
+msgstr "Аккаунт және деректер"
+
+msgid "Offer coaching"
+msgstr "Жаттықтыруды ұсыну"
+
+msgid "Ask to be my coach"
+msgstr "Жаттықтырушым болуды сұрау"
+
+msgid "Request pending"
+msgstr "Сұрау жауап күтуде"
+
+msgid "Your athlete"
+msgstr "Сіздің шәкіртіңіз"
+
+msgid "Your coach"
+msgstr "Сіздің жаттықтырушыңыз"
+
+msgid "Jump analysis videos, your coach and your goals — in one place."
+msgstr ""
+"Секірістерді талдау видеолары, жаттықтырушыңыз бен мақсаттарыңыз — бір "
+"жерде."
+
+msgid "This sets up your profile. You can change it later."
+msgstr "Профиль осыған қарай бапталады. Кейін өзгертуге болады."
+
+msgid "Remove"
+msgstr "Жою"
+
+msgid "My followers"
+msgstr "Менің жазылушыларым"
+
+msgid "Home"
+msgstr "Басты бет"
+
+msgid "Explore"
+msgstr "Шолу"
+
+msgid "Upload"
+msgstr "Жүктеу"
+
+msgid "Messages"
+msgstr "Хабарлар"
+
+msgid "New followers — on the site"
+msgstr "Жаңа жазылушылар — сайтта"
+
+msgid "Who can message me"
+msgstr "Маған кім жаза алады"
+
+msgid "Follow"
+msgstr "Жазылу"
+
+msgid "Follows"
+msgstr "Жазылымдар"
+
+msgid "Conversation"
+msgstr "Әңгіме"
+
+msgid "Conversations"
+msgstr "Әңгімелер"
+
+msgid "Hidden viewer"
+msgstr "Жасырылған көрермен"
+
+msgid "Hidden viewers"
+msgstr "Жасырылған көрермендер"
+
+msgid "New follower"
+msgstr "Жаңа жазылушы"
+
+msgid "Everyone who can see my profile"
+msgstr "Профилімді көретіндердің бәрі"
+
+msgid "Only people I follow"
+msgstr "Тек мен жазылғандар"
+
+msgid "Nobody"
+msgstr "Ешкім"
+
+msgid "%(name)s started following you."
+msgstr "%(name)s сізге жазылды."
+
+msgid "This person does not accept messages from you."
+msgstr "Бұл адам сізден хабар қабылдамайды."
+
+msgid "You are sending messages too fast. Wait a minute."
+msgstr "Хабарларды тым жиі жіберіп жатырсыз. Бір минут күтіңіз."
+
+msgid "No user with this username."
+msgstr "Мұндай аты бар пайдаланушы жоқ."
+
+msgid "Write a message of up to 2000 characters."
+msgstr "2000 таңбаға дейін хабар жазыңыз."
+
+msgid "%(name)s will no longer see your videos."
+msgstr "%(name)s енді сіздің видеоларыңызды көрмейді."
+
+msgid "%(name)s can see your videos again."
+msgstr "%(name)s қайтадан сіздің видеоларыңызды көре алады."
+
+msgid "Following"
+msgstr "Жазылымдар"
+
+msgid "followers"
+msgstr "жазылушы"
+
+msgid "following"
+msgstr "жазылым"
+
+msgid "Reference: errors and advice"
+msgstr "Анықтамалық: қателер мен кеңестер"
+
+msgid "Open the full error reference"
+msgstr "Қателердің толық анықтамалығын ашу"
+
+msgid "Find a person by name or username"
+msgstr "Адамды аты немесе логині бойынша табу"
+
+msgid "Search results"
+msgstr "Іздеу нәтижелері"
+
+msgid "Nobody found among open profiles."
+msgstr "Ашық профильдер арасынан ешкім табылмады."
+
+msgid "Filter by jump"
+msgstr "Секіріс бойынша сүзу"
+
+msgid "Pages"
+msgstr "Беттер"
+
+msgid "Newer"
+msgstr "Жаңалары"
+
+msgid "Older"
+msgstr "Ескілері"
+
+msgid "No public jumps yet"
+msgstr "Әзірге ашық секірістер жоқ"
+
+msgid "When skaters share jumps with everyone, they appear here."
+msgstr "Спортшылар барлығымен бөліскен секірістер осында шығады."
+
+msgid "Feed"
+msgstr "Таспа"
+
+msgid "Open the analysis"
+msgstr "Талдауды ашу"
+
+msgid "No new jumps yet"
+msgstr "Әзірге жаңа секірістер жоқ"
+
+msgid ""
+"The people you follow have not shared any jumps with you yet. Find more "
+"athletes and coaches in Explore."
+msgstr ""
+"Сіз жазылған адамдар әзірге секірістерімен бөліспеді. «Шолу» бөлімінен басқа"
+" спортшылар мен жаттықтырушыларды табыңыз."
+
+msgid "Your feed is empty for now"
+msgstr "Таспа әзірге бос"
+
+msgid "Find athletes and coaches"
+msgstr "Спортшылар мен жаттықтырушыларды табу"
+
+msgid "They share their jumps"
+msgstr "Олар секірістерімен бөліседі"
+
+msgid "Your own jumps are in your profile."
+msgstr "Өз секірістеріңіз — профильде."
+
+msgid "public videos: %(n)s"
+msgstr "ашық видео: %(n)s"
+
+msgid "Followers"
+msgstr "Жазылушылар"
+
+msgid "Followers and following"
+msgstr "Жазылушылар мен жазылымдар"
+
+msgid "Remove this follower?"
+msgstr "Бұл жазылушыны алып тастау керек пе?"
+
+msgid "No followers yet"
+msgstr "Әзірге жазылушылар жоқ"
+
+msgid "Not following anyone yet"
+msgstr "Әзірге ешкімге жазылмаған"
+
+msgid "Followers · %(n)s"
+msgstr "Жазылушылар · %(n)s"
+
+msgid "Following · %(n)s"
+msgstr "Жазылымдар · %(n)s"
+
+msgid "Hide my videos from…"
+msgstr "Видеоларымды кімнен жасыру…"
+
+msgid ""
+"These people will not see your videos — neither public ones nor those for "
+"followers. They are not told about it. Coaches you shared videos with keep "
+"access: change that in the coaching settings."
+msgstr ""
+"Бұл адамдар видеоларыңызды көрмейді — ашықтарын да, жазылушыларға "
+"арналғандарын да. Оларға бұл туралы хабарланбайды. Видео ашқан "
+"жаттықтырушыларыңыздың қолжетімділігі сақталады: оны жаттықтырушы "
+"баптауларында өзгертіңіз."
+
+msgid "Hidden from"
+msgstr "Кімнен жасырылған"
+
+msgid "Show again"
+msgstr "Қайта көрсету"
+
+msgid "Nobody yet. Everyone allowed by the video’s visibility can see it."
+msgstr "Әзірге ешкім жоқ. Видеоны көрінуі рұқсат еткендердің бәрі көреді."
+
+msgid "Add a person"
+msgstr "Адам қосу"
+
+msgid "Or pick from your followers:"
+msgstr "Немесе жазылушылардан таңдаңыз:"
+
+msgid "Write"
+msgstr "Жазу"
+
+msgid ""
+"Nobody found. You can write to people whose profile you can see, unless they"
+" have turned messages off."
+msgstr ""
+"Ешкім табылмады. Профилі сізге көрінетін адамдарға, егер олар хабарларды "
+"өшірмесе, жаза аласыз."
+
+msgid "You:"
+msgstr "Сіз:"
+
+msgid "No messages yet"
+msgstr "Әзірге хабарлар жоқ"
+
+msgid "Find an athlete or a coach above, or press “Message” on their profile."
+msgstr ""
+"Жоғарыдан спортшыны не жаттықтырушыны табыңыз немесе профиліндегі «Хабар "
+"жазу» батырмасын басыңыз."
+
+msgid "Unread: %(n)s"
+msgstr "Оқылмаған: %(n)s"
+
+msgid "Follow back"
+msgstr "Жауап ретінде жазылу"
+
+msgid ""
+"No notifications yet. New followers, coach requests and finished analyses "
+"will appear here."
+msgstr ""
+"Әзірге хабарландырулар жоқ. Мұнда жаңа жазылушылар, жаттықтырушы сұраулары "
+"және дайын талдаулар шығады."
+
+msgid "Chosen people do not see your videos and are not told about it."
+msgstr "Таңдалған адамдар видеоларыңызды көрмейді және бұл туралы білмейді."
+
+msgid "No messages yet. Say hello!"
+msgstr "Әзірге хабар жоқ. Сәлем деңіз!"
+
+msgid "The message was not sent."
+msgstr "Хабар жіберілмеді."
+
+msgid "Write a message…"
+msgstr "Хабар жазыңыз…"
+
+msgid ""
+"Here are jumps that skaters share with everyone. Follow athletes and coaches"
+" — then their jumps for followers will appear too."
+msgstr ""
+"Мұнда спортшылар барлығымен бөліскен секірістер. Спортшылар мен "
+"жаттықтырушыларға жазылыңыз — сонда олардың жазылушыларға арналған "
+"секірістері де шығады."
+
+msgid ""
+"Jumps shared with everyone and new jumps of the people you follow will "
+"appear here. Start with your teammates and your coach."
+msgstr ""
+"Мұнда барлығымен бөлісілген секірістер және сіз жазылғандардың жаңа "
+"секірістері шығады. Командаластарыңыз бен жаттықтырушыңыздан бастаңыз."
+
+msgid "Analysis and key frames attached"
+msgstr "Талдау мен негізгі кадрлар тіркелді"
+
+msgid ""
+"Looking at your jump now — I will come back with the answer. You can close "
+"the chat: the answer will wait for you here."
+msgstr ""
+"Секірісіңді қарап жатырмын — жауаппен ораламын. Чатты жаба бересің: жауап "
+"осында күтеді."
+
+msgid "Reading the analysis results…"
+msgstr "Талдау нәтижелерін оқып жатырмын…"
+
+msgid "Looking at the key frames of the jump…"
+msgstr "Секірістің негізгі кадрларын қарап жатырмын…"
+
+msgid "Writing the feedback…"
+msgstr "Талдауды жазып жатырмын…"
+
+msgid ""
+"Review this jump and give me feedback: what went well, what to fix first and"
+" how to jump it better."
+msgstr ""
+"Осы секірісті талдап, пікір бер: не жақсы шықты, алдымен нені түзету керек "
+"және қалай жақсырақ секіру керек."
+
+msgid ""
+"Tony is still reviewing your jump. Wait for the answer, then write again."
+msgstr "Тони секірісіңді әлі талдап жатыр. Жауапты күтіп, қайта жаз."
+
+msgid "This jump has no finished analysis yet, so there is nothing to review."
+msgstr "Бұл секірістің дайын талдауы әлі жоқ, сондықтан талдайтын ештеңе жоқ."
+
+msgid "Jump to review"
+msgstr "Талдауға арналған секіріс"
+
+msgid "No jump — just chat"
+msgstr "Секіріссіз — жай сөйлесу"
+
+msgid "This jump"
+msgstr "Осы секіріс"
+
+msgid ""
+"Tony will get this jump’s analysis numbers and 5 key frames with the "
+"skeleton (approach, take-off, air, landing, exit). The video file itself "
+"stays on the site."
+msgstr ""
+"Тони осы секірістің талдау сандарын және қаңқасы бар 5 негізгі кадрды алады "
+"(кіру, итеру, ұшу, қону, шығу). Видеофайлдың өзі сайтта қалады."
+
+msgid ""
+"Tony will get only this jump’s analysis numbers. The video stays on the "
+"site."
+msgstr "Тони осы секірістің тек талдау сандарын алады. Видео сайтта қалады."
+
+msgid "Review the jump"
+msgstr "Секірісті талдау"
+
+msgid "What should I fix first in this jump, and why?"
+msgstr "Бұл секірісте алдымен нені түзетуім керек және неге?"
+
+msgid "What to fix first?"
+msgstr "Алдымен нені түзету?"
+
+msgid "Give me one drill for my next training to improve this jump."
+msgstr "Осы секірісті жақсарту үшін келесі жаттығуға бір жаттығу бер."
+
+msgid "Drill for training"
+msgstr "Жаттығуға арналған жаттығу"
+
+msgid "Ask Tony to review"
+msgstr "Тониден талдауды сұрау"
+
+msgid "Tony answered"
+msgstr "Тони жауап берді"
+
+msgid "Tony finished reviewing “%(title)s”. Open the chat to read the answer."
+msgstr "Тони «%(title)s» талдауын аяқтады. Жауапты оқу үшін чатты ашыңыз."
+
+#~ msgid ""
+#~ "Attach this jump's analysis results (numbers only, the video stays on the "
+#~ "site)"
+#~ msgstr ""
+#~ "Осы секірудің талдау нәтижелерін тіркеу (тек сандар, бейне сайтта қалады)"
+
+#~ msgid ""
+#~ "Follow athletes and coaches — their new jumps with the AI analysis will "
+#~ "appear here. Start with your teammates and your coach."
+#~ msgstr ""
+#~ "Спортшылар мен жаттықтырушыларға жазылыңыз — олардың ЖИ талдауы бар жаңа "
+#~ "секірістері осында шығады. Командаластарыңыз бен жаттықтырушыңыздан "
+#~ "бастаңыз."
+
+#~ msgid ""
+#~ "No notifications yet. Coach requests and finished analyses will appear here."
+#~ msgstr ""
+#~ "Әзірге хабарландырулар жоқ. Мұнда жаттықтырушы сұраулары мен дайын талдаулар"
+#~ " шығады."
+
+#~ msgid "jumps"
+#~ msgstr "секіріс"
+
+#~ msgid "athletes"
+#~ msgstr "шәкірт"
+
+#~ msgid "Jump analysis videos, your coach and your team — in one feed."
+#~ msgstr ""
+
+#~ msgid "This sets up your profile and feed. You can change it later."
+#~ msgstr ""
+
+#~ msgid "Remember me"
+#~ msgstr "Мені есте сақтау"
+
+#~ msgid "Sign in with Google"
+#~ msgstr "Google арқылы кіру"
+
+#~ msgid "Athletes"
+#~ msgstr "Спортшылар"
+
+#~ msgid "Coaches"
+#~ msgstr "Жаттықтырушылар"
+
+#~ msgid "Profile completeness"
+#~ msgstr "Профильдің толтырылуы"
+
+#~ msgid "All goals"
+#~ msgstr "Барлық мақсаттар"
+
+#~ msgid "Welcome! Who are you here?"
+#~ msgstr "Қош келдіңіз! Мұнда сіз кімсіз?"
+
+#~ msgid ""
+#~ "Athletes analyse their jumps; coaches follow their athletes. You can change "
+#~ "this later."
+#~ msgstr ""
+#~ "Спортшылар өз секірулерін талдайды, жаттықтырушылар спортшыларын бақылайды. "
+#~ "Мұны кейін өзгертуге болады."
+
+#~ msgid "A little about you"
+#~ msgstr "Өзіңіз туралы аздап"
+
+#~ msgid ""
+#~ "All fields are optional. Your date of birth is never shown to others; it is "
+#~ "used only to protect young skaters."
+#~ msgstr ""
+#~ "Барлық өрістер міндетті емес. Туған күніңіз басқаларға көрсетілмейді: ол тек"
+#~ " жас спортшыларды қорғау үшін керек."
+
+#~ msgid "Upload photo"
+#~ msgstr "Фото жүктеу"
+
+#~ msgid "Your skating"
+#~ msgstr "Сіздің сырғанауыңыз"
+
+#~ msgid ""
+#~ "This helps to read the analysis and to pick the right advice. Height and "
+#~ "weight are optional and private."
+#~ msgstr ""
+#~ "Бұл талдауды түсінуге және дұрыс кеңес таңдауға көмектеседі. Бой мен салмақ "
+#~ "міндетті емес және тек сізге көрінеді."
+
+#~ msgid "Your first goal"
+#~ msgstr "Алғашқы мақсатыңыз"
+
+#~ msgid ""
+#~ "Optional. With a jump chosen, progress is counted from your analysed "
+#~ "attempts."
+#~ msgstr ""
+#~ "Міндетті емес. Секіру таңдалса, прогресс талданған әрекеттер бойынша "
+#~ "есептеледі."
+
+#~ msgid ""
+#~ "Choose who sees your profile and videos, and what the AI assistant may use. "
+#~ "Everything is off by default."
+#~ msgstr ""
+#~ "Профиліңіз бен бейнелеріңізді кім көретінін және ЖИ көмекшісі нені пайдалана"
+#~ " алатынын таңдаңыз. Әдепкіде бәрі өшірулі."
+
+#~ msgid "Settings sections"
+#~ msgstr "Баптаулар бөлімдері"
+
+#~ msgid "Account"
+#~ msgstr "Аккаунт"
+
+#~ msgid "Name and role"
+#~ msgstr "Аты және рөлі"
+
+#~ msgid "Manage consent"
+#~ msgstr "Келісімді басқару"
+
+#~ msgid "Who can see"
+#~ msgstr "Кім көреді"
+
+#~ msgid "AI assistant"
+#~ msgstr "ЖИ көмекшісі"
+
+#~ msgid "Sign-in"
+#~ msgstr "Кіру"
+
+#~ msgid "Manage"
+#~ msgstr "Басқару"
+
+#~ msgid "Change"
+#~ msgstr "Өзгерту"
+
+#~ msgid "Set"
+#~ msgstr "Орнату"
+
+#~ msgid "My data"
+#~ msgstr "Менің деректерім"
+
+#~ msgid ""
+#~ "Your profile, videos with their analyses, goals and coach links will be "
+#~ "deleted for good."
+#~ msgstr ""
+#~ "Профиль, талдаулары бар бейнелер, мақсаттар және жаттықтырушылармен "
+#~ "байланыстар біржола жойылады."
+
+#~ msgid "Public videos"
+#~ msgstr "Жария бейнелер"
+
+#~ msgid "Username or email"
+#~ msgstr "Логин немесе email"
+
+#~ msgid "Upload jumps, track your progress and connect with your coach."
+#~ msgstr ""
+#~ "Секірулерді жүктеңіз, прогресті бақылаңыз және жаттықтырушымен жұмыс "
+#~ "істеңіз."
+
+#~ msgid "Sign up with Google"
+#~ msgstr "Google арқылы тіркелу"
+
+#~ msgid "Used to restore your password. Never shown to other users."
+#~ msgstr ""
+#~ "Құпия сөзді қалпына келтіру үшін керек. Басқа пайдаланушыларға "
+#~ "көрсетілмейді."
+
+#~ msgid "Repeat password"
+#~ msgstr "Құпия сөзді қайталаңыз"
+
+#~ msgid "Create account"
+#~ msgstr "Аккаунт жасау"
 
 #~ msgid "Extra browser speed:"
 #~ msgstr "Браузердегі қосымша жылдамдық:"
