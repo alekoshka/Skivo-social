@@ -601,7 +601,7 @@ class ResultPageTests(TestCase):
     def test_coach_label_by_group(self):
         from django.contrib.auth.models import Group, User
         coach = User.objects.create_user('coach1')
-        coach.groups.add(Group.objects.create(name='coach'))
+        coach.groups.add(Group.objects.get_or_create(name='coach')[0])
         v = self._video()
         CoachNote.objects.create(video=v, author=coach, text='x')
         page = self.client.get(reverse('analyzer:detail', args=[v.pk]) + '?tab=notes')
@@ -674,6 +674,138 @@ class AssistantTests(TestCase):
         p = mock.patch.object(assistant, 'provider', return_value='anthropic')
         p.start()
         self.addCleanup(p.stop)
+        # разбор прыжка в тестах — сразу, без фонового потока
+        d = mock.patch.dict(assistant.DEFAULTS, {'ASYNC': False})
+        d.start()
+        self.addCleanup(d.stop)
+
+    def _owned_report(self, username='skater'):
+        from django.contrib.auth.models import User
+        user = User.objects.create_user(username, password='pw-12345-long')
+        v = self._with_report()
+        v.owner = user
+        v.save(update_fields=['owner'])
+        self.client.force_login(user)
+        return user, v
+
+    _FRAMES = [{'phase': 'takeoff', 'time_s': 1.0, 'jpeg': b'\xff\xd8fake'},
+               {'phase': 'landing', 'time_s': 1.6, 'jpeg': b'\xff\xd8fake2'}]
+
+    def test_review_of_own_jump_sends_key_frames_and_structured_prompt(self):
+        from . import assistant
+        from .services import keyframes
+        user, v = self._owned_report()
+        fake = _FakeClient(reply='Вердикт: чисто.')
+        with mock.patch.object(assistant, '_client', return_value=fake), \
+                mock.patch.object(keyframes, 'extract', return_value=self._FRAMES) as ex:
+            r = self._send('Оцени прыжок', attach_video=v.pk)
+        self.assertEqual(r.status_code, 200)
+        data = r.json()
+        self.assertEqual(data['status'], 'done')
+        self.assertEqual(data['reply'], 'Вердикт: чисто.')
+        self.assertTrue(data['with_frames'])
+        ex.assert_called_once()
+        content = fake.calls[0]['messages'][-1]['content']
+        self.assertIsInstance(content, list)
+        self.assertEqual([b['type'] for b in content].count('image'), 2)
+        text = ''.join(b.get('text', '') for b in content if b['type'] == 'text')
+        self.assertIn('<jump_analysis>', text)
+        self.assertIn('Jump review', fake.calls[0]['system'] if isinstance(fake.calls[0]['system'], str)
+                      else str(fake.calls[0]['system']))
+        hist = self.client.get(reverse('analyzer:assistant_history')).json()
+        self.assertEqual([m['role'] for m in hist['messages']], ['user', 'assistant'])
+        self.assertTrue(hist['messages'][0]['with_frames'])
+        self.assertIsNone(hist.get('pending'))
+        # уведомление «Тони ответил» создано и сразу прочитано (ответ уже в чате)
+        from profiles.models import Notification
+        n = Notification.objects.get(user=user, kind=Notification.Kind.ASSISTANT_REPLY)
+        self.assertIsNotNone(n.read_at)
+        # следующий вопрос — без кадров, но история с пометкой
+        with mock.patch.object(assistant, '_client', return_value=fake):
+            self._send('А что тренировать?')
+        self.assertNotIn("'image'", str(fake.calls[1]['messages']))
+
+    def test_frames_never_for_someone_elses_video_or_restricted_minor(self):
+        from datetime import date
+
+        from django.contrib.auth.models import User
+
+        from . import assistant
+        from .services import keyframes
+        user, v = self._owned_report('owner')
+        other = User.objects.create_user('coach', password='pw-12345-long')
+        v.visibility = Video.Visibility.PUBLIC
+        v.save(update_fields=['visibility'])
+        self.client.force_login(other)
+        fake = _FakeClient()
+        with mock.patch.object(assistant, '_client', return_value=fake), \
+                mock.patch.object(keyframes, 'extract', return_value=self._FRAMES) as ex:
+            r = self._send('Оцени', attach_video=v.pk)
+        self.assertEqual(r.json()['status'], 'done')
+        self.assertFalse(r.json()['with_frames'])
+        ex.assert_not_called()
+        self.assertNotIn("'image'", str(fake.calls[0]))
+        # подросток без согласия родителя — только цифры
+        p = user.profile
+        p.birth_date = date.today().replace(year=date.today().year - 13)
+        p.save()
+        self.assertFalse(assistant.can_send_frames(user, v))
+
+    def test_running_job_is_polled_busy_and_resumed_in_history(self):
+        from . import assistant
+        from .models import AssistantJob
+        user, v = self._owned_report()
+        with mock.patch.dict(assistant.DEFAULTS, {'ASYNC': True}), \
+                mock.patch.object(assistant.threading, 'Thread') as thread:
+            r = self._send('Оцени', attach_video=v.pk)
+        thread.return_value.start.assert_called_once()
+        data = r.json()
+        self.assertEqual(data['status'], 'running')
+        job_url = reverse('analyzer:assistant_job', args=[data['job']])
+        self.assertEqual(self.client.get(job_url).json()['status'], 'running')
+        self.assertEqual(self.client.get(reverse('analyzer:assistant_history')).json()['pending']['job'], data['job'])
+        self.assertEqual(self._send('Ну что?').status_code, 409)     # пока Тони смотрит — ждём
+        # чужая сессия задачу не видит
+        other = self.client_class()
+        self.assertEqual(other.get(job_url).status_code, 404)
+        # поток закончил — опрос отдаёт ответ и переносит его в переписку
+        with mock.patch.object(assistant, '_client', return_value=_FakeClient(reply='Готово.')), \
+                mock.patch('analyzer.services.keyframes.extract', return_value=[]):
+            assistant.run_job(data['job'])
+        done = self.client.get(job_url).json()
+        self.assertEqual((done['status'], done['reply']), ('done', 'Готово.'))
+        self.assertEqual(AssistantJob.objects.get(pk=data['job']).status, AssistantJob.Status.DELIVERED)
+        msgs = self.client.get(reverse('analyzer:assistant_history')).json()['messages']
+        self.assertEqual([m['text'] for m in msgs], ['Оцени', 'Готово.'])
+
+    def test_failed_review_returns_text_for_retry_and_reset_drops_jobs(self):
+        import anthropic
+
+        from . import assistant
+        from .models import AssistantJob
+        user, v = self._owned_report()
+        err = anthropic.APIConnectionError(request=mock.Mock())
+        with mock.patch.object(assistant, '_client', return_value=_FakeClient(error=err)), \
+                mock.patch('analyzer.services.keyframes.extract', return_value=[]):
+            r = self._send('Оцени', attach_video=v.pk)
+        self.assertEqual(r.status_code, 503)
+        self.assertEqual((r.json()['status'], r.json()['text']), ('failed', 'Оцени'))
+        self.assertEqual(self.client.get(reverse('analyzer:assistant_history')).json()['messages'], [])
+        self.client.post(reverse('analyzer:assistant_reset'))
+        self.assertFalse(AssistantJob.objects.exists())
+
+    def test_jump_without_analysis_is_refused(self):
+        _, v = self._owned_report()
+        v.report.delete()
+        r = self._send('Оцени', attach_video=v.pk)
+        self.assertEqual((r.status_code, r.json()['error']), (400, 'no_analysis'))
+
+    def test_review_controls_on_video_page(self):
+        _, v = self._owned_report()
+        page = self.client.get(reverse('analyzer:detail', args=[v.pk]))
+        self.assertContains(page, f'data-assistant-review="{v.pk}"')
+        self.assertContains(page, 'id="assistant-chips"')
+        self.assertContains(page, f'<option value="{v.pk}" data-frames="1">')
 
     def test_button_and_greeting_on_every_page(self):
         self.client.cookies['django_language'] = 'ru'
@@ -886,3 +1018,232 @@ class LearnedRecognitionTests(TestCase):
         x = learned.sequence(pose, compute(pose), 100)
         self.assertEqual(x.shape, (learned.T_LEN, learned.N_CH))   # N_CH включает канал видимости
         self.assertFalse(np.isnan(x).any())
+
+
+def _google_enabled_settings():
+    """Настройки с ненастоящими ключами Google — для тестов кнопки и потока OAuth."""
+    from django.conf import settings
+    google = {**settings.SOCIALACCOUNT_PROVIDERS['google'],
+              'APPS': [{'client_id': 'test-client-id', 'secret': 'test-secret', 'key': ''}]}
+    return override_settings(GOOGLE_OAUTH_ENABLED=True,
+                             SOCIALACCOUNT_PROVIDERS={'google': google})
+
+
+class LoginTests(TestCase):
+    """Вход по логину/паролю (allauth), выход POST-запросом, меню, безопасный next."""
+    def setUp(self):
+        from django.contrib.auth.models import User
+        self.user = User.objects.create_user('skater', 'skater@example.com', 'Ice-pass-123')
+        # анкета профиля уже пройдена — проверяем сам вход, а не первый визит
+        self.user.profile.onboarding = 'done'
+        self.user.profile.save(update_fields=['onboarding'])
+        self.login_url = reverse('account_login')
+
+    def test_login_page_without_google(self):
+        page = self.client.get(self.login_url)
+        self.assertEqual(page.status_code, 200)
+        self.assertTemplateUsed(page, 'analyzer/base.html')
+        self.assertContains(page, 'name="login"')
+        self.assertContains(page, 'name="password"')
+        self.assertNotContains(page, 'Continue with Google')
+
+    def test_login_page_translated(self):
+        self.client.cookies['django_language'] = 'ru'
+        self.assertContains(self.client.get(self.login_url), 'Войти')
+
+    def test_password_login_redirects_to_videos(self):
+        r = self.client.post(self.login_url, {'login': 'skater', 'password': 'Ice-pass-123'})
+        self.assertRedirects(r, reverse('social:feed'), fetch_redirect_response=False)
+        self.assertEqual(int(self.client.session['_auth_user_id']), self.user.pk)
+
+    def test_login_returns_to_safe_next(self):
+        target = reverse('analyzer:errors')
+        page = self.client.get(self.login_url, {'next': target})
+        self.assertContains(page, f'value="{target}"')
+        r = self.client.post(self.login_url, {'login': 'skater', 'password': 'Ice-pass-123',
+                                              'next': target})
+        self.assertRedirects(r, target, fetch_redirect_response=False)
+
+    def test_login_ignores_external_next(self):
+        r = self.client.post(self.login_url, {'login': 'skater', 'password': 'Ice-pass-123',
+                                              'next': 'https://evil.example.com/'})
+        self.assertRedirects(r, reverse('social:feed'), fetch_redirect_response=False)
+
+    def test_wrong_password(self):
+        r = self.client.post(self.login_url, {'login': 'skater', 'password': 'wrong'})
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, 'not correct')
+        self.assertNotIn('_auth_user_id', self.client.session)
+
+    def test_existing_superuser_logs_in_everywhere(self):
+        from django.contrib.auth.models import User
+        User.objects.create_superuser('admin', 'admin@example.com', 'Admin-pass-123')
+        r = self.client.post(self.login_url, {'login': 'admin', 'password': 'Admin-pass-123'})
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(self.client.get(reverse('admin:index')).status_code, 200)
+        self.client.logout()
+        self.assertTrue(self.client.login(username='admin', password='Admin-pass-123'))
+
+    def test_menu_guest_and_user(self):
+        page = self.client.get(reverse('analyzer:list'))
+        self.assertContains(page, self.login_url + '?next=')
+        self.assertNotContains(page, 'Log out')
+        self.client.login(username='skater', password='Ice-pass-123')
+        page = self.client.get(reverse('analyzer:list'))
+        self.assertContains(page, 'skater')
+        self.assertContains(page, f'action="{reverse("account_logout")}" method="post"')
+        self.assertNotContains(page, self.login_url + '?next=')
+
+    def test_logout_post_only_and_redirects_home(self):
+        self.client.login(username='skater', password='Ice-pass-123')
+        self.client.get(reverse('account_logout'))          # GET не выходит
+        self.assertIn('_auth_user_id', self.client.session)
+        r = self.client.post(reverse('account_logout'))
+        self.assertRedirects(r, reverse('analyzer:list'), fetch_redirect_response=False)
+        self.assertNotIn('_auth_user_id', self.client.session)
+
+    def test_logout_requires_csrf(self):
+        from django.test import Client
+        client = Client(enforce_csrf_checks=True)
+        client.login(username='skater', password='Ice-pass-123')
+        self.assertEqual(client.post(reverse('account_logout')).status_code, 403)
+        self.assertIn('_auth_user_id', client.session)
+
+    # как в макете: только email и пароль; имя пользователя создаётся само и меняется в анкете
+    SIGNUP = {'email': 'newbie@example.com', 'password1': 'Ice-pass-123'}
+
+    def test_signup_creates_account_logs_in_and_starts_onboarding(self):
+        from django.contrib.auth.models import User
+        from django.core import mail
+        page = self.client.get(reverse('account_signup'))
+        self.assertEqual(page.status_code, 200)
+        self.assertNotContains(page, 'name="password2"')
+        self.assertNotContains(page, 'name="username"')
+        r = self.client.post(reverse('account_signup'), self.SIGNUP)
+        user = User.objects.get(email='newbie@example.com')
+        self.assertTrue(user.username)                 # создано автоматически
+        self.assertTrue(user.check_password('Ice-pass-123'))
+        self.assertEqual(int(self.client.session['_auth_user_id']), user.pk)
+        # сначала «Проверьте почту», оттуда — анкета
+        self.assertTrue(r['Location'].startswith(reverse('profiles:check_email')))
+        page = self.client.get(r['Location'])
+        self.assertContains(page, 'newbie@example.com')
+        self.assertContains(page, reverse('profiles:onboarding'))
+        self.assertEqual(user.profile.onboarding, 'pending')
+        self.assertEqual(len(mail.outbox), 1)        # письмо с подтверждением email
+
+    def test_signup_validates_email_and_password(self):
+        from django.contrib.auth.models import User
+        bad = [dict(self.SIGNUP, email=''),
+               dict(self.SIGNUP, email='not-an-email'),
+               dict(self.SIGNUP, email='SKATER@example.com'),      # email уже занят
+               dict(self.SIGNUP, password1='12345678'),            # только цифры
+               dict(self.SIGNUP, password1='short')]
+        for data in bad:
+            r = self.client.post(reverse('account_signup'), data)
+            self.assertEqual(r.status_code, 200, data)
+        self.assertFalse(User.objects.filter(email='newbie@example.com').exists())
+        self.assertEqual(User.objects.count(), 1)
+
+    def test_signup_requires_csrf(self):
+        from django.test import Client
+        r = Client(enforce_csrf_checks=True).post(reverse('account_signup'), self.SIGNUP)
+        self.assertEqual(r.status_code, 403)
+
+    @override_settings(ACCOUNT_PASSWORD_SIGNUP_OPEN=False)
+    def test_signup_can_be_closed(self):
+        from django.contrib.auth.models import User
+        self.client.post(reverse('account_signup'), self.SIGNUP)
+        self.assertFalse(User.objects.filter(email='newbie@example.com').exists())
+        self.assertNotContains(self.client.get(self.login_url), reverse('account_signup'))
+
+    def test_login_page_links_to_signup_and_reset(self):
+        page = self.client.get(self.login_url)
+        self.assertContains(page, reverse('account_signup'))
+        self.assertContains(page, reverse('account_reset_password'))
+        self.assertEqual(self.client.get(reverse('account_reset_password')).status_code, 200)
+
+    def test_login_by_email(self):
+        r = self.client.post(self.login_url, {'login': 'skater@example.com', 'password': 'Ice-pass-123'})
+        self.assertRedirects(r, reverse('social:feed'), fetch_redirect_response=False)
+        self.assertEqual(int(self.client.session['_auth_user_id']), self.user.pk)
+
+    def test_google_routes_without_keys(self):
+        # провайдер не настроен: страница входа работает, вход через Google недоступен
+        self.assertEqual(self.client.get(self.login_url).status_code, 200)
+        self.assertEqual(self.client.post(reverse('google_login')).status_code, 404)
+        self.assertEqual(self.client.get(reverse('google_callback')).status_code, 404)
+
+
+class GoogleLoginTests(TestCase):
+    """Google OAuth с ненастоящими ключами: кнопка, POST+CSRF, PKCE, области, аккаунт по uid."""
+    CLAIMS = {'sub': '1234567890', 'email': 'skater@gmail.com', 'email_verified': True,
+              'name': 'Ice Skater', 'given_name': 'Ice', 'family_name': 'Skater',
+              'iss': 'https://accounts.google.com', 'aud': 'test-client-id'}
+
+    def setUp(self):
+        self.override = _google_enabled_settings()
+        self.override.enable()
+        self.addCleanup(self.override.disable)
+
+    def test_button_is_csrf_post_form(self):
+        page = self.client.get(reverse('account_login'), {'next': '/errors/'})
+        self.assertContains(page, 'Continue with Google')
+        html = page.content.decode()
+        end = html.index('class="sk-google"')
+        form = html[html.rindex('<form', 0, end):end]
+        self.assertIn('method="post"', form)
+        self.assertIn(reverse('google_login'), form)
+        self.assertIn('csrfmiddlewaretoken', form)
+        self.assertIn('value="/errors/"', form)
+
+    def test_get_does_not_start_oauth(self):
+        r = self.client.get(reverse('google_login'))
+        self.assertEqual(r.status_code, 200)        # страница подтверждения, без редиректа
+
+    def test_post_redirects_with_pkce_and_scopes(self):
+        from urllib.parse import parse_qs, urlparse
+        r = self.client.post(reverse('google_login'))
+        self.assertEqual(r.status_code, 302)
+        url = urlparse(r['Location'])
+        self.assertEqual(url.netloc, 'accounts.google.com')
+        q = parse_qs(url.query)
+        self.assertEqual(set(q['scope'][0].split()), {'openid', 'email', 'profile'})
+        self.assertEqual(q['code_challenge_method'], ['S256'])
+        self.assertTrue(q['code_challenge'][0])
+        self.assertEqual(q['client_id'], ['test-client-id'])
+        self.assertTrue(q['redirect_uri'][0].endswith('/accounts/google/login/callback/'))
+        return q['state'][0]
+
+    def _google_login(self, claims):
+        """POST → state; callback с подменённым обменом кода и id_token (сети нет)."""
+        from allauth.socialaccount.providers.google.views import GoogleOAuth2Adapter
+        from allauth.socialaccount.providers.oauth2.views import OAuth2Adapter
+        self.client.logout()
+        state = self.test_post_redirects_with_pkce_and_scopes()
+        token = {'access_token': 'at', 'id_token': 'idt', 'expires_in': 3600}
+        with mock.patch.object(OAuth2Adapter, 'get_access_token_data', return_value=token), \
+                mock.patch.object(GoogleOAuth2Adapter, '_decode_id_token', return_value=claims):
+            return self.client.get(reverse('google_callback'), {'state': state, 'code': 'c'})
+
+    def test_first_login_creates_account_and_repeat_reuses_it(self):
+        from allauth.socialaccount.models import SocialAccount
+        r = self._google_login(self.CLAIMS)
+        # первый вход нового пользователя — сначала анкета профиля, потом список видео
+        self.assertRedirects(r, reverse('profiles:onboarding') + '?next=%2Ffeed%2F',
+                             fetch_redirect_response=False)
+        account = SocialAccount.objects.get(provider='google', uid='1234567890')
+        self.assertEqual(int(self.client.session['_auth_user_id']), account.user_id)
+        self.assertEqual(account.user.email, 'skater@gmail.com')
+        self._google_login(self.CLAIMS)
+        self.assertEqual(SocialAccount.objects.count(), 1)
+        self.assertEqual(int(self.client.session['_auth_user_id']), account.user_id)
+
+    def test_no_auto_link_by_matching_email(self):
+        from allauth.socialaccount.models import SocialAccount
+        from django.contrib.auth.models import User
+        User.objects.create_user('owner', 'skater@gmail.com', 'Ice-pass-123')
+        self._google_login(self.CLAIMS)
+        self.assertFalse(SocialAccount.objects.filter(user__username='owner').exists())
+        self.assertNotEqual(self.client.session.get('_auth_user_id'),
+                            str(User.objects.get(username='owner').pk))
