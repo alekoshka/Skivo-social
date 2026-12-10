@@ -2,7 +2,8 @@
 
 Стандартный django.views.static.serve отдаёт файл целиком и не понимает Range — тогда
 браузер не может перемотать <video> дальше уже загруженного куска («Показать момент»,
-синхронизация двух видео). В продакшене медиа отдаёт веб-сервер (nginx), он Range умеет.
+синхронизация двух видео). В продакшене медиа отдаёт веб-сервер (nginx), он Range умеет — там проверку доступа к
+файлам приватных видео нужно сделать через X-Accel-Redirect (см. README, «Ограничения»).
 """
 import mimetypes
 import os
@@ -15,7 +16,29 @@ from django.utils._os import safe_join
 RANGE_RE = re.compile(r'bytes=(\d*)-(\d*)')
 
 
+def _allowed(request, path: str) -> bool:
+    """Файлы приватного видео (исходник, замедленное, скелет, превью, позы, графики) —
+    только тем, кто может видеть видео. Аватары — со случайными именами."""
+    from django.db.models import Q
+
+    from .models import JumpReport, Video
+    from .permissions import can_view_video
+    path = path.replace('\\', '/').lstrip('/')
+    video = None
+    if path.startswith(('videos/', 'poses/')):
+        video = Video.objects.filter(Q(original=path) | Q(slowed=path) | Q(skeleton=path)
+                                     | Q(thumbnail=path) | Q(pose_data=path)).first()
+    elif path.startswith('charts/'):
+        parts = path.split('/')
+        report = JumpReport.objects.filter(pk=parts[1]).select_related('video').first() \
+            if len(parts) > 2 and parts[1].isdigit() else None
+        video = report.video if report else None
+    return video is None or can_view_video(request.user, video)
+
+
 def serve(request, path, document_root=None):
+    if not _allowed(request, path):
+        raise Http404
     try:
         full = Path(safe_join(str(document_root), path))
     except Exception as exc:

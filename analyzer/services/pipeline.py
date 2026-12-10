@@ -169,6 +169,16 @@ def process_video(video_id: int) -> None:
     except Exception as exc:
         log.exception('Ошибка обработки видео %s', video_id)
         _set(video, 'failed', error_message=f'{exc}\n\n{traceback.format_exc()[-3000:]}')
+    _notify_owner(video)
+
+
+def _notify_owner(video) -> None:
+    """Уведомление владельцу видео (profiles.notify); сбой уведомления не ломает обработку."""
+    try:
+        from profiles.notify import analysis_finished
+        analysis_finished(video)
+    except Exception:  # noqa: BLE001
+        log.exception('Не удалось отправить уведомление о видео %s', video.pk)
 
 
 def _note(n: Note | None) -> dict:

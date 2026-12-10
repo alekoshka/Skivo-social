@@ -294,13 +294,13 @@ def _exit_cell(results) -> dict:
     return {'text': _('No data'), 'state': 'not_evaluated'}
 
 
-def compare_rows(video_a, video_b) -> list[dict]:
+def compare_rows(video_a, video_b, viewer=None) -> list[dict]:
     """Показатели двух попыток рядом. Кадры — только если FPS одинаковый."""
     from . import attempts
     res = []
     for v in (video_a, video_b):
         r = attempts._safe_report(v)
-        res.append({x.key: x for x in attempts.observations_for(v, r)[0]})
+        res.append({x.key: x for x in attempts.observations_for(v, r, viewer=viewer)[0]})
     same_fps = bool(video_a.fps and video_b.fps and abs(video_a.fps - video_b.fps) < 0.01)
     rows = []
     for key, label in (('entry.squat_depth', _('Knee angle at the deepest point of the knee bend')),
