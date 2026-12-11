@@ -14,7 +14,7 @@ urlpatterns = [
     path('', include('analyzer.urls')),
 ]
 
-if settings.DEBUG:
+if settings.SERVE_MEDIA:
     # В разработке отдаём загруженные/обработанные видео самим Django — с поддержкой Range,
     # иначе браузер не может перематывать видео («Показать момент», синхронизация)
     from django.urls import re_path

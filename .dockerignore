@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+*.pyc
+.env
+*.exe
+db.sqlite3
+media/
+staticfiles/
+ml_models/rife/
+ml_models/geoip/
+ml_models/*.task
+ml_models/*.onnx
+training/

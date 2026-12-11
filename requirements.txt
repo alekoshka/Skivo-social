@@ -13,3 +13,6 @@ polib>=1.2              # компиляция переводов без GNU get
 anthropic>=2.16
 onnxruntime>=1.20
 django-allauth[socialaccount]>=65.13   # вход: логин/пароль + Google OAuth
+# сервер (Docker / Hugging Face Spaces)
+gunicorn>=23
+whitenoise>=6.8

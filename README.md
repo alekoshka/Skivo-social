@@ -64,3 +64,8 @@ python manage.py test analyzer profiles
 - FFmpeg
 - Matplotlib
 - RIFE
+
+## Демо онлайн
+
+Проект можно запустить на Hugging Face Spaces (это бесплатно). Там есть `Dockerfile` и `start.sh`.
+Видео там обрабатывается на процессоре, поэтому медленнее (примерно 2 минуты на прыжок).

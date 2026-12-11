@@ -39,16 +39,33 @@ _load_dotenv(BASE_DIR.parent / '.env', BASE_DIR / '.env')
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
+def _env_list(name: str) -> list[str]:
+    return [x.strip() for x in os.environ.get(name, '').split(',') if x.strip()]
+
+
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-tunfmq^75!r3$m#9rd5^wo@m#-(zv%7#&*$av#=$2fxhyx@i1)'
+# На сервере — переменная окружения DJANGO_SECRET_KEY (локально — ключ для разработки)
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or \
+    'django-insecure-tunfmq^75!r3$m#9rd5^wo@m#-(zv%7#&*$av#=$2fxhyx@i1)'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', '1') not in ('0', 'false', 'False', '')
 
-ALLOWED_HOSTS = ["finally-dictation-parka.ngrok-free.dev", "127.0.0.1"]
+ALLOWED_HOSTS = ["finally-dictation-parka.ngrok-free.dev", "127.0.0.1", "localhost"] + _env_list('DJANGO_ALLOWED_HOSTS')
 CSRF_TRUSTED_ORIGINS = [
     "https://*.ngrok-free.dev",
-]
+] + _env_list('DJANGO_CSRF_TRUSTED_ORIGINS')
+
+# Демо-сервер (Hugging Face Spaces): Django сам отдаёт загруженные видео (с проверкой прав и Range)
+SERVE_MEDIA = DEBUG or os.environ.get('DJANGO_SERVE_MEDIA') == '1'
+# Hugging Face показывает Space внутри страницы huggingface.co (iframe): cookie входа и CSRF
+# должны работать во фрейме, а встраивать сайт можно только самому Hugging Face
+EMBED_IN_HF = os.environ.get('DJANGO_EMBED_HF') == '1'
+if EMBED_IN_HF:
+    SESSION_COOKIE_SAMESITE = CSRF_COOKIE_SAMESITE = 'None'
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SECURE_CSP = {'frame-ancestors': ["'self'", 'https://huggingface.co', 'https://*.hf.space']}
 
 
 # Application definition
@@ -81,6 +98,13 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+if EMBED_IN_HF:
+    # вместо X-Frame-Options: DENY — CSP frame-ancestors (разрешён только huggingface.co)
+    MIDDLEWARE.remove('django.middleware.clickjacking.XFrameOptionsMiddleware')
+    MIDDLEWARE.append('django.middleware.csp.ContentSecurityPolicyMiddleware')
+if not DEBUG:
+    # статика без отдельного веб-сервера (сжатие и кэш — WhiteNoise)
+    MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
 
 ROOT_URLCONF = 'FigureJumpAnalyzer.urls'
 
@@ -112,7 +136,7 @@ WSGI_APPLICATION = 'FigureJumpAnalyzer.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': os.environ.get('DJANGO_DB_PATH') or BASE_DIR / 'db.sqlite3',
         # фоновый поток обработки пишет в БД параллельно с запросами
         'OPTIONS': {'timeout': 20},
     }
@@ -251,6 +275,12 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'      # collectstatic (сервер)
+if not DEBUG:
+    STORAGES = {
+        'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+        'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage'},
+    }
 
 # Загруженные и обработанные видео
 MEDIA_URL = 'media/'
@@ -285,7 +315,7 @@ ANALYZER = {
     'EDIT_REQUIRES_LOGIN': False,
     # Обработка «висит» дольше — считаем прерванной (поток погиб при перезапуске сервера)
     'STALE_PROCESSING_S': 180,
-    'RIFE_BINARY': BASE_DIR / 'ml_models' / 'rife' / 'rife-ncnn-vulkan.exe',
+    'RIFE_BINARY': BASE_DIR / 'ml_models' / 'rife' / ('rife-ncnn-vulkan.exe' if os.name == 'nt' else 'rife-ncnn-vulkan'),
     'RIFE_MODEL': BASE_DIR / 'ml_models' / 'rife' / 'rife-v4.6',
     'RIFE_GPU_ID': 'auto',           # 'auto' | 0 | 1 … | -1 (CPU, очень медленно)
     'RIFE_THREADS': '1:2:2',         # загрузка:обработка:сохранение

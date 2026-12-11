@@ -2,6 +2,7 @@
 
     python manage.py download_models            # чего не хватает
     python manage.py download_models --geoip    # обновить только базу IP (раз в месяц)
+    python manage.py download_models --no-rife  # сервер без GPU (Docker / Hugging Face)
 """
 import datetime as dt
 import gzip
@@ -21,11 +22,14 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument('--geoip', action='store_true', help='обновить только базу GeoIP')
         parser.add_argument('--force', action='store_true', help='скачать заново')
+        parser.add_argument('--no-rife', action='store_true',
+                            help='без RIFE (сервер без GPU: замедление на CPU через FFmpeg)')
 
-    def handle(self, *args, geoip=False, force=False, **opts):
+    def handle(self, *args, geoip=False, force=False, no_rife=False, **opts):
         if not geoip:
             self.pose(force)
-            self.rife(force)
+            if not no_rife:
+                self.rife(force)
         self.geoip(force or geoip)
 
     def _download(self, url: str, dst: Path):
