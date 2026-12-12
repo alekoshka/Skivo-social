@@ -61,10 +61,12 @@ SERVE_MEDIA = DEBUG or os.environ.get('DJANGO_SERVE_MEDIA') == '1'
 # Hugging Face показывает Space внутри страницы huggingface.co (iframe): cookie входа и CSRF
 # должны работать во фрейме, а встраивать сайт можно только самому Hugging Face
 EMBED_IN_HF = os.environ.get('DJANGO_EMBED_HF') == '1'
+# Сервер за HTTPS-прокси (Render, Hugging Face): схема запроса — из X-Forwarded-Proto, cookie — только https
+if EMBED_IN_HF or os.environ.get('DJANGO_HTTPS_PROXY') == '1':
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
 if EMBED_IN_HF:
     SESSION_COOKIE_SAMESITE = CSRF_COOKIE_SAMESITE = 'None'
-    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
-    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SECURE_CSP = {'frame-ancestors': ["'self'", 'https://huggingface.co', 'https://*.hf.space']}
 
 
@@ -323,10 +325,14 @@ ANALYZER = {
                  'rife-ncnn-vulkan-20221029-windows.zip'),
     # Если GPU/Vulkan недоступен — замедлить на CPU через FFmpeg minterpolate (mci)
     'RIFE_FALLBACK_TO_CPU': True,
+    # Режим запасного замедления: 'mci' (плавно, медленно) или 'blend' (для слабого сервера)
+    'RIFE_FALLBACK_MODE': os.environ.get('FJA_SLOWMO_FALLBACK', 'mci'),
+    # Потоки libx264: 0 — автоматически; на сервере с 512 МБ — 1 (иначе FFmpeg не хватает памяти)
+    'X264_THREADS': int(os.environ.get('FJA_X264_THREADS', '0')),
     # Кодировщик: 'auto' — h264_nvenc (GPU), если работает, иначе libx264
     'VIDEO_ENCODER': 'auto',
     'X264_CRF': 18,
-    'X264_PRESET': 'medium',
+    'X264_PRESET': os.environ.get('FJA_X264_PRESET', 'medium'),
     # (настройки ИИ-помощника — ниже, словарь ASSISTANT)
     # Распознавание прыжка нейросетью, обученной на SkatingVerse (training/train.py).
     # Нет файла или уверенность ниже порога — работают правила recognition.py.

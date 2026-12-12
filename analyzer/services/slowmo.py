@@ -40,9 +40,10 @@ def slow_down(src: str | Path, dst: str | Path, factor: float, engine: str = 'ri
         except (rife.RifeError, OSError) as exc:
             if not _conf('RIFE_FALLBACK_TO_CPU', True):
                 raise
-            log.warning('RIFE недоступен, замедляю на CPU (FFmpeg mci): %s', exc)
-            info = ffmpeg.slow_down(src, dst, factor, 'mci', progress)
-            return SlowmoResult(info, 'mci', fallback_reason=str(exc).splitlines()[0])
+            mode = _conf('RIFE_FALLBACK_MODE', 'mci')    # слабый сервер — 'blend'
+            log.warning('RIFE недоступен, замедляю на CPU (FFmpeg %s): %s', mode, exc)
+            info = ffmpeg.slow_down(src, dst, factor, mode, progress)
+            return SlowmoResult(info, mode, fallback_reason=str(exc).splitlines()[0])
     if engine not in CPU_MODES:
         raise ValueError(f'Неизвестный режим замедления: {engine}')
     return SlowmoResult(ffmpeg.slow_down(src, dst, factor, engine, progress), engine)

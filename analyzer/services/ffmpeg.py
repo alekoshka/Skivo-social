@@ -124,6 +124,9 @@ def h264_args(crf: int | None = None, preset: str | None = None) -> list[str]:
         codec = ['-c:v', 'h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-cq', q, '-b:v', '0']
     else:
         codec = ['-c:v', 'libx264', '-preset', preset or _conf('X264_PRESET', 'medium'), '-crf', q]
+        if _conf('X264_THREADS', 0):
+            # слабый сервер: меньше потоков и короткий lookahead — меньше памяти
+            codec += ['-threads', str(_conf('X264_THREADS', 0)), '-x264-params', 'rc-lookahead=10']
     return [*codec, '-pix_fmt', 'yuv420p', '-movflags', '+faststart']
 
 

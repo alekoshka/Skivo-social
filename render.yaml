@@ -1,0 +1,29 @@
+# Render Blueprint: бесплатный веб-сервис из Dockerfile (New → Blueprint → этот репозиторий)
+services:
+  - type: web
+    name: skivo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /accounts/login/
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_EMBED_HF
+        value: "0"
+      - key: DJANGO_HTTPS_PROXY
+        value: "1"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: .onrender.com,localhost,127.0.0.1
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        value: https://*.onrender.com
+      # бесплатный тариф: 512 МБ и 0.1 CPU — лёгкий режим обработки видео
+      - key: FJA_SLOWMO_FALLBACK
+        value: blend
+      - key: FJA_X264_THREADS
+        value: "1"
+      - key: FJA_X264_PRESET
+        value: veryfast
+      # ключ помощника Тони — добавить вручную в Environment (не хранится в git)
+      - key: OPENROUTER_API_KEY
+        sync: false
