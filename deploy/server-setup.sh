@@ -41,8 +41,10 @@ if [ ! -d "$APP/.git" ]; then git clone "$REPO" "$APP"; fi
 git -C "$APP" pull --ff-only
 
 echo "== хранилище: база, видео, резервные копии (uid 1000 — пользователь в контейнере)"
-mkdir -p "$DATA/db" "$DATA/media" "$DATA/backups"
+mkdir -p "$DATA/db" "$DATA/media" "$DATA/backups" "$DATA/geoip"
 chown -R 1000:1000 "$DATA/db" "$DATA/media"
+
+# база стран DB-IP: положить вручную в $DATA/geoip/dbip-country-lite.mmdb (с сервера не скачивается)
 
 echo "== настройки сайта (deploy/.env, только для root)"
 ENV="$APP/deploy/.env"
