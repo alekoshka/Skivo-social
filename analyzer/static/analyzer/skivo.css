@@ -603,17 +603,9 @@ body.sk-landing .page { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem 3r
 .lp-cta { display: flex; gap: 12px; flex-wrap: wrap; }
 .lp-btn { min-height: 52px; padding: 0 26px; font-size: 16px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 .lp-note { margin: 14px 0 0; font-size: 14px; color: var(--ink-3); }
-.lp-hero-art { background: var(--tile); border-radius: 24px; padding: 24px 20px 18px; display: flex; flex-direction: column; gap: 14px;
+.lp-hero-art { background: #11163C; border-radius: 24px; padding: 18px 18px 18px; display: flex; flex-direction: column; gap: 14px;
   box-shadow: 0 24px 48px -24px rgba(15, 23, 32, .45); }
-.lp-skeleton { width: 100%; height: auto; max-height: 340px; }
-.lp-skeleton .lp-ice { stroke: rgba(255,255,255,.25); stroke-width: 2; }
-.lp-skeleton .lp-arc { fill: none; stroke: #2DBE8C; stroke-width: 2.5; stroke-dasharray: 6 7; opacity: .8; }
-.lp-skeleton .lp-bone path, .lp-skeleton .lp-spine { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
-.lp-skeleton .lp-left path { stroke: #4C7DF0; }
-.lp-skeleton .lp-right path { stroke: #F07A2C; }
-.lp-skeleton .lp-spine { stroke: #E8EDF5; }
-.lp-skeleton .lp-head { fill: #E8EDF5; }
-.lp-skeleton .lp-joint circle { fill: #FFFFFF; stroke: var(--tile); stroke-width: 2; }
+.lp-hero-img { display: block; width: 100%; height: auto; border-radius: 14px; }
 .lp-phases { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .lp-phases span { font-size: 12px; font-weight: 600; color: #C9D3E0; background: rgba(255,255,255,.08); border-radius: 999px; padding: 5px 10px; }
 .lp-phases span.on { background: var(--accent); color: #fff; }

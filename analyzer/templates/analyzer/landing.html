@@ -16,23 +16,7 @@
   </div>
   {# иллюстрация: силуэт фигуриста со «скелетом» в воздухе, как на видео разбора #}
   <div class="lp-hero-art" aria-hidden="true">
-    <svg viewBox="0 0 320 360" class="lp-skeleton">
-      <path class="lp-ice" d="M20 318 H300"/>
-      <path class="lp-arc" d="M48 300 Q160 40 272 300"/>
-      <g class="lp-bone lp-left">
-        <path d="M160 92 L136 118 L112 104"/><path d="M160 150 L142 196 L150 240"/><path d="M150 240 L136 248"/>
-      </g>
-      <g class="lp-bone lp-right">
-        <path d="M160 92 L186 116 L210 100"/><path d="M160 150 L178 194 L172 238"/><path d="M172 238 L186 246"/>
-      </g>
-      <path class="lp-bone lp-spine" d="M160 70 L160 150"/>
-      <circle class="lp-head" cx="160" cy="54" r="15"/>
-      <g class="lp-joint">
-        <circle cx="160" cy="92" r="5"/><circle cx="136" cy="118" r="5"/><circle cx="186" cy="116" r="5"/>
-        <circle cx="160" cy="150" r="5"/><circle cx="142" cy="196" r="5"/><circle cx="178" cy="194" r="5"/>
-        <circle cx="150" cy="240" r="5"/><circle cx="172" cy="238" r="5"/>
-      </g>
-    </svg>
+    <img class="lp-hero-img" src="{% static 'analyzer/landing/jump-phases.jpg' %}" width="699" height="583" alt="">
     <div class="lp-phases"><span>{% translate "Entry" %}</span><span>{% translate "Take-off" %}</span><span class="on">{% translate "In the air" %}</span><span>{% translate "Landing" %}</span><span>{% translate "Exit" %}</span></div>
   </div>
 </section>
