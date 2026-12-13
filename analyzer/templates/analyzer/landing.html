@@ -1,0 +1,90 @@
+{% extends "analyzer/base.html" %}
+{% load i18n static %}
+{% block title %}Skivo — {% translate "Every jump, analyzed from a phone video" %}{% endblock %}
+{% block body_class %}sk-landing{% endblock %}
+{% block content %}
+{# Приветственная страница для гостей (вошедшие на «/» видят список видео). Без выдуманных цифр: только что делает сайт. #}
+<section class="lp-hero">
+  <div class="lp-hero-text">
+    <h1>{% translate "Every jump, analyzed from a phone video" %}</h1>
+    <p class="lp-lead">{% translate "Upload a jump: Skivo slows it down, finds the skater's pose, scores it the way ISU judges do and explains what to fix." %}</p>
+    <div class="lp-cta">
+      {% if signup_open %}<a class="btn btn-primary lp-btn" href="{% url 'account_signup' %}">{% translate "Start using Skivo" %}</a>{% endif %}
+      <a class="btn lp-btn" href="{% url 'account_login' %}">{% translate "Log in" %}</a>
+    </div>
+    <p class="lp-note">{% translate "Free. Works in the browser on a phone or a computer." %}</p>
+  </div>
+  {# иллюстрация: силуэт фигуриста со «скелетом» в воздухе, как на видео разбора #}
+  <div class="lp-hero-art" aria-hidden="true">
+    <svg viewBox="0 0 320 360" class="lp-skeleton">
+      <path class="lp-ice" d="M20 318 H300"/>
+      <path class="lp-arc" d="M48 300 Q160 40 272 300"/>
+      <g class="lp-bone lp-left">
+        <path d="M160 92 L136 118 L112 104"/><path d="M160 150 L142 196 L150 240"/><path d="M150 240 L136 248"/>
+      </g>
+      <g class="lp-bone lp-right">
+        <path d="M160 92 L186 116 L210 100"/><path d="M160 150 L178 194 L172 238"/><path d="M172 238 L186 246"/>
+      </g>
+      <path class="lp-bone lp-spine" d="M160 70 L160 150"/>
+      <circle class="lp-head" cx="160" cy="54" r="15"/>
+      <g class="lp-joint">
+        <circle cx="160" cy="92" r="5"/><circle cx="136" cy="118" r="5"/><circle cx="186" cy="116" r="5"/>
+        <circle cx="160" cy="150" r="5"/><circle cx="142" cy="196" r="5"/><circle cx="178" cy="194" r="5"/>
+        <circle cx="150" cy="240" r="5"/><circle cx="172" cy="238" r="5"/>
+      </g>
+    </svg>
+    <div class="lp-phases"><span>{% translate "Entry" %}</span><span>{% translate "Take-off" %}</span><span class="on">{% translate "In the air" %}</span><span>{% translate "Landing" %}</span><span>{% translate "Exit" %}</span></div>
+  </div>
+</section>
+
+<section class="lp-section">
+  <h2>{% translate "How it works" %}</h2>
+  <ol class="lp-steps">
+    <li><b>{% translate "Upload a video" %}</b><span>{% translate "One jump per video, with the skater fully in the frame, skates included." %}</span></li>
+    <li><b>{% translate "Skivo analyzes it" %}</b><span>{% translate "Slow motion with a skeleton, jump recognition, rotation and landing." %}</span></li>
+    <li><b>{% translate "Get the result" %}</b><span>{% translate "An ISU-style protocol, errors with their causes and the main tip for the next attempt." %}</span></li>
+  </ol>
+</section>
+
+<section class="lp-section">
+  <h2>{% translate "What's inside" %}</h2>
+  <div class="lp-features">
+    <div class="lp-feature">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+      <b>{% translate "Slow motion with a skeleton" %}</b>
+      <span>{% translate "Step through the take-off, the air and the landing frame by frame." %}</span>
+    </div>
+    <div class="lp-feature">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l4 4v14H4V3z"/><path d="M8 11h8M8 15h8M8 7h4"/></svg>
+      <b>{% translate "Judge-style protocol" %}</b>
+      <span>{% translate "Base value, GOE and deductions, as in an ISU protocol." %}</span>
+    </div>
+    <div class="lp-feature">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+      <b>{% translate "Errors and tips" %}</b>
+      <span>{% translate "For every error: when it happened, why, and what to do about it." %}</span>
+    </div>
+    <div class="lp-feature">
+      <img src="{% static 'analyzer/assistant/tony.png' %}" alt="" width="28" height="28">
+      <b>{% translate "Tony, the assistant" %}</b>
+      <span>{% translate "Ask about technique or ask Tony to break down your jump." %}</span>
+    </div>
+    <div class="lp-feature">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg>
+      <b>{% translate "Coach and athlete" %}</b>
+      <span>{% translate "Share videos with your coach and keep notes on every attempt." %}</span>
+    </div>
+    <div class="lp-feature">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>
+      <b>{% translate "Skaters' feed" %}</b>
+      <span>{% translate "Follow athletes and coaches, share jumps and send messages." %}</span>
+    </div>
+  </div>
+</section>
+
+<section class="lp-final">
+  <h2>{% translate "Ready to try?" %}</h2>
+  {% if signup_open %}<a class="btn btn-primary lp-btn" href="{% url 'account_signup' %}">{% translate "Start using Skivo" %}</a>
+  {% else %}<a class="btn btn-primary lp-btn" href="{% url 'account_login' %}">{% translate "Log in" %}</a>{% endif %}
+</section>
+{% endblock %}

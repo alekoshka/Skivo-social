@@ -1,0 +1,39 @@
+# Skivo на своём сервере (VPS): сайт (Django + gunicorn) за Caddy (HTTPS от Let's Encrypt).
+# Запуск: cd /opt/skivo/deploy && docker compose up -d --build
+# Настройки и ключи — в deploy/.env на сервере (в git не попадает), образец — .env.example.
+# База и видео лежат вне контейнеров, в /srv/skivo — переживают пересборку и перезагрузку.
+services:
+  web:
+    build: ..
+    env_file: .env
+    environment:
+      DJANGO_EMBED_HF: "0"
+      DJANGO_HTTPS_PROXY: "1"
+      DJANGO_ALLOWED_HOSTS: "${SKIVO_DOMAIN},localhost,127.0.0.1"
+      DJANGO_CSRF_TRUSTED_ORIGINS: "https://${SKIVO_DOMAIN}"
+      PORT: "8000"
+    volumes:
+      - /srv/skivo/db:/app/data
+      - /srv/skivo/media:/app/media
+    restart: unless-stopped
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:2
+    depends_on:
+      - web
+    environment:
+      SKIVO_DOMAIN: "${SKIVO_DOMAIN}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

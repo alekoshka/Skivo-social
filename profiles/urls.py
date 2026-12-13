@@ -15,7 +15,6 @@ urlpatterns = [
     path('welcome/', views.onboarding, name='onboarding'),
     path('welcome/<str:step>/', views.onboarding, name='onboarding_step'),
     path('edit/', views.edit_profile, name='edit'),
-    path('check-email/', views.check_email, name='check_email'),
     path('username-check/', views.username_check, name='username_check'),
     path('settings/', views.settings_view, name='settings'),
     path('settings/hidden/', views_social.hidden_viewers, name='hidden_viewers'),

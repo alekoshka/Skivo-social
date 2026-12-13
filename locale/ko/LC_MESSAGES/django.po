@@ -2843,12 +2843,6 @@ msgstr "%(jump)s: AI 분석상 깨끗한 시도 있음"
 msgid "%(jump)s: learning"
 msgstr "%(jump)s: 연습 중"
 
-msgid "We sent the link again."
-msgstr "링크를 다시 보냈습니다."
-
-msgid "Could not send the email right now. Try again in a few minutes."
-msgstr "지금은 이메일을 보낼 수 없습니다. 몇 분 후 다시 시도하세요."
-
 msgid "Username is available"
 msgstr "사용 가능한 이름입니다"
 
@@ -2888,30 +2882,6 @@ msgid ""
 "Upload a jump: the AI will slow it down, draw the skeleton and score it like"
 " a judge."
 msgstr "점프를 업로드하세요. AI가 느리게 재생하고 골격을 그려 심판처럼 채점합니다."
-
-msgid "Check your email"
-msgstr "이메일을 확인하세요"
-
-msgid "Email confirmed"
-msgstr "이메일이 확인되었습니다"
-
-msgid "Continue"
-msgstr "계속"
-
-msgid "Open mail"
-msgstr "메일 열기"
-
-msgid "Send the link again"
-msgstr "링크 다시 보내기"
-
-msgid "<b>%(email)s</b> is confirmed."
-msgstr "<b>%(email)s</b> 확인이 완료되었습니다."
-
-msgid ""
-"We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
-"Skivo already works."
-msgstr ""
-"<b>%(email)s</b>(으)로 확인 링크를 보냈습니다. 나중에 확인해도 됩니다. Skivo는 이미 사용할 수 있습니다."
 
 msgid "Change photo"
 msgstr "사진 변경"
@@ -3284,6 +3254,116 @@ msgstr "토니가 답변함"
 
 msgid "Tony finished reviewing “%(title)s”. Open the chat to read the answer."
 msgstr "토니가 “%(title)s” 분석을 마쳤습니다. 채팅을 열어 답변을 확인하세요."
+
+msgid "Every jump, analyzed from a phone video"
+msgstr "휴대폰 영상으로 모든 점프를 분석"
+
+msgid ""
+"Upload a jump: Skivo slows it down, finds the skater's pose, scores it the "
+"way ISU judges do and explains what to fix."
+msgstr "점프를 올리면 Skivo가 영상을 느리게 하고, 선수의 자세를 찾아 ISU 심판처럼 채점하고, 고칠 점을 설명합니다."
+
+msgid "Start using Skivo"
+msgstr "Skivo 시작하기"
+
+msgid "Free. Works in the browser on a phone or a computer."
+msgstr "무료. 휴대폰이나 컴퓨터 브라우저에서 사용할 수 있습니다."
+
+msgid "In the air"
+msgstr "공중"
+
+msgid "How it works"
+msgstr "이용 방법"
+
+msgid ""
+"One jump per video, with the skater fully in the frame, skates included."
+msgstr "영상 하나에 점프 하나, 스케이트까지 선수 전신이 화면에 들어오게."
+
+msgid "Skivo analyzes it"
+msgstr "Skivo가 분석"
+
+msgid "Slow motion with a skeleton, jump recognition, rotation and landing."
+msgstr "골격이 표시된 슬로모션, 점프 인식, 회전과 착지."
+
+msgid "Get the result"
+msgstr "결과 받기"
+
+msgid ""
+"An ISU-style protocol, errors with their causes and the main tip for the "
+"next attempt."
+msgstr "ISU 방식의 프로토콜, 원인이 포함된 실수, 다음 시도를 위한 핵심 조언."
+
+msgid "What's inside"
+msgstr "주요 기능"
+
+msgid "Slow motion with a skeleton"
+msgstr "골격 슬로모션"
+
+msgid "Step through the take-off, the air and the landing frame by frame."
+msgstr "도약, 공중, 착지를 프레임 단위로 확인하세요."
+
+msgid "Judge-style protocol"
+msgstr "심판식 프로토콜"
+
+msgid "Base value, GOE and deductions, as in an ISU protocol."
+msgstr "기본 점수, GOE, 감점을 ISU 프로토콜처럼."
+
+msgid "Errors and tips"
+msgstr "실수와 조언"
+
+msgid "For every error: when it happened, why, and what to do about it."
+msgstr "실수마다 언제, 왜 일어났는지, 어떻게 하면 되는지."
+
+msgid "Tony, the assistant"
+msgstr "도우미 토니"
+
+msgid "Ask about technique or ask Tony to break down your jump."
+msgstr "기술에 대해 묻거나 토니에게 점프 분석을 요청하세요."
+
+msgid "Coach and athlete"
+msgstr "코치와 선수"
+
+msgid "Share videos with your coach and keep notes on every attempt."
+msgstr "코치와 영상을 공유하고 시도마다 메모를 남기세요."
+
+msgid "Skaters' feed"
+msgstr "스케이터 피드"
+
+msgid "Follow athletes and coaches, share jumps and send messages."
+msgstr "선수와 코치를 팔로우하고, 점프를 공유하고, 메시지를 보내세요."
+
+msgid "Ready to try?"
+msgstr "시작해 볼까요?"
+
+#~ msgid "We sent the link again."
+#~ msgstr "링크를 다시 보냈습니다."
+
+#~ msgid "Could not send the email right now. Try again in a few minutes."
+#~ msgstr "지금은 이메일을 보낼 수 없습니다. 몇 분 후 다시 시도하세요."
+
+#~ msgid "Check your email"
+#~ msgstr "이메일을 확인하세요"
+
+#~ msgid "Email confirmed"
+#~ msgstr "이메일이 확인되었습니다"
+
+#~ msgid "Continue"
+#~ msgstr "계속"
+
+#~ msgid "Open mail"
+#~ msgstr "메일 열기"
+
+#~ msgid "Send the link again"
+#~ msgstr "링크 다시 보내기"
+
+#~ msgid "<b>%(email)s</b> is confirmed."
+#~ msgstr "<b>%(email)s</b> 확인이 완료되었습니다."
+
+#~ msgid ""
+#~ "We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
+#~ "Skivo already works."
+#~ msgstr ""
+#~ "<b>%(email)s</b>(으)로 확인 링크를 보냈습니다. 나중에 확인해도 됩니다. Skivo는 이미 사용할 수 있습니다."
 
 #~ msgid ""
 #~ "Attach this jump's analysis results (numbers only, the video stays on the "

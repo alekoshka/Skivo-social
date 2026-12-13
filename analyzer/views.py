@@ -52,8 +52,10 @@ def video_upload(request):
 
 
 def video_list(request):
-    """Менеджмент видео + форма загрузки."""
+    """Менеджмент видео + форма загрузки. Гость на «/» видит приветственную страницу."""
     user = request.user if request.user.is_authenticated else None
+    if user is None and request.method == 'GET':
+        return render(request, 'analyzer/landing.html')
     form, done = _handle_upload(request)
     if done:
         return done

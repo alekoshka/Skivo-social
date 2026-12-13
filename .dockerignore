@@ -12,3 +12,5 @@ ml_models/geoip/
 ml_models/*.task
 ml_models/*.onnx
 training/
+**/.env
+deploy/

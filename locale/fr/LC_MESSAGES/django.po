@@ -3122,14 +3122,6 @@ msgstr "%(jump)s : tentatives propres selon l’analyse IA"
 msgid "%(jump)s: learning"
 msgstr "%(jump)s : en apprentissage"
 
-msgid "We sent the link again."
-msgstr "Nous avons renvoyé le lien."
-
-msgid "Could not send the email right now. Try again in a few minutes."
-msgstr ""
-"Impossible d’envoyer l’e-mail pour le moment. Réessayez dans quelques "
-"minutes."
-
 msgid "Username is available"
 msgstr "Nom d’utilisateur disponible"
 
@@ -3173,31 +3165,6 @@ msgid ""
 msgstr ""
 "Envoyez un saut : l’IA le ralentit, trace le squelette et le note comme un "
 "juge."
-
-msgid "Check your email"
-msgstr "Vérifiez vos e-mails"
-
-msgid "Email confirmed"
-msgstr "E-mail confirmé"
-
-msgid "Continue"
-msgstr "Continuer"
-
-msgid "Open mail"
-msgstr "Ouvrir la messagerie"
-
-msgid "Send the link again"
-msgstr "Renvoyer le lien"
-
-msgid "<b>%(email)s</b> is confirmed."
-msgstr "<b>%(email)s</b> est confirmé."
-
-msgid ""
-"We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
-"Skivo already works."
-msgstr ""
-"Nous avons envoyé un lien de confirmation à <b>%(email)s</b>. Vous pouvez "
-"confirmer plus tard — Skivo fonctionne déjà."
 
 msgid "Change photo"
 msgstr "Changer la photo"
@@ -3604,6 +3571,132 @@ msgid "Tony finished reviewing “%(title)s”. Open the chat to read the answer
 msgstr ""
 "Tony a terminé l’analyse de « %(title)s ». Ouvrez le chat pour lire la "
 "réponse."
+
+msgid "Every jump, analyzed from a phone video"
+msgstr "Chaque saut analysé à partir d’une vidéo de téléphone"
+
+msgid ""
+"Upload a jump: Skivo slows it down, finds the skater's pose, scores it the "
+"way ISU judges do and explains what to fix."
+msgstr ""
+"Téléversez un saut : Skivo le ralentit, détecte la posture du patineur, le "
+"note comme les juges de l’ISU et explique quoi corriger."
+
+msgid "Start using Skivo"
+msgstr "Commencer avec Skivo"
+
+msgid "Free. Works in the browser on a phone or a computer."
+msgstr "Gratuit. Fonctionne dans le navigateur, sur téléphone ou ordinateur."
+
+msgid "In the air"
+msgstr "Vol"
+
+msgid "How it works"
+msgstr "Comment ça marche"
+
+msgid ""
+"One jump per video, with the skater fully in the frame, skates included."
+msgstr ""
+"Un saut par vidéo, avec le patineur entièrement dans le cadre, patins "
+"compris."
+
+msgid "Skivo analyzes it"
+msgstr "Skivo l’analyse"
+
+msgid "Slow motion with a skeleton, jump recognition, rotation and landing."
+msgstr ""
+"Ralenti avec squelette, reconnaissance du saut, rotation et réception."
+
+msgid "Get the result"
+msgstr "Obtenez le résultat"
+
+msgid ""
+"An ISU-style protocol, errors with their causes and the main tip for the "
+"next attempt."
+msgstr ""
+"Un protocole façon ISU, les erreurs avec leurs causes et le conseil "
+"principal pour la prochaine tentative."
+
+msgid "What's inside"
+msgstr "Ce qu’il y a dedans"
+
+msgid "Slow motion with a skeleton"
+msgstr "Ralenti avec squelette"
+
+msgid "Step through the take-off, the air and the landing frame by frame."
+msgstr "Parcourez l’impulsion, le vol et la réception image par image."
+
+msgid "Judge-style protocol"
+msgstr "Protocole façon juges"
+
+msgid "Base value, GOE and deductions, as in an ISU protocol."
+msgstr "Valeur de base, GOE et déductions, comme dans un protocole ISU."
+
+msgid "Errors and tips"
+msgstr "Erreurs et conseils"
+
+msgid "For every error: when it happened, why, and what to do about it."
+msgstr ""
+"Pour chaque erreur : quand elle s’est produite, pourquoi et que faire."
+
+msgid "Tony, the assistant"
+msgstr "Tony, l’assistant"
+
+msgid "Ask about technique or ask Tony to break down your jump."
+msgstr ""
+"Posez une question de technique ou demandez à Tony d’analyser votre saut."
+
+msgid "Coach and athlete"
+msgstr "Entraîneur et athlète"
+
+msgid "Share videos with your coach and keep notes on every attempt."
+msgstr ""
+"Partagez vos vidéos avec votre entraîneur et prenez des notes à chaque "
+"tentative."
+
+msgid "Skaters' feed"
+msgstr "Le fil des patineurs"
+
+msgid "Follow athletes and coaches, share jumps and send messages."
+msgstr ""
+"Suivez des athlètes et des entraîneurs, partagez vos sauts et envoyez des "
+"messages."
+
+msgid "Ready to try?"
+msgstr "Prêt à essayer ?"
+
+#~ msgid "We sent the link again."
+#~ msgstr "Nous avons renvoyé le lien."
+
+#~ msgid "Could not send the email right now. Try again in a few minutes."
+#~ msgstr ""
+#~ "Impossible d’envoyer l’e-mail pour le moment. Réessayez dans quelques "
+#~ "minutes."
+
+#~ msgid "Check your email"
+#~ msgstr "Vérifiez vos e-mails"
+
+#~ msgid "Email confirmed"
+#~ msgstr "E-mail confirmé"
+
+#~ msgid "Continue"
+#~ msgstr "Continuer"
+
+#~ msgid "Open mail"
+#~ msgstr "Ouvrir la messagerie"
+
+#~ msgid "Send the link again"
+#~ msgstr "Renvoyer le lien"
+
+#~ msgid "<b>%(email)s</b> is confirmed."
+#~ msgstr "<b>%(email)s</b> est confirmé."
+
+#~ msgid ""
+#~ "We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
+#~ "Skivo already works."
+#~ msgstr ""
+#~ "Nous avons envoyé un lien de confirmation à <b>%(email)s</b>. Vous pouvez "
+#~ "confirmer plus tard — Skivo fonctionne déjà."
 
 #~ msgid ""
 #~ "Attach this jump's analysis results (numbers only, the video stays on the "

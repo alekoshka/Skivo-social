@@ -1,0 +1,6 @@
+[Unit]
+Description=Skivo: резервная копия базы и видео
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /opt/skivo/deploy/backup.sh

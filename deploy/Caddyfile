@@ -1,0 +1,14 @@
+# HTTPS-сертификат для домена Caddy получает и продлевает сам (Let's Encrypt).
+{$SKIVO_DOMAIN} {
+	encode zstd gzip
+	# видео до 500 МБ (как MAX_UPLOAD_MB в settings.py)
+	request_body {
+		max_size 520MB
+	}
+	reverse_proxy web:8000 {
+		transport http {
+			read_timeout 10m
+			write_timeout 10m
+		}
+	}
+}

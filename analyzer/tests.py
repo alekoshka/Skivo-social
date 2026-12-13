@@ -1084,6 +1084,17 @@ class LoginTests(TestCase):
         self.client.logout()
         self.assertTrue(self.client.login(username='admin', password='Admin-pass-123'))
 
+    def test_guest_sees_landing_user_sees_videos(self):
+        page = self.client.get(reverse('analyzer:list'))
+        self.assertTemplateUsed(page, 'analyzer/landing.html')
+        self.assertContains(page, 'Start using Skivo')
+        self.assertContains(page, f'href="{reverse("account_signup")}"')
+        self.assertNotContains(page, 'name="original"')          # формы загрузки у гостя на главной нет
+        self.client.login(username='skater', password='Ice-pass-123')
+        page = self.client.get(reverse('analyzer:list'))
+        self.assertTemplateNotUsed(page, 'analyzer/landing.html')
+        self.assertContains(page, 'name="original"')
+
     def test_menu_guest_and_user(self):
         page = self.client.get(reverse('analyzer:list'))
         self.assertContains(page, self.login_url + '?next=')
@@ -1124,13 +1135,11 @@ class LoginTests(TestCase):
         self.assertTrue(user.username)                 # создано автоматически
         self.assertTrue(user.check_password('Ice-pass-123'))
         self.assertEqual(int(self.client.session['_auth_user_id']), user.pk)
-        # сначала «Проверьте почту», оттуда — анкета
-        self.assertTrue(r['Location'].startswith(reverse('profiles:check_email')))
-        page = self.client.get(r['Location'])
-        self.assertContains(page, 'newbie@example.com')
-        self.assertContains(page, reverse('profiles:onboarding'))
+        # сразу анкета: почта просто привязана, без письма и экрана «Проверьте почту»
+        self.assertTrue(r['Location'].startswith(reverse('profiles:onboarding')))
+        self.assertEqual(user.email, 'newbie@example.com')
         self.assertEqual(user.profile.onboarding, 'pending')
-        self.assertEqual(len(mail.outbox), 1)        # письмо с подтверждением email
+        self.assertEqual(len(mail.outbox), 0)
 
     def test_signup_validates_email_and_password(self):
         from django.contrib.auth.models import User

@@ -23,7 +23,7 @@
 {% with ns=request.resolver_match.namespace url_name=request.resolver_match.url_name %}
 <body class="{% block body_class %}{% endblock %}{% if user.is_authenticated %} has-bottom-nav{% endif %}">
   <header class="topbar">
-    <a class="sk-logo" href="{% if user.is_authenticated %}{% url 'social:feed' %}{% else %}{% url 'analyzer:list' %}{% endif %}" aria-label="Skivo — {% if user.is_authenticated %}{% translate 'Home' %}{% else %}{% translate 'Videos' %}{% endif %}">
+    <a class="sk-logo" href="{% if user.is_authenticated %}{% url 'social:feed' %}{% else %}{% url 'analyzer:list' %}{% endif %}" aria-label="Skivo — {% if user.is_authenticated %}{% translate 'Home' %}{% else %}{% translate 'Home' %}{% endif %}">
       {% include "analyzer/_logo.html" with size=32 %}<span class="sk-logo-word">skivo</span>
     </a>
     <nav class="sk-nav" aria-label="{% translate 'Main navigation' %}">
@@ -33,8 +33,6 @@
         <a href="{% url 'analyzer:upload' %}" {% if url_name == 'upload' %}aria-current="page"{% endif %}>{% translate "Upload" %}</a>
         <a href="{% url 'chat:inbox' %}" {% if ns == 'chat' %}aria-current="page"{% endif %}>{% translate "Messages" %}{% if unread_messages %} <span class="nav-count">{{ unread_messages }}</span>{% endif %}</a>
         <a href="{% url 'profiles:home' %}" {% if ns == 'profiles' and url_name == 'home' %}aria-current="page"{% endif %}>{% translate "Profile" %}</a>
-      {% else %}
-        <a href="{% url 'analyzer:list' %}" {% if ns == 'analyzer' and url_name == 'list' %}aria-current="page"{% endif %}>{% translate "Videos" %}</a>
       {% endif %}
       {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% translate "Admin" %}</a>{% endif %}
     </nav>

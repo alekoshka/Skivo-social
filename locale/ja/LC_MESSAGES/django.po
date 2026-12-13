@@ -2835,12 +2835,6 @@ msgstr "%(jump)s：AI分析でクリーンな試技あり"
 msgid "%(jump)s: learning"
 msgstr "%(jump)s：練習中"
 
-msgid "We sent the link again."
-msgstr "リンクを再送しました。"
-
-msgid "Could not send the email right now. Try again in a few minutes."
-msgstr "現在メールを送信できません。数分後にもう一度お試しください。"
-
 msgid "Username is available"
 msgstr "このユーザー名は使用できます"
 
@@ -2880,29 +2874,6 @@ msgid ""
 "Upload a jump: the AI will slow it down, draw the skeleton and score it like"
 " a judge."
 msgstr "ジャンプをアップロードすると、AIがスロー再生にし、骨格を描き、審判のように採点します。"
-
-msgid "Check your email"
-msgstr "メールを確認してください"
-
-msgid "Email confirmed"
-msgstr "メールアドレスを確認しました"
-
-msgid "Continue"
-msgstr "続ける"
-
-msgid "Open mail"
-msgstr "メールを開く"
-
-msgid "Send the link again"
-msgstr "リンクを再送する"
-
-msgid "<b>%(email)s</b> is confirmed."
-msgstr "<b>%(email)s</b> は確認済みです。"
-
-msgid ""
-"We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
-"Skivo already works."
-msgstr "<b>%(email)s</b> に確認リンクを送りました。確認は後でもかまいません。Skivoはすでに使えます。"
 
 msgid "Change photo"
 msgstr "写真を変更"
@@ -3273,6 +3244,115 @@ msgstr "トニーが返信しました"
 
 msgid "Tony finished reviewing “%(title)s”. Open the chat to read the answer."
 msgstr "トニーが「%(title)s」の分析を終えました。チャットを開いて答えを読んでください。"
+
+msgid "Every jump, analyzed from a phone video"
+msgstr "スマホの動画でジャンプをひとつずつ分析"
+
+msgid ""
+"Upload a jump: Skivo slows it down, finds the skater's pose, scores it the "
+"way ISU judges do and explains what to fix."
+msgstr "ジャンプをアップロードすると、Skivo がスローにして姿勢を検出し、ISU のジャッジのように採点して、直すべき点を説明します。"
+
+msgid "Start using Skivo"
+msgstr "Skivo を使い始める"
+
+msgid "Free. Works in the browser on a phone or a computer."
+msgstr "無料。スマホでもパソコンでもブラウザで使えます。"
+
+msgid "In the air"
+msgstr "空中"
+
+msgid "How it works"
+msgstr "使い方"
+
+msgid ""
+"One jump per video, with the skater fully in the frame, skates included."
+msgstr "1本の動画に1ジャンプ、スケート靴まで全身が映るように。"
+
+msgid "Skivo analyzes it"
+msgstr "Skivo が分析"
+
+msgid "Slow motion with a skeleton, jump recognition, rotation and landing."
+msgstr "骨格付きスロー再生、ジャンプの判別、回転と着氷。"
+
+msgid "Get the result"
+msgstr "結果を受け取る"
+
+msgid ""
+"An ISU-style protocol, errors with their causes and the main tip for the "
+"next attempt."
+msgstr "ISU 形式のプロトコル、原因付きのミス、次の試技への一番のアドバイス。"
+
+msgid "What's inside"
+msgstr "主な機能"
+
+msgid "Slow motion with a skeleton"
+msgstr "骨格付きスロー再生"
+
+msgid "Step through the take-off, the air and the landing frame by frame."
+msgstr "踏み切り・空中・着氷をコマ送りで確認。"
+
+msgid "Judge-style protocol"
+msgstr "ジャッジ形式のプロトコル"
+
+msgid "Base value, GOE and deductions, as in an ISU protocol."
+msgstr "基礎点、GOE、減点を ISU のプロトコルと同じ形で。"
+
+msgid "Errors and tips"
+msgstr "ミスとアドバイス"
+
+msgid "For every error: when it happened, why, and what to do about it."
+msgstr "ミスごとに、いつ起きたか、なぜか、どうすればよいか。"
+
+msgid "Tony, the assistant"
+msgstr "アシスタントのトニー"
+
+msgid "Ask about technique or ask Tony to break down your jump."
+msgstr "技術について質問したり、トニーにジャンプの分析を頼んだりできます。"
+
+msgid "Coach and athlete"
+msgstr "コーチと選手"
+
+msgid "Share videos with your coach and keep notes on every attempt."
+msgstr "コーチと動画を共有し、試技ごとにメモを残せます。"
+
+msgid "Skaters' feed"
+msgstr "スケーターのフィード"
+
+msgid "Follow athletes and coaches, share jumps and send messages."
+msgstr "選手やコーチをフォローし、ジャンプを共有してメッセージを送れます。"
+
+msgid "Ready to try?"
+msgstr "試してみませんか？"
+
+#~ msgid "We sent the link again."
+#~ msgstr "リンクを再送しました。"
+
+#~ msgid "Could not send the email right now. Try again in a few minutes."
+#~ msgstr "現在メールを送信できません。数分後にもう一度お試しください。"
+
+#~ msgid "Check your email"
+#~ msgstr "メールを確認してください"
+
+#~ msgid "Email confirmed"
+#~ msgstr "メールアドレスを確認しました"
+
+#~ msgid "Continue"
+#~ msgstr "続ける"
+
+#~ msgid "Open mail"
+#~ msgstr "メールを開く"
+
+#~ msgid "Send the link again"
+#~ msgstr "リンクを再送する"
+
+#~ msgid "<b>%(email)s</b> is confirmed."
+#~ msgstr "<b>%(email)s</b> は確認済みです。"
+
+#~ msgid ""
+#~ "We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
+#~ "Skivo already works."
+#~ msgstr "<b>%(email)s</b> に確認リンクを送りました。確認は後でもかまいません。Skivoはすでに使えます。"
 
 #~ msgid ""
 #~ "Attach this jump's analysis results (numbers only, the video stays on the "

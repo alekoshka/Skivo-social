@@ -279,49 +279,6 @@ def _save_avatar(profile, processed):
 
 
 @login_required
-def check_email(request):
-    """«Проверьте почту» после регистрации. Подтверждение необязательно — можно продолжить сразу."""
-    from allauth.account.models import EmailAddress
-    user = request.user
-    address = EmailAddress.objects.filter(user=user, email__iexact=user.email).first() if user.email else None
-    nxt = _safe_next(request, reverse('profiles:onboarding'))
-    if request.method == 'POST' and request.POST.get('action') == 'resend':
-        sent = False
-        if address and not address.verified:
-            try:
-                from allauth.account.internal.flows.email_verification import send_verification_email_to_address
-                sent = send_verification_email_to_address(request, address)
-            except Exception:       # pragma: no cover — сбой почты не должен ронять страницу
-                sent = False
-        if sent:
-            messages.success(request, _('We sent the link again.'))
-        else:
-            messages.error(request, _('Could not send the email right now. Try again in a few minutes.'))
-        return redirect(f"{reverse('profiles:check_email')}?{urlencode({'next': nxt})}")
-    return render(request, 'profiles/check_email.html', {
-        'profile': get_profile(user), 'email': user.email, 'verified': bool(address and address.verified),
-        'webmail': _webmail_url(user.email), 'next': nxt,
-        'continue_url': f"{reverse('profiles:onboarding')}?{urlencode({'next': nxt})}"
-        if not nxt.startswith(reverse('profiles:onboarding')) else nxt,
-    })
-
-
-WEBMAIL = {
-    'gmail.com': 'https://mail.google.com/', 'googlemail.com': 'https://mail.google.com/',
-    'yandex.ru': 'https://mail.yandex.ru/', 'yandex.kz': 'https://mail.yandex.kz/', 'ya.ru': 'https://mail.yandex.ru/',
-    'mail.ru': 'https://e.mail.ru/', 'bk.ru': 'https://e.mail.ru/', 'inbox.ru': 'https://e.mail.ru/', 'list.ru': 'https://e.mail.ru/',
-    'outlook.com': 'https://outlook.live.com/mail/', 'hotmail.com': 'https://outlook.live.com/mail/',
-    'live.com': 'https://outlook.live.com/mail/', 'icloud.com': 'https://www.icloud.com/mail/',
-    'yahoo.com': 'https://mail.yahoo.com/', 'gmx.de': 'https://www.gmx.net/', 'web.de': 'https://web.de/',
-    'naver.com': 'https://mail.naver.com/', 'qq.com': 'https://mail.qq.com/',
-}
-
-
-def _webmail_url(email: str) -> str:
-    return WEBMAIL.get((email or '').rsplit('@', 1)[-1].lower(), '')
-
-
-@login_required
 def username_check(request):
     """Проверка «имя свободно» для поля имени пользователя (JSON, только чтение)."""
     from django.http import JsonResponse

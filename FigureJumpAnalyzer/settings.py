@@ -181,8 +181,8 @@ ACCOUNT_SIGNUP_FIELDS = ['email*', 'password1*']
 ACCOUNT_UNIQUE_EMAIL = True
 ACCOUNT_SESSION_REMEMBER = True         # без галочки «Запомнить меня» — как в приложении
 ACCOUNT_LOGOUT_ON_GET = False           # выход только POST-запросом с CSRF
-# письмо с подтверждением уходит, но вход не блокирует (без SMTP письма — в консоль)
-ACCOUNT_EMAIL_VERIFICATION = 'optional'
+# почта просто привязывается к аккаунту: без письма с подтверждением и экрана «Проверьте почту»
+ACCOUNT_EMAIL_VERIFICATION = 'none'
 ACCOUNT_ADAPTER = 'analyzer.auth_adapters.AccountAdapter'
 SOCIALACCOUNT_ADAPTER = 'analyzer.auth_adapters.SocialAccountAdapter'
 # Регистрация по логину и паролю открыта (/accounts/signup/); False — закрыть

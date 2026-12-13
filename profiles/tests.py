@@ -182,22 +182,6 @@ class OnboardingTests(TestCase):
         self.assertTrue(self.client.get(url, {'u': 'me'}).json()['ok'])       # своё имя — свободно
         self.assertTrue(self.client.get(url, {'u': 'new.skater'}).json()['ok'])
 
-    def test_check_email_and_resend(self):
-        from allauth.account.models import EmailAddress
-        u = User.objects.create_user('mailer', 'mailer@gmail.com', PASSWORD)
-        EmailAddress.objects.create(user=u, email=u.email, primary=True, verified=False)
-        self.client.force_login(u)
-        url = reverse('profiles:check_email')
-        page = self.client.get(url, {'next': '/'})
-        self.assertContains(page, 'mailer@gmail.com')
-        self.assertContains(page, 'https://mail.google.com/')
-        self.assertContains(page, 'value="resend"')
-        r = self.client.post(url, {'action': 'resend', 'next': '/'})
-        self.assertEqual(r.status_code, 302)
-        self.assertEqual(len(mail.outbox), 1)
-        EmailAddress.objects.filter(user=u).update(verified=True)
-        self.assertNotContains(self.client.get(url), 'value="resend"')
-
     def test_external_next_is_ignored(self):
         self.client.force_login(User.objects.create_user('x', password=PASSWORD))
         r = self.client.post(reverse('profiles:onboarding_step', args=['role']),

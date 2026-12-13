@@ -3092,14 +3092,6 @@ msgstr "%(jump)s: saubere Versuche laut KI-Analyse"
 msgid "%(jump)s: learning"
 msgstr "%(jump)s: lerne ich"
 
-msgid "We sent the link again."
-msgstr "Wir haben den Link erneut gesendet."
-
-msgid "Could not send the email right now. Try again in a few minutes."
-msgstr ""
-"Die E-Mail konnte gerade nicht gesendet werden. Versuchen Sie es in ein paar"
-" Minuten erneut."
-
 msgid "Username is available"
 msgstr "Benutzername ist verfügbar"
 
@@ -3143,31 +3135,6 @@ msgid ""
 msgstr ""
 "Laden Sie einen Sprung hoch: Die KI verlangsamt ihn, zeichnet das Skelett "
 "und bewertet ihn wie ein Preisrichter."
-
-msgid "Check your email"
-msgstr "Prüfen Sie Ihre E-Mails"
-
-msgid "Email confirmed"
-msgstr "E-Mail bestätigt"
-
-msgid "Continue"
-msgstr "Weiter"
-
-msgid "Open mail"
-msgstr "E-Mail öffnen"
-
-msgid "Send the link again"
-msgstr "Link erneut senden"
-
-msgid "<b>%(email)s</b> is confirmed."
-msgstr "<b>%(email)s</b> ist bestätigt."
-
-msgid ""
-"We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
-"Skivo already works."
-msgstr ""
-"Wir haben einen Bestätigungslink an <b>%(email)s</b> gesendet. Sie können "
-"später bestätigen – Skivo funktioniert bereits."
 
 msgid "Change photo"
 msgstr "Foto ändern"
@@ -3573,6 +3540,129 @@ msgid "Tony finished reviewing “%(title)s”. Open the chat to read the answer
 msgstr ""
 "Tony hat „%(title)s“ analysiert. Öffnen Sie den Chat, um die Antwort zu "
 "lesen."
+
+msgid "Every jump, analyzed from a phone video"
+msgstr "Jeder Sprung analysiert – anhand eines Handyvideos"
+
+msgid ""
+"Upload a jump: Skivo slows it down, finds the skater's pose, scores it the "
+"way ISU judges do and explains what to fix."
+msgstr ""
+"Laden Sie einen Sprung hoch: Skivo verlangsamt ihn, erkennt die "
+"Körperhaltung, bewertet ihn wie ISU-Preisrichter und erklärt, was zu "
+"verbessern ist."
+
+msgid "Start using Skivo"
+msgstr "Skivo jetzt nutzen"
+
+msgid "Free. Works in the browser on a phone or a computer."
+msgstr "Kostenlos. Läuft im Browser auf Handy und Computer."
+
+msgid "In the air"
+msgstr "Flug"
+
+msgid "How it works"
+msgstr "So funktioniert es"
+
+msgid ""
+"One jump per video, with the skater fully in the frame, skates included."
+msgstr ""
+"Ein Sprung pro Video, die Person vollständig im Bild, Schlittschuhe "
+"eingeschlossen."
+
+msgid "Skivo analyzes it"
+msgstr "Skivo analysiert ihn"
+
+msgid "Slow motion with a skeleton, jump recognition, rotation and landing."
+msgstr "Zeitlupe mit Skelett, Sprungerkennung, Rotation und Landung."
+
+msgid "Get the result"
+msgstr "Ergebnis erhalten"
+
+msgid ""
+"An ISU-style protocol, errors with their causes and the main tip for the "
+"next attempt."
+msgstr ""
+"Ein Protokoll wie bei der ISU, Fehler mit Ursachen und der wichtigste Tipp "
+"für den nächsten Versuch."
+
+msgid "What's inside"
+msgstr "Was drin ist"
+
+msgid "Slow motion with a skeleton"
+msgstr "Zeitlupe mit Skelett"
+
+msgid "Step through the take-off, the air and the landing frame by frame."
+msgstr "Absprung, Flug und Landung Bild für Bild ansehen."
+
+msgid "Judge-style protocol"
+msgstr "Protokoll wie bei Preisrichtern"
+
+msgid "Base value, GOE and deductions, as in an ISU protocol."
+msgstr "Grundwert, GOE und Abzüge wie in einem ISU-Protokoll."
+
+msgid "Errors and tips"
+msgstr "Fehler und Tipps"
+
+msgid "For every error: when it happened, why, and what to do about it."
+msgstr "Zu jedem Fehler: wann er passiert ist, warum und was zu tun ist."
+
+msgid "Tony, the assistant"
+msgstr "Tony, der Assistent"
+
+msgid "Ask about technique or ask Tony to break down your jump."
+msgstr "Fragen Sie zur Technik oder lassen Sie Tony Ihren Sprung analysieren."
+
+msgid "Coach and athlete"
+msgstr "Trainer und Athlet"
+
+msgid "Share videos with your coach and keep notes on every attempt."
+msgstr ""
+"Teilen Sie Videos mit Ihrem Trainer und machen Sie Notizen zu jedem Versuch."
+
+msgid "Skaters' feed"
+msgstr "Feed der Eiskunstläufer"
+
+msgid "Follow athletes and coaches, share jumps and send messages."
+msgstr ""
+"Folgen Sie Athleten und Trainern, teilen Sie Sprünge und schreiben Sie "
+"Nachrichten."
+
+msgid "Ready to try?"
+msgstr "Bereit, es auszuprobieren?"
+
+#~ msgid "We sent the link again."
+#~ msgstr "Wir haben den Link erneut gesendet."
+
+#~ msgid "Could not send the email right now. Try again in a few minutes."
+#~ msgstr ""
+#~ "Die E-Mail konnte gerade nicht gesendet werden. Versuchen Sie es in ein paar"
+#~ " Minuten erneut."
+
+#~ msgid "Check your email"
+#~ msgstr "Prüfen Sie Ihre E-Mails"
+
+#~ msgid "Email confirmed"
+#~ msgstr "E-Mail bestätigt"
+
+#~ msgid "Continue"
+#~ msgstr "Weiter"
+
+#~ msgid "Open mail"
+#~ msgstr "E-Mail öffnen"
+
+#~ msgid "Send the link again"
+#~ msgstr "Link erneut senden"
+
+#~ msgid "<b>%(email)s</b> is confirmed."
+#~ msgstr "<b>%(email)s</b> ist bestätigt."
+
+#~ msgid ""
+#~ "We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
+#~ "Skivo already works."
+#~ msgstr ""
+#~ "Wir haben einen Bestätigungslink an <b>%(email)s</b> gesendet. Sie können "
+#~ "später bestätigen – Skivo funktioniert bereits."
 
 #~ msgid ""
 #~ "Attach this jump's analysis results (numbers only, the video stays on the "

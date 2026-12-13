@@ -2818,12 +2818,6 @@ msgstr "%(jump)s：AI 分析有干净的尝试"
 msgid "%(jump)s: learning"
 msgstr "%(jump)s：正在学习"
 
-msgid "We sent the link again."
-msgstr "我们已重新发送链接。"
-
-msgid "Could not send the email right now. Try again in a few minutes."
-msgstr "暂时无法发送邮件，请几分钟后重试。"
-
 msgid "Username is available"
 msgstr "用户名可用"
 
@@ -2863,29 +2857,6 @@ msgid ""
 "Upload a jump: the AI will slow it down, draw the skeleton and score it like"
 " a judge."
 msgstr "上传一个跳跃：AI 会放慢视频、绘制骨架并像裁判一样打分。"
-
-msgid "Check your email"
-msgstr "请查收邮件"
-
-msgid "Email confirmed"
-msgstr "邮箱已确认"
-
-msgid "Continue"
-msgstr "继续"
-
-msgid "Open mail"
-msgstr "打开邮箱"
-
-msgid "Send the link again"
-msgstr "重新发送链接"
-
-msgid "<b>%(email)s</b> is confirmed."
-msgstr "<b>%(email)s</b> 已确认。"
-
-msgid ""
-"We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
-"Skivo already works."
-msgstr "我们已向 <b>%(email)s</b> 发送确认链接。你可以稍后确认——Skivo 现在就能使用。"
 
 msgid "Change photo"
 msgstr "更换照片"
@@ -3254,6 +3225,115 @@ msgstr "Tony 已回复"
 
 msgid "Tony finished reviewing “%(title)s”. Open the chat to read the answer."
 msgstr "Tony 已完成对“%(title)s”的点评。打开聊天查看回答。"
+
+msgid "Every jump, analyzed from a phone video"
+msgstr "用手机视频分析每一个跳跃"
+
+msgid ""
+"Upload a jump: Skivo slows it down, finds the skater's pose, scores it the "
+"way ISU judges do and explains what to fix."
+msgstr "上传一个跳跃：Skivo 会放慢视频、识别选手姿态、像 ISU 裁判一样打分，并说明需要改进什么。"
+
+msgid "Start using Skivo"
+msgstr "开始使用 Skivo"
+
+msgid "Free. Works in the browser on a phone or a computer."
+msgstr "免费。可在手机或电脑浏览器中使用。"
+
+msgid "In the air"
+msgstr "空中"
+
+msgid "How it works"
+msgstr "使用方法"
+
+msgid ""
+"One jump per video, with the skater fully in the frame, skates included."
+msgstr "每个视频一个跳跃，选手完整入镜，包括冰刀。"
+
+msgid "Skivo analyzes it"
+msgstr "Skivo 进行分析"
+
+msgid "Slow motion with a skeleton, jump recognition, rotation and landing."
+msgstr "带骨架的慢动作、跳跃识别、转体与落冰。"
+
+msgid "Get the result"
+msgstr "获取结果"
+
+msgid ""
+"An ISU-style protocol, errors with their causes and the main tip for the "
+"next attempt."
+msgstr "ISU 式的评分表、错误及原因，以及下一次尝试的主要建议。"
+
+msgid "What's inside"
+msgstr "功能一览"
+
+msgid "Slow motion with a skeleton"
+msgstr "带骨架的慢动作"
+
+msgid "Step through the take-off, the air and the landing frame by frame."
+msgstr "逐帧查看起跳、空中和落冰。"
+
+msgid "Judge-style protocol"
+msgstr "裁判式评分表"
+
+msgid "Base value, GOE and deductions, as in an ISU protocol."
+msgstr "基础分、GOE 和扣分，与 ISU 评分表一致。"
+
+msgid "Errors and tips"
+msgstr "错误与建议"
+
+msgid "For every error: when it happened, why, and what to do about it."
+msgstr "每个错误：何时发生、原因以及如何改进。"
+
+msgid "Tony, the assistant"
+msgstr "助手 Tony"
+
+msgid "Ask about technique or ask Tony to break down your jump."
+msgstr "询问技术问题，或请 Tony 分析你的跳跃。"
+
+msgid "Coach and athlete"
+msgstr "教练与运动员"
+
+msgid "Share videos with your coach and keep notes on every attempt."
+msgstr "与教练分享视频，为每次尝试记录笔记。"
+
+msgid "Skaters' feed"
+msgstr "滑冰者动态"
+
+msgid "Follow athletes and coaches, share jumps and send messages."
+msgstr "关注运动员和教练，分享跳跃，发送消息。"
+
+msgid "Ready to try?"
+msgstr "准备好试试了吗？"
+
+#~ msgid "We sent the link again."
+#~ msgstr "我们已重新发送链接。"
+
+#~ msgid "Could not send the email right now. Try again in a few minutes."
+#~ msgstr "暂时无法发送邮件，请几分钟后重试。"
+
+#~ msgid "Check your email"
+#~ msgstr "请查收邮件"
+
+#~ msgid "Email confirmed"
+#~ msgstr "邮箱已确认"
+
+#~ msgid "Continue"
+#~ msgstr "继续"
+
+#~ msgid "Open mail"
+#~ msgstr "打开邮箱"
+
+#~ msgid "Send the link again"
+#~ msgstr "重新发送链接"
+
+#~ msgid "<b>%(email)s</b> is confirmed."
+#~ msgstr "<b>%(email)s</b> 已确认。"
+
+#~ msgid ""
+#~ "We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
+#~ "Skivo already works."
+#~ msgstr "我们已向 <b>%(email)s</b> 发送确认链接。你可以稍后确认——Skivo 现在就能使用。"
 
 #~ msgid ""
 #~ "Attach this jump's analysis results (numbers only, the video stays on the "

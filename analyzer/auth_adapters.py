@@ -34,11 +34,7 @@ class AccountAdapter(DefaultAccountAdapter):
         profile = Profile.objects.filter(user=user).only('onboarding').first()
         if profile and profile.onboarding == Profile.Onboarding.PENDING:
             nxt = urlencode({'next': response['Location']})
-            # регистрация по почте (не через Google): сначала экран «Проверьте почту»
-            # (kwargs['email'] у обычной регистрации allauth не заполняет — берём email пользователя)
-            target = 'profiles:check_email' if kwargs.get('signup') and user.email \
-                and not (kwargs.get('signal_kwargs') or {}).get('sociallogin') else 'profiles:onboarding'
-            response['Location'] = f"{reverse(target)}?{nxt}"
+            response['Location'] = f"{reverse('profiles:onboarding')}?{nxt}"
         return response
 
     def get_email_verification_redirect_url(self, email_address):

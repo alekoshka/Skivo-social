@@ -3007,12 +3007,6 @@ msgstr "%(jump)s: ЖИ талдауы бойынша таза әрекеттер
 msgid "%(jump)s: learning"
 msgstr "%(jump)s: үйреніп жүрмін"
 
-msgid "We sent the link again."
-msgstr "Сілтемені қайта жібердік."
-
-msgid "Could not send the email right now. Try again in a few minutes."
-msgstr "Қазір хат жіберу мүмкін болмады. Бірнеше минуттан кейін қайталаңыз."
-
 msgid "Username is available"
 msgstr "Аты бос"
 
@@ -3056,31 +3050,6 @@ msgid ""
 msgstr ""
 "Секірісті жүктеңіз: ЖИ оны баяулатып, қаңқасын салып, төреші сияқты "
 "бағалайды."
-
-msgid "Check your email"
-msgstr "Поштаңызды тексеріңіз"
-
-msgid "Email confirmed"
-msgstr "Пошта расталды"
-
-msgid "Continue"
-msgstr "Жалғастыру"
-
-msgid "Open mail"
-msgstr "Поштаны ашу"
-
-msgid "Send the link again"
-msgstr "Сілтемені қайта жіберу"
-
-msgid "<b>%(email)s</b> is confirmed."
-msgstr "<b>%(email)s</b> расталды."
-
-msgid ""
-"We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
-"Skivo already works."
-msgstr ""
-"Растау сілтемесін <b>%(email)s</b> мекенжайына жібердік. Кейін растауға "
-"болады — Skivo қазірдің өзінде жұмыс істейді."
 
 msgid "Change photo"
 msgstr "Фотоны өзгерту"
@@ -3474,6 +3443,126 @@ msgstr "Тони жауап берді"
 
 msgid "Tony finished reviewing “%(title)s”. Open the chat to read the answer."
 msgstr "Тони «%(title)s» талдауын аяқтады. Жауапты оқу үшін чатты ашыңыз."
+
+msgid "Every jump, analyzed from a phone video"
+msgstr "Әр секірістің талдауы — телефон видеосы бойынша"
+
+msgid ""
+"Upload a jump: Skivo slows it down, finds the skater's pose, scores it the "
+"way ISU judges do and explains what to fix."
+msgstr ""
+"Секірісті жүктеңіз: Skivo видеоны баяулатады, мәнерлеп сырғанаушының қалпын "
+"табады, ISU төрешілері сияқты бағалайды және нені түзету керегін "
+"түсіндіреді."
+
+msgid "Start using Skivo"
+msgstr "Skivo-ны қолдана бастау"
+
+msgid "Free. Works in the browser on a phone or a computer."
+msgstr "Тегін. Телефон мен компьютердегі браузерде жұмыс істейді."
+
+msgid "In the air"
+msgstr "Ұшу"
+
+msgid "How it works"
+msgstr "Бұл қалай жұмыс істейді"
+
+msgid ""
+"One jump per video, with the skater fully in the frame, skates included."
+msgstr ""
+"Бір видеода бір секіріс, мәнерлеп сырғанаушы кадрда толық, конькилерімен "
+"бірге."
+
+msgid "Skivo analyzes it"
+msgstr "Skivo талдайды"
+
+msgid "Slow motion with a skeleton, jump recognition, rotation and landing."
+msgstr "Қаңқасы бар баяулату, секірісті тану, айналу және қону."
+
+msgid "Get the result"
+msgstr "Нәтижені алыңыз"
+
+msgid ""
+"An ISU-style protocol, errors with their causes and the main tip for the "
+"next attempt."
+msgstr ""
+"ISU үлгісіндегі хаттама, себептері бар қателер және келесі әрекетке басты "
+"кеңес."
+
+msgid "What's inside"
+msgstr "Ішінде не бар"
+
+msgid "Slow motion with a skeleton"
+msgstr "Қаңқасы бар баяулату"
+
+msgid "Step through the take-off, the air and the landing frame by frame."
+msgstr "Итеруді, ұшуды және қонуды кадр бойынша қараңыз."
+
+msgid "Judge-style protocol"
+msgstr "Төрешілер хаттамасы сияқты"
+
+msgid "Base value, GOE and deductions, as in an ISU protocol."
+msgstr "Базалық құн, GOE және шегерімдер — ISU хаттамасындағыдай."
+
+msgid "Errors and tips"
+msgstr "Қателер мен кеңестер"
+
+msgid "For every error: when it happened, why, and what to do about it."
+msgstr "Әр қате үшін: қашан болды, неге және не істеу керек."
+
+msgid "Tony, the assistant"
+msgstr "Көмекші Тони"
+
+msgid "Ask about technique or ask Tony to break down your jump."
+msgstr "Техника туралы сұраңыз немесе Тониден секірісіңізді талдауды сұраңыз."
+
+msgid "Coach and athlete"
+msgstr "Жаттықтырушы мен спортшы"
+
+msgid "Share videos with your coach and keep notes on every attempt."
+msgstr "Видеоны жаттықтырушымен бөлісіп, әр әрекетке жазба жүргізіңіз."
+
+msgid "Skaters' feed"
+msgstr "Мәнерлеп сырғанаушылар таспасы"
+
+msgid "Follow athletes and coaches, share jumps and send messages."
+msgstr ""
+"Спортшылар мен жаттықтырушыларға жазылыңыз, секірістермен бөлісіп, хабарлама"
+" жазыңыз."
+
+msgid "Ready to try?"
+msgstr "Байқап көруге дайынсыз ба?"
+
+#~ msgid "We sent the link again."
+#~ msgstr "Сілтемені қайта жібердік."
+
+#~ msgid "Could not send the email right now. Try again in a few minutes."
+#~ msgstr "Қазір хат жіберу мүмкін болмады. Бірнеше минуттан кейін қайталаңыз."
+
+#~ msgid "Check your email"
+#~ msgstr "Поштаңызды тексеріңіз"
+
+#~ msgid "Email confirmed"
+#~ msgstr "Пошта расталды"
+
+#~ msgid "Continue"
+#~ msgstr "Жалғастыру"
+
+#~ msgid "Open mail"
+#~ msgstr "Поштаны ашу"
+
+#~ msgid "Send the link again"
+#~ msgstr "Сілтемені қайта жіберу"
+
+#~ msgid "<b>%(email)s</b> is confirmed."
+#~ msgstr "<b>%(email)s</b> расталды."
+
+#~ msgid ""
+#~ "We sent a confirmation link to <b>%(email)s</b>. You can confirm it later — "
+#~ "Skivo already works."
+#~ msgstr ""
+#~ "Растау сілтемесін <b>%(email)s</b> мекенжайына жібердік. Кейін растауға "
+#~ "болады — Skivo қазірдің өзінде жұмыс істейді."
 
 #~ msgid ""
 #~ "Attach this jump's analysis results (numbers only, the video stays on the "
