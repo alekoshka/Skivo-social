@@ -327,6 +327,9 @@ ANALYZER = {
     'RIFE_FALLBACK_TO_CPU': True,
     # Режим запасного замедления: 'mci' (плавно, медленно) или 'blend' (для слабого сервера)
     'RIFE_FALLBACK_MODE': os.environ.get('FJA_SLOWMO_FALLBACK', 'mci'),
+    # CPU-замедление: длинная сторона кадра не больше (px; 0 — не уменьшать). mci считает каждый пиксель:
+    # запись экрана iPhone 2868×1320 без уменьшения замедляется в ~8 раз дольше. Эталон 576×1024 не меняется.
+    'SLOWMO_MAX_SIDE': int(os.environ.get('FJA_SLOWMO_MAX_SIDE', '1024')),
     # Потоки libx264: 0 — автоматически; на сервере с 512 МБ — 1 (иначе FFmpeg не хватает памяти)
     'X264_THREADS': int(os.environ.get('FJA_X264_THREADS', '0')),
     # Кодировщик: 'auto' — h264_nvenc (GPU), если работает, иначе libx264

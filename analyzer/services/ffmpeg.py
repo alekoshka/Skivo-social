@@ -151,7 +151,7 @@ def encode_frames(frames_dir: str | Path, dst: str | Path, fps: float,
     return probe(dst)
 
 
-def slow_motion_filter(factor: float, fps: float, mode: str = 'mci') -> str:
+def slow_motion_filter(factor: float, fps: float, mode: str = 'mci', max_side: int = 0) -> str:
     """Цепочка фильтров замедления.
 
     setpts растягивает время в `factor` раз; minterpolate досоздаёт кадры до исходного fps:
@@ -162,7 +162,13 @@ def slow_motion_filter(factor: float, fps: float, mode: str = 'mci') -> str:
     if factor <= 1:
         raise ValueError('Коэффициент замедления должен быть > 1')
     # tpad: клон последнего кадра, иначе хвост видео не растягивается и теряется ~2 кадра
-    chain = ['tpad=stop_mode=clone:stop=2', f'setpts={factor:g}*PTS']
+    # max_side — уменьшить кадр ДО интерполяции (mci считает каждый пиксель). Размер считает сам
+    # FFmpeg по кадру после поворота (у видео с iPhone ширина/высота в метаданных бывают «до поворота»).
+    chain = []
+    if max_side:
+        m = int(max_side)
+        chain.append(f"scale='if(gte(iw,ih),min(iw,{m}),-2)':'if(gte(iw,ih),-2,min(ih,{m}))'")
+    chain += ['tpad=stop_mode=clone:stop=2', f'setpts={factor:g}*PTS']
     fps_s = f'{fps:.6g}'
     if mode == 'mci':
         chain.append(f'minterpolate=fps={fps_s}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1')
@@ -182,7 +188,8 @@ def slow_down(src: str | Path, dst: str | Path, factor: float, mode: str = 'mci'
     """CPU-замедление в `factor` раз с сохранением FPS (запасной путь, если нет GPU)."""
     info = probe(src)
     Path(dst).parent.mkdir(parents=True, exist_ok=True)
-    _run(['-i', str(src), '-vf', slow_motion_filter(factor, info.fps, mode), '-an',
+    vf = slow_motion_filter(factor, info.fps, mode, _conf('SLOWMO_MAX_SIDE', 0))
+    _run(['-i', str(src), '-vf', vf, '-an',
           '-r', f'{info.fps:.6g}', '-t', f'{info.duration * factor:.3f}', *h264_args(), str(dst)],
          expected_duration=info.duration * factor, progress=progress)
     return probe(dst)
