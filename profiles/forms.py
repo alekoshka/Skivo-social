@@ -109,6 +109,12 @@ class AboutForm(forms.ModelForm):
         widgets = {'bio': forms.Textarea(attrs={'rows': 3, 'maxlength': 500}),
                    'birth_date': DATE_WIDGET}
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk and self.instance.birth_date:
+            self.fields['birth_date'].disabled = True
+            self.fields['birth_date'].help_text = _('Contact support to correct your date of birth.')
+
     def clean_birth_date(self):
         d = self.cleaned_data.get('birth_date')
         if d and (d > date.today() or d.year < 1900):
@@ -155,7 +161,8 @@ class SportForm(forms.ModelForm):
 
 
 class AvatarForm(forms.Form):
-    avatar = forms.ImageField(label=_('Avatar'),
+    # Проверяем размер перед декодированием; process_avatar ограничивает форматы явно.
+    avatar = forms.FileField(label=_('Avatar'),
                               widget=forms.ClearableFileInput(attrs={'accept': 'image/jpeg,image/png,image/webp'}))
 
     def clean_avatar(self):
@@ -210,7 +217,7 @@ class PrivacyForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        if self.instance.is_minor:
+        if self.instance.privacy_limited:
             # несовершеннолетний: профиль и видео — только приватные
             for name in ('profile_visibility', 'default_video_visibility'):
                 self.fields[name].choices = [c for c in self.fields[name].choices
@@ -222,9 +229,8 @@ class PrivacyForm(forms.ModelForm):
 
 class GuardianConsentForm(forms.ModelForm):
     confirm = forms.BooleanField(
-        label=_('I am the parent or legal guardian of this skater. I allow the site to store the '
-                'profile and videos, to link coaches the skater chooses and to share the data the '
-                'skater allows with them and with the AI assistant.'))
+        label=_('Request a review of parent or guardian consent. A Skivo administrator must '
+                'independently confirm consent before restricted features become available.'))
 
     class Meta:
         model = Profile
@@ -244,6 +250,7 @@ class GuardianConsentForm(forms.ModelForm):
 
     def save(self, commit=True):
         self.instance.guardian_consent_at = timezone.now()
+        self.instance.guardian_verified_at = None
         return super().save(commit)
 
 

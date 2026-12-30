@@ -34,7 +34,7 @@
     {% if video.error_message == 'interrupted' %}
       <p>{% translate "Processing was interrupted (the server was restarted). Use “Reprocess” below to start it again." %}</p>
     {% else %}
-      <pre class="error-log">{{ video.error_message }}</pre>
+      <p>{% translate "Video processing failed. Try a supported, shorter video." %}</p>
     {% endif %}
   </section>
 {% endif %}

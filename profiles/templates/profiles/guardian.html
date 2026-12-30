@@ -15,10 +15,11 @@
     <form method="post">{% csrf_token %}
       <button class="btn btn-danger" name="action" value="revoke" data-confirm="{% translate 'Withdraw consent? Coach links will be ended.' %}">{% translate "Withdraw consent" %}</button></form>
   {% else %}
+    {% if profile.guardian_consent_at %}<p class="pf-note">{% translate "Consent is pending independent administrator review." %}</p>{% endif %}
     <form method="post" class="pf-form" novalidate>
       {% csrf_token %}
       {% include "profiles/_form.html" %}
-      <div class="pf-actions"><button class="btn btn-primary" type="submit">{% translate "Give consent" %}</button></div>
+      <div class="pf-actions"><button class="btn btn-primary" type="submit">{% translate "Request consent review" %}</button></div>
     </form>
   {% endif %}
 </section>

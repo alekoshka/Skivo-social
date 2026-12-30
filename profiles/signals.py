@@ -3,12 +3,31 @@
 from django.conf import settings
 from django.contrib.auth.models import Group
 from allauth.account.signals import user_logged_in   # сигнал allauth передаёт и ответ
-from django.db.models.signals import post_save, pre_delete
+from django.db.models.signals import post_save, pre_delete, pre_save
 from django.dispatch import receiver
 
 from .models import Profile
 
 COACH_GROUP = 'coach'
+
+
+@receiver(pre_save, sender=Profile)
+def invalidate_changed_verification(sender, instance, raw=False, update_fields=None, **kwargs):
+    if raw or not instance.pk:
+        return
+    previous = Profile.objects.filter(pk=instance.pk).values(
+        'birth_date', 'guardian_name', 'guardian_email').first()
+    if not previous:
+        return
+    # A partial update without these fields does not change identity data.
+    changed = lambda name: (update_fields is None or name in update_fields) and previous[name] != getattr(instance, name)
+    if changed('birth_date'):
+        instance.age_verified_at = None
+        instance.guardian_verified_at = None
+        Profile.objects.filter(pk=instance.pk).update(age_verified_at=None, guardian_verified_at=None)
+    elif changed('guardian_name') or changed('guardian_email'):
+        instance.guardian_verified_at = None
+        Profile.objects.filter(pk=instance.pk).update(guardian_verified_at=None)
 
 
 @receiver(post_save, sender=settings.AUTH_USER_MODEL)

@@ -66,7 +66,7 @@ def mark_if_interrupted(video) -> bool:
 def start_processing(video_id: int) -> bool:
     """Запускает обработку в фоне. False — если это видео уже обрабатывается."""
     with _lock:
-        if video_id in _running:
+        if video_id in _running or len(_running) >= settings.ANALYZER.get('MAX_PARALLEL_JOBS', 2):
             return False
         _running.add(video_id)
     threading.Thread(target=_worker, args=(video_id,), daemon=True,

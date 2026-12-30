@@ -5,13 +5,18 @@ def assistant(request):
     """Строки для окна ИИ-помощника (assistant.js) — на языке страницы, и список прыжков для
     разбора: свои готовые видео с отчётом (новые сверху)."""
     videos = []
+    frames_allowed = False
     user = getattr(request, 'user', None)
     if user is not None and user.is_authenticated:
-        from .assistant import conf
+        from .assistant import conf, vision_enabled
+        from .security import account_ready
+        from profiles.notify import get_profile
+        p = get_profile(user)
+        frames_allowed = account_ready(user) and not p.is_minor and vision_enabled()
         from .models import Video
         videos = list(Video.objects.filter(owner=user, status=Video.Status.DONE, report__isnull=False)
                       .select_related('report').order_by('-created_at')[:conf()['MAX_RECENT_VIDEOS']])
-    return {'assistant_videos': videos, 'assistant_i18n': {
+    return {'assistant_frames_allowed': frames_allowed, 'assistant_videos': videos, 'assistant_i18n': {
         'with_analysis': _('Analysis results attached'),
         'with_frames': _('Analysis and key frames attached'),
         'network': _('No connection to the server. Your message is kept: try sending it again.'),

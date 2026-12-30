@@ -8,7 +8,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from . import assistant
 from .models import Video
-from .permissions import can_view_video
+from .security import account_ready, access_message, take_quota, ai_policy
 
 MIN_INTERVAL_S = 2.0   # не чаще одного запроса к ИИ раз в 2 с на сессию
 
@@ -20,6 +20,10 @@ ERROR_TEXT = {
     'empty': lambda: _('Write a message first.'),
     'too_fast': lambda: _('Too many messages at once. Wait a couple of seconds and send again.'),
     'busy': lambda: _('Tony is still reviewing your jump. Wait for the answer, then write again.'),
+    'access_required': lambda: access_message(),
+    'consent_required': lambda: _('Confirm that your message and selected data may be sent to the external AI provider.'),
+    'invalid_request': lambda: _('Invalid request.'),
+    'not_found': lambda: _('No accessible jump was found.'),
     'no_analysis': lambda: _('This jump has no finished analysis yet, so there is nothing to review.'),
 }
 
@@ -47,7 +51,7 @@ def _review_video(request, video_id):
     """Видео для разбора: видно посетителю и есть отчёт. None — не прикладываем."""
     from .models import JumpReport
     video = Video.objects.filter(pk=video_id).select_related('owner').first()
-    if video is None or not can_view_video(request.user, video):
+    if video is None or video.owner_id != request.user.pk:
         return None, False
     return video, JumpReport.objects.filter(video=video).exists()
 
@@ -56,8 +60,22 @@ def _error(code: str, status: int) -> JsonResponse:
     return JsonResponse({'ok': False, 'error': code, 'message': ERROR_TEXT[code]()}, status=status)
 
 
+def _ready(request):
+    if not account_ready(request.user):
+        return False
+    # Reset old conversations after identity/consent or data-sharing settings change,
+    # including sessions that were open on another device at the time.
+    snapshot = ai_policy(request.user)
+    if request.session.get('assistant_policy') != snapshot:
+        assistant.reset(request.session)
+        request.session['assistant_policy'] = snapshot
+    return True
+
+
 @require_GET
 def assistant_history(request):
+    if not _ready(request):
+        return _error('access_required', 403)
     pending = None
     job = assistant.pending_job(request.session)
     if job is not None:
@@ -68,8 +86,10 @@ def assistant_history(request):
 
 @require_GET
 def assistant_job(request, pk):
+    if not _ready(request):
+        return _error('access_required', 403)
     from .models import AssistantJob
-    job = AssistantJob.objects.filter(pk=pk, session_key=request.session.session_key or '-').first()
+    job = AssistantJob.objects.filter(pk=pk, user=request.user, session_key=request.session.session_key or '-').first()
     if job is None:
         return JsonResponse({'ok': False, 'error': 'not_found'}, status=404)
     data = _job_payload(request, job)
@@ -78,11 +98,19 @@ def assistant_job(request, pk):
 
 @require_POST
 def assistant_send(request):
+    if not _ready(request):
+        return _error('access_required', 403)
     try:
+        if len(request.body) > 16000:
+            return _error('too_long', 413)
         payload = json.loads(request.body or b'{}')
     except ValueError:
-        payload = {}
-    text = str(payload.get('text', '')).strip()
+        return _error('invalid_request', 400)
+    if not isinstance(payload, dict) or not isinstance(payload.get('text'), str):
+        return _error('invalid_request', 400)
+    if payload.get('allow_external_ai') is not True:
+        return _error('consent_required', 403)
+    text = payload['text'].strip()
     if not text:
         return _error('empty', 400)
     if len(text) > assistant.conf()['MAX_MESSAGE_CHARS']:
@@ -94,13 +122,24 @@ def assistant_send(request):
     running = assistant.pending_job(request.session)
     if running is not None and running.status == AssistantJob.Status.RUNNING:
         return _error('busy', 409)
+    if not take_quota(request.user, 'assistant-minute', 60, 5, 30) or not take_quota(
+            request.user, 'assistant-day', 86400, 50, 300):
+        return _error('too_fast', 429)
     request.session['assistant_last'] = now
     video = None
     if payload.get('attach_video'):
         # Разбор прыжка: числа отчёта (если посетитель видит видео) и, для своего видео,
         # ключевые кадры (assistant.can_send_frames); файл видео остаётся на сайте
-        video, has_report = _review_video(request, payload['attach_video'])
-        if video is not None and not has_report:
+        try:
+            video_id = int(payload['attach_video'])
+        except (TypeError, ValueError, OverflowError):
+            return _error('invalid_request', 400)
+        if not 0 < video_id < 2**63:
+            return _error('invalid_request', 400)
+        video, has_report = _review_video(request, video_id)
+        if video is None:
+            return _error('not_found', 404)
+        if not has_report:
             return _error('no_analysis', 400)
     profile = None
     if payload.get('attach_profile') and request.user.is_authenticated:
@@ -109,7 +148,8 @@ def assistant_send(request):
         profile = build(request.user)
     if video is not None:
         # «Смотрю видео и вернусь»: разбор в фоне, браузер опрашивает /assistant/job/<id>/
-        job = assistant.start_review(request.session, text, video, profile, request.user)
+        job = assistant.start_review(request.session, text, video, profile, request.user,
+                                     include_frames=payload.get('include_frames') is True)
         data = _job_payload(request, job)
         return JsonResponse(data, status=200 if data['ok'] else (422 if data.get('error') == 'refused' else 503))
     try:
@@ -122,5 +162,7 @@ def assistant_send(request):
 
 @require_POST
 def assistant_reset(request):
+    if not request.user.is_authenticated:
+        return _error('access_required', 403)
     assistant.reset(request.session)
     return JsonResponse({'ok': True})

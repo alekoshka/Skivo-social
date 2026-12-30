@@ -118,7 +118,7 @@ def home(request):
 
 # ====================================================================== чужой профиль
 def _link_between(viewer, owner):
-    if not viewer.is_authenticated:
+    if not viewer.is_authenticated or get_profile(viewer).restricted or get_profile(owner).restricted:
         return None
     return CoachLink.objects.filter(coach=viewer, athlete=owner, status=CoachLink.Status.ACCEPTED).first()
 
@@ -304,7 +304,7 @@ def edit_profile(request):
                 for f in (basics, role, about, sport):
                     f.save()
                 _save_avatar(profile, avatar.cleaned_data.get('avatar'))
-            if profile.is_minor:
+            if profile.privacy_limited:
                 _enforce_minor_privacy(profile)
             messages.success(request, _('Saved.'))
             return redirect('profiles:home')
@@ -345,7 +345,7 @@ def settings_view(request):
             with transaction.atomic():
                 for f in current:
                     f.save()
-            if profile.is_minor:
+            if profile.privacy_limited:
                 _enforce_minor_privacy(profile)
             if _wants_json(request):
                 response = JsonResponse({'ok': True, 'message': _('Saved.'),
@@ -445,13 +445,14 @@ def guardian(request):
             return redirect(f"{reverse('profiles:settings')}#privacy")
         if form.is_valid():
             form.save()
-            messages.success(request, _('Thank you. Guardian consent is recorded.'))
+            messages.success(request, _('Consent request recorded. An administrator must verify it independently.'))
             return redirect(f"{reverse('profiles:settings')}#privacy")
     return render(request, 'profiles/guardian.html', {'profile': profile, 'form': form})
 
 
 def _revoke_consent(profile):
     profile.guardian_consent_at = None
+    profile.guardian_verified_at = None
     profile.ai_use_profile = profile.ai_use_stats = profile.ai_use_goals = profile.ai_use_coach_notes = False
     profile.save()
     for link in CoachLink.objects.filter(athlete=profile.user, status__in=CoachLink.ACTIVE):
@@ -495,7 +496,7 @@ def coach_request(request):
                        else _('No athlete with this username.'))
         return back
     athlete, coach = (target, me) if profile.is_coach else (me, target)
-    if get_profile(athlete).restricted and athlete == me:
+    if get_profile(athlete).restricted or get_profile(coach).restricted:
         messages.error(request, _('A parent or guardian must give consent before you can link a coach.'))
         return redirect('profiles:guardian')
     if CoachLink.objects.filter(initiated_by=me, status=CoachLink.Status.PENDING).count() \
@@ -533,7 +534,7 @@ def coach_respond(request, pk, action):
         if not link.is_pending or link.initiated_by_id == me.pk:
             raise Http404
         if action == 'accept':
-            if get_profile(link.athlete).restricted:
+            if get_profile(link.athlete).restricted or get_profile(link.coach).restricted:
                 if me == link.athlete:
                     messages.error(request, _('A parent or guardian must give consent before you can link a coach.'))
                     return redirect('profiles:guardian')

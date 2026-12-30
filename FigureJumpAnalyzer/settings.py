@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 import os
+import secrets
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -43,18 +44,18 @@ def _env_list(name: str) -> list[str]:
     return [x.strip() for x in os.environ.get(name, '').split(',') if x.strip()]
 
 
-# SECURITY WARNING: keep the secret key used in production secret!
-# На сервере — переменная окружения DJANGO_SECRET_KEY (локально — ключ для разработки)
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or \
-    'django-insecure-tunfmq^75!r3$m#9rd5^wo@m#-(zv%7#&*$av#=$2fxhyx@i1)'
-
-# SECURITY WARNING: don't run with debug turned on in production!
+# Production must never start with a public or missing signing key.
 DEBUG = os.environ.get('DJANGO_DEBUG', '1') not in ('0', 'false', 'False', '')
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '').strip()
+if not SECRET_KEY:
+    if not DEBUG:
+        raise RuntimeError('Set DJANGO_SECRET_KEY before starting Skivo in production.')
+    SECRET_KEY = secrets.token_urlsafe(64)
+if not DEBUG and (len(SECRET_KEY) < 50 or SECRET_KEY.startswith('django-insecure-')):
+    raise RuntimeError('Use a unique, random DJANGO_SECRET_KEY in production.')
 
-ALLOWED_HOSTS = ["finally-dictation-parka.ngrok-free.dev", "127.0.0.1", "localhost"] + _env_list('DJANGO_ALLOWED_HOSTS')
-CSRF_TRUSTED_ORIGINS = [
-    "https://*.ngrok-free.dev",
-] + _env_list('DJANGO_CSRF_TRUSTED_ORIGINS')
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost'] + _env_list('DJANGO_ALLOWED_HOSTS')
+CSRF_TRUSTED_ORIGINS = _env_list('DJANGO_CSRF_TRUSTED_ORIGINS')
 
 # Демо-сервер (Hugging Face Spaces): Django сам отдаёт загруженные видео (с проверкой прав и Range)
 SERVE_MEDIA = DEBUG or os.environ.get('DJANGO_SERVE_MEDIA') == '1'
@@ -65,6 +66,13 @@ EMBED_IN_HF = os.environ.get('DJANGO_EMBED_HF') == '1'
 if EMBED_IN_HF or os.environ.get('DJANGO_HTTPS_PROXY') == '1':
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
+if not DEBUG:
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
+    SECURE_SSL_REDIRECT = True
+    SECURE_HSTS_SECONDS = int(os.environ.get('DJANGO_HSTS_SECONDS', '3600'))
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_REFERRER_POLICY = 'same-origin'
+    SESSION_COOKIE_HTTPONLY = True
 if EMBED_IN_HF:
     SESSION_COOKIE_SAMESITE = CSRF_COOKIE_SAMESITE = 'None'
     SECURE_CSP = {'frame-ancestors': ["'self'", 'https://huggingface.co', 'https://*.hf.space']}
@@ -182,12 +190,13 @@ ACCOUNT_UNIQUE_EMAIL = True
 ACCOUNT_SESSION_REMEMBER = True         # без галочки «Запомнить меня» — как в приложении
 ACCOUNT_LOGOUT_ON_GET = False           # выход только POST-запросом с CSRF
 # почта просто привязывается к аккаунту: без письма с подтверждением и экрана «Проверьте почту»
-ACCOUNT_EMAIL_VERIFICATION = 'none'
+ACCOUNT_EMAIL_VERIFICATION = 'none' if DEBUG else 'mandatory'
 ACCOUNT_ADAPTER = 'analyzer.auth_adapters.AccountAdapter'
 SOCIALACCOUNT_ADAPTER = 'analyzer.auth_adapters.SocialAccountAdapter'
 # Регистрация по логину и паролю открыта (/accounts/signup/); False — закрыть
 # (тогда аккаунты создаёт администратор, а через Google — allauth на первом входе).
-ACCOUNT_PASSWORD_SIGNUP_OPEN = True
+# A production signup must have a real delivery channel, never console reset links.
+ACCOUNT_PASSWORD_SIGNUP_OPEN = DEBUG or bool(os.environ.get('EMAIL_HOST', '').strip())
 
 
 # Google OAuth: ключи только из окружения / локального .env (в git и код не попадают).
@@ -291,7 +300,7 @@ MEDIA_ROOT = BASE_DIR / 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Максимальный размер загружаемого видео (МБ)
-MAX_UPLOAD_MB = 500
+MAX_UPLOAD_MB = 100
 # Видео всегда пишем во временный файл (нужно для проверки длительности до сохранения)
 FILE_UPLOAD_MAX_MEMORY_SIZE = 0
 
@@ -312,9 +321,13 @@ ANALYZER = {
     # FFmpeg используется только для распаковки/упаковки видео.
     'DEFAULT_SLOWMO_FACTOR': 4.0,
     # Один прыжок на видео: длиннее — отклоняем (×4 RIFE на 6-минутной программе = десятки ГБ)
-    'MAX_VIDEO_SECONDS': 60,
+    'MAX_VIDEO_SECONDS': 30,
+    'MAX_VIDEO_PIXELS': 1920 * 1080,
+    'MAX_VIDEO_FPS': 240,
+    'MAX_VIDEO_FRAMES': 3600,
+    'MAX_PARALLEL_JOBS': 2,
     # Правка отметок/заметок/отрыва: False — как сейчас в проекте, всем; True — только вошедшим
-    'EDIT_REQUIRES_LOGIN': False,
+    'EDIT_REQUIRES_LOGIN': True,
     # Обработка «висит» дольше — считаем прерванной (поток погиб при перезапуске сервера)
     'STALE_PROCESSING_S': 180,
     'RIFE_BINARY': BASE_DIR / 'ml_models' / 'rife' / ('rife-ncnn-vulkan.exe' if os.name == 'nt' else 'rife-ncnn-vulkan'),
@@ -373,7 +386,8 @@ ANALYZER = {
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 # Почта (подтверждение email, сброс пароля, уведомления). Нет EMAIL_HOST в окружении/.env —
-# письма печатаются в консоль runserver. Логин/пароль SMTP — только в окружении, не в коде.
+# письма печатаются в консоль только при DEBUG; production блокирует регистрацию по паролю.
+# Логин/пароль SMTP — только в окружении, не в коде.
 _EMAIL_HOST = os.environ.get('EMAIL_HOST', '').strip()
 if _EMAIL_HOST:
     MAILERS = {'default': {
@@ -388,7 +402,9 @@ if _EMAIL_HOST:
         },
     }}
 else:
-    MAILERS = {'default': {'BACKEND': 'django.core.mail.backends.console.EmailBackend'}}
+    MAILERS = {'default': {'BACKEND': (
+        'django.core.mail.backends.console.EmailBackend' if DEBUG else
+        'django.core.mail.backends.dummy.EmailBackend')}}
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Skivo <no-reply@localhost>')
 
 # ИИ-помощник в чате (analyzer/assistant.py). Ключи API — ТОЛЬКО в переменных окружения
@@ -406,5 +422,7 @@ ASSISTANT = {
     'MAX_TOKENS': 4000,
     'MAX_HISTORY': 30,          # сообщений переписки в сессии
     'MAX_MESSAGE_CHARS': 2000,
+    # Never send images to external services until reviewed and explicitly enabled.
+    'SEND_FRAMES': os.environ.get('SKIVO_ALLOW_AI_FRAMES') == '1',
     'TIMEOUT_S': 60,
 }

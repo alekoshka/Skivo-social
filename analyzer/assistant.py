@@ -38,7 +38,7 @@ DEFAULTS = {
     'MODEL': 'claude-opus-5-5',
     'EFFORT': 'low',             # чат: короткие ответы, низкая задержка
     'REVIEW_EFFORT': 'medium',   # разбор прыжка по видео и анализу — подумать тщательнее
-    'SEND_FRAMES': True,         # ключевые кадры владельцу видео (см. can_send_frames)
+    'SEND_FRAMES': False,         # ключевые кадры владельцу видео (см. can_send_frames)
     'OPENROUTER_VISION': False,  # бесплатные модели OpenRouter часто без изображений — только цифры
     'ASYNC': True,               # разбор прыжка в фоновом потоке (в тестах — сразу)
     'MAX_RECENT_VIDEOS': 20,     # сколько своих прыжков предлагать в списке чата
@@ -342,7 +342,8 @@ def can_send_frames(viewer, video) -> bool:
     if video.owner_id != viewer.pk:
         return False
     from profiles.notify import get_profile
-    return not get_profile(viewer).restricted
+    profile = get_profile(viewer)
+    return profile.age_verified and not profile.is_minor and not profile.restricted
 
 
 def user_message(text: str, video: Video | None = None, profile: str | None = None, viewer=None) -> dict:
@@ -371,15 +372,18 @@ def ask(session, text: str, video: Video | None = None, profile: str | None = No
 
 
 # --------------------------------------------------------------------- разбор прыжка в фоне
-def start_review(session, text: str, video: Video, profile: str | None, viewer) -> 'AssistantJob':
+def start_review(session, text: str, video: Video, profile: str | None, viewer, *,
+                 include_frames=False) -> 'AssistantJob':
     """«Смотрю видео и вернусь»: создать задачу и запустить её (поток или сразу — ASYNC)."""
     from .models import AssistantJob
+    from .security import ai_policy
     if not session.session_key:
         session.save()
     user = viewer if viewer and viewer.is_authenticated else None
     job = AssistantJob.objects.create(
         session_key=session.session_key, user=user, video=video, language=get_language() or 'en',
-        message={'text': text, 'profile': profile or '', 'frames': can_send_frames(viewer, video)},
+        message={'text': text, 'profile': bool(profile), 'frames': include_frames and can_send_frames(viewer, video),
+                 'policy': ai_policy(user) if user else None},
         context=history(session))
     if conf()['ASYNC']:
         threading.Thread(target=_run_job_thread, args=(job.pk,), daemon=True,
@@ -407,10 +411,18 @@ def run_job(job_id: int) -> None:
     msg = job.message
     with translation.override(job.language):
         try:
+            from .security import account_ready, ai_policy
+            from profiles.ai_context import build
             video = job.video
-            user_msg = user_message(msg['text'], video, msg.get('profile') or None, job.user)
+            if not job.user or not account_ready(job.user) or video is None or video.owner_id != job.user_id:
+                raise AssistantError('refused')
+            if msg.get('policy') != ai_policy(job.user):
+                raise AssistantError('refused')
+            # Re-evaluate opt-in profile data at dispatch time, not only when the job was created.
+            current_profile = build(job.user) if msg.get('profile') else None
+            user_msg = user_message(msg['text'], video, current_profile, job.user)
             images = []
-            if msg.get('frames') and video is not None and 'analysis' in user_msg:
+            if msg.get('frames') and can_send_frames(job.user, video) and 'analysis' in user_msg:
                 _stage(job, 'frames')
                 report = JumpReport.objects.filter(video=video).first()
                 images = keyframes.extract(video, report) if report else []
