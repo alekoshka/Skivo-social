@@ -3,8 +3,11 @@
 #   sudo sh server-setup.sh skivo-app.duckdns.org
 # Повторный запуск безопасен: уже сделанное пропускается.
 set -eu
+umask 077
 DOMAIN="${1:?укажите домен, например skivo-app.duckdns.org}"
-REPO=https://github.com/alekoshka/Skivo-social.git
+REPO="${SKIVO_REPO_URL:-https://github.com/alekoshka/Skivo-social.git}"
+RELEASE="${SKIVO_RELEASE_SHA:?Set the full independently reviewed commit SHA before installation}"
+printf '%s' "$RELEASE" | grep -Eq '^[0-9a-f]{40}$' || exit 1
 APP=/opt/skivo
 DATA=/srv/skivo
 export DEBIAN_FRONTEND=noninteractive
@@ -38,11 +41,16 @@ fi
 
 echo "== код сайта"
 if [ ! -d "$APP/.git" ]; then git clone "$REPO" "$APP"; fi
-git -C "$APP" pull --ff-only
+git -C "$APP" fetch origin main
+git -C "$APP" merge-base --is-ancestor "$RELEASE" origin/main
+git -C "$APP" checkout --detach "$RELEASE"
 
 echo "== хранилище: база, видео, резервные копии (uid 1000 — пользователь в контейнере)"
 mkdir -p "$DATA/db" "$DATA/media" "$DATA/backups" "$DATA/geoip"
 chown -R 1000:1000 "$DATA/db" "$DATA/media"
+chmod 700 "$DATA/backups"
+printf '%s\n' "$RELEASE" > "$DATA/approved-release"
+chmod 600 "$DATA/approved-release"
 
 # база стран DB-IP: положить вручную в $DATA/geoip/dbip-country-lite.mmdb (с сервера не скачивается)
 
@@ -54,7 +62,7 @@ if [ ! -f "$ENV" ]; then
 fi
 chmod 600 "$ENV"
 
-echo "== резервные копии каждую ночь и автообновление из GitHub каждые 5 минут"
+echo "== резервные копии каждую ночь и проверка только явно одобренного релиза каждые 5 минут"
 cp "$APP/deploy/skivo-backup.service" "$APP/deploy/skivo-backup.timer" \
    "$APP/deploy/skivo-update.service" "$APP/deploy/skivo-update.timer" /etc/systemd/system/
 systemctl daemon-reload

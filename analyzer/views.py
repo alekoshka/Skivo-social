@@ -1,5 +1,7 @@
 from django.conf import settings
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import redirect_to_login
 from django.db.models import Count, Q
 from django.http import FileResponse, Http404, HttpResponseForbidden, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -10,6 +12,7 @@ from django.views.decorators.http import require_GET, require_POST
 from . import attempts, presenters
 from .forms import ReprocessForm, VideoEditForm, VideoUploadForm
 from .models import CoachNote, JumpReport, Observation, Video
+from .security import account_ready, access_message, take_quota
 from .permissions import can_edit, can_manage_video, can_view_video, visible_videos
 from .services import pipeline, scoring
 from .services.assessment import observations as obs_mod
@@ -36,17 +39,33 @@ def _handle_upload(request):
     user = request.user if request.user.is_authenticated else None
     if request.method != 'POST':
         return VideoUploadForm(user=user), None
+    if not user:
+        return None, redirect_to_login(request.get_full_path(), settings.LOGIN_URL)
+    if not account_ready(user):
+        messages.error(request, access_message())
+        return None, redirect('profiles:settings')
+    if not take_quota(user, 'video', 3600, 6, 30):
+        return None, HttpResponseForbidden(_('Upload limit reached. Please try again later.'), status=429)
     form = VideoUploadForm(request.POST, request.FILES, user=user)
     if form.is_valid():
         video = form.save()
-        pipeline.start_processing(video.pk)
+        if not pipeline.start_processing(video.pk):
+            video.status = Video.Status.FAILED
+            video.error_message = 'Processing capacity reached. Retry later.'
+            video.save(update_fields=['status', 'error_message'])
+            messages.warning(request, _('Processing capacity reached. Retry later.'))
+            return form, redirect('analyzer:detail', pk=video.pk)
         messages.success(request, _('“%(title)s” uploaded, processing started.') % {'title': video.title})
         return form, redirect('analyzer:detail', pk=video.pk)
     return form, None
 
 
+@login_required
 def video_upload(request):
     """Отдельная страница загрузки («+» в меню)."""
+    if not account_ready(request.user):
+        messages.error(request, access_message())
+        return redirect('profiles:settings')
     form, done = _handle_upload(request)
     return done or render(request, 'analyzer/video_upload.html', {'form': form})
 
@@ -308,7 +327,7 @@ def video_status(request, pk):
     return JsonResponse({
         'status': video.status, 'status_label': str(video.get_status_display()),
         'progress': video.progress, 'done': not video.is_processing,
-        'error': video.error_message.split('\n')[0] if video.error_message else '',
+        'error': str(_('Video processing failed. Try a supported, shorter video.')) if video.error_message else '',
     })
 
 
@@ -325,6 +344,11 @@ def video_edit(request, pk):
 @require_POST
 def video_reprocess(request, pk):
     video = _managed_video(request, pk)
+    if not account_ready(request.user):
+        messages.error(request, access_message())
+        return redirect('profiles:settings')
+    if not take_quota(request.user, 'video', 3600, 6, 30):
+        return HttpResponseForbidden(_('Processing limit reached. Please try again later.'), status=429)
     if video.is_processing and video.status != Video.Status.UPLOADED:
         messages.warning(request, _('The video is already being processed.'))
         return redirect('analyzer:detail', pk=pk)
@@ -333,8 +357,13 @@ def video_reprocess(request, pk):
         video = form.save(commit=False)
         video.status, video.progress, video.error_message = Video.Status.UPLOADED, 0, ''
         video.save()
-        pipeline.start_processing(video.pk)
-        messages.success(request, _('Reprocessing started.'))
+        if pipeline.start_processing(video.pk):
+            messages.success(request, _('Reprocessing started.'))
+        else:
+            video.status = Video.Status.FAILED
+            video.error_message = 'Processing capacity reached. Retry later.'
+            video.save(update_fields=['status', 'error_message'])
+            messages.warning(request, _('Processing capacity reached. Retry later.'))
     else:
         messages.error(request, _('Check the parameters: %(errors)s') % {
             'errors': form.errors.as_text()})

@@ -20,6 +20,8 @@ def _profile(user) -> Profile:
 
 
 def linked(a, b) -> bool:
+    if _profile(a).restricted or _profile(b).restricted:
+        return False
     return CoachLink.objects.filter(Q(athlete=a, coach=b) | Q(athlete=b, coach=a),
                                     status=CoachLink.Status.ACCEPTED).exists()
 

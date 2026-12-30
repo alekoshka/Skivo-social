@@ -108,7 +108,7 @@
         <span class="sk-bn-label">{% translate "Profile" %}</span></a>
     </nav>
   {% endif %}
-  {% include "analyzer/_assistant.html" %}
+  {% if user.is_authenticated %}{% include "analyzer/_assistant.html" %}{% endif %}
   <script src="{% static 'analyzer/skivo.js' %}" defer></script>
   {% block scripts %}{% endblock %}
 </body>

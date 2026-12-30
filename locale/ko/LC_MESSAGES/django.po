@@ -1884,14 +1884,6 @@ msgstr "아바타"
 msgid "Interface language"
 msgstr "인터페이스 언어"
 
-msgid ""
-"I am the parent or legal guardian of this skater. I allow the site to store "
-"the profile and videos, to link coaches the skater chooses and to share the "
-"data the skater allows with them and with the AI assistant."
-msgstr ""
-"저는 이 선수의 부모 또는 법정 대리인입니다. 사이트가 프로필과 영상을 보관하고, 선수가 선택한 코치와 연결하며, 선수가 허용한 데이터를"
-" 코치 및 AI 어시스턴트와 공유하는 것을 허락합니다."
-
 msgid "Message (optional)"
 msgstr "메시지 (선택)"
 
@@ -1999,9 +1991,6 @@ msgstr "부모 또는 대리인 이름"
 
 msgid "Parent or guardian email"
 msgstr "부모 또는 대리인 이메일"
-
-msgid "Guardian consent given"
-msgstr "부모 동의 완료"
 
 msgid "Profile"
 msgstr "프로필"
@@ -2263,9 +2252,6 @@ msgstr "아래 오류를 수정하세요."
 
 msgid "Consent withdrawn. Coach links and AI access are switched off."
 msgstr "동의가 철회되었습니다. 코치 연결과 AI 접근이 꺼졌습니다."
-
-msgid "Thank you. Guardian consent is recorded."
-msgstr "감사합니다. 부모 동의가 저장되었습니다."
 
 msgid "No coach with this username."
 msgstr "해당 사용자 이름의 코치가 없습니다."
@@ -2597,9 +2583,6 @@ msgstr "동의를 철회할까요? 코치 연결이 종료됩니다."
 
 msgid "Withdraw consent"
 msgstr "동의 철회"
-
-msgid "Give consent"
-msgstr "동의하기"
 
 msgid "Consent given by %(name)s on %(date)s."
 msgstr "%(name)s 님이 %(date)s에 동의했습니다."
@@ -3334,6 +3317,118 @@ msgstr "선수와 코치를 팔로우하고, 점프를 공유하고, 메시지�
 
 msgid "Ready to try?"
 msgstr "시작해 볼까요?"
+
+msgid ""
+"I have permission from everyone shown (and their guardians where required) "
+"to upload and analyze this video."
+msgstr "영상에 등장하는 모든 사람(필요한 경우 보호자)에게 동영상 업로드 및 분석 허락을 받았습니다."
+
+msgid ""
+"I have permission from everyone shown (and their guardians where required) "
+"to share this video."
+msgstr "영상에 등장하는 모든 사람(필요한 경우 보호자)에게 동영상 공유 허락을 받았습니다."
+
+msgid ""
+"Video resolution or frame count is too high. Record a shorter Full HD or "
+"smaller clip."
+msgstr "해상도 또는 프레임 수가 너무 높습니다. Full HD 이하의 짧은 영상을 촬영하세요."
+
+msgid "Confirm permission before sharing a video."
+msgstr "동영상을 공유하기 전에 권한을 확인하세요."
+
+msgid "Upload a valid, supported video file."
+msgstr "지원되는 유효한 동영상 파일을 업로드하세요."
+
+msgid ""
+"Verify your email, complete your date of birth, and wait for administrator "
+"age/guardian review before using this feature."
+msgstr "이메일을 확인하고 생년월일을 입력한 후 관리자의 연령 및 보호자 동의 확인을 기다리세요."
+
+msgid "Processing limit reached. Please try again later."
+msgstr "처리 한도에 도달했습니다. 나중에 다시 시도하세요."
+
+msgid "Upload limit reached. Please try again later."
+msgstr "업로드 한도에 도달했습니다. 나중에 다시 시도하세요."
+
+msgid "Processing capacity reached. Retry later."
+msgstr "처리 용량 한도에 도달했습니다. 나중에 다시 시도하세요."
+
+msgid "Video processing failed. Try a supported, shorter video."
+msgstr "동영상 처리에 실패했습니다. 지원되는 더 짧은 동영상을 시도하세요."
+
+msgid ""
+"Confirm that your message and selected data may be sent to the external AI "
+"provider."
+msgstr "메시지와 선택한 데이터를 외부 AI 제공자에게 보내는 데 동의하세요."
+
+msgid "Invalid request."
+msgstr "잘못된 요청입니다."
+
+msgid "No accessible jump was found."
+msgstr "접근할 수 있는 점프를 찾지 못했습니다."
+
+msgid ""
+"Also allow sending selected key frames of my own jump to the external AI "
+"provider."
+msgstr "내 점프의 선택된 주요 프레임을 외부 AI 제공자에게 보내는 것도 허용합니다."
+
+msgid ""
+"I understand that my message and selected analysis data are sent to an "
+"external AI provider (Anthropic or OpenRouter). Do not include names or "
+"other personal information."
+msgstr ""
+"내 메시지와 선택한 분석 데이터가 외부 AI 제공자(Anthropic 또는 OpenRouter)에게 전송됨을 이해합니다. 이름이나 기타 "
+"개인정보를 포함하지 마세요."
+
+msgid "Contact support to correct your date of birth."
+msgstr "생년월일을 수정하려면 지원팀에 문의하세요."
+
+msgid ""
+"Request a review of parent or guardian consent. A Skivo administrator must "
+"independently confirm consent before restricted features become available."
+msgstr ""
+"부모 또는 보호자 동의 확인을 요청하세요. 제한된 기능을 사용하기 전에 Skivo 관리자가 독립적으로 동의를 확인해야 합니다."
+
+msgid "Guardian consent requested"
+msgstr "보호자 동의 요청됨"
+
+msgid "Age reviewed by administrator"
+msgstr "관리자가 연령을 확인함"
+
+msgid "Guardian consent independently verified"
+msgstr "보호자 동의 독립 확인 완료"
+
+msgid ""
+"Consent request recorded. An administrator must verify it independently."
+msgstr "동의 요청이 기록되었습니다. 관리자가 독립적으로 확인해야 합니다."
+
+msgid "Consent is pending independent administrator review."
+msgstr "관리자의 독립적인 동의 확인을 기다리고 있습니다."
+
+msgid "Request consent review"
+msgstr "동의 확인 요청"
+
+msgid ""
+"Age review pending. Contact the Skivo administrator; uploading, social links"
+" and AI are unavailable until verification."
+msgstr "연령 확인 대기 중입니다. Skivo 관리자에게 문의하세요. 확인 전에는 업로드, 소셜 연결 및 AI를 사용할 수 없습니다."
+
+#~ msgid ""
+#~ "I am the parent or legal guardian of this skater. I allow the site to store "
+#~ "the profile and videos, to link coaches the skater chooses and to share the "
+#~ "data the skater allows with them and with the AI assistant."
+#~ msgstr ""
+#~ "저는 이 선수의 부모 또는 법정 대리인입니다. 사이트가 프로필과 영상을 보관하고, 선수가 선택한 코치와 연결하며, 선수가 허용한 데이터를"
+#~ " 코치 및 AI 어시스턴트와 공유하는 것을 허락합니다."
+
+#~ msgid "Guardian consent given"
+#~ msgstr "부모 동의 완료"
+
+#~ msgid "Thank you. Guardian consent is recorded."
+#~ msgstr "감사합니다. 부모 동의가 저장되었습니다."
+
+#~ msgid "Give consent"
+#~ msgstr "동의하기"
 
 #~ msgid "We sent the link again."
 #~ msgstr "링크를 다시 보냈습니다."

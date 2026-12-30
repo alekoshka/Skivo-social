@@ -290,18 +290,36 @@ class FFmpegTests(TestCase):
 
 
 @override_settings(MEDIA_ROOT=tempfile.mkdtemp())
+def _verified_user(username='verified'):
+    from datetime import date
+    from django.contrib.auth.models import User
+    from django.core.cache import cache
+    from django.utils import timezone
+    from profiles.models import Profile
+    cache.clear()
+    user = User.objects.create_user(username, password='test-password-123')
+    Profile.objects.filter(user=user).update(birth_date=date(1995, 1, 1), age_verified_at=timezone.now(),
+                                             onboarding='done')
+    return User.objects.get(pk=user.pk)
+
+
 class WebTests(TestCase):
+    def setUp(self):
+        self.user = _verified_user()
+        self.client.force_login(self.user)
+
     def _video(self):
-        return Video.objects.create(title='Тест', declared_jump='3T',
+        return Video.objects.create(title='Тест', declared_jump='3T', owner=self.user,
                                     original=SimpleUploadedFile('a.mp4', b'0'))
 
     def test_list_and_upload(self):
         self.assertEqual(self.client.get(reverse('analyzer:list')).status_code, 200)
-        with mock.patch.object(pipeline, 'start_processing') as start:
+        with mock.patch.object(pipeline, 'start_processing') as start, mock.patch.object(ffmpeg, 'probe', return_value=mock.Mock(fps=30, frame_count=30, width=320, height=240, duration=1.0)):
             r = self.client.post(reverse('analyzer:list'), {
                 'title': 'Прыжок', 'declared_jump': '2A', 'rotation_direction': 'ccw',
                 'slowmo_factor': 4, 'interpolation': 'mci',
-                'original': SimpleUploadedFile('jump.mp4', b'fake', content_type='video/mp4'),
+                'visibility': 'private', 'authorized_video': 'on',
+                'original': SimpleUploadedFile('jump.mp4', b'\x00\x00\x00\x18ftypisom', content_type='video/mp4'),
             })
         self.assertEqual(r.status_code, 302)
         start.assert_called_once()
@@ -520,9 +538,13 @@ class ObservationTests(TestCase):
 # ------------------------------------------------------------------ страница результата
 @override_settings(MEDIA_ROOT=tempfile.mkdtemp())
 class ResultPageTests(TestCase):
+    def setUp(self):
+        self.user = _verified_user()
+        self.client.force_login(self.user)
+
     def _video(self, athlete='Anna', fps=30.0, **kw):
         return Video.objects.create(title='Попытка', declared_jump='', fps=fps, duration=3.5,
-                                    athlete=Athlete.by_name(athlete),
+                                    owner=self.user, athlete=Athlete.by_name(athlete),
                                     original=SimpleUploadedFile('a.mp4', b'0'), **kw)
 
     def _with_report(self, fps=30.0, **jump):
@@ -588,7 +610,7 @@ class ResultPageTests(TestCase):
         self.client.post(reverse('analyzer:note_create', args=[v.pk]),
                          {'text': 'правая рука раскрывается раньше', 'time_s': '3.2', 'author_name': 'Ирина'})
         note = CoachNote.objects.get(video=v)
-        self.assertEqual((note.time_s, note.author_display), (3.2, 'Ирина'))
+        self.assertEqual((note.time_s, note.author_display), (3.2, self.user.username))
         page = self.client.get(reverse('analyzer:detail', args=[v.pk]) + '?tab=notes')
         self.assertContains(page, '00:03.20')
         self.assertContains(page, 'data-t="3.2"')
@@ -610,8 +632,9 @@ class ResultPageTests(TestCase):
     @override_settings(ANALYZER={**__import__('django.conf').conf.settings.ANALYZER, 'EDIT_REQUIRES_LOGIN': True})
     def test_editing_can_require_login(self):
         v = self._video()
+        self.client.logout()
         r = self.client.post(reverse('analyzer:note_create', args=[v.pk]), {'text': 'x'})
-        self.assertEqual(r.status_code, 403)
+        self.assertEqual(r.status_code, 404)
 
     def test_history_filters_default_to_current_jump(self):
         v = self._with_report(entry='toe_right')       # лутц
@@ -624,16 +647,18 @@ class ResultPageTests(TestCase):
 class MediaRangeTests(TestCase):
     def test_range_request_returns_partial_content(self):
         from django.conf import settings
-        root = Path(tempfile.mkdtemp())
-        (root / 'v.mp4').write_bytes(bytes(range(256)) * 4)
-        with override_settings(MEDIA_ROOT=root):
+        user = _verified_user()
+        with tempfile.TemporaryDirectory() as directory, override_settings(MEDIA_ROOT=directory):
             from .media_serve import serve
             from django.test import RequestFactory
-            req = RequestFactory().get('/media/v.mp4', HTTP_RANGE='bytes=10-19')
-            resp = serve(req, 'v.mp4', document_root=root)
-        self.assertEqual(resp.status_code, 206)
-        self.assertEqual(resp['Content-Range'], 'bytes 10-19/1024')
-        self.assertEqual(resp.content, bytes(range(10, 20)))
+            video = Video.objects.create(owner=user, original=SimpleUploadedFile('v.mp4', bytes(range(256)) * 4))
+            req = RequestFactory().get('/media/' + video.original.name, HTTP_RANGE='bytes=10-19')
+            req.user = user
+            resp = serve(req, video.original.name, document_root=directory)
+            self.assertEqual(resp.status_code, 206)
+            self.assertEqual(resp['Content-Range'], 'bytes 10-19/1024')
+            self.assertEqual(b''.join(resp.streaming_content), bytes(range(10, 20)))
+            resp.close()
 
 
 class _FakeBlock:
@@ -656,16 +681,19 @@ class _FakeClient:
         return mock.Mock(stop_reason=self.stop, content=[_FakeBlock(self.reply)])
 
 
+@override_settings(ASSISTANT={**__import__('django.conf').conf.settings.ASSISTANT, 'SEND_FRAMES': True})
 class AssistantTests(TestCase):
     _video = ResultPageTests._video
     _with_report = ResultPageTests._with_report
 
     def _send(self, text, **extra):
         import json
-        return self.client.post(reverse('analyzer:assistant_send'), data=json.dumps({'text': text, **extra}),
+        return self.client.post(reverse('analyzer:assistant_send'), data=json.dumps({'text': text, 'allow_external_ai': True, **extra}),
                                 content_type='application/json')
 
     def setUp(self):
+        self.user = _verified_user()
+        self.client.force_login(self.user)
         from . import views_assistant
         self.interval = mock.patch.object(views_assistant, 'MIN_INTERVAL_S', 0)
         self.interval.start()
@@ -681,7 +709,8 @@ class AssistantTests(TestCase):
 
     def _owned_report(self, username='skater'):
         from django.contrib.auth.models import User
-        user = User.objects.create_user(username, password='pw-12345-long')
+        user = _verified_user(username)
+        self.user = user
         v = self._with_report()
         v.owner = user
         v.save(update_fields=['owner'])
@@ -698,7 +727,7 @@ class AssistantTests(TestCase):
         fake = _FakeClient(reply='Вердикт: чисто.')
         with mock.patch.object(assistant, '_client', return_value=fake), \
                 mock.patch.object(keyframes, 'extract', return_value=self._FRAMES) as ex:
-            r = self._send('Оцени прыжок', attach_video=v.pk)
+            r = self._send('Оцени прыжок', attach_video=v.pk, include_frames=True)
         self.assertEqual(r.status_code, 200)
         data = r.json()
         self.assertEqual(data['status'], 'done')
@@ -733,7 +762,7 @@ class AssistantTests(TestCase):
         from . import assistant
         from .services import keyframes
         user, v = self._owned_report('owner')
-        other = User.objects.create_user('coach', password='pw-12345-long')
+        other = _verified_user('coach')
         v.visibility = Video.Visibility.PUBLIC
         v.save(update_fields=['visibility'])
         self.client.force_login(other)
@@ -741,10 +770,9 @@ class AssistantTests(TestCase):
         with mock.patch.object(assistant, '_client', return_value=fake), \
                 mock.patch.object(keyframes, 'extract', return_value=self._FRAMES) as ex:
             r = self._send('Оцени', attach_video=v.pk)
-        self.assertEqual(r.json()['status'], 'done')
-        self.assertFalse(r.json()['with_frames'])
+        self.assertEqual(r.status_code, 404)
         ex.assert_not_called()
-        self.assertNotIn("'image'", str(fake.calls[0]))
+        self.assertFalse(fake.calls)
         # подросток без согласия родителя — только цифры
         p = user.profile
         p.birth_date = date.today().replace(year=date.today().year - 13)
@@ -767,6 +795,7 @@ class AssistantTests(TestCase):
         self.assertEqual(self._send('Ну что?').status_code, 409)     # пока Тони смотрит — ждём
         # чужая сессия задачу не видит
         other = self.client_class()
+        other.force_login(_verified_user('other'))
         self.assertEqual(other.get(job_url).status_code, 404)
         # поток закончил — опрос отдаёт ответ и переносит его в переписку
         with mock.patch.object(assistant, '_client', return_value=_FakeClient(reply='Готово.')), \
@@ -890,6 +919,8 @@ class OpenRouterAssistantTests(TestCase):
     """Тони через OpenRouter: ключ из окружения, reasoning_details возвращается модели без изменений."""
 
     def setUp(self):
+        self.user = _verified_user()
+        self.client.force_login(self.user)
         from . import views_assistant
         for target, kw in ((views_assistant, {'MIN_INTERVAL_S': 0}),):
             for k, v in kw.items():
@@ -906,7 +937,7 @@ class OpenRouterAssistantTests(TestCase):
 
     def _send(self, text):
         import json
-        return self.client.post(reverse('analyzer:assistant_send'), data=json.dumps({'text': text}),
+        return self.client.post(reverse('analyzer:assistant_send'), data=json.dumps({'text': text, 'allow_external_ai': True}),
                                 content_type='application/json')
 
     def _fake(self, url, payload, headers, timeout):

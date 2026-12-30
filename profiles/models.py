@@ -136,7 +136,9 @@ class Profile(models.Model):
     # несовершеннолетние: согласие родителя / законного представителя
     guardian_name = models.CharField(_('Parent or guardian name'), max_length=150, blank=True)
     guardian_email = models.EmailField(_('Parent or guardian email'), blank=True)
-    guardian_consent_at = models.DateTimeField(_('Guardian consent given'), null=True, blank=True)
+    guardian_consent_at = models.DateTimeField(_('Guardian consent requested'), null=True, blank=True)
+    age_verified_at = models.DateTimeField(_('Age reviewed by administrator'), null=True, blank=True, editable=False)
+    guardian_verified_at = models.DateTimeField(_('Guardian consent independently verified'), null=True, blank=True, editable=False)
 
     onboarding = models.CharField(max_length=10, choices=Onboarding.choices, default=Onboarding.PENDING)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -173,30 +175,34 @@ class Profile(models.Model):
 
     @property
     def is_minor(self) -> bool:
-        """Младше PROFILES['MINOR_AGE']. Дату рождения указывает сам пользователь (поле
-        необязательное); без неё ограничений нет — см. README, «Ограничения»."""
         a = self.age
         return a is not None and a < conf()['MINOR_AGE']
 
     @property
+    def age_verified(self) -> bool:
+        return bool(self.birth_date and self.age_verified_at and self.age is not None and self.age >= 0)
+
+    @property
     def has_guardian_consent(self) -> bool:
-        return self.guardian_consent_at is not None
+        return bool(self.guardian_consent_at and self.guardian_verified_at
+                    and self.guardian_verified_at >= self.guardian_consent_at)
 
     @property
     def restricted(self) -> bool:
-        """Несовершеннолетний без согласия родителя: профиль и видео только приватные,
-        нет связей с тренерами и персональных данных для ИИ."""
-        return self.is_minor and not self.has_guardian_consent
+        return not self.age_verified or (self.is_minor and not self.has_guardian_consent)
+
+    @property
+    def privacy_limited(self) -> bool:
+        return not self.age_verified or self.is_minor
 
     @property
     def effective_profile_visibility(self) -> str:
-        return self.Visibility.PRIVATE if self.is_minor else self.profile_visibility
+        return self.Visibility.PRIVATE if self.privacy_limited else self.profile_visibility
 
     @property
     def effective_video_visibility(self) -> str:
-        return self.Visibility.PRIVATE if self.is_minor else self.default_video_visibility
+        return self.Visibility.PRIVATE if self.privacy_limited else self.default_video_visibility
 
-    # ------------------------------------------------------------------ отображение
     @property
     def display_name(self) -> str:
         return self.user.get_full_name() or self.user.get_username()

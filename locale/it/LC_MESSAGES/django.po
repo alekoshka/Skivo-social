@@ -2088,16 +2088,6 @@ msgstr "Avatar"
 msgid "Interface language"
 msgstr "Lingua dell’interfaccia"
 
-msgid ""
-"I am the parent or legal guardian of this skater. I allow the site to store "
-"the profile and videos, to link coaches the skater chooses and to share the "
-"data the skater allows with them and with the AI assistant."
-msgstr ""
-"Sono il genitore o il rappresentante legale di questo pattinatore. Autorizzo"
-" il sito a conservare il profilo e i video, a collegare gli allenatori "
-"scelti dal pattinatore e a condividere con loro e con l’assistente IA i dati"
-" che il pattinatore consente."
-
 msgid "Message (optional)"
 msgstr "Messaggio (facoltativo)"
 
@@ -2208,9 +2198,6 @@ msgstr "Nome del genitore o rappresentante"
 
 msgid "Parent or guardian email"
 msgstr "E-mail del genitore o rappresentante"
-
-msgid "Guardian consent given"
-msgstr "Consenso dei genitori dato"
 
 msgid "Profile"
 msgstr "Profilo"
@@ -2477,9 +2464,6 @@ msgid "Consent withdrawn. Coach links and AI access are switched off."
 msgstr ""
 "Consenso revocato. I collegamenti con gli allenatori e l’accesso dell’IA "
 "sono disattivati."
-
-msgid "Thank you. Guardian consent is recorded."
-msgstr "Grazie. Il consenso dei genitori è stato salvato."
 
 msgid "No coach with this username."
 msgstr "Nessun allenatore con questo nome utente."
@@ -2841,9 +2825,6 @@ msgstr "Revocare il consenso? I collegamenti con gli allenatori termineranno."
 
 msgid "Withdraw consent"
 msgstr "Revoca il consenso"
-
-msgid "Give consent"
-msgstr "Dai il consenso"
 
 msgid "Consent given by %(name)s on %(date)s."
 msgstr "Consenso dato da %(name)s il %(date)s."
@@ -3642,6 +3623,141 @@ msgstr "Segui atleti e allenatori, condividi salti e invia messaggi."
 
 msgid "Ready to try?"
 msgstr "Pronti a provare?"
+
+msgid ""
+"I have permission from everyone shown (and their guardians where required) "
+"to upload and analyze this video."
+msgstr ""
+"Ho il permesso di tutte le persone riprese (e dei loro tutori, se "
+"necessario) per caricare e analizzare questo video."
+
+msgid ""
+"I have permission from everyone shown (and their guardians where required) "
+"to share this video."
+msgstr ""
+"Ho il permesso di tutte le persone riprese (e dei loro tutori, se "
+"necessario) per condividere questo video."
+
+msgid ""
+"Video resolution or frame count is too high. Record a shorter Full HD or "
+"smaller clip."
+msgstr ""
+"Risoluzione o numero di fotogrammi troppo elevato. Registra un video più "
+"breve in Full HD o inferiore."
+
+msgid "Confirm permission before sharing a video."
+msgstr "Conferma l’autorizzazione prima di condividere un video."
+
+msgid "Upload a valid, supported video file."
+msgstr "Carica un file video valido e supportato."
+
+msgid ""
+"Verify your email, complete your date of birth, and wait for administrator "
+"age/guardian review before using this feature."
+msgstr ""
+"Verifica l’e-mail, inserisci la data di nascita e attendi la verifica "
+"dell’età e del consenso del tutore da parte dell’amministratore."
+
+msgid "Processing limit reached. Please try again later."
+msgstr "Limite di elaborazione raggiunto. Riprova più tardi."
+
+msgid "Upload limit reached. Please try again later."
+msgstr "Limite di caricamento raggiunto. Riprova più tardi."
+
+msgid "Processing capacity reached. Retry later."
+msgstr "Capacità di elaborazione raggiunta. Riprova più tardi."
+
+msgid "Video processing failed. Try a supported, shorter video."
+msgstr "Elaborazione video non riuscita. Prova un video supportato più breve."
+
+msgid ""
+"Confirm that your message and selected data may be sent to the external AI "
+"provider."
+msgstr ""
+"Conferma che il messaggio e i dati selezionati possono essere inviati al "
+"fornitore IA esterno."
+
+msgid "Invalid request."
+msgstr "Richiesta non valida."
+
+msgid "No accessible jump was found."
+msgstr "Nessun salto accessibile trovato."
+
+msgid ""
+"Also allow sending selected key frames of my own jump to the external AI "
+"provider."
+msgstr ""
+"Autorizzo anche l’invio di fotogrammi chiave selezionati del mio salto al "
+"fornitore IA esterno."
+
+msgid ""
+"I understand that my message and selected analysis data are sent to an "
+"external AI provider (Anthropic or OpenRouter). Do not include names or "
+"other personal information."
+msgstr ""
+"Comprendo che il mio messaggio e i dati di analisi selezionati vengono "
+"inviati a un fornitore IA esterno (Anthropic o OpenRouter). Non includere "
+"nomi o altri dati personali."
+
+msgid "Contact support to correct your date of birth."
+msgstr "Contatta l’assistenza per correggere la data di nascita."
+
+msgid ""
+"Request a review of parent or guardian consent. A Skivo administrator must "
+"independently confirm consent before restricted features become available."
+msgstr ""
+"Richiedi la verifica del consenso del genitore o tutore. Un amministratore "
+"Skivo deve confermarlo indipendentemente prima di abilitare le funzioni "
+"limitate."
+
+msgid "Guardian consent requested"
+msgstr "Consenso del tutore richiesto"
+
+msgid "Age reviewed by administrator"
+msgstr "Età verificata dall’amministratore"
+
+msgid "Guardian consent independently verified"
+msgstr "Consenso del tutore verificato indipendentemente"
+
+msgid ""
+"Consent request recorded. An administrator must verify it independently."
+msgstr ""
+"Richiesta di consenso registrata. Un amministratore deve verificarla "
+"indipendentemente."
+
+msgid "Consent is pending independent administrator review."
+msgstr ""
+"Il consenso è in attesa di verifica indipendente da parte "
+"dell’amministratore."
+
+msgid "Request consent review"
+msgstr "Richiedi verifica del consenso"
+
+msgid ""
+"Age review pending. Contact the Skivo administrator; uploading, social links"
+" and AI are unavailable until verification."
+msgstr ""
+"Verifica dell’età in attesa. Contatta l’amministratore Skivo: caricamenti, "
+"collegamenti sociali e IA non sono disponibili fino alla verifica."
+
+#~ msgid ""
+#~ "I am the parent or legal guardian of this skater. I allow the site to store "
+#~ "the profile and videos, to link coaches the skater chooses and to share the "
+#~ "data the skater allows with them and with the AI assistant."
+#~ msgstr ""
+#~ "Sono il genitore o il rappresentante legale di questo pattinatore. Autorizzo"
+#~ " il sito a conservare il profilo e i video, a collegare gli allenatori "
+#~ "scelti dal pattinatore e a condividere con loro e con l’assistente IA i dati"
+#~ " che il pattinatore consente."
+
+#~ msgid "Guardian consent given"
+#~ msgstr "Consenso dei genitori dato"
+
+#~ msgid "Thank you. Guardian consent is recorded."
+#~ msgstr "Grazie. Il consenso dei genitori è stato salvato."
+
+#~ msgid "Give consent"
+#~ msgstr "Dai il consenso"
 
 #~ msgid "We sent the link again."
 #~ msgstr "Abbiamo inviato di nuovo il link."

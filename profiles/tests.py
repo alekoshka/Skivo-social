@@ -11,6 +11,7 @@ from unittest import mock
 
 from django.contrib.auth.models import Group, User
 from django.core import mail
+from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client, RequestFactory, TestCase, override_settings
 from django.urls import reverse
@@ -33,11 +34,15 @@ def make_user(username, role='athlete', done=True, **profile):
     user = User.objects.create_user(username, f'{username}@example.com', PASSWORD)
     p = user.profile
     p.role = role
+    p.birth_date = date(1995, 1, 1)
+    cache.clear()
     if done:
         p.onboarding = Profile.Onboarding.DONE
     for k, v in profile.items():
         setattr(p, k, v)
     p.save()
+    Profile.objects.filter(pk=p.pk).update(age_verified_at=timezone.now())
+    p.refresh_from_db()
     return user
 
 
@@ -85,6 +90,8 @@ class ProfileModelTests(TestCase):
         self.assertEqual(p.effective_profile_visibility, 'private')
         self.assertEqual(p.effective_video_visibility, 'private')
         p.guardian_consent_at = timezone.now()
+        self.assertTrue(p.restricted)
+        p.guardian_verified_at = timezone.now()
         self.assertFalse(p.restricted)
         self.assertEqual(p.effective_profile_visibility, 'private')   # всё равно приватный
 
@@ -140,7 +147,8 @@ class OnboardingTests(TestCase):
         p = Profile.objects.get(user=u)
         self.assertEqual(p.onboarding, 'done')
         self.assertEqual(p.country, 'Kazakhstan')
-        self.assertTrue(p.has_guardian_consent)
+        self.assertIsNotNone(p.guardian_consent_at)
+        self.assertFalse(p.has_guardian_consent)
         u.refresh_from_db()
         self.assertEqual((u.username, u.first_name, u.last_name), ('ann_ice', 'Ann', 'Ice'))
         # анкета пройдена — ссылка без шага ведёт в профиль
@@ -409,13 +417,15 @@ class CoachLinkTests(TestCase):
         self.assertRedirects(r, reverse('profiles:guardian'), fetch_redirect_response=False)
         self.assertFalse(CoachLink.objects.exists())
         self._request(self.coach, 'skater')
-        link = CoachLink.objects.get()
+        self.assertFalse(CoachLink.objects.exists())
         self.client.force_login(self.athlete)
-        self.client.post(reverse('profiles:coach_respond', args=[link.pk, 'accept']))
-        link.refresh_from_db()
-        self.assertEqual(link.status, 'pending')
         self.client.post(reverse('profiles:guardian'), {'guardian_name': 'Dad', 'guardian_email': 'dad@example.com',
                                                         'confirm': 'on'})
+        self.assertTrue(Profile.objects.get(user=self.athlete).restricted)
+        Profile.objects.filter(user=self.athlete).update(age_verified_at=timezone.now(), guardian_verified_at=timezone.now())
+        self._request(self.coach, 'skater')
+        link = CoachLink.objects.get()
+        self.client.force_login(self.athlete)
         self.client.post(reverse('profiles:coach_respond', args=[link.pk, 'accept']))
         link.refresh_from_db()
         self.assertEqual(link.status, 'accepted')
@@ -452,11 +462,11 @@ class VideoPrivacyTests(TestCase):
         self.client.force_login(self.owner)
         page = self.client.get(reverse('analyzer:list'))
         self.assertContains(page, 'value="cw" selected')
-        with mock.patch.object(pipeline, 'start_processing'):
+        with mock.patch.object(pipeline, 'start_processing'), mock.patch('analyzer.services.ffmpeg.probe', return_value=mock.Mock(fps=30, frame_count=30, width=320, height=240, duration=1.0)):
             r = self.client.post(reverse('analyzer:list'), {
                 'title': 'Mine', 'rotation_direction': 'cw', 'visibility': 'private',
                 'slowmo_factor': 4, 'interpolation': 'mci',
-                'original': SimpleUploadedFile('j.mp4', b'fake', content_type='video/mp4')})
+                'authorized_video': 'on', 'original': SimpleUploadedFile('j.mp4', b'\x00\x00\x00\x18ftypisom', content_type='video/mp4')})
         self.assertEqual(r.status_code, 302)
         v = Video.objects.get()
         self.assertEqual((v.owner, v.visibility, v.athlete.name), (self.owner, 'private', '@owner'))
@@ -488,11 +498,17 @@ class VideoPrivacyTests(TestCase):
         self.assertEqual(self.client.post(reverse('analyzer:note_create', args=[v.pk]), {'text': 'x'}).status_code, 403)
         self.assertTrue(Video.objects.filter(pk=v.pk).exists())
 
-    def test_legacy_video_works_as_before(self):
+    def test_legacy_video_is_staff_only(self):
         v = make_video(None, 'public')
-        self.assertEqual(self.client.get(reverse('analyzer:edit', args=[v.pk])).status_code, 200)
-        self.client.post(reverse('analyzer:note_create', args=[v.pk]), {'text': 'guest note'})
-        self.assertTrue(CoachNote.objects.filter(video=v).exists())
+        for user in (None, self.other):
+            if user:
+                self.client.force_login(user)
+            self.assertEqual(self.client.get(reverse('analyzer:edit', args=[v.pk])).status_code, 404)
+            self.assertEqual(self.client.post(reverse('analyzer:note_create', args=[v.pk]), {'text': 'x'}).status_code, 404)
+        self.assertFalse(CoachNote.objects.filter(video=v).exists())
+        staff = User.objects.create_superuser('admin', 'admin@example.com', PASSWORD)
+        self.client.force_login(staff)
+        self.assertEqual(self.client.get(reverse('analyzer:detail', args=[v.pk])).status_code, 200)
 
     def test_media_files_of_private_video(self):
         from analyzer import media_serve
@@ -512,11 +528,11 @@ class VideoPrivacyTests(TestCase):
         from analyzer.services import pipeline
         self.owner.profile.get_athlete()
         self.client.force_login(self.other)
-        with mock.patch.object(pipeline, 'start_processing'):
+        with mock.patch.object(pipeline, 'start_processing'), mock.patch('analyzer.services.ffmpeg.probe', return_value=mock.Mock(fps=30, frame_count=30, width=320, height=240, duration=1.0)):
             r = self.client.post(reverse('analyzer:list'), {
-                'title': 'Sneaky', 'athlete_name': '@OWNER', 'rotation_direction': 'auto', 'visibility': 'public',
+                'title': 'Sneaky', 'athlete_name': '@OWNER', 'rotation_direction': 'auto', 'visibility': 'private',
                 'slowmo_factor': 4, 'interpolation': 'mci',
-                'original': SimpleUploadedFile('j.mp4', b'fake', content_type='video/mp4')})
+                'authorized_video': 'on', 'original': SimpleUploadedFile('j.mp4', b'\x00\x00\x00\x18ftypisom', content_type='video/mp4')})
         self.assertEqual(r.status_code, 200)
         self.assertFalse(Video.objects.exists())
 
@@ -526,9 +542,10 @@ class VideoPrivacyTests(TestCase):
         make_report(v)
         self.client.force_login(self.other)
         with mock.patch.object(assistant, 'ask', return_value={'text': 'ok'}) as ask:
-            self.client.post(reverse('analyzer:assistant_send'), json.dumps({'text': 'hi', 'attach_video': v.pk}),
+            r = self.client.post(reverse('analyzer:assistant_send'), json.dumps({'text': 'hi', 'attach_video': v.pk, 'allow_external_ai': True}),
                              content_type='application/json')
-        self.assertIsNone(ask.call_args.args[2])
+        self.assertEqual(r.status_code, 404)
+        ask.assert_not_called()
 
     def test_history_hides_private_attempts_of_same_athlete(self):
         athlete = self.owner.profile.get_athlete()
@@ -680,7 +697,7 @@ class AIContextTests(TestCase):
             return {'role': 'assistant', 'text': 'ok'}
         with mock.patch.object(assistant, '_ask_anthropic', side_effect=fake), \
                 mock.patch.object(assistant, 'provider', return_value='anthropic'):
-            self.client.post(reverse('analyzer:assistant_send'), json.dumps({'text': 'hi'}),
+            self.client.post(reverse('analyzer:assistant_send'), json.dumps({'text': 'hi', 'allow_external_ai': True}),
                              content_type='application/json')
             self.assertNotIn('profile', captured['items'][-1])
             self.client.session['assistant_last'] = 0
@@ -688,7 +705,7 @@ class AIContextTests(TestCase):
             s['assistant_last'] = 0
             s.save()
             r = self.client.post(reverse('analyzer:assistant_send'),
-                                 json.dumps({'text': 'advice?', 'attach_profile': True}),
+                                 json.dumps({'text': 'advice?', 'attach_profile': True, 'allow_external_ai': True}),
                                  content_type='application/json')
         self.assertTrue(r.json()['with_profile'])
         self.assertIn('sport_profile', captured['items'][-1]['profile'])
@@ -1024,7 +1041,7 @@ class FeedVisibilityTests(TestCase):
         self.client.force_login(self.eve)
         page = self.client.get(reverse('analyzer:upload'))
         self.assertContains(page, 'id="upload-form"')
-        self.assertContains(page, 'value="followers"')
+        self.assertNotContains(page, 'value="followers"')
         kid = make_user('kid', birth_date=date.today() - timedelta(days=365 * 12))
         self.client.force_login(kid)
-        self.assertNotContains(self.client.get(reverse('analyzer:upload')), 'value="followers"')
+        self.assertEqual(self.client.get(reverse('analyzer:upload')).status_code, 302)

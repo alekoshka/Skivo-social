@@ -1870,12 +1870,6 @@ msgstr "头像"
 msgid "Interface language"
 msgstr "界面语言"
 
-msgid ""
-"I am the parent or legal guardian of this skater. I allow the site to store "
-"the profile and videos, to link coaches the skater chooses and to share the "
-"data the skater allows with them and with the AI assistant."
-msgstr "我是该选手的父母或法定代理人。我允许网站保存资料和视频、关联选手选择的教练，并将选手允许的数据与他们及 AI 助手共享。"
-
 msgid "Message (optional)"
 msgstr "留言（可选）"
 
@@ -1983,9 +1977,6 @@ msgstr "父母或代理人姓名"
 
 msgid "Parent or guardian email"
 msgstr "父母或代理人邮箱"
-
-msgid "Guardian consent given"
-msgstr "已获得父母同意"
 
 msgid "Profile"
 msgstr "资料"
@@ -2247,9 +2238,6 @@ msgstr "请修正下面的错误。"
 
 msgid "Consent withdrawn. Coach links and AI access are switched off."
 msgstr "同意已撤回。教练关联和 AI 访问已关闭。"
-
-msgid "Thank you. Guardian consent is recorded."
-msgstr "谢谢。父母同意已保存。"
 
 msgid "No coach with this username."
 msgstr "没有该用户名的教练。"
@@ -2578,9 +2566,6 @@ msgstr "撤回同意？教练关联将结束。"
 
 msgid "Withdraw consent"
 msgstr "撤回同意"
-
-msgid "Give consent"
-msgstr "给予同意"
 
 msgid "Consent given by %(name)s on %(date)s."
 msgstr "%(name)s 于 %(date)s 给予了同意。"
@@ -3305,6 +3290,113 @@ msgstr "关注运动员和教练，分享跳跃，发送消息。"
 
 msgid "Ready to try?"
 msgstr "准备好试试了吗？"
+
+msgid ""
+"I have permission from everyone shown (and their guardians where required) "
+"to upload and analyze this video."
+msgstr "我已获得视频中所有人员（以及必要时其监护人）的许可，可以上传和分析此视频。"
+
+msgid ""
+"I have permission from everyone shown (and their guardians where required) "
+"to share this video."
+msgstr "我已获得视频中所有人员（以及必要时其监护人）的许可，可以分享此视频。"
+
+msgid ""
+"Video resolution or frame count is too high. Record a shorter Full HD or "
+"smaller clip."
+msgstr "视频分辨率或帧数过高。请录制较短的全高清或更低分辨率视频。"
+
+msgid "Confirm permission before sharing a video."
+msgstr "分享视频前请确认已获得许可。"
+
+msgid "Upload a valid, supported video file."
+msgstr "请上传有效且受支持的视频文件。"
+
+msgid ""
+"Verify your email, complete your date of birth, and wait for administrator "
+"age/guardian review before using this feature."
+msgstr "请验证电子邮件、填写出生日期，并等待管理员审核年龄及监护人同意。"
+
+msgid "Processing limit reached. Please try again later."
+msgstr "已达到处理次数上限。请稍后重试。"
+
+msgid "Upload limit reached. Please try again later."
+msgstr "已达到上传上限。请稍后重试。"
+
+msgid "Processing capacity reached. Retry later."
+msgstr "已达到处理容量上限。请稍后重试。"
+
+msgid "Video processing failed. Try a supported, shorter video."
+msgstr "视频处理失败。请尝试较短且受支持的视频。"
+
+msgid ""
+"Confirm that your message and selected data may be sent to the external AI "
+"provider."
+msgstr "请确认允许将您的消息和选定数据发送给外部 AI 服务提供商。"
+
+msgid "Invalid request."
+msgstr "无效请求。"
+
+msgid "No accessible jump was found."
+msgstr "找不到可访问的跳跃。"
+
+msgid ""
+"Also allow sending selected key frames of my own jump to the external AI "
+"provider."
+msgstr "我也允许将自己跳跃的选定关键帧发送给外部 AI 服务提供商。"
+
+msgid ""
+"I understand that my message and selected analysis data are sent to an "
+"external AI provider (Anthropic or OpenRouter). Do not include names or "
+"other personal information."
+msgstr "我了解我的消息和选定的分析数据将发送给外部 AI 服务提供商（Anthropic 或 OpenRouter）。请勿包含姓名或其他个人信息。"
+
+msgid "Contact support to correct your date of birth."
+msgstr "请联系支持人员更正出生日期。"
+
+msgid ""
+"Request a review of parent or guardian consent. A Skivo administrator must "
+"independently confirm consent before restricted features become available."
+msgstr "申请审核父母或监护人的同意。Skivo 管理员必须独立确认同意后，才能启用受限功能。"
+
+msgid "Guardian consent requested"
+msgstr "已请求监护人同意"
+
+msgid "Age reviewed by administrator"
+msgstr "管理员已审核年龄"
+
+msgid "Guardian consent independently verified"
+msgstr "监护人同意已独立审核"
+
+msgid ""
+"Consent request recorded. An administrator must verify it independently."
+msgstr "已记录同意请求。管理员必须独立审核。"
+
+msgid "Consent is pending independent administrator review."
+msgstr "同意请求正在等待管理员独立审核。"
+
+msgid "Request consent review"
+msgstr "申请同意审核"
+
+msgid ""
+"Age review pending. Contact the Skivo administrator; uploading, social links"
+" and AI are unavailable until verification."
+msgstr "年龄审核待完成。请联系 Skivo 管理员；审核前无法使用上传、社交连接和 AI 功能。"
+
+#~ msgid ""
+#~ "I am the parent or legal guardian of this skater. I allow the site to store "
+#~ "the profile and videos, to link coaches the skater chooses and to share the "
+#~ "data the skater allows with them and with the AI assistant."
+#~ msgstr "我是该选手的父母或法定代理人。我允许网站保存资料和视频、关联选手选择的教练，并将选手允许的数据与他们及 AI 助手共享。"
+
+#~ msgid "Guardian consent given"
+#~ msgstr "已获得父母同意"
+
+#~ msgid "Thank you. Guardian consent is recorded."
+#~ msgstr "谢谢。父母同意已保存。"
+
+#~ msgid "Give consent"
+#~ msgstr "给予同意"
 
 #~ msgid "We sent the link again."
 #~ msgstr "我们已重新发送链接。"

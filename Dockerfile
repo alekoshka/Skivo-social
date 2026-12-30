@@ -27,9 +27,9 @@ ENV DJANGO_DEBUG=0 \
 
 # модель позы и база GeoIP (RIFE не нужен: GPU нет, замедление на CPU через FFmpeg)
 RUN mkdir -p data media \
-    && (python manage.py download_models --no-rife || true) \
+    && (DJANGO_SECRET_KEY=$(python -c 'import secrets; print(secrets.token_urlsafe(64))') python manage.py download_models --no-rife || true) \
     && test -f ml_models/pose_landmarker_full.task \
-    && python manage.py collectstatic --noinput \
+    && DJANGO_SECRET_KEY=$(python -c 'import secrets; print(secrets.token_urlsafe(64))') python manage.py collectstatic --noinput \
     && rm -f data/db.sqlite3 && chown -R user:user /app
 
 USER user

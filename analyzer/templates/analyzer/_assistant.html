@@ -41,17 +41,17 @@
     <label class="visually-hidden" for="assistant-input">{% translate "Your message" %}</label>
     <textarea id="assistant-input" name="text" rows="2" maxlength="2000"
               placeholder="{% translate 'Write a question or tell me what is bothering you…' %}"></textarea>
-    {% if assistant_videos or assistant_video %}
+    {% if assistant_videos %}
       {# Разбор прыжка: выбор — явное согласие отправить цифры анализа (и кадры своего видео) #}
       <div class="assistant-review">
         <label class="small" for="assistant-attach">{% translate "Jump to review" %}</label>
         <select id="assistant-attach">
           <option value="">{% translate "No jump — just chat" %}</option>
-          {% if assistant_video and assistant_video not in assistant_videos %}
-            <option value="{{ assistant_video.pk }}" data-frames="{% if assistant_video.owner_id == user.pk %}1{% endif %}">{% translate "This jump" %}: {{ assistant_video.title|truncatechars:40 }}</option>
+          {% if assistant_video.owner_id == user.pk and assistant_video not in assistant_videos %}
+            <option value="{{ assistant_video.pk }}" data-frames="{% if assistant_frames_allowed and assistant_video.owner_id == user.pk %}1{% endif %}">{% translate "This jump" %}: {{ assistant_video.title|truncatechars:40 }}</option>
           {% endif %}
           {% for v in assistant_videos %}
-            <option value="{{ v.pk }}" data-frames="1">{% if v == assistant_video %}{% translate "This jump" %}: {% endif %}{{ v.title|truncatechars:40 }}{% if v.report.recognized_jump %} · {{ v.report.recognized_jump }}{% endif %} · {{ v.created_at|date:"SHORT_DATE_FORMAT" }}</option>
+            <option value="{{ v.pk }}" data-frames="{% if assistant_frames_allowed %}1{% else %}0{% endif %}">{% if v == assistant_video %}{% translate "This jump" %}: {% endif %}{{ v.title|truncatechars:40 }}{% if v.report.recognized_jump %} · {{ v.report.recognized_jump }}{% endif %} · {{ v.created_at|date:"SHORT_DATE_FORMAT" }}</option>
           {% endfor %}
         </select>
         <p class="assistant-review-note small muted" id="assistant-review-note" hidden>{% translate "Tony will get this jump’s analysis numbers and 5 key frames with the skeleton (approach, take-off, air, landing, exit). The video file itself stays on the site." %}</p>
@@ -70,6 +70,12 @@
         <a href="{% url 'profiles:settings' %}?tab=privacy">{% translate "Settings" %}</a>
       </label>
     {% endif %}
+    {% if assistant_frames_allowed %}
+      <label class="assistant-attach small"><input type="checkbox" id="assistant-include-frames">
+        {% translate "Also allow sending selected key frames of my own jump to the external AI provider." %}</label>
+    {% endif %}
+    <label class="assistant-attach small"><input type="checkbox" id="assistant-external-consent">
+      {% translate "I understand that my message and selected analysis data are sent to an external AI provider (Anthropic or OpenRouter). Do not include names or other personal information." %}</label>
     <button type="submit" class="btn btn-primary" id="assistant-send">{% translate "Send" %}</button>
   </form>
 </section>

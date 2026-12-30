@@ -68,7 +68,7 @@ class Video(models.Model):
     owner = models.ForeignKey('auth.User', verbose_name=_('Owner'), null=True, blank=True,
                               on_delete=models.CASCADE, related_name='videos')
     visibility = models.CharField(_('Who can see this video'), max_length=9,
-                                  choices=Visibility.choices, default=Visibility.PUBLIC)
+                                  choices=Visibility.choices, default=Visibility.PRIVATE)
     athlete = models.ForeignKey(Athlete, verbose_name=_('Skater'), on_delete=models.SET_NULL,
                                 null=True, blank=True, related_name='videos')
     declared_jump = models.CharField(

@@ -1998,16 +1998,6 @@ msgstr "Аватар"
 msgid "Interface language"
 msgstr "Интерфейс тілі"
 
-msgid ""
-"I am the parent or legal guardian of this skater. I allow the site to store "
-"the profile and videos, to link coaches the skater chooses and to share the "
-"data the skater allows with them and with the AI assistant."
-msgstr ""
-"Мен осы спортшының ата-анасымын немесе заңды өкілімін. Сайтқа профиль мен "
-"бейнелерді сақтауға, спортшы таңдаған жаттықтырушыларды байланыстыруға және "
-"спортшы рұқсат еткен деректерді оларға және ЖИ көмекшісіне беруге рұқсат "
-"етемін."
-
 msgid "Message (optional)"
 msgstr "Хабарлама (міндетті емес)"
 
@@ -2116,9 +2106,6 @@ msgstr "Ата-ананың немесе өкілдің аты"
 
 msgid "Parent or guardian email"
 msgstr "Ата-ананың немесе өкілдің email-і"
-
-msgid "Guardian consent given"
-msgstr "Ата-ананың келісімі берілді"
 
 msgid "Profile"
 msgstr "Профиль"
@@ -2384,9 +2371,6 @@ msgid "Consent withdrawn. Coach links and AI access are switched off."
 msgstr ""
 "Келісім кері қайтарылды. Жаттықтырушылармен байланыстар және ЖИ "
 "қолжетімділігі өшірілді."
-
-msgid "Thank you. Guardian consent is recorded."
-msgstr "Рақмет. Ата-ананың келісімі сақталды."
 
 msgid "No coach with this username."
 msgstr "Мұндай логині бар жаттықтырушы жоқ."
@@ -2744,9 +2728,6 @@ msgstr ""
 
 msgid "Withdraw consent"
 msgstr "Келісімді кері қайтару"
-
-msgid "Give consent"
-msgstr "Келісім беру"
 
 msgid "Consent given by %(name)s on %(date)s."
 msgstr "Келісімді %(name)s берді, %(date)s."
@@ -3532,6 +3513,138 @@ msgstr ""
 
 msgid "Ready to try?"
 msgstr "Байқап көруге дайынсыз ба?"
+
+msgid ""
+"I have permission from everyone shown (and their guardians where required) "
+"to upload and analyze this video."
+msgstr ""
+"Бейнеде көрінетін барлық адамдардан (қажет болса, олардың қамқоршыларынан) "
+"осы бейнені жүктеуге және талдауға рұқсат алдым."
+
+msgid ""
+"I have permission from everyone shown (and their guardians where required) "
+"to share this video."
+msgstr ""
+"Бейнеде көрінетін барлық адамдардан (қажет болса, олардың қамқоршыларынан) "
+"осы бейнемен бөлісуге рұқсат алдым."
+
+msgid ""
+"Video resolution or frame count is too high. Record a shorter Full HD or "
+"smaller clip."
+msgstr ""
+"Бейненің ажыратымдылығы немесе кадр саны тым жоғары. Қысқарақ Full HD немесе"
+" одан кіші бейне жазыңыз."
+
+msgid "Confirm permission before sharing a video."
+msgstr "Бейнені бөліспес бұрын рұқсатты растаңыз."
+
+msgid "Upload a valid, supported video file."
+msgstr "Қолдау көрсетілетін жарамды бейнефайлды жүктеңіз."
+
+msgid ""
+"Verify your email, complete your date of birth, and wait for administrator "
+"age/guardian review before using this feature."
+msgstr ""
+"Электрондық поштаңызды растаңыз, туған күніңізді енгізіңіз және әкімшінің "
+"жасты және қамқоршы келісімін тексеруін күтіңіз."
+
+msgid "Processing limit reached. Please try again later."
+msgstr "Өңдеу шегіне жетті. Кейінірек қайталаңыз."
+
+msgid "Upload limit reached. Please try again later."
+msgstr "Жүктеу шегіне жетті. Кейінірек қайталаңыз."
+
+msgid "Processing capacity reached. Retry later."
+msgstr "Өңдеу қуатының шегіне жетті. Кейінірек қайталаңыз."
+
+msgid "Video processing failed. Try a supported, shorter video."
+msgstr ""
+"Бейнені өңдеу сәтсіз аяқталды. Қолдау көрсетілетін қысқарақ бейнені "
+"қолданыңыз."
+
+msgid ""
+"Confirm that your message and selected data may be sent to the external AI "
+"provider."
+msgstr ""
+"Хабарлама мен таңдалған деректерді сыртқы ЖИ провайдеріне жіберуге рұқсатты "
+"растаңыз."
+
+msgid "Invalid request."
+msgstr "Жарамсыз сұрау."
+
+msgid "No accessible jump was found."
+msgstr "Қолжетімді секіру табылмады."
+
+msgid ""
+"Also allow sending selected key frames of my own jump to the external AI "
+"provider."
+msgstr ""
+"Өз секіруімнің таңдалған кадрларын сыртқы ЖИ провайдеріне жіберуге де рұқсат"
+" беремін."
+
+msgid ""
+"I understand that my message and selected analysis data are sent to an "
+"external AI provider (Anthropic or OpenRouter). Do not include names or "
+"other personal information."
+msgstr ""
+"Мен хабарламам мен таңдалған талдау деректері сыртқы ЖИ провайдеріне "
+"(Anthropic немесе OpenRouter) жіберілетінін түсінемін. Аты-жөндерді немесе "
+"басқа жеке деректерді енгізбеңіз."
+
+msgid "Contact support to correct your date of birth."
+msgstr "Туған күнді түзету үшін қолдау қызметіне хабарласыңыз."
+
+msgid ""
+"Request a review of parent or guardian consent. A Skivo administrator must "
+"independently confirm consent before restricted features become available."
+msgstr ""
+"Ата-ананың немесе қамқоршының келісімін тексеруге сұрау жіберіңіз. Шектеулі "
+"мүмкіндіктер ашылмас бұрын Skivo әкімшісі келісімді тәуелсіз растауы керек."
+
+msgid "Guardian consent requested"
+msgstr "Қамқоршының келісімі сұралды"
+
+msgid "Age reviewed by administrator"
+msgstr "Жас әкімшімен тексерілген"
+
+msgid "Guardian consent independently verified"
+msgstr "Қамқоршының келісімі тәуелсіз тексерілген"
+
+msgid ""
+"Consent request recorded. An administrator must verify it independently."
+msgstr "Келісім сұрауы тіркелді. Әкімші оны тәуелсіз тексеруі керек."
+
+msgid "Consent is pending independent administrator review."
+msgstr "Келісім әкімшінің тәуелсіз тексерісін күтуде."
+
+msgid "Request consent review"
+msgstr "Келісімді тексеруді сұрау"
+
+msgid ""
+"Age review pending. Contact the Skivo administrator; uploading, social links"
+" and AI are unavailable until verification."
+msgstr ""
+"Жас тексерісі күтілуде. Skivo әкімшісіне хабарласыңыз: тексерілгенше жүктеу,"
+" әлеуметтік байланыстар және ЖИ қолжетімсіз."
+
+#~ msgid ""
+#~ "I am the parent or legal guardian of this skater. I allow the site to store "
+#~ "the profile and videos, to link coaches the skater chooses and to share the "
+#~ "data the skater allows with them and with the AI assistant."
+#~ msgstr ""
+#~ "Мен осы спортшының ата-анасымын немесе заңды өкілімін. Сайтқа профиль мен "
+#~ "бейнелерді сақтауға, спортшы таңдаған жаттықтырушыларды байланыстыруға және "
+#~ "спортшы рұқсат еткен деректерді оларға және ЖИ көмекшісіне беруге рұқсат "
+#~ "етемін."
+
+#~ msgid "Guardian consent given"
+#~ msgstr "Ата-ананың келісімі берілді"
+
+#~ msgid "Thank you. Guardian consent is recorded."
+#~ msgstr "Рақмет. Ата-ананың келісімі сақталды."
+
+#~ msgid "Give consent"
+#~ msgstr "Келісім беру"
 
 #~ msgid "We sent the link again."
 #~ msgstr "Сілтемені қайта жібердік."

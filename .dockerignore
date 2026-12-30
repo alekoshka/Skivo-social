@@ -14,3 +14,16 @@ ml_models/*.onnx
 training/
 **/.env
 deploy/
+# Never put local user data or credentials in the image.
+**/.env
+**/.env.*
+**/*.sqlite3*
+**/*.db
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/credentials.json
+data/
+backups/
+deploy/

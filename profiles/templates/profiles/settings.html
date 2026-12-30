@@ -28,6 +28,7 @@
           <small>{% translate "Chosen people do not see your videos and are not told about it." %}</small></span>
         <svg class="sk-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
       {% include "profiles/_select_row.html" with field=f.messages_from %}
+      {% if not profile.age_verified %}<p>{% translate "Age review pending. Contact the Skivo administrator; uploading, social links and AI are unavailable until verification." %}</p>{% endif %}
       {% if profile.is_minor %}<p>{% translate "Profiles and videos of skaters under 18 are always private." %}</p>{% endif %}
       <p>{% translate "What the assistant may use when you tick “Use my profile data” in the chat. Your name, email, date of birth, location, height, weight and videos are never sent." %}</p>
       {% include "profiles/_switch_row.html" with field=f.ai_use_profile %}

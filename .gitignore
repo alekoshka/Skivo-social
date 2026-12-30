@@ -12,6 +12,17 @@ ml_models/skatingverse/
 
 # секреты (ключи API) — только локально
 .env
+.env.*
+!.env.example
+*.sqlite3*
+*.db
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+data/
+backups/
 
 # локальные программы
 *.exe

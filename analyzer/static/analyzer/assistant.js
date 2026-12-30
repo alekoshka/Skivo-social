@@ -190,8 +190,11 @@
 
   function selectedHasFrames() {
     const opt = attach && attach.selectedOptions[0];
-    return !!(opt && opt.value && opt.dataset.frames);
+    return !!(opt && opt.value && opt.dataset.frames === '1' &&
+      document.getElementById('assistant-include-frames')?.checked);
   }
+
+  document.getElementById('assistant-include-frames')?.addEventListener('change', updateReviewUi);
 
   function updateReviewUi() {
     if (!attach) return;
@@ -212,7 +215,9 @@
         method: 'POST', credentials: 'same-origin',
         headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf()},
         body: JSON.stringify({text: text, attach_video: attachId || null,
-                              attach_profile: !!withProfile}),
+                              attach_profile: !!withProfile,
+                              allow_external_ai: !!document.getElementById('assistant-external-consent')?.checked,
+                              include_frames: !!document.getElementById('assistant-include-frames')?.checked}),
       });
       let data = {};
       try { data = await r.json(); } catch (e) {}
