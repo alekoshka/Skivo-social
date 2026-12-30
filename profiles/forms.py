@@ -161,7 +161,8 @@ class SportForm(forms.ModelForm):
 
 
 class AvatarForm(forms.Form):
-    avatar = forms.ImageField(label=_('Avatar'),
+    # Проверяем размер перед декодированием; process_avatar ограничивает форматы явно.
+    avatar = forms.FileField(label=_('Avatar'),
                               widget=forms.ClearableFileInput(attrs={'accept': 'image/jpeg,image/png,image/webp'}))
 
     def clean_avatar(self):

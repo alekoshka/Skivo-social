@@ -311,6 +311,14 @@ class AvatarTests(TestCase):
         self.client.post(reverse('profiles:avatar_remove'))
         self.assertFalse(Profile.objects.get(user=self.user).avatar)
 
+    def test_tiff_disguised_as_png_is_rejected(self):
+        raw = png_bytes(fmt='TIFF')
+        response = self.client.post(reverse('profiles:avatar_upload'),
+                                    {'avatar': SimpleUploadedFile('photo.png', raw, content_type='image/png')},
+                                    follow=True)
+        self.assertFalse(Profile.objects.get(user=self.user).avatar)
+        self.assertContains(response, 'msg-error')
+
     def test_rejects_fake_and_large_files(self):
         r = self.client.post(reverse('profiles:avatar_upload'),
                              {'avatar': SimpleUploadedFile('x.png', b'<?php echo 1; ?>', content_type='image/png')},
